@@ -1,5 +1,5 @@
 {
- "version": "2026.11.30-4",
+ "version": "2026.11.30-6",
  "units": [
   {
    "id": "m1-plane",
@@ -59,6 +59,43 @@
    "subject": "math",
    "stage": "中3先取り",
    "name": "式の展開と因数分解",
+   "weak": false,
+   "status": "soon"
+  },
+  {
+   "id": "e2-infger",
+   "subject": "eng",
+   "stage": "中2いまの学年",
+   "name": "不定詞・動名詞",
+   "sub": "to＋動詞・〜ing",
+   "weak": false,
+   "status": "open",
+   "focus": "2027-01-31"
+  },
+  {
+   "id": "e2-compare",
+   "subject": "eng",
+   "stage": "中2いまの学年",
+   "name": "比較",
+   "sub": "比較級・最上級・as〜as",
+   "weak": false,
+   "status": "soon"
+  },
+  {
+   "id": "e2-passive",
+   "subject": "eng",
+   "stage": "中2いまの学年",
+   "name": "受け身",
+   "sub": "be動詞＋過去分詞",
+   "weak": false,
+   "status": "soon"
+  },
+  {
+   "id": "eiken-p2-vocab",
+   "subject": "eng",
+   "stage": "英検準2級",
+   "name": "単語・熟語",
+   "sub": "大問1の形",
    "weak": false,
    "status": "soon"
   }
@@ -5606,6 +5643,1166 @@
    "steps": 4,
    "novel": 2,
    "unit": "m2-tri"
+  },
+  {
+   "id": "EI1-01",
+   "lv": 1,
+   "a": "b",
+   "k": "不定詞（〜すること）",
+   "t": "（　）に入るものは？<span class=\"e\">I want (　　) a new bag.</span>",
+   "c": [
+    "buy",
+    "to buy",
+    "buying",
+    "bought"
+   ],
+   "ans": 1,
+   "h": [
+    "want のあとに「〜すること」を続けるときの形は？",
+    "want は to＋動詞の原形 とセット。"
+   ],
+   "e": "want to 〜 で「〜したい」。want のあとは to＋動詞の原形（不定詞）。buying（動名詞）は want のあとには使えない。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-infger"
+  },
+  {
+   "id": "EI1-02",
+   "lv": 1,
+   "a": "b",
+   "k": "動名詞",
+   "t": "（　）に入るものは？<span class=\"e\">I enjoyed (　　) the game.</span>",
+   "c": [
+    "to watch",
+    "watching",
+    "watch",
+    "watched"
+   ],
+   "ans": 1,
+   "h": [
+    "enjoy のあとは、to と ing のどっち？",
+    "enjoy は ing（動名詞）だけとセット。"
+   ],
+   "e": "enjoy 〜ing で「〜して楽しむ」。enjoy は to をとらない動詞。ほかに finish・stop も ing だけ。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-infger"
+  },
+  {
+   "id": "EI1-03",
+   "lv": 1,
+   "a": "b",
+   "k": "不定詞（〜するために）",
+   "t": "（　）に入るものは？<span class=\"e\">She went to the library (　　) books.</span>",
+   "c": [
+    "to borrow",
+    "borrowing",
+    "borrow",
+    "borrowed"
+   ],
+   "ans": 0,
+   "h": [
+    "図書館へ行った「目的」を言いたい。",
+    "「〜するために」は to＋動詞の原形。"
+   ],
+   "e": "to borrow books ＝「本を借りるために」。行動の目的を表す to は「〜するために」の意味（副詞的用法）。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-infger"
+  },
+  {
+   "id": "EI1-04",
+   "lv": 1,
+   "a": "b",
+   "k": "不定詞（〜するための）",
+   "t": "（　）に入るものは？<span class=\"e\">I have a lot of homework (　　).</span>",
+   "c": [
+    "doing",
+    "to do",
+    "do",
+    "did"
+   ],
+   "ans": 1,
+   "h": [
+    "「やるべき宿題」と、homework を説明したい。",
+    "名詞のうしろに to＋動詞の原形 を置くと「〜するための」「〜すべき」。"
+   ],
+   "e": "homework to do ＝「やるべき宿題」。名詞のうしろから説明する to は「〜するための／〜すべき」（形容詞的用法）。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-infger"
+  },
+  {
+   "id": "EI1-05",
+   "lv": 1,
+   "a": "o",
+   "k": "不定詞（〜すること）",
+   "t": "（　）に入るものは？<span class=\"e\">My dream is (　　) a vet.</span>",
+   "c": [
+    "become",
+    "to become",
+    "became",
+    "becomes"
+   ],
+   "ans": 1,
+   "h": [
+    "is のあとに「〜になること」を続けたい。",
+    "「〜すること」は to＋動詞の原形。"
+   ],
+   "e": "My dream is to become a vet.＝「私の夢は獣医になることです」。is のあとの to become は「〜になること」（名詞的用法）。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-infger"
+  },
+  {
+   "id": "EI1-06",
+   "lv": 1,
+   "a": "h",
+   "k": "用法の見分け",
+   "t": "to＋動詞が「〜するために」の意味になっているのはどれ？",
+   "c": [
+    "I want to go there.",
+    "I went to the park to run.",
+    "I have something to tell you.",
+    "To swim is fun."
+   ],
+   "ans": 1,
+   "h": [
+    "「なぜ？」と聞いて答えになる to をさがそう。",
+    "公園へ行った → なぜ？ → 走るために。"
+   ],
+   "e": "went to the park to run ＝「走るために公園へ行った」。want to go は「行くこと」、something to tell は「話すための何か」、To swim は「泳ぐこと」。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-infger"
+  },
+  {
+   "id": "EI1-07",
+   "lv": 1,
+   "a": "k",
+   "k": "動名詞",
+   "kind": "並べかえ",
+   "t": "日本語に合うように、単語を正しい順にならべよう。<br>「私は数学を勉強するのが好きです。」",
+   "ord": [
+    [
+     "I",
+     0
+    ],
+    [
+     "like",
+     1
+    ],
+    [
+     "studying",
+     2
+    ],
+    [
+     "math",
+     3
+    ]
+   ],
+   "w": 1,
+   "ans": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "h": [
+    "「私は 好き 勉強すること 数学を」の順。",
+    "like のあとに studying math をつなげる。"
+   ],
+   "e": "I like studying math. like のあとの studying は「勉強すること」（動名詞）。like は to study でも OK。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "e2-infger"
+  },
+  {
+   "id": "EI1-08",
+   "lv": 1,
+   "a": "b",
+   "k": "動名詞",
+   "t": "（　）に入るものは？<span class=\"e\">(　　) English is interesting.</span>",
+   "c": [
+    "Learn",
+    "Learning",
+    "Learned",
+    "Learns"
+   ],
+   "ans": 1,
+   "h": [
+    "文の主語（〜は）になる形が入る。",
+    "「学ぶことは」＝ 動詞に ing をつける。"
+   ],
+   "e": "Learning English ＝「英語を学ぶことは」。ing の形（動名詞）は文の主語になれる。To learn でも正しいけど、選択肢にない。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-infger"
+  },
+  {
+   "id": "EI1-09",
+   "lv": 1,
+   "a": "o",
+   "k": "不定詞（〜するために）",
+   "t": "（　）に入るものは？<span class=\"e\">I'm glad (　　) you.</span>",
+   "c": [
+    "see",
+    "seeing",
+    "to see",
+    "saw"
+   ],
+   "ans": 2,
+   "h": [
+    "glad（うれしい）の「理由」を続けたい。",
+    "気持ちのあとの to は「〜して」。"
+   ],
+   "e": "glad to see you ＝「あなたに会えてうれしい」。happy・sad・glad などの気持ちのあとの to は「〜して」と理由を表す。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-infger"
+  },
+  {
+   "id": "EI1-10",
+   "lv": 1,
+   "a": "h",
+   "k": "to と ing の使い分け",
+   "kind": "見破り",
+   "t": "この英文には、まちがいが1か所あります。",
+   "sp": [
+    "I",
+    "finished",
+    "to",
+    "write",
+    "the",
+    "report",
+    "last",
+    "night."
+   ],
+   "ans": [
+    2,
+    3
+   ],
+   "fix": "writing",
+   "h": [
+    "finish のあとは to？ ing？",
+    "finish も enjoy と同じグループ。"
+   ],
+   "e": "finish のあとは ing（動名詞）だけ。正しくは I finished writing the report last night.（昨夜レポートを書き終えた）",
+   "steps": 2,
+   "novel": 1,
+   "unit": "e2-infger"
+  },
+  {
+   "id": "EI2-01",
+   "lv": 2,
+   "a": "b",
+   "k": "不定詞（〜するための）",
+   "t": "（　）に入るものは？<span class=\"e\">Do you have anything (　　)?</span>",
+   "c": [
+    "eat",
+    "to eat",
+    "eating",
+    "ate"
+   ],
+   "ans": 1,
+   "h": [
+    "anything（何か）を説明する形。",
+    "「食べるための何か」→ anything のうしろに to＋原形。"
+   ],
+   "e": "anything to eat ＝「何か食べるもの」。something・anything のうしろに to をつけて「〜するための（もの）」。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-infger"
+  },
+  {
+   "id": "EI2-02",
+   "lv": 2,
+   "a": "o",
+   "k": "不定詞（〜するために）",
+   "kind": "並べかえ",
+   "t": "日本語に合うように、単語を正しい順にならべよう。<br>「彼は写真をとるために京都へ行きました。」",
+   "ord": [
+    [
+     "he",
+     0
+    ],
+    [
+     "went",
+     1
+    ],
+    [
+     "to",
+     2
+    ],
+    [
+     "Kyoto",
+     3
+    ],
+    [
+     "to",
+     4
+    ],
+    [
+     "take",
+     5
+    ],
+    [
+     "pictures",
+     6
+    ]
+   ],
+   "w": 1,
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "h": [
+    "まず「彼は 行った 京都へ」。",
+    "そのあとに「写真をとるために」＝ to take pictures。"
+   ],
+   "e": "He went to Kyoto to take pictures. 1つめの to は「〜へ」、2つめの to は「〜するために」。同じ to でも役目がちがう。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "e2-infger"
+  },
+  {
+   "id": "EI2-03",
+   "lv": 2,
+   "a": "k",
+   "k": "to と ing の使い分け",
+   "t": "ほぼ同じ意味になるように、（　）に入るものは？<span class=\"e\">I like to read books.</span><span class=\"e\">＝ I like (　　) books.</span>",
+   "c": [
+    "read",
+    "reading",
+    "to reading",
+    "reads"
+   ],
+   "ans": 1,
+   "h": [
+    "to read を、別の「〜すること」の形にする。",
+    "動詞に ing をつけても「〜すること」。"
+   ],
+   "e": "like to read ＝ like reading。like・love・start・begin は、to でも ing でも同じ意味になる。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-infger"
+  },
+  {
+   "id": "EI2-04",
+   "lv": 2,
+   "a": "h",
+   "k": "to と ing の使い分け",
+   "t": "「彼は話すのをやめました。」に合う英文は？",
+   "c": [
+    "He stopped to talk.",
+    "He stopped talking.",
+    "He stopped talk.",
+    "He stopped to talking."
+   ],
+   "ans": 1,
+   "h": [
+    "stop のあとが to か ing かで、意味が変わる。",
+    "stop 〜ing ＝「〜するのをやめる」。"
+   ],
+   "e": "stop talking ＝「話すのをやめる」。stop to talk は「話すために立ち止まる」という別の意味になる。ひっかけ注意！",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-infger"
+  },
+  {
+   "id": "EI2-05",
+   "lv": 2,
+   "a": "b",
+   "k": "how to など",
+   "t": "（　）に入るものは？<span class=\"e\">I don't know how (　　) this machine.</span>",
+   "c": [
+    "use",
+    "using",
+    "to use",
+    "used"
+   ],
+   "ans": 2,
+   "h": [
+    "how のあとに「どうやって〜するか」を続けたい。",
+    "how to＋動詞の原形 ＝「〜のしかた」。"
+   ],
+   "e": "how to use ＝「使い方」。how to 〜・what to 〜・where to 〜 はセットで覚えよう。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-infger"
+  },
+  {
+   "id": "EI2-06",
+   "lv": 2,
+   "a": "o",
+   "k": "how to など",
+   "kind": "並べかえ",
+   "t": "日本語に合うように、単語を正しい順にならべよう。<br>「何を買えばいいか教えてください。」",
+   "ord": [
+    [
+     "please",
+     0
+    ],
+    [
+     "tell",
+     1
+    ],
+    [
+     "me",
+     2
+    ],
+    [
+     "what",
+     3
+    ],
+    [
+     "to",
+     4
+    ],
+    [
+     "buy",
+     5
+    ]
+   ],
+   "w": 1,
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "h": [
+    "「教えてください 私に」＝ please tell me。",
+    "「何を買えばいいか」＝ what to buy。"
+   ],
+   "e": "Please tell me what to buy. what to 〜 ＝「何を〜すればいいか」。tell me のうしろにそのまま置く。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "e2-infger"
+  },
+  {
+   "id": "EI2-07",
+   "lv": 2,
+   "a": "h",
+   "k": "to と ing の使い分け",
+   "kind": "見破り",
+   "t": "この英文には、まちがいが1か所あります。",
+   "sp": [
+    "We",
+    "decided",
+    "going",
+    "to",
+    "the",
+    "sea",
+    "next",
+    "Sunday."
+   ],
+   "ans": 2,
+   "fix": "to go",
+   "h": [
+    "decide のあとは to？ ing？",
+    "decide（決める）は「これからすること」なので to。"
+   ],
+   "e": "decide のあとは to（不定詞）だけ。正しくは We decided to go to the sea next Sunday.（次の日曜に海へ行くことに決めた）。to the sea の to は「〜へ」なので正しい。",
+   "steps": 2,
+   "novel": 1,
+   "unit": "e2-infger"
+  },
+  {
+   "id": "EI2-08",
+   "lv": 2,
+   "a": "k",
+   "k": "It is 〜 to …",
+   "t": "（　）に入るものは？<span class=\"e\">It is important (　　) every day.</span>",
+   "c": [
+    "practicing",
+    "to practice",
+    "practice",
+    "practiced"
+   ],
+   "ans": 1,
+   "h": [
+    "It is 〜 のあとに「何が」大切なのかを続ける。",
+    "It is 〜 to＋動詞の原形 の形。"
+   ],
+   "e": "It is important to practice every day.＝「毎日練習することは大切です」。It は to 以下を指している。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-infger"
+  },
+  {
+   "id": "EI2-09",
+   "lv": 2,
+   "a": "b",
+   "k": "動名詞",
+   "t": "（　）に入るものは？<span class=\"e\">Thank you for (　　) me.</span>",
+   "c": [
+    "help",
+    "to help",
+    "helping",
+    "helped"
+   ],
+   "ans": 2,
+   "h": [
+    "for は前置詞。前置詞のあとに動詞を置くときの形は？",
+    "前置詞のあとは ing（動名詞）。"
+   ],
+   "e": "Thank you for helping me.＝「手伝ってくれてありがとう」。for・at・of・about などの前置詞のあとの動詞は ing の形にする。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-infger"
+  },
+  {
+   "id": "EI2-10",
+   "lv": 2,
+   "a": "o",
+   "k": "動名詞",
+   "t": "（　）に入るものは？<span class=\"e\">How about (　　) to the movies?</span>",
+   "c": [
+    "go",
+    "to go",
+    "going",
+    "went"
+   ],
+   "ans": 2,
+   "h": [
+    "How about 〜? の about は前置詞。",
+    "前置詞のあとは ing。"
+   ],
+   "e": "How about going to the movies?＝「映画に行くのはどう？」。How about 〜ing? はさそうときの決まった言い方。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-infger"
+  },
+  {
+   "id": "EI3-01",
+   "lv": 3,
+   "a": "h",
+   "k": "It is 〜 to …",
+   "t": "ほぼ同じ意味になるように、（　）に入るものは？<span class=\"e\">To play the guitar is fun.</span><span class=\"e\">＝ (　　) is fun to play the guitar.</span>",
+   "c": [
+    "This",
+    "It",
+    "That",
+    "There"
+   ],
+   "ans": 1,
+   "h": [
+    "長い主語を、うしろに回すときの形。",
+    "It is 〜 to … の It。"
+   ],
+   "e": "It is fun to play the guitar. 主語の To play the guitar を後ろに回して、仮の主語 It を置く。英語は長い主語をきらう。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-infger"
+  },
+  {
+   "id": "EI3-02",
+   "lv": 3,
+   "a": "k",
+   "k": "It is 〜 to …",
+   "kind": "並べかえ",
+   "t": "日本語に合うように、単語を正しい順にならべよう。<br>「私にとって英語を話すことは簡単ではありません。」",
+   "ord": [
+    [
+     "it",
+     0
+    ],
+    [
+     "is",
+     1
+    ],
+    [
+     "not",
+     2
+    ],
+    [
+     "easy",
+     3
+    ],
+    [
+     "for",
+     4
+    ],
+    [
+     "me",
+     5
+    ],
+    [
+     "to",
+     6
+    ],
+    [
+     "speak",
+     7
+    ],
+    [
+     "English",
+     8
+    ]
+   ],
+   "w": 1,
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "h": [
+    "It is not easy から始める。",
+    "「私にとって」＝ for me は、to の前に置く。"
+   ],
+   "e": "It is not easy for me to speak English. It is 〜 for 人 to … ＝「（人）にとって…することは〜だ」。for me の位置がポイント。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "e2-infger"
+  },
+  {
+   "id": "EI3-03",
+   "lv": 3,
+   "a": "h",
+   "k": "動名詞",
+   "kind": "見破り",
+   "t": "この英文には、まちがいが1か所あります。",
+   "sp": [
+    "Thank",
+    "you",
+    "very",
+    "much",
+    "for",
+    "invite",
+    "me",
+    "to",
+    "the",
+    "party."
+   ],
+   "ans": 5,
+   "fix": "inviting",
+   "h": [
+    "for のあとに動詞が来ている。",
+    "前置詞のあとの動詞は ing。"
+   ],
+   "e": "for は前置詞なので、そのあとの動詞は ing。正しくは Thank you very much for inviting me to the party.",
+   "steps": 2,
+   "novel": 1,
+   "unit": "e2-infger"
+  },
+  {
+   "id": "EI3-04",
+   "lv": 3,
+   "a": "o",
+   "k": "用法の見分け",
+   "t": "下の文の to と同じ使い方をしているのはどれ？<span class=\"e\">I have no time to watch TV.</span>",
+   "c": [
+    "She came to see me.",
+    "I want to read it.",
+    "Give me something to drink.",
+    "He was sad to hear the news."
+   ],
+   "ans": 2,
+   "h": [
+    "time to watch は「見るための時間」。名詞を説明している。",
+    "名詞のすぐうしろに to がある文をさがそう。"
+   ],
+   "e": "time to watch ＝「見るための時間」、something to drink ＝「飲むための何か」。どちらも名詞を説明する「〜するための」。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-infger"
+  },
+  {
+   "id": "EI3-05",
+   "lv": 3,
+   "a": "h",
+   "k": "to と ing の使い分け",
+   "t": "（　）に入るものは？<span class=\"e\">Don't forget (　　) your homework tomorrow.</span>",
+   "c": [
+    "bringing",
+    "to bring",
+    "bring",
+    "brought"
+   ],
+   "ans": 1,
+   "h": [
+    "「明日」持ってくる ＝ これからすること。",
+    "forget to ＝ これから〜するのを忘れる／forget 〜ing ＝ 前に〜したことを忘れる。"
+   ],
+   "e": "Don't forget to bring 〜 ＝「〜を持ってくるのを忘れないで」。to は「これから」、ing は「もうしたこと」のイメージ。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-infger",
+   "tag": "英検ふう"
+  },
+  {
+   "id": "EI3-06",
+   "lv": 3,
+   "a": "k",
+   "k": "how to など",
+   "kind": "並べかえ",
+   "t": "日本語に合うように、単語を正しい順にならべよう。<br>「彼女は私に、どこで降りればいいか教えてくれました。」",
+   "ord": [
+    [
+     "she",
+     0
+    ],
+    [
+     "told",
+     1
+    ],
+    [
+     "me",
+     2
+    ],
+    [
+     "where",
+     3
+    ],
+    [
+     "to",
+     4
+    ],
+    [
+     "get",
+     5
+    ],
+    [
+     "off",
+     6
+    ]
+   ],
+   "w": 1,
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "h": [
+    "「彼女は 教えた 私に」から。",
+    "「どこで降りればいいか」＝ where to get off。"
+   ],
+   "e": "She told me where to get off. where to 〜 ＝「どこで〜すればいいか」。get off ＝（乗り物を）降りる。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "e2-infger"
+  },
+  {
+   "id": "EI3-07",
+   "lv": 3,
+   "a": "b",
+   "k": "動名詞",
+   "t": "（　）に入るものは？<span class=\"e\">Watching movies (　　) my hobby.</span>",
+   "c": [
+    "is",
+    "are",
+    "am",
+    "be"
+   ],
+   "ans": 0,
+   "h": [
+    "主語は movies？ それとも Watching movies（映画を見ること）？",
+    "「〜すること」は1つのことなので単数あつかい。"
+   ],
+   "e": "主語は Watching movies（映画を見ること）で、1つのことなので is。movies につられて are にしないように。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-infger"
+  },
+  {
+   "id": "EI3-08",
+   "lv": 3,
+   "a": "h",
+   "k": "動名詞",
+   "kind": "見破り",
+   "t": "この英文には、まちがいが1か所あります。",
+   "sp": [
+    "Playing",
+    "video",
+    "games",
+    "with",
+    "my",
+    "friends",
+    "are",
+    "fun."
+   ],
+   "ans": 6,
+   "fix": "is",
+   "h": [
+    "この文の主語は？",
+    "Playing video games ＝「ゲームをすること」は単数。"
+   ],
+   "e": "主語は Playing video games with my friends（友だちとゲームをすること）で、1つのことなので is。friends につられて are にしないように。",
+   "steps": 2,
+   "novel": 1,
+   "unit": "e2-infger"
+  },
+  {
+   "id": "EI3-09",
+   "lv": 3,
+   "a": "o",
+   "k": "不定詞（〜するために）",
+   "t": "会話が成り立つように、（　）に入るものは？<span class=\"e\">A: Why did you get up so early?</span><span class=\"e\">B: (　　) the first train.</span>",
+   "c": [
+    "Catching",
+    "To catch",
+    "Catch",
+    "Caught"
+   ],
+   "ans": 1,
+   "h": [
+    "Why（なぜ）と聞かれている。",
+    "「〜するために」と目的を答える。"
+   ],
+   "e": "Why? に「始発電車に乗るために」と答えるので To catch。Why への答えは Because 〜 のほかに To 〜 も使える。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-infger",
+   "tag": "英検ふう"
+  },
+  {
+   "id": "EI3-10",
+   "lv": 3,
+   "a": "k",
+   "k": "不定詞（〜するために）",
+   "t": "ほぼ同じ意味になるように、（　）に入るものは？<span class=\"e\">I went to the shop because I wanted to buy milk.</span><span class=\"e\">＝ I went to the shop (　　) milk.</span>",
+   "c": [
+    "buying",
+    "to buy",
+    "for buy",
+    "buy"
+   ],
+   "ans": 1,
+   "h": [
+    "because 〜（理由）を短く言いかえる。",
+    "「牛乳を買うために」＝ to＋動詞の原形。"
+   ],
+   "e": "because I wanted to buy milk を to buy milk（牛乳を買うために）に言いかえられる。for のあとに動詞の原形は置けない。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-infger"
+  },
+  {
+   "id": "EI4-01",
+   "lv": 4,
+   "a": "h",
+   "k": "to と ing の使い分け",
+   "t": "（　）に入るものは？<span class=\"e\">My sister hopes (　　) abroad someday.</span>",
+   "c": [
+    "studying",
+    "to study",
+    "study",
+    "studied"
+   ],
+   "ans": 1,
+   "h": [
+    "hope（望む）は「これからのこと」。",
+    "want・hope・decide は to の仲間。"
+   ],
+   "e": "hope to 〜 ＝「〜したいと望む」。これからのことを表す動詞（want・hope・decide・plan）は to をとる。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-infger",
+   "tag": "英検ふう"
+  },
+  {
+   "id": "EI4-02",
+   "lv": 4,
+   "a": "h",
+   "k": "to と ing の使い分け",
+   "t": "（　）に入るものは？<span class=\"e\">Would you mind (　　) the window?</span>",
+   "c": [
+    "open",
+    "to open",
+    "opening",
+    "opened"
+   ],
+   "ans": 2,
+   "h": [
+    "mind は enjoy・finish と同じグループ。",
+    "mind のあとは ing だけ。"
+   ],
+   "e": "Would you mind opening the window?＝「窓を開けていただけませんか」。mind 〜ing は英検でよく出る形。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-infger",
+   "tag": "英検ふう"
+  },
+  {
+   "id": "EI4-03",
+   "lv": 4,
+   "a": "k",
+   "k": "動名詞",
+   "kind": "並べかえ",
+   "t": "日本語に合うように、単語を正しい順にならべよう。<br>「この川で泳ぐのは危険です。」",
+   "ord": [
+    [
+     "swimming",
+     0
+    ],
+    [
+     "in",
+     1
+    ],
+    [
+     "this",
+     2
+    ],
+    [
+     "river",
+     3
+    ],
+    [
+     "is",
+     4
+    ],
+    [
+     "dangerous",
+     5
+    ]
+   ],
+   "w": 1,
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "h": [
+    "「この川で泳ぐこと」を主語にする。",
+    "Swimming in this river がひとかたまり。そのあとに is。"
+   ],
+   "e": "Swimming in this river is dangerous. 主語が長くても、動名詞のまとまりは単数なので is。It is dangerous to swim … でも同じ意味。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "e2-infger"
+  },
+  {
+   "id": "EI4-04",
+   "lv": 4,
+   "a": "h",
+   "k": "動名詞",
+   "kind": "見破り",
+   "t": "この英文には、まちがいが1か所あります。",
+   "sp": [
+    "I'm",
+    "looking",
+    "forward",
+    "to",
+    "see",
+    "you",
+    "again",
+    "in",
+    "Osaka."
+   ],
+   "ans": 4,
+   "fix": "seeing",
+   "h": [
+    "look forward to の to は、ふつうの to とはちがう。",
+    "この to は前置詞。前置詞のあとは ing。"
+   ],
+   "e": "look forward to 〜ing ＝「〜を楽しみにしている」。この to は前置詞なので、あとは seeing。英検・入試の定番ひっかけ。",
+   "steps": 2,
+   "novel": 1,
+   "unit": "e2-infger",
+   "tag": "英検ふう"
+  },
+  {
+   "id": "EI4-05",
+   "lv": 4,
+   "a": "o",
+   "k": "不定詞（〜すること）",
+   "t": "英文を読んで、内容に合うものを選ぼう。<span class=\"e\">Mika practices the piano every day. She wants to be a pianist in the future. Her dream is to play at a big concert hall.</span>",
+   "c": [
+    "Mika wants to become a pianist.",
+    "Mika played at a concert hall yesterday.",
+    "Mika practices the piano once a week.",
+    "Mika's dream is to teach the piano."
+   ],
+   "ans": 0,
+   "h": [
+    "She wants to be a pianist の部分を読もう。",
+    "wants to be ＝ wants to become。"
+   ],
+   "e": "She wants to be a pianist ＝「ピアニストになりたい」。become に言いかえた A が正解。夢は「大きなホールで弾くこと」で、まだ弾いていない。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "e2-infger",
+   "tag": "C問題ふう"
+  },
+  {
+   "id": "EI4-06",
+   "lv": 4,
+   "a": "h",
+   "k": "用法の見分け",
+   "t": "to の使い方が、ほかの3つとちがうものはどれ？",
+   "c": [
+    "I need something to write with.",
+    "There are many places to visit in Nara.",
+    "I got up early to make lunch.",
+    "It's time to go to bed."
+   ],
+   "ans": 2,
+   "h": [
+    "3つは、名詞のすぐうしろに to がある。",
+    "1つだけ「〜するために」の意味。"
+   ],
+   "e": "C は「お弁当を作るために早起きした」（〜するために）。ほかは something・places・time を説明する「〜するための」。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-infger"
+  },
+  {
+   "id": "EI4-07",
+   "lv": 4,
+   "a": "k",
+   "k": "不定詞（〜するために）",
+   "kind": "並べかえ",
+   "t": "日本語に合うように、単語を正しい順にならべよう。<br>「私は友だちを手伝うために早く家を出ました。」",
+   "ord": [
+    [
+     "I",
+     0
+    ],
+    [
+     "left",
+     1
+    ],
+    [
+     "home",
+     2
+    ],
+    [
+     "early",
+     3
+    ],
+    [
+     "to",
+     4
+    ],
+    [
+     "help",
+     5
+    ],
+    [
+     "my",
+     6
+    ],
+    [
+     "friend",
+     7
+    ]
+   ],
+   "w": 1,
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "h": [
+    "「私は 出た 家を 早く」から。",
+    "最後に「友だちを手伝うために」＝ to help my friend。"
+   ],
+   "e": "I left home early to help my friend. 目的（〜するために）の to は文の最後に置くことが多い。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "e2-infger"
+  },
+  {
+   "id": "EI4-08",
+   "lv": 4,
+   "a": "h",
+   "k": "It is 〜 to …",
+   "kind": "見破り",
+   "t": "この英文には、まちがいが1か所あります。",
+   "sp": [
+    "It",
+    "is",
+    "difficult",
+    "of",
+    "me",
+    "to",
+    "answer",
+    "this",
+    "question",
+    "in",
+    "English."
+   ],
+   "ans": 3,
+   "fix": "for",
+   "h": [
+    "It is 〜 (　) 人 to … の形。",
+    "「（人）にとって」は for。"
+   ],
+   "e": "It is difficult for me to answer 〜 ＝「私にとって答えるのは難しい」。of は kind（親切な）など人の性質を言うときだけ使う。",
+   "steps": 2,
+   "novel": 1,
+   "unit": "e2-infger"
+  },
+  {
+   "id": "EI4-09",
+   "lv": 4,
+   "a": "o",
+   "k": "動名詞",
+   "t": "会話が成り立つように、（　）に入るものは？<span class=\"e\">A: I'm thinking about (　　) a dog.</span><span class=\"e\">B: That sounds great! What kind of dog?</span>",
+   "c": [
+    "keep",
+    "to keep",
+    "keeping",
+    "kept"
+   ],
+   "ans": 2,
+   "h": [
+    "about は前置詞。",
+    "前置詞のあとは ing。"
+   ],
+   "e": "think about 〜ing ＝「〜しようかと考える」。about のあとなので keeping。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-infger",
+   "tag": "英検ふう"
+  },
+  {
+   "id": "EI4-10",
+   "lv": 4,
+   "a": "k",
+   "k": "to と ing の使い分け",
+   "t": "（　）に to watch と watching のどちらを入れても正しい文になるのはどれ？",
+   "c": [
+    "I enjoy (　　) TV.",
+    "I want (　　) TV.",
+    "I started (　　) TV.",
+    "I finished (　　) TV."
+   ],
+   "ans": 2,
+   "h": [
+    "enjoy・finish は ing だけ、want は to だけ。",
+    "start・begin・like は両方OK。"
+   ],
+   "e": "start は to watch も watching も OK。enjoy・finish は ing だけ、want は to だけ。動詞ごとの相性を覚えよう。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-infger"
   }
  ]
 }

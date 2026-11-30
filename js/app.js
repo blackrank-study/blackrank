@@ -9,6 +9,20 @@
   const RANKS = C.RANKS;
   const ANG = { b: "① 基本", o: "② 応用", h: "③ ひとひねり", k: "④ 形を変える" };
   const LVN = { 1: "基本", 2: "標準", 3: "応用", 4: "C問題形式" };
+  // 教科（open: 使える教科）
+  const SUBJ = [
+    { id: "math", name: "数学", en: "MATH ・ 東京書籍", open: true },
+    { id: "eng", name: "英語", en: "ENGLISH ・ 中2＋英検準2級", open: true },
+    { id: "jpn", name: "国語" }, { id: "sci", name: "理科" }, { id: "soc", name: "社会" }
+  ];
+  const curSubj = () => SUBJ.find(x => x.id === (S.settings.subj || "math")) || SUBJ[0];
+  const subjTabs = () => `<div class="tabs" role="tablist">${SUBJ.map(x => x.open
+    ? `<button class="tab${x.id === curSubj().id ? " on" : ""}" role="tab" aria-selected="${x.id === curSubj().id}" data-subj="${x.id}">${x.name}</button>`
+    : `<button class="tab lock" role="tab" aria-disabled="true" data-lock="${x.name}">${IC.lock}${x.name}</button>`).join("")}</div>`;
+  const bindTabs = (r, scr) => $$("[data-subj]", r).forEach(b => b.onclick = () => {
+    if (S.settings.subj === b.dataset.subj) return;
+    S.settings.subj = b.dataset.subj; Store.save(); SFX.play("pick"); go(scr);
+  });
   const IC = {
     home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>',
     map: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>',
@@ -152,7 +166,7 @@
       return `${header()}${installHint()}<div class="stack">
         ${streakCard()}
         ${rankCard()}
-        <div class="tabs" role="tablist"><button class="tab on" role="tab" aria-selected="true">数学</button>${["英語", "国語", "理科", "社会"].map(s => `<button class="tab lock" role="tab" aria-disabled="true" data-lock="${s}">${IC.lock}${s}</button>`).join("")}</div>
+        ${subjTabs()}
         <div class="card">
           <div class="row between"><div><div class="k">TODAY</div><h2>${met ? "今日のノルマ達成！" : q.unlimited ? "テスト前モード" : "今日のレッスン"}</h2></div>
           <div class="num" style="font-size:15px;font-weight:700">${q.unlimited ? "∞" : `${Math.min(q.done, q.lessons)} / ${q.lessons}`}</div></div>
@@ -171,6 +185,7 @@
       $("#start", r).onclick = () => startLesson();
       const rv = $("#review", r); if (rv) rv.onclick = () => startLesson(null, { reviewOnly: true });
       $$("[data-lock]", r).forEach(b => b.onclick = () => { SFX.play("glitch"); toast(b.dataset.lock + "は準備中です"); });
+      bindTabs(r, "home");
       const tk = $("#tkGo", r); if (tk) tk.onclick = () => go("shop");
       const ih = $("#ihClose", r); if (ih) ih.onclick = () => { localStorage.setItem("br.ih", "1"); ih.closest(".card").remove(); };
     }
@@ -205,12 +220,13 @@
   /* ---------- マップ ---------- */
   SCREENS.map = {
     html() {
-      const stages = [];
-      Engine.data.units.forEach(u => { if (!stages.includes(u.stage)) stages.push(u.stage); });
-      return `<div class="hdr"><div><div class="k en sub" style="font-size:11px;letter-spacing:.2em">MATH ・ 東京書籍</div><div style="font-weight:900;font-size:22px">単元マップ</div></div>
+      const stages = [], sj = curSubj().id, units = Engine.data.units.filter(u => (u.subject || "math") === sj);
+      units.forEach(u => { if (!stages.includes(u.stage)) stages.push(u.stage); });
+      return `<div class="hdr"><div><div class="k en sub" style="font-size:11px;letter-spacing:.2em">${curSubj().en}</div><div style="font-weight:900;font-size:22px">単元マップ</div></div>
         <span class="pill">${IC.pt}<span>${fmt(Engine.wallet().balance)}</span></span></div>
         <p class="sub" style="margin:-6px 0 0;font-size:13px">苦手な単元から順番に解放していきます</p>
-        ${stages.map(st => `<div class="stage-h">${st}</div>` + Engine.data.units.filter(u => u.stage === st).map(u => {
+        <div style="margin-top:14px">${subjTabs()}</div>
+        ${stages.map(st => `<div class="stage-h">${st}</div>` + units.filter(u => u.stage === st).map(u => {
         const open = u.status === "open", us = open ? Engine.unitStats(u.id) : null, p = us && us.total ? us.mastered / us.total : 0;
         return `<button class="unit${open ? "" : " lock"}" data-unit="${u.id}" ${open ? "" : 'aria-disabled="true"'}>
             <div class="ring">${open ? ring(p) : ""}${open ? `<b>${Math.round(p * 100)}%</b>` : IC.lock.replace("<svg", '<svg width="22" height="22" style="color:var(--mute)"')}</div>
@@ -219,6 +235,8 @@
       }).join("")).join("")}`;
     },
     bind(r) {
+      bindTabs(r, "map");
+      $$("[data-lock]", r).forEach(b => b.onclick = () => { SFX.play("glitch"); toast(b.dataset.lock + "は準備中です"); });
       $$("[data-unit]", r).forEach(b => b.onclick = () => {
         const u = Engine.data.units.find(x => x.id === b.dataset.unit);
         if (u.status === "open") go("unit", u.id); else { SFX.play("glitch"); toast(u.name + "は次のアップデートで追加します"); }
@@ -274,22 +292,30 @@
     hideSheet();
     cur = Engine.pick(sess);
     if (!cur) return endLesson();
-    lessonState = { sel: null, vals: (cur.q.inp || []).map(() => ""), field: 0, hints: 0, done: false, order: cur.q.c ? shuffle(cur.q.c.map((_, k) => k)) : cur.q.ord ? shuffle(cur.q.ord.map((_, k) => k)) : [], seq: [] };
+    lessonState = { sel: null, vals: (cur.q.inp || []).map(() => ""), field: 0, hints: 0, done: false, order: cur.q.c ? shuffle(cur.q.c.map((_, k) => k)) : cur.q.ord ? shuffleNot(cur.q.ord.map((_, k) => k)) : [], seq: [] };
     go("lesson");
   }
   // 正しい答えを文字にする（並べかえは番号つきの行）
   function answerText(q) {
+    if (q.ord && q.w) { const t = q.ord.map(x => x[0]).join(" "); return `<span class="en-ans">${t[0].toUpperCase() + t.slice(1)}.</span>`; }
+    if (q.sp) return `<span class="en-ans"><s>${[].concat(q.ans).map(i => q.sp[i]).join(" ")}</s> → ${q.fix}</span>`;
     if (q.ord) return '<ol class="ord-ans">' + q.ord.map(x => `<li>${x[0]}</li>`).join("") + "</ol>";
     if (q.c) return q.c[q.ans];
     return q.inp.map((x, k) => `${x.l} ${String(q.ans[k]).split("|")[0].replace(/-/g, "−")} ${x.u || ""}`).join("　");
   }
+  // 並べかえは、最初から正しい順にならばないように
+  function shuffleNot(a) { for (let n = 0; n < 8; n++) { shuffle(a); if (a.some((v, i) => v !== i)) break; } return a; }
   function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } return a; }
   SCREENS.lesson = {
     html() {
       const q = cur.q, ls = lessonState;
       const prog = sess.i / sess.size * 100;
       const piNote = q.inp && q.inp.some(x => /π/.test(x.u || "")) ? '<p class="note pi-note">π はつけずに、π の前の数を入れよう（例：45π → 45）</p>' : "";
-      const body = q.ord
+      const body = q.sp
+        ? `<div class="sp-lead"><span>🔍 まちがっているところを1か所タップ</span></div><div class="sp">${q.sp.map((w, k) => `<button class="sp-w" data-k="${k}">${w}</button>`).join("")}</div>`
+        : q.ord && q.w
+        ? `<div class="ord words"><div class="ord-seq" id="oseq"></div><div class="k" style="margin:14px 0 6px">単語をタップしてならべよう</div><div class="ord-pool" id="opool"></div></div>`
+        : q.ord
         ? `<div class="ord"><div class="k" style="margin:14px 0 6px">あなたの順番</div><div class="ord-seq" id="oseq"></div><div class="k" style="margin:14px 0 6px">タップして上にならべよう</div><div class="ord-pool" id="opool"></div></div>`
         : q.c
         ? `<div class="chs">${ls.order.map((k, i) => `<button class="ch" data-k="${k}"><span class="ck">${"ABCD"[i]}</span><span>${q.c[k]}</span></button>`).join("")}</div>`
@@ -304,6 +330,11 @@
       const q = cur.q, ls = lessonState;
       $("#quit", r).onclick = () => confirmBox("レッスンをやめる？", "ここまでの答えは記録されています。", "やめる", () => { if (sess.results.length) endLesson(); else go("home", null, { back: true }); }, true);
       if (q.ord) paintOrd();
+      else if (q.sp) $$(".sp-w", r).forEach(b => b.onclick = () => {
+        if (ls.done) return;
+        $$(".sp-w", r).forEach(x => x.classList.remove("on")); b.classList.add("on");
+        ls.sel = +b.dataset.k; SFX.play("pick"); updChk();
+      });
       else if (q.c) $$(".ch", r).forEach(b => b.onclick = () => {
         if (ls.done) return;
         $$(".ch", r).forEach(x => x.classList.remove("on")); b.classList.add("on");
@@ -330,7 +361,7 @@
   function paintOrd() {
     const ls = lessonState, q = cur.q, seq = $("#oseq"), pool = $("#opool");
     if (!seq) return;
-    seq.innerHTML = ls.seq.length ? ls.seq.map((k, i) => `<button class="ord-item on" data-k="${k}"><b class="num">${i + 1}</b><span>${q.ord[k][0]}</span></button>`).join("") : '<div class="ord-empty">ここに順番にならびます</div>';
+    seq.innerHTML = ls.seq.length ? ls.seq.map((k, i) => `<button class="ord-item on" data-k="${k}">${q.w ? "" : `<b class="num">${i + 1}</b>`}<span>${q.ord[k][0]}</span></button>`).join("") : `<div class="ord-empty">${q.w ? "ここに英文ができます" : "ここに順番にならびます"}</div>`;
     pool.innerHTML = ls.order.filter(k => !ls.seq.includes(k)).map(k => `<button class="ord-item" data-k="${k}"><span>${q.ord[k][0]}</span></button>`).join("") || '<div class="ord-empty">ぜんぶならべたら「チェック」</div>';
     if (!ls.done) {
       $$("#opool .ord-item").forEach(b => b.onclick = () => { ls.seq.push(+b.dataset.k); SFX.play("pick"); paintOrd(); });
@@ -340,7 +371,7 @@
   }
   function updChk() {
     const ls = lessonState, q = cur.q;
-    const ready = q.ord ? ls.seq.length === q.ord.length : q.c ? ls.sel !== null : ls.vals.every(v => v.trim());
+    const ready = q.ord ? ls.seq.length === q.ord.length : (q.c || q.sp) ? ls.sel !== null : ls.vals.every(v => v.trim());
     const b = $("#chk"); if (b) b.disabled = !ready;
     const kb = $("#kchk"); if (kb) kb.disabled = !ready;
   }
@@ -385,12 +416,13 @@
   function check() {
     const ls = lessonState, q = cur.q;
     if (ls.done) return;
-    const ready = q.ord ? ls.seq.length === q.ord.length : q.c ? ls.sel !== null : ls.vals.every(v => v.trim());
+    const ready = q.ord ? ls.seq.length === q.ord.length : (q.c || q.sp) ? ls.sel !== null : ls.vals.every(v => v.trim());
     if (!ready) return;
     ls.done = true; hideKbd();
-    const res = Engine.answer(sess, cur, q.ord ? ls.seq.slice() : q.c ? ls.sel : ls.vals, ls.hints);
+    const res = Engine.answer(sess, cur, q.ord ? ls.seq.slice() : (q.c || q.sp) ? ls.sel : ls.vals, ls.hints);
     const btn = $("#chk"), rect = btn.getBoundingClientRect();
     if (q.ord) { paintOrd(); $("#oseq").classList.add(res.ok ? "good" : "bad"); }
+    else if (q.sp) $$(".sp-w").forEach(b => { const k = +b.dataset.k; b.disabled = true; if ([].concat(q.ans).includes(k)) b.classList.add("good"); else if (k === ls.sel) b.classList.add("bad"); });
     else if (q.c) $$(".ch").forEach(b => { const k = +b.dataset.k; b.disabled = true; if (k === q.ans) b.classList.add("good"); else if (k === ls.sel) b.classList.add("bad"); });
     else $$(".field").forEach((f, k) => { f.classList.remove("on"); f.classList.add(res.parts[k] ? "good" : "bad"); });
     $("#hint").disabled = true;
