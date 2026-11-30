@@ -1,6 +1,6 @@
 /* BLACK RANK 設定 — アップデートのたびに APP_VERSION を上げる */
 window.BR_CONFIG = {
-  APP_VERSION: "1.0.0",
+  APP_VERSION: "1.1.0",
   // スプレッドシート（Apps Script）のURLとあいことば。親の設定画面からも入れられる
   SYNC_URL: "",
   SYNC_KEY: "",
@@ -13,12 +13,19 @@ window.BR_CONFIG = {
     { id: "DIAMOND",  dev: "67" },
     { id: "KASUGA",   dev: "合格圏" }
   ],
-  START_RANK: 1,                 // GARNET（第4回進研Sテスト 偏差値57）
+  START_RANK: 1,                 // GARNET
   POINTS: { lv: [0, 5, 10, 15, 25], wrong: 2, lessonBonus: 20, reviewBonus: 5 },
   GIFT_MONTHLY_CAP: 3000,        // 円
   GIFTS: [
     { id: "GRL",   name: "GRL",   amounts: [500, 1000, 1500, 3000] },
     { id: "SHEIN", name: "SHEIN", amounts: [500, 1000, 1500, 3000] }
   ],
-  DECAY: { crack: 3, glitch: 7, down: 14 }
+  // サボり：勉強しなかった日数（おやすみチケットの日は数えない）
+  DECAY: { crack: 1, glitch: 3, down: 7 },
+  // おやすみチケット：値段（pt）と持てる枚数
+  TICKET: { price: 200, max: 2 },
+  // デイリークエスト：全部できたらもらえるpt／その月のバッジに必要な日数
+  QUEST: { bonus: 30, badgeDays: 20 },
+  // 連続記録の節目のボーナス（日数: pt）
+  MILESTONES: { 3: 30, 7: 70, 14: 150, 30: 300, 50: 500, 100: 1000 }
 };
