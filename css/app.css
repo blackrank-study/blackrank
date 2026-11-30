@@ -412,3 +412,5 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:4px 0}
 .ms-tk{width:64px;height:64px;margin:0 auto 6px;display:grid;place-items:center;border-radius:16px;background:var(--s2);border:1px solid var(--line2)}
 .ms-tk svg{width:36px;height:36px}
 .quest-card .badge{white-space:nowrap;flex:none}
+.req-btn{display:block;width:100%;margin:2px 0 12px;padding:10px 12px;border-radius:12px;border:1px dashed var(--line2);background:transparent;color:var(--sub);font:700 14px var(--jp);cursor:pointer}
+.req-btn:disabled{color:var(--ok);border-style:solid;opacity:1}
