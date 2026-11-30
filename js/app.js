@@ -24,6 +24,8 @@
     S.settings.subj = b.dataset.subj; Store.save(); SFX.play("pick"); go(scr);
   });
   const IC = {
+    bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
+    target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>',
     home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>',
     map: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>',
     bag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg>',
@@ -173,8 +175,10 @@
           ${q.unlimited ? '<p class="sub" style="margin:6px 0 14px;font-size:13px">テスト前なので、何回でもポイントがもらえます</p>' : `<div class="quota-dots">${dots}</div>`}
           <div class="row" style="gap:12px;margin-bottom:14px"><div class="grow"><div class="sub" style="font-size:12px;font-weight:700">次の単元（おまかせ）</div><div style="font-weight:900">${u.name}　<span class="num sub" style="font-size:13px">Lv${us.lv} ${LVN[us.lv]}</span></div></div>
           <div class="sub num" style="font-size:12px;text-align:right">${q.size}問<br>${q.week}週目</div></div>
-          <button class="btn" id="start"><span class="sheen"></span>${IC.play}${met ? "おかわり練習（ポイントなし）" : "レッスンをはじめる"}</button>
+          <button class="btn" id="start"><span class="sheen"></span>${IC.play}${!met ? "レッスンをはじめる" : Engine.canEarn(uid) ? "ボーナスレッスン ＋pt" : "おかわり練習（ポイントなし）"}</button>
         </div>
+        ${energyCard()}
+        <button class="card unit" id="weakGo" style="margin:0"><div class="ring" style="display:grid;place-items:center">${IC.target.replace("<svg", '<svg width="26" height="26" style="position:absolute;inset:0;margin:auto"')}</div><div class="grow"><div class="nm">ニガテ特訓</div><div class="ds">${(() => { const w = weakList(); const n = w.filter(x => x.weak).length; return n ? `ニガテが ${n}こ。選んで集中練習` : "テーマを選んで集中練習"; })()}</div></div>${IC.back.replace("<svg", '<svg width="20" height="20" style="transform:scaleX(-1);color:var(--sub)"')}</button>
         ${questCard()}
         ${due ? `<button class="card unit" id="review" style="margin:0"><div class="ring">${ring(0)}<b>${due}</b></div><div class="grow"><div class="nm">出し直しの問題</div><div class="ds">前にまちがえた問題が ${due}問 待っています</div></div>${IC.redo.replace("<svg", '<svg width="22" height="22" style="color:var(--sub)"')}</button>` : ""}
         <div class="sec-title"><b>THIS WEEK</b><span>${IC.check.replace("<svg", '<svg width="11" height="11" style="vertical-align:-1px"')} ノルマ達成　${IC.moon.replace("<svg", '<svg width="11" height="11" style="vertical-align:-1px"')} おやすみ</span></div>
@@ -183,6 +187,7 @@
     },
     bind(r) {
       $("#start", r).onclick = () => startLesson();
+      $("#weakGo", r).onclick = () => go("weak");
       const rv = $("#review", r); if (rv) rv.onclick = () => startLesson(null, { reviewOnly: true });
       $$("[data-lock]", r).forEach(b => b.onclick = () => { SFX.play("glitch"); toast(b.dataset.lock + "は準備中です"); });
       bindTabs(r, "home");
@@ -190,6 +195,19 @@
       const ih = $("#ihClose", r); if (ih) ih.onclick = () => { localStorage.setItem("br.ih", "1"); ih.closest(".card").remove(); };
     }
   };
+  function energyCard() {
+    const E = S.energy, mx = C.ENERGY.max, full = E.n >= mx;
+    return `<div class="card flat energy${full ? " full" : ""}"><div class="row between"><div class="k">${IC.bolt.replace("<svg", '<svg width="13" height="13" style="vertical-align:-2px"')} ENERGY</div><span class="num" style="font-weight:700;font-size:14px">${Math.min(E.n, mx)} / ${mx}</span></div>
+      <div class="meter${full ? " ok" : ""}" style="margin:10px 0 8px"><i style="width:${Math.min(100, E.n / mx * 100)}%"></i></div>
+      <p class="note" style="margin:0">${full ? `満タン！ 次のポイントつきレッスンで <b>ポイント ×${C.ENERGY.boost}</b>` : `正解するとたまる。満タンで次のレッスンのポイント ×${C.ENERGY.boost}`}</p></div>`;
+  }
+  // ニガテ特訓：いまの教科のテーマ（ニガテ→正解率の低い順→まだ解いていない）
+  function weakList() {
+    const sj = curSubj().id, units = Engine.data.units.filter(u => u.status === "open" && (u.subject || "math") === sj).map(u => u.id);
+    return Engine.themeStats().filter(b => units.includes(b.unit))
+      .map(b => Object.assign(b, { weak: b.tries >= 3 && b.rate < 0.8 }))
+      .sort((a, b) => (b.weak - a.weak) || ((a.rate === null) - (b.rate === null)) || ((a.rate || 0) - (b.rate || 0)));
+  }
   function nextMilestone(n) { return Object.keys(C.MILESTONES).map(Number).find(m => m > n); }
   function streakCard() {
     const st = S.streak, n = st.n, nm = nextMilestone(n), met = Engine.isMet(Engine.today());
@@ -217,6 +235,28 @@
       <p style="margin:4px 0 0;font-size:14px;line-height:1.7">ホーム画面に追加すると、アプリのように全画面で使えて、電波がなくても解けます。<br><span class="sub">${ios ? `Safari の ${IC.share.replace("<svg", '<svg width="16" height="16" style="vertical-align:-3px"')} 共有 →「ホーム画面に追加」` : "ブラウザのメニュー →「ホーム画面に追加」"}</span></p></div>`;
   }
 
+  /* ---------- ニガテ特訓 ---------- */
+  SCREENS.weak = {
+    html() {
+      const list = weakList();
+      return `<div class="hdr"><button class="icon-btn" id="back" aria-label="もどる">${IC.back}</button><div style="font-weight:900;font-size:18px">ニガテ特訓</div><span style="width:44px"></span></div>
+        <div style="margin-bottom:14px">${subjTabs()}</div>
+        <p class="sub" style="margin:0 0 12px;font-size:13px">テーマを選ぶと、そのテーマの問題だけで練習します</p>
+        <div class="stack" style="gap:10px">${list.map(b => {
+          const pct = b.rate === null ? "−" : Math.round(b.rate * 100) + "%", pt = Engine.isMet(Engine.today()) && Engine.canEarn(b.unit);
+          return `<button class="unit${b.weak ? " weak-on" : ""}" data-th="${esc(b.k)}" data-u="${b.unit}"><div class="ring">${b.rate === null ? ring(0) : ring(b.rate)}<b>${pct}</b></div>
+            <div class="grow"><div class="nm">${b.k}</div><div class="ds">${b.unitName} ・ ${b.n}問${b.tries ? ` ・ ${b.tries}回解いた` : " ・ まだ解いていない"}</div></div>
+            ${pt ? '<span class="badge o">pt</span>' : ""}${b.weak ? '<span class="badge w">ニガテ</span>' : ""}</button>`;
+        }).join("") || '<div class="empty">まだテーマがありません</div>'}</div>`;
+    },
+    bind(r) {
+      $("#back", r).onclick = () => go("home", null, { back: true });
+      bindTabs(r, "weak");
+      $$("[data-lock]", r).forEach(b => b.onclick = () => { SFX.play("glitch"); toast(b.dataset.lock + "は準備中です"); });
+      $$("[data-th]", r).forEach(b => b.onclick = () => startLesson(b.dataset.u, { theme: b.dataset.th }));
+    }
+  };
+
   /* ---------- マップ ---------- */
   SCREENS.map = {
     html() {
@@ -231,7 +271,7 @@
         return `<button class="unit${open ? "" : " lock"}" data-unit="${u.id}" ${open ? "" : 'aria-disabled="true"'}>
             <div class="ring">${open ? ring(p) : ""}${open ? `<b>${Math.round(p * 100)}%</b>` : IC.lock.replace("<svg", '<svg width="22" height="22" style="color:var(--mute)"')}</div>
             <div class="grow"><div class="nm">${u.name}</div><div class="ds">${open ? `習得 ${us.mastered}/${us.total}問 ・ いま Lv${us.lv}` : "準備中 ・ アップデートで追加"}</div></div>
-            ${u.weak ? '<span class="badge w">苦手</span>' : ""}</button>`;
+            ${open && Engine.isMet(Engine.today()) && Engine.canEarn(u.id) ? '<span class="badge o">pt</span>' : ""}${u.weak ? '<span class="badge w">苦手</span>' : ""}</button>`;
       }).join("")).join("")}`;
     },
     bind(r) {
@@ -283,7 +323,7 @@
   /* ---------- レッスン ---------- */
   function startLesson(unit, opts) {
     SFX.unlock();
-    sess = Engine.newSession(unit, opts);
+    sess = Engine.startBoost(Engine.newSession(unit, opts));
     if (opts && opts.reviewOnly && !sess.reviews.length) { toast("出し直しの問題はありません"); return; }
     SFX.play("whoosh");
     nextQ();
@@ -321,7 +361,7 @@
         ? `<div class="chs">${ls.order.map((k, i) => `<button class="ch" data-k="${k}"><span class="ck">${"ABCD"[i]}</span><span>${q.c[k]}</span></button>`).join("")}</div>`
         : `<div class="inps">${q.inp.map((x, k) => `<div class="inp">${x.l ? `<label>${x.l}</label>` : ""}<div class="field" data-f="${k}" role="textbox" tabindex="0" aria-label="${esc(x.l || "答え")}"></div>${x.u ? `<span class="u">${x.u}</span>` : ""}</div>`).join("")}</div>${piNote}`;
       return `<div class="ltop"><button class="icon-btn" id="quit" aria-label="やめる">${IC.x}</button><div class="lbar"><i style="width:${prog}%"></i></div><div class="combo num" id="combo">${sess.combo >= 2 ? "×" + sess.combo : ""}</div></div>
-        <div class="qtags"><span class="qtag lv">Lv${q.lv}</span><span class="qtag">${ANG[q.a]}${q.kind ? "（" + q.kind + "）" : ""}</span>${q.tag ? `<span class="qtag">${q.tag}</span>` : ""}${cur.review ? '<span class="qtag rv">出し直し</span>' : ""}</div>
+        <div class="qtags"><span class="qtag lv">Lv${q.lv}</span><span class="qtag">${ANG[q.a]}${q.kind ? "（" + q.kind + "）" : ""}</span>${q.tag ? `<span class="qtag">${q.tag}</span>` : ""}${cur.review ? '<span class="qtag rv">出し直し</span>' : ""}${sess.theme ? '<span class="qtag">特訓</span>' : ""}${sess.boost ? `<span class="qtag boost">${IC.bolt.replace("<svg", '<svg width="11" height="11" style="vertical-align:-1px"')} ×${sess.boost}</span>` : ""}</div>
         <p class="qtext">${q.t}</p>${FIG(q.fig)}${body}
         <div class="hints"><button class="hint-btn" id="hint">${IC.bulb}ヒント</button><div id="hs" class="stack" style="gap:10px"></div></div>
         <div class="lfoot"><button class="btn" id="chk" disabled>チェック</button></div>`;
@@ -453,6 +493,7 @@
     setTimeout(() => nb.focus({ preventScroll: true }), 350);
     if (res.lvChange > 0) setTimeout(() => { SFX.play("lvup"); toast(`LEVEL UP！ Lv${res.lv} ${LVN[res.lv]} へ`, 2600); }, 500);
     if (res.lvChange < 0) setTimeout(() => toast(`Lv${res.lv} で足場をかためよう`, 2400), 500);
+    if (res.charged) setTimeout(() => { SFX.play("lvup"); toast(`⚡ エナジー満タン！ 次のポイントつきレッスンでポイント ×${C.ENERGY.boost}`, 2800); }, 400);
     if (res.mastered) setTimeout(() => { SFX.play("combo"); toast(`${q.id} を習得！`); }, res.lvChange ? 2800 : 500);
     const qd = Engine.drain(["quest"]);
     if (qd.length) setTimeout(() => { SFX.play("coin"); toast("クエスト達成：" + qd.map(e => e.name).join("／"), 2600); }, (res.lvChange ? 2800 : 500) + (res.mastered ? 2300 : 0));
@@ -478,7 +519,9 @@
         <div class="res-score num"><span id="rs">0</span><small> / ${n}</small></div></div>
         <div class="stats"><div class="stat hl"><b class="num">+<span id="rp">0</span></b><span>ポイント</span></div><div class="stat"><b class="num">${acc}%</b><span>正解率</span></div><div class="stat"><b class="num">${sess.maxCombo}</b><span>最大コンボ</span></div></div>
         <div class="stack" style="margin-top:14px">
-        ${!sess.award ? '<div class="card flat"><p class="note" style="margin:0">今日のノルマは達成ずみなので、この練習はポイントなしです。実力ゲージと習得はちゃんと進みます。</p></div>' : ""}
+        ${!sess.award ? '<div class="card flat"><p class="note" style="margin:0">この単元は今日もうやったので、この練習はポイントなしです。実力ゲージと習得はちゃんと進みます。<br>今日まだやっていない単元なら、ポイントがもらえます（マップの「pt」の印）。</p></div>' : ""}
+        ${sess.boost ? `<div class="card flat row between"><span style="font-weight:700">${IC.bolt.replace("<svg", '<svg width="18" height="18" style="vertical-align:-3px"')} エナジーブースト</span><span class="num" style="font-weight:700;color:var(--ok)">ポイント ×${sess.boost}</span></div>` : ""}
+        ${sess.theme ? `<div class="card flat row between"><span style="font-weight:700">${IC.target.replace("<svg", '<svg width="18" height="18" style="vertical-align:-3px"')} ニガテ特訓</span><span style="font-size:13px;color:var(--sub)">${sess.theme}</span></div>` : ""}
         ${sess.bonus ? `<div class="card flat row between"><span style="font-weight:700">レッスン完了ボーナス</span><span class="num" style="font-weight:700">+${sess.bonus}pt</span></div>` : ""}
         ${ev.filter(e => e.type === "streak").map(e => `<div class="card flat row between"><span style="font-weight:700">${IC.flame.replace("<svg", '<svg width="18" height="18" style="vertical-align:-3px"')} ノルマ達成・連続記録</span><span class="num" style="font-weight:700">${e.n}日</span></div>`).join("")}
         ${(() => { const qt = Engine.quota(); return !sess.reviewOnly && !Engine.isMet(Engine.today()) ? `<div class="card flat row between"><span style="font-weight:700">${IC.flame.replace("<svg", '<svg width="18" height="18" style="vertical-align:-3px;color:var(--mute)"')} ノルマまで</span><span style="font-weight:700">あと ${qt.lessons - qt.done} レッスンで連続 +1日</span></div>` : ""; })()}

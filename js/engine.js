@@ -77,20 +77,27 @@
     return { size, lessons, done: d.lessons || 0, unlimited: !!S().settings.testMode, met: (d.lessons || 0) >= lessons, week: w };
   }
 
+  /* ---------- ポイントがもらえるか（ノルマ後は、今日まだやっていない単元だけ） ---------- */
+  const dayRec = t => S().days[t] = S().days[t] || { q: 0, ok: 0, pts: 0, lessons: 0, sec: 0 };
+  function unitDoneToday(u) { const d = S().days[today()]; return !!(d && (d.ptUnits || []).includes(u)); }
+  function canEarn(u) { const qt = quota(); return qt.unlimited || !qt.met || !unitDoneToday(u); }
+
   /* ---------- 出題 ---------- */
   function newSession(unitId, opts) {
     opts = opts || {};
     const qt = quota();
     const unit = unitId || autoUnit();
-    const due = dueList().filter(q => !unitId || q.unit === unitId).map(q => q.id);
-    const size = opts.size || qt.size;
+    const th = opts.theme || null;
+    const due = dueList().filter(q => (!unitId || q.unit === unitId) && (!th || q.k === th)).map(q => q.id);
+    let size = opts.size || qt.size;
+    if (th) size = Math.min(size, unitQs(unit).filter(q => q.k === th).length);
     const nReview = opts.reviewOnly ? Math.min(size, due.length) : Math.min(due.length, Math.ceil(size / 2));
     return {
       unit, size: opts.reviewOnly ? Math.max(1, nReview) : size,
       reviews: due.slice(0, nReview),
       used: [], results: [], i: 0, combo: 0, maxCombo: 0, pts: 0,
       lvStart: ctl(unit).lv, lvEvents: [], newMastered: [],
-      award: qt.unlimited || !qt.met, reviewOnly: !!opts.reviewOnly,
+      award: opts.reviewOnly ? (qt.unlimited || !qt.met) : canEarn(unit), reviewOnly: !!opts.reviewOnly, theme: th,
       started: Date.now()
     };
   }
@@ -112,6 +119,12 @@
     if (f > 0) return list[f].id;
     return (list[0] || {}).id;
   }
+  // エナジー満タンなら、ポイントがもらえるレッスンでブースト発動（エナジーは0にもどる）
+  function startBoost(sess) {
+    const E = S().energy;
+    if (sess.award && !sess.reviewOnly && E.n >= C.ENERGY.max) { sess.boost = C.ENERGY.boost; E.n = 0; E.boosts = (E.boosts || 0) + 1; Store.save(); }
+    return sess;
+  }
   function pick(sess) {
     if (sess.i >= sess.size) return null;
     // 1) 出し直しの問題
@@ -123,7 +136,7 @@
     // 2) いまの Lv の新しい問題
     const lv = ctl(sess.unit).lv, t = today();
     const lastA = sess.used.length ? (D.questions.find(x => x.id === sess.used[sess.used.length - 1]) || {}).a : null;
-    const pool = unitQs(sess.unit).filter(q => !sess.used.includes(q.id));
+    const pool = unitQs(sess.unit).filter(q => !sess.used.includes(q.id) && (!sess.theme || q.k === sess.theme));
     const score = q => {
       const s = S().qs[q.id];
       let p = Math.abs(q.lv - lv) * 100;
@@ -171,12 +184,19 @@
     }
     // ポイント
     let pts = 0;
-    if (sess.award) {
+    // 同じ問題でポイントがつくのは1日1回まで（テスト前モードは別）
+    const dd = dayRec(t), firstToday = !(dd.ptQs || []).includes(q.id);
+    if (sess.award && (firstToday || quota().unlimited)) {
       pts = ok ? C.POINTS.lv[q.lv] : C.POINTS.wrong;
       if (ok && h2) pts = Math.ceil(pts / 2);
       if (ok && item.review) pts += C.POINTS.reviewBonus;
+      if (firstToday) (dd.ptQs = dd.ptQs || []).push(q.id);
+      if (sess.boost) pts = Math.round(pts * sess.boost);
     }
     sess.combo = ok ? sess.combo + 1 : 0;
+    // エナジー：ヒント2なしの正解でたまる（3連続以上はおまけ）
+    let charged = false;
+    if (ok && !h2) { const E = S().energy, was = E.n; E.n = Math.min(C.ENERGY.max, E.n + C.ENERGY.ok + (sess.combo >= 3 ? C.ENERGY.combo : 0)); charged = was < C.ENERGY.max && E.n >= C.ENERGY.max; }
     sess.maxCombo = Math.max(sess.maxCombo, sess.combo);
     sess.pts += pts;
     sess.results.push({ id: q.id, ok, hints, lv: q.lv, review: item.review, pts });
@@ -189,20 +209,20 @@
     questStep({ ok, nohint: ok && !hints, lv2: ok && q.lv >= 2, review: !!item.review, combo: sess.combo });
     Store.log("answer", { q: q.id, unit: q.unit, lv: q.lv, ok, hints, review: item.review, pts, given: String(q.ord && q.w ? given.map(i => q.ord[i][0]).join(" ") : q.sp ? "見破り:" + q.sp[given] : q.ord ? given.map(i => i + 1).join("→") : Array.isArray(given) ? given.join(" / ") : (q.c ? q.c[given] : given)).replace(/<[^>]+>/g, "") });
     Store.save();
-    return { ok, parts: g.parts, pts, mastered, lvChange, lv: c.lv };
+    return { ok, parts: g.parts, pts, mastered, lvChange, lv: c.lv, charged };
   }
 
   function finish(sess) {
     const t = today(), d = S().days[t] = S().days[t] || { q: 0, ok: 0, pts: 0, lessons: 0, sec: 0 };
     let bonus = 0;
-    if (sess.award && !sess.reviewOnly && sess.results.length >= sess.size) { bonus = C.POINTS.lessonBonus; S().points.earned += bonus; d.pts += bonus; }
-    if (!sess.reviewOnly) { d.lessons = (d.lessons || 0) + 1; S().unitLast[sess.unit] = Date.now(); }
+    if (sess.award && !sess.reviewOnly && sess.results.length >= sess.size) { bonus = Math.round(C.POINTS.lessonBonus * (sess.boost || 1)); S().points.earned += bonus; d.pts += bonus; }
+    if (!sess.reviewOnly) { d.lessons = (d.lessons || 0) + 1; S().unitLast[sess.unit] = Date.now(); if (!(d.ptUnits = d.ptUnits || []).includes(sess.unit)) d.ptUnits.push(sess.unit); }
     const full = !sess.reviewOnly && sess.results.length >= sess.size;
     if (full && sess.results.filter(r => r.ok).length / sess.results.length >= 0.8) questStep({ acc: true });
     if (!sess.reviewOnly && !d.met && d.lessons >= quota().lessons) markMet(t, d);
     d.sec = (d.sec || 0) + Math.round((Date.now() - sess.started) / 1000);
     sess.bonus = bonus;
-    Store.log("lesson", { unit: sess.unit, n: sess.results.length, ok: sess.results.filter(r => r.ok).length, pts: sess.pts + bonus, lv: ctl(sess.unit).lv, sec: Math.round((Date.now() - sess.started) / 1000) });
+    Store.log("lesson", { unit: sess.unit, theme: sess.theme || "", boost: sess.boost || 0, n: sess.results.length, ok: sess.results.filter(r => r.ok).length, pts: sess.pts + bonus, lv: ctl(sess.unit).lv, sec: Math.round((Date.now() - sess.started) / 1000) });
     Store.save(true);
     return sess;
   }
@@ -458,7 +478,7 @@
     qs, ctl, unitQs, openUnits, dueList, quota, week,
     newSession, pick, answer, finish,
     streak, idleDays, decayState, applyDecay, rollover, isMet, isFrozen, buyTicket, ensureQuests, drain,
-    unitStats, power, wallet, autoUnit, themeStats, weakThemes, request, requestGift, decide, applyCommands,
+    unitStats, power, canEarn, startBoost, unitDoneToday, wallet, autoUnit, themeStats, weakThemes, request, requestGift, decide, applyCommands,
     _shift(days) { clockOffset += days * 864e5; }
   };
 })();
