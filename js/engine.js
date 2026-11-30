@@ -93,6 +93,10 @@
       return { id: u.id, last: L[u.id] || 0, m: st.total ? st.mastered / st.total : 0, i };
     });
     list.sort((a, b) => a.last - b.last || a.m - b.m || a.i - b.i);
+    // 習ったばかりの単元（focus の日まで）：まだやっていないか、古いほうの半分に入っていたら先に出す → 少し多めに出る
+    const t = today(), half = Math.ceil(list.length / 2);
+    const f = list.findIndex((x, k) => (k < half || !x.last) && (D.units.find(u => u.id === x.id) || {}).focus >= t);
+    if (f > 0) return list[f].id;
     return (list[0] || {}).id;
   }
   function pick(sess) {
