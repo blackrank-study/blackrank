@@ -414,3 +414,19 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:4px 0}
 .quest-card .badge{white-space:nowrap;flex:none}
 .req-btn{display:block;width:100%;margin:2px 0 12px;padding:10px 12px;border-radius:12px;border:1px dashed var(--line2);background:transparent;color:var(--sub);font:700 14px var(--jp);cursor:pointer}
 .req-btn:disabled{color:var(--ok);border-style:solid;opacity:1}
+/* v1.2.1 数学の記号（フォントにない文字を、形でそろえる） */
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.8em;line-height:1.08;margin:0 .06em;font-family:var(--en)}
+.fr b{font-weight:inherit;padding:0 .14em}.fr b:first-child{border-bottom:.09em solid currentColor}.fr i{font-size:0}
+.sym{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;padding:0 .04em}
+.pi{font-family:Georgia,"Times New Roman",serif;font-style:normal;font-weight:400}
+.par{display:inline-block;width:.36em;height:.92em;margin:0 .22em;border-left:.11em solid currentColor;border-right:.11em solid currentColor;transform:skewX(-18deg);vertical-align:-.1em}.par i{font-size:0}
+.pi-note{margin:8px 0 0;font-size:13px}
+/* 並べかえ問題 */
+.ord-seq,.ord-pool{display:grid;gap:8px}
+.ord-seq{min-height:56px;padding:8px;border-radius:15px;border:2px dashed var(--line2)}
+.ord-seq.good{border-color:var(--ok);border-style:solid}.ord-seq.bad{border-color:var(--ng);border-style:solid}
+.ord-item{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;text-align:left;padding:10px 12px;border-radius:12px;border:2px solid var(--line2);background:var(--s1);color:var(--ink);font:700 15px/1.5 var(--jp);box-shadow:0 3px 0 var(--line2);touch-action:manipulation}
+.ord-item.on{border-color:var(--ink);background:#1d1d25}
+.ord-item b{flex:none;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:var(--ink);color:#0a0a0c;font-size:13px}
+.ord-empty{color:var(--mute);font-size:13px;text-align:center;padding:10px}
+.ord-ans{margin:4px 0 8px;padding-left:1.4em}.ord-ans li{margin:2px 0}

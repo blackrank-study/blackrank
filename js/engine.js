@@ -33,6 +33,12 @@
     return !isNaN(gv) && alts.some(a => { const av = toNum(a); return !isNaN(av) && Math.abs(av - gv) < 1e-9; });
   }
   function grade(q, answer) {
+    // 並べかえ：同じグループ（順番を入れかえてもよい行）の中は自由。グループの順が守られていれば正解
+    if (q.ord) {
+      const g = (answer || []).map(i => q.ord[i][1]);
+      const ok = g.length === q.ord.length && new Set(answer).size === g.length && g.every((v, i) => !i || v >= g[i - 1]);
+      return { ok, parts: [ok] };
+    }
     if (q.c) return { ok: answer === q.ans, parts: [answer === q.ans] };
     const parts = q.inp.map((_, k) => checkOne(answer[k] || "", q.ans[k]));
     return { ok: parts.every(Boolean), parts };
@@ -164,7 +170,7 @@
     if (!S().startDate) S().startDate = t;
     S().lastStudy = t;
     questStep({ ok, nohint: ok && !hints, lv2: ok && q.lv >= 2, review: !!item.review, combo: sess.combo });
-    Store.log("answer", { q: q.id, unit: q.unit, lv: q.lv, ok, hints, review: item.review, pts, given: Array.isArray(given) ? given.join(" / ") : (q.c ? q.c[given] : given) });
+    Store.log("answer", { q: q.id, unit: q.unit, lv: q.lv, ok, hints, review: item.review, pts, given: String(q.ord ? given.map(i => i + 1).join("→") : Array.isArray(given) ? given.join(" / ") : (q.c ? q.c[given] : given)).replace(/<[^>]+>/g, "") });
     Store.save();
     return { ok, parts: g.parts, pts, mastered, lvChange, lv: c.lv };
   }
