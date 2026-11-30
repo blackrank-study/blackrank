@@ -17,7 +17,7 @@
       points: { earned: 0 },
       redeems: [],
       pin: null,
-      settings: { sound: true, haptic: true, testMode: false },
+      settings: { sound: true, haptic: true, testMode: false, subj: "math" },
       sync: { url: C.SYNC_URL || "", key: C.SYNC_KEY || "", last: 0, lastOk: 0, err: "" },
       queue: [],
       acks: [],

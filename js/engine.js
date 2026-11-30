@@ -34,11 +34,20 @@
   }
   function grade(q, answer) {
     // 並べかえ：同じグループ（順番を入れかえてもよい行）の中は自由。グループの順が守られていれば正解
+    // 英語の単語ならべかえ：同じ単語どうしは入れかわってもよいので、文字で比べる
+    if (q.ord && q.w) {
+      const say = a => a.join(" ").toLowerCase().replace(/\s+/g, " ").trim();
+      const g = say((answer || []).map(i => q.ord[i][0]));
+      const ok = (answer || []).length === q.ord.length && [say(q.ord.map(x => x[0]))].concat((q.alt || []).map(x => say([x]))).includes(g);
+      return { ok, parts: [ok] };
+    }
     if (q.ord) {
       const g = (answer || []).map(i => q.ord[i][1]);
       const ok = g.length === q.ord.length && new Set(answer).size === g.length && g.every((v, i) => !i || v >= g[i - 1]);
       return { ok, parts: [ok] };
     }
+    // 見破り：まちがっている場所をタップ
+    if (q.sp) { const ok = [].concat(q.ans).includes(answer); return { ok, parts: [ok] }; }
     if (q.c) return { ok: answer === q.ans, parts: [answer === q.ans] };
     const parts = q.inp.map((_, k) => checkOne(answer[k] || "", q.ans[k]));
     return { ok: parts.every(Boolean), parts };
@@ -86,9 +95,13 @@
     };
   }
   /* ---------- おまかせ：しばらくやっていない単元から ---------- */
-  function autoUnit() {
+  const subjOf = u => u.subject || "math";
+  function autoUnit(subj) {
     const L = S().unitLast || {};
-    const list = openUnits().map((u, i) => {
+    const sj = subj || S().settings.subj || "math";
+    let ou = openUnits().filter(u => subjOf(u) === sj);
+    if (!ou.length) ou = openUnits();
+    const list = ou.map((u, i) => {
       const st = unitStats(u.id);
       return { id: u.id, last: L[u.id] || 0, m: st.total ? st.mastered / st.total : 0, i };
     });
@@ -174,7 +187,7 @@
     if (!S().startDate) S().startDate = t;
     S().lastStudy = t;
     questStep({ ok, nohint: ok && !hints, lv2: ok && q.lv >= 2, review: !!item.review, combo: sess.combo });
-    Store.log("answer", { q: q.id, unit: q.unit, lv: q.lv, ok, hints, review: item.review, pts, given: String(q.ord ? given.map(i => i + 1).join("→") : Array.isArray(given) ? given.join(" / ") : (q.c ? q.c[given] : given)).replace(/<[^>]+>/g, "") });
+    Store.log("answer", { q: q.id, unit: q.unit, lv: q.lv, ok, hints, review: item.review, pts, given: String(q.ord && q.w ? given.map(i => q.ord[i][0]).join(" ") : q.sp ? "見破り:" + q.sp[given] : q.ord ? given.map(i => i + 1).join("→") : Array.isArray(given) ? given.join(" / ") : (q.c ? q.c[given] : given)).replace(/<[^>]+>/g, "") });
     Store.save();
     return { ok, parts: g.parts, pts, mastered, lvChange, lv: c.lv };
   }
