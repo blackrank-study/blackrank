@@ -1,5 +1,5 @@
 {
- "version": "2026.11.30-6",
+ "version": "2026.11.30-7",
  "units": [
   {
    "id": "m1-plane",
@@ -79,7 +79,8 @@
    "name": "比較",
    "sub": "比較級・最上級・as〜as",
    "weak": false,
-   "status": "soon"
+   "status": "open",
+   "focus": "2027-01-31"
   },
   {
    "id": "e2-passive",
@@ -6803,6 +6804,1207 @@
    "steps": 1,
    "novel": 0,
    "unit": "e2-infger"
+  },
+  {
+   "id": "EC1-01",
+   "lv": 1,
+   "a": "b",
+   "k": "比較級",
+   "t": "（　）に入るものは？<span class=\"e\">Ken is (　　) than Taro.</span>",
+   "c": [
+    "tall",
+    "taller",
+    "tallest",
+    "more tall"
+   ],
+   "ans": 1,
+   "h": [
+    "うしろに than（〜より）がある。",
+    "2人をくらべるときは -er の形。"
+   ],
+   "e": "than（〜より）があるので比較級 taller。Ken is taller than Taro.＝「ケンはタロウより背が高い」。tall のような短い語は more ではなく -er をつける。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-compare"
+  },
+  {
+   "id": "EC1-02",
+   "lv": 1,
+   "a": "b",
+   "k": "最上級",
+   "t": "（　）に入るものは？<span class=\"e\">Mt. Fuji is the (　　) mountain in Japan.</span>",
+   "c": [
+    "high",
+    "higher",
+    "highest",
+    "most high"
+   ],
+   "ans": 2,
+   "h": [
+    "前に the、うしろに in Japan（日本の中で）がある。",
+    "「いちばん〜」は -est。"
+   ],
+   "e": "the ＋ -est ＋ in 〜 で「〜の中でいちばん…」。Mt. Fuji is the highest mountain in Japan.＝「富士山は日本でいちばん高い山」。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-compare"
+  },
+  {
+   "id": "EC1-03",
+   "lv": 1,
+   "a": "b",
+   "k": "as 〜 as",
+   "t": "（　）に入るものは？<span class=\"e\">My bag is as (　　) as yours.</span>",
+   "c": [
+    "big",
+    "bigger",
+    "biggest",
+    "more big"
+   ],
+   "ans": 0,
+   "h": [
+    "as と as にはさまれている。",
+    "as 〜 as の間は、形を変えないもとの形。"
+   ],
+   "e": "as ＋ もとの形 ＋ as で「〜と同じくらい…」。My bag is as big as yours.＝「私のかばんはあなたのと同じくらい大きい」。bigger にはしない。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-compare"
+  },
+  {
+   "id": "EC1-04",
+   "lv": 1,
+   "a": "b",
+   "k": "比較級",
+   "t": "（　）に入るものは？<span class=\"e\">This book is (　　) interesting than that one.</span>",
+   "c": [
+    "more",
+    "most",
+    "very",
+    "as"
+   ],
+   "ans": 0,
+   "h": [
+    "interesting は長い語。",
+    "長い語の比較級は、前に more をつける。"
+   ],
+   "e": "interesting のような長い語は、-er ではなく more ＋ 語 で比較級。than があるので more。most は「いちばん」のとき。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-compare"
+  },
+  {
+   "id": "EC1-05",
+   "lv": 1,
+   "a": "b",
+   "k": "形が変わる語",
+   "t": "（　）に入るものは？<span class=\"e\">This pen is (　　) than that one.</span>",
+   "c": [
+    "gooder",
+    "better",
+    "best",
+    "more good"
+   ],
+   "ans": 1,
+   "h": [
+    "than があるので比較級。",
+    "good は形がまるごと変わる語。"
+   ],
+   "e": "good の比較級は better、最上級は best。gooder や more good とは言わない。This pen is better than that one.＝「このペンはあのペンよりよい」。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-compare"
+  },
+  {
+   "id": "EC1-06",
+   "lv": 1,
+   "a": "k",
+   "k": "最上級",
+   "kind": "並べかえ",
+   "t": "日本語に合うように、単語を正しい順にならべよう。<br>「私の兄は家族の中でいちばん背が高い。」",
+   "ord": [
+    [
+     "my",
+     0
+    ],
+    [
+     "brother",
+     1
+    ],
+    [
+     "is",
+     2
+    ],
+    [
+     "the",
+     3
+    ],
+    [
+     "tallest",
+     4
+    ],
+    [
+     "in",
+     5
+    ],
+    [
+     "my",
+     6
+    ],
+    [
+     "family",
+     7
+    ]
+   ],
+   "w": 1,
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "h": [
+    "「私の兄は 〜です いちばん背が高い 家族の中で」の順。",
+    "the tallest のあとに in my family。"
+   ],
+   "e": "My brother is the tallest in my family. 「〜の中で」は、家族・クラス・日本のような“グループや場所”なら in。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "e2-compare"
+  },
+  {
+   "id": "EC1-07",
+   "lv": 1,
+   "a": "h",
+   "k": "比較級",
+   "kind": "見破り",
+   "t": "この英文には、まちがいが1か所あります。",
+   "sp": [
+    "This",
+    "box",
+    "is",
+    "more",
+    "heavier",
+    "than",
+    "that",
+    "one."
+   ],
+   "ans": [
+    3,
+    4
+   ],
+   "fix": "heavier",
+   "h": [
+    "more と -er が、両方ついていない？",
+    "比較級は more か -er の、どちらか1つだけ。"
+   ],
+   "e": "heavier だけで「より重い」。more をつけると“二重”になってしまう。正しくは This box is heavier than that one.",
+   "steps": 1,
+   "novel": 1,
+   "unit": "e2-compare"
+  },
+  {
+   "id": "EC1-08",
+   "lv": 1,
+   "a": "b",
+   "k": "好きの比較",
+   "t": "（　）に入るものは？<span class=\"e\">I like dogs (　　) than cats.</span>",
+   "c": [
+    "well",
+    "better",
+    "best",
+    "more good"
+   ],
+   "ans": 1,
+   "h": [
+    "than cats（ネコより）がある。",
+    "「〜より…が好き」は like A better than B。"
+   ],
+   "e": "like A better than B ＝「B より A が好き」。I like dogs better than cats.＝「ネコより犬が好き」。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-compare"
+  },
+  {
+   "id": "EC1-09",
+   "lv": 1,
+   "a": "o",
+   "k": "Which・Who の疑問文",
+   "t": "会話が成り立つように、（　）に入るものは？<span class=\"e\">A: (　　) is bigger, the sun or the moon?</span><span class=\"e\">B: The sun is.</span>",
+   "c": [
+    "What",
+    "Which",
+    "Who",
+    "Where"
+   ],
+   "ans": 1,
+   "h": [
+    "「太陽と月、どちらが大きい？」と聞いている。",
+    "「AとBのどちら？」は Which。"
+   ],
+   "e": "Which is 〜er, A or B? で「AとBではどちらが〜？」。人ではなく“もの”をくらべるので Which。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-compare"
+  },
+  {
+   "id": "EC1-10",
+   "lv": 1,
+   "a": "b",
+   "k": "as 〜 as",
+   "t": "（　）に入るものは？<span class=\"e\">Emi is (　　) old as Yumi.</span>",
+   "c": [
+    "as",
+    "than",
+    "more",
+    "very"
+   ],
+   "ans": 0,
+   "h": [
+    "うしろに as Yumi がある。",
+    "as 〜 as は、as が2つでセット。"
+   ],
+   "e": "as old as で「〜と同じ年」。Emi is as old as Yumi.＝「エミはユミと同い年」。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-compare"
+  },
+  {
+   "id": "EC2-01",
+   "lv": 2,
+   "a": "b",
+   "k": "比較級",
+   "t": "（　）に入るものは？<span class=\"e\">It is (　　) today than yesterday.</span>",
+   "c": [
+    "hot",
+    "hoter",
+    "hotter",
+    "hottest"
+   ],
+   "ans": 2,
+   "h": [
+    "than があるので比較級。",
+    "hot は、さいごの t を重ねてから -er。"
+   ],
+   "e": "hot → hotter（t を重ねる）。big → bigger も同じ。It is hotter today than yesterday.＝「今日はきのうより暑い」。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-compare"
+  },
+  {
+   "id": "EC2-02",
+   "lv": 2,
+   "a": "o",
+   "k": "最上級",
+   "t": "（　）に入るものは？<span class=\"e\">This is the (　　) movie of the three.</span>",
+   "c": [
+    "more exciting",
+    "most exciting",
+    "excitingest",
+    "exciting"
+   ],
+   "ans": 1,
+   "h": [
+    "the と of the three（3つの中で）がある。",
+    "長い語の「いちばん」は most。"
+   ],
+   "e": "exciting は長い語なので、最上級は the most exciting。「3つの中でいちばんワクワクする映画」。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-compare"
+  },
+  {
+   "id": "EC2-03",
+   "lv": 2,
+   "a": "h",
+   "k": "最上級",
+   "t": "（　）に入るものは？<span class=\"e\">Yuki is the fastest runner (　　) the five.</span>",
+   "c": [
+    "in",
+    "of",
+    "than",
+    "at"
+   ],
+   "ans": 1,
+   "h": [
+    "the five は「5人」。",
+    "人数・数のときは in？ of？"
+   ],
+   "e": "「〜の中で」は、the five（5人）・all（全部）のような“数”なら of、クラス・日本のような“グループや場所”なら in。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-compare"
+  },
+  {
+   "id": "EC2-04",
+   "lv": 2,
+   "a": "k",
+   "k": "as 〜 as",
+   "kind": "並べかえ",
+   "t": "日本語に合うように、単語を正しい順にならべよう。<br>「この問題はあの問題ほど難しくない。」",
+   "ord": [
+    [
+     "this",
+     0
+    ],
+    [
+     "question",
+     1
+    ],
+    [
+     "is",
+     2
+    ],
+    [
+     "not",
+     3
+    ],
+    [
+     "as",
+     4
+    ],
+    [
+     "difficult",
+     5
+    ],
+    [
+     "as",
+     6
+    ],
+    [
+     "that",
+     7
+    ],
+    [
+     "one",
+     8
+    ]
+   ],
+   "w": 1,
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "h": [
+    "「〜ほど…ない」は not as 〜 as。",
+    "This question is not as difficult as … とつづく。"
+   ],
+   "e": "This question is not as difficult as that one. not as 〜 as ＝「〜ほど…ない」。that one は that question のこと。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "e2-compare"
+  },
+  {
+   "id": "EC2-05",
+   "lv": 2,
+   "a": "b",
+   "k": "形が変わる語",
+   "t": "（　）に入るものは？<span class=\"e\">I have (　　) books than my brother.</span>",
+   "c": [
+    "many",
+    "more",
+    "most",
+    "much"
+   ],
+   "ans": 1,
+   "h": [
+    "than があるので比較級。",
+    "many の比較級は？"
+   ],
+   "e": "many（数が多い）・much（量が多い）の比較級はどちらも more、最上級は most。I have more books than my brother.",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-compare"
+  },
+  {
+   "id": "EC2-06",
+   "lv": 2,
+   "a": "o",
+   "k": "好きの比較",
+   "t": "会話が成り立つように、（　）に入るものは？<span class=\"e\">A: Which do you like better, tea or coffee?</span><span class=\"e\">B: I like coffee (　　).</span>",
+   "c": [
+    "better",
+    "best",
+    "good",
+    "well"
+   ],
+   "ans": 0,
+   "h": [
+    "2つのうち、どちらが好きか聞かれている。",
+    "質問と同じ語で答える。"
+   ],
+   "e": "Which do you like better, A or B? には I like A better. と答える。2つのくらべっこなので best ではなく better。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-compare"
+  },
+  {
+   "id": "EC2-07",
+   "lv": 2,
+   "a": "b",
+   "k": "Which・Who の疑問文",
+   "t": "（　）に入るものは？<span class=\"e\">(　　) is the tallest in your class?</span><span class=\"e\">— Takeshi is.</span>",
+   "c": [
+    "Which",
+    "What",
+    "Who",
+    "How"
+   ],
+   "ans": 2,
+   "h": [
+    "答えは Takeshi（人）。",
+    "人をたずねるのは？"
+   ],
+   "e": "答えが人なので Who。Who is the tallest in your class?＝「クラスでいちばん背が高いのはだれ？」",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-compare"
+  },
+  {
+   "id": "EC2-08",
+   "lv": 2,
+   "a": "h",
+   "k": "比較級",
+   "kind": "見破り",
+   "t": "この英文には、まちがいが1か所あります。",
+   "sp": [
+    "My",
+    "father",
+    "is",
+    "old",
+    "than",
+    "my",
+    "mother."
+   ],
+   "ans": 3,
+   "fix": "older",
+   "h": [
+    "than があるのに、もとの形のまま。",
+    "than の前は比較級。"
+   ],
+   "e": "than（〜より）を使うなら older。正しくは My father is older than my mother.（父は母より年上）",
+   "steps": 2,
+   "novel": 1,
+   "unit": "e2-compare"
+  },
+  {
+   "id": "EC2-09",
+   "lv": 2,
+   "a": "o",
+   "k": "発展（one of など）",
+   "t": "（　）に入るものは？<span class=\"e\">Tokyo is one of the biggest (　　) in the world.</span>",
+   "c": [
+    "city",
+    "cities",
+    "citys",
+    "a city"
+   ],
+   "ans": 1,
+   "h": [
+    "one of 〜 は「〜のうちの1つ」。",
+    "「いくつかのうちの1つ」だから、〜は複数。"
+   ],
+   "e": "one of the ＋ 最上級 ＋ 複数形 で「最も〜な…のひとつ」。city の複数形は cities（y を i にして -es）。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-compare"
+  },
+  {
+   "id": "EC2-10",
+   "lv": 2,
+   "a": "k",
+   "k": "好きの比較",
+   "kind": "並べかえ",
+   "t": "日本語に合うように、単語を正しい順にならべよう。<br>「私は理科より数学のほうが好きです。」",
+   "ord": [
+    [
+     "I",
+     0
+    ],
+    [
+     "like",
+     1
+    ],
+    [
+     "math",
+     2
+    ],
+    [
+     "better",
+     3
+    ],
+    [
+     "than",
+     4
+    ],
+    [
+     "science",
+     5
+    ]
+   ],
+   "w": 1,
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "h": [
+    "「私は 好き 数学が もっと 理科より」の順。",
+    "like 〜 better than … の形。"
+   ],
+   "e": "I like math better than science. like A better than B ＝「B より A が好き」。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "e2-compare"
+  },
+  {
+   "id": "EC3-01",
+   "lv": 3,
+   "a": "k",
+   "k": "最上級",
+   "kind": "並べかえ",
+   "t": "日本語に合うように、単語を正しい順にならべよう。<br>「これは日本でいちばん有名な寺です。」",
+   "ord": [
+    [
+     "this",
+     0
+    ],
+    [
+     "is",
+     1
+    ],
+    [
+     "the",
+     2
+    ],
+    [
+     "most",
+     3
+    ],
+    [
+     "famous",
+     4
+    ],
+    [
+     "temple",
+     5
+    ],
+    [
+     "in",
+     6
+    ],
+    [
+     "Japan",
+     7
+    ]
+   ],
+   "w": 1,
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "h": [
+    "「これは 〜です いちばん有名な 寺 日本で」の順。",
+    "the most famous temple がひとかたまり。"
+   ],
+   "e": "This is the most famous temple in Japan. famous は長い語なので the most famous。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "e2-compare"
+  },
+  {
+   "id": "EC3-02",
+   "lv": 3,
+   "a": "h",
+   "k": "形が変わる語",
+   "kind": "見破り",
+   "t": "この英文には、まちがいが1か所あります。",
+   "sp": [
+    "My",
+    "English",
+    "is",
+    "more",
+    "good",
+    "than",
+    "last",
+    "year."
+   ],
+   "ans": [
+    3,
+    4
+   ],
+   "fix": "better",
+   "h": [
+    "good の比較級は？",
+    "more good とは言わない。"
+   ],
+   "e": "good の比較級は better。正しくは My English is better than last year.（私の英語は去年よりよくなった）",
+   "steps": 2,
+   "novel": 1,
+   "unit": "e2-compare"
+  },
+  {
+   "id": "EC3-03",
+   "lv": 3,
+   "a": "k",
+   "k": "as 〜 as",
+   "t": "ほぼ同じ意味になるように、（　）に入るものは？<span class=\"e\">Tom is taller than Bob.</span><span class=\"e\">＝ Bob is not as (　　) as Tom.</span>",
+   "c": [
+    "tall",
+    "taller",
+    "short",
+    "shorter"
+   ],
+   "ans": 0,
+   "h": [
+    "「ボブはトムほど〜ない」の形にする。",
+    "as と as の間は、もとの形。"
+   ],
+   "e": "「トムはボブより背が高い」＝「ボブはトムほど背が高くない」。not as tall as。as の間に比較級は入らない。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-compare"
+  },
+  {
+   "id": "EC3-04",
+   "lv": 3,
+   "a": "h",
+   "k": "比較級",
+   "t": "（　）に入るものは？<span class=\"e\">This bag is (　　) cheaper than that one.</span>",
+   "c": [
+    "very",
+    "much",
+    "more",
+    "most"
+   ],
+   "ans": 1,
+   "h": [
+    "「ずっと安い」と、比較級を強めたい。",
+    "very は比較級を強められない。"
+   ],
+   "e": "比較級を強めて「ずっと〜」は much ＋ 比較級。very cheaper とは言わない。This bag is much cheaper than that one.",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-compare"
+  },
+  {
+   "id": "EC3-05",
+   "lv": 3,
+   "a": "k",
+   "k": "好きの比較",
+   "kind": "並べかえ",
+   "t": "日本語に合うように、単語を正しい順にならべよう。<br>「私はすべての季節の中で夏がいちばん好きです。」",
+   "ord": [
+    [
+     "I",
+     0
+    ],
+    [
+     "like",
+     1
+    ],
+    [
+     "summer",
+     2
+    ],
+    [
+     "the",
+     3
+    ],
+    [
+     "best",
+     4
+    ],
+    [
+     "of",
+     5
+    ],
+    [
+     "all",
+     6
+    ],
+    [
+     "seasons",
+     7
+    ]
+   ],
+   "w": 1,
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "h": [
+    "「私は 好き 夏が いちばん すべての季節の中で」の順。",
+    "like 〜 the best of all …"
+   ],
+   "e": "I like summer the best of all seasons. like 〜 the best ＝「〜がいちばん好き」。all seasons（数）なので of。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "e2-compare"
+  },
+  {
+   "id": "EC3-06",
+   "lv": 3,
+   "a": "o",
+   "k": "Which・Who の疑問文",
+   "t": "会話が成り立つように、（　）に入るものは？<span class=\"e\">A: Who runs (　　), Ken or Ryo?</span><span class=\"e\">B: Ryo does.</span>",
+   "c": [
+    "fast",
+    "faster",
+    "fastest",
+    "more fast"
+   ],
+   "ans": 1,
+   "h": [
+    "ケンとリョウ、2人をくらべている。",
+    "2人なら比較級。"
+   ],
+   "e": "Who 〜er, A or B? で「AとBではどちらが〜？」。人なので Who。2人のくらべっこなので faster。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-compare"
+  },
+  {
+   "id": "EC3-07",
+   "lv": 3,
+   "a": "b",
+   "k": "最上級",
+   "t": "（　）に入るものは？<span class=\"e\">This is the (　　) dictionary of all.</span>",
+   "c": [
+    "useful",
+    "more useful",
+    "most useful",
+    "usefulest"
+   ],
+   "ans": 2,
+   "h": [
+    "the と of all（全部の中で）がある。",
+    "useful は長い語。"
+   ],
+   "e": "useful は長い語なので、最上級は the most useful。「全部の中でいちばん役に立つ辞書」。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-compare"
+  },
+  {
+   "id": "EC3-08",
+   "lv": 3,
+   "a": "h",
+   "k": "形が変わる語",
+   "t": "（　）に入るものは？<span class=\"e\">Mika speaks English (　　) than I do.</span>",
+   "c": [
+    "good",
+    "well",
+    "better",
+    "best"
+   ],
+   "ans": 2,
+   "h": [
+    "speaks を説明しているから、もとは well（上手に）。",
+    "well の比較級は？"
+   ],
+   "e": "well（上手に）の比較級も better、最上級は best。good と同じ形になる。「ミカは私より英語を上手に話す」。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-compare"
+  },
+  {
+   "id": "EC3-09",
+   "lv": 3,
+   "a": "h",
+   "k": "比較級",
+   "kind": "見破り",
+   "t": "この英文には、まちがいが1か所あります。",
+   "sp": [
+    "This",
+    "river",
+    "is",
+    "longer",
+    "then",
+    "that",
+    "one."
+   ],
+   "ans": 4,
+   "fix": "than",
+   "h": [
+    "「〜より」の単語、つづりは合っている？",
+    "then は「そのとき」。"
+   ],
+   "e": "「〜より」は than。then（そのとき・それから）とつづりがにているので注意。正しくは This river is longer than that one.",
+   "steps": 2,
+   "novel": 1,
+   "unit": "e2-compare"
+  },
+  {
+   "id": "EC3-10",
+   "lv": 3,
+   "a": "h",
+   "k": "発展（one of など）",
+   "t": "（　）に入るものは？<span class=\"e\">Lake Biwa is larger than any other (　　) in Japan.</span>",
+   "c": [
+    "lake",
+    "lakes",
+    "the lake",
+    "a lake"
+   ],
+   "ans": 0,
+   "h": [
+    "any other 〜 ＝「ほかのどの〜」。",
+    "any other のあとは単数。"
+   ],
+   "e": "比較級 ＋ than any other ＋ 単数 ＝「ほかのどの〜よりも…」→ いちばん、という意味。one of のあと（複数）と、まちがえやすい。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-compare"
+  },
+  {
+   "id": "EC4-01",
+   "lv": 4,
+   "a": "k",
+   "k": "発展（one of など）",
+   "kind": "並べかえ",
+   "t": "日本語に合うように、単語を正しい順にならべよう。<br>「彼は世界で最も人気のある歌手の一人です。」",
+   "ord": [
+    [
+     "he",
+     0
+    ],
+    [
+     "is",
+     1
+    ],
+    [
+     "one",
+     2
+    ],
+    [
+     "of",
+     3
+    ],
+    [
+     "the",
+     4
+    ],
+    [
+     "most",
+     5
+    ],
+    [
+     "popular",
+     6
+    ],
+    [
+     "singers",
+     7
+    ],
+    [
+     "in",
+     8
+    ],
+    [
+     "the",
+     9
+    ],
+    [
+     "world",
+     10
+    ]
+   ],
+   "w": 1,
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "h": [
+    "「彼は 〜です 一人 〜の中の」から。",
+    "one of the most popular singers のあとに in the world。"
+   ],
+   "e": "He is one of the most popular singers in the world. one of the ＋ 最上級 ＋ 複数形（singers）。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "e2-compare"
+  },
+  {
+   "id": "EC4-02",
+   "lv": 4,
+   "a": "h",
+   "k": "発展（one of など）",
+   "kind": "見破り",
+   "t": "この英文には、まちがいが1か所あります。",
+   "sp": [
+    "Kyoto",
+    "is",
+    "one",
+    "of",
+    "the",
+    "most",
+    "beautiful",
+    "city",
+    "in",
+    "Japan."
+   ],
+   "ans": 7,
+   "fix": "cities",
+   "h": [
+    "one of 〜 のあとを見て。",
+    "「いくつかのうちの1つ」だから複数形。"
+   ],
+   "e": "one of the most beautiful のあとは複数形 cities。正しくは Kyoto is one of the most beautiful cities in Japan.",
+   "steps": 2,
+   "novel": 1,
+   "unit": "e2-compare"
+  },
+  {
+   "id": "EC4-03",
+   "lv": 4,
+   "a": "o",
+   "k": "as 〜 as",
+   "t": "（　）に入るものは？<span class=\"e\">My room is (　　) as large as yours.</span><span class=\"e\">（私の部屋はあなたの部屋の2倍の広さです）</span>",
+   "c": [
+    "two",
+    "twice",
+    "double times",
+    "second"
+   ],
+   "ans": 1,
+   "h": [
+    "「2倍」の英語は？",
+    "〜倍 as … as の形。"
+   ],
+   "e": "twice as 〜 as ＝「〜の2倍…」。3倍なら three times as 〜 as。「同じくらい」の as 〜 as の前に、倍数をつける。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-compare"
+  },
+  {
+   "id": "EC4-04",
+   "lv": 4,
+   "a": "o",
+   "k": "最上級",
+   "t": "英文を読んで、内容に合うものを選ぼう。<span class=\"e\">Ken is 165 cm tall. Taro is 170 cm tall. Jiro is 160 cm tall.</span>",
+   "c": [
+    "Ken is the tallest of the three.",
+    "Taro is the tallest of the three.",
+    "Jiro is taller than Ken.",
+    "Ken is as tall as Taro."
+   ],
+   "ans": 1,
+   "h": [
+    "いちばん背が高いのは？",
+    "170 cm のタロウ。"
+   ],
+   "e": "タロウ 170 cm がいちばん高いので Taro is the tallest of the three. ジロウ（160）はケン（165）より低く、ケンとタロウは同じ身長ではない。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "e2-compare"
+  },
+  {
+   "id": "EC4-05",
+   "lv": 4,
+   "a": "h",
+   "k": "好きの比較",
+   "t": "（　）に入るものは？<span class=\"e\">Which season do you like (　　)?</span><span class=\"e\">— I like spring the best.</span>",
+   "c": [
+    "better",
+    "best",
+    "good",
+    "well"
+   ],
+   "ans": 1,
+   "h": [
+    "季節は4つ。2つのくらべっこ？",
+    "3つ以上の中で「いちばん好き」は？"
+   ],
+   "e": "Which 〜 do you like (the) best? ＝「どの〜がいちばん好き？」。季節は4つあるので best。2つなら better。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-compare"
+  },
+  {
+   "id": "EC4-06",
+   "lv": 4,
+   "a": "h",
+   "k": "as 〜 as",
+   "kind": "見破り",
+   "t": "この英文には、まちがいが1か所あります。",
+   "sp": [
+    "I",
+    "can't",
+    "run",
+    "as",
+    "faster",
+    "as",
+    "my",
+    "brother."
+   ],
+   "ans": 4,
+   "fix": "fast",
+   "h": [
+    "as と as の間を見て。",
+    "as 〜 as の間は、もとの形。"
+   ],
+   "e": "as と as の間は比較級にしない。正しくは I can't run as fast as my brother.（私は兄ほど速く走れない）",
+   "steps": 2,
+   "novel": 1,
+   "unit": "e2-compare"
+  },
+  {
+   "id": "EC4-07",
+   "lv": 4,
+   "a": "k",
+   "k": "Which・Who の疑問文",
+   "kind": "並べかえ",
+   "t": "日本語に合うように、単語を正しい順にならべよう。<br>「日本でいちばん高い山はどれですか。」",
+   "ord": [
+    [
+     "which",
+     0
+    ],
+    [
+     "is",
+     1
+    ],
+    [
+     "the",
+     2
+    ],
+    [
+     "highest",
+     3
+    ],
+    [
+     "mountain",
+     4
+    ],
+    [
+     "in",
+     5
+    ],
+    [
+     "Japan",
+     6
+    ]
+   ],
+   "w": 1,
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "h": [
+    "「どれ」の Which から始める。",
+    "Which is のあとに the highest mountain。"
+   ],
+   "e": "Which is the highest mountain in Japan? 疑問詞 Which のあとに is をつづける。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "e2-compare",
+   "end": "?"
+  },
+  {
+   "id": "EC4-08",
+   "lv": 4,
+   "a": "k",
+   "k": "形が変わる語",
+   "t": "ほぼ同じ意味になるように、（　）に入るものは？<span class=\"e\">This is the best song of all.</span><span class=\"e\">＝ This song is (　　) than any other song.</span>",
+   "c": [
+    "good",
+    "better",
+    "best",
+    "well"
+   ],
+   "ans": 1,
+   "h": [
+    "うしろに than any other がある。",
+    "than の前は比較級。good の比較級は？"
+   ],
+   "e": "「全部の中でいちばんよい」＝「ほかのどの歌よりもよい」。than any other の前は比較級 better。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-compare"
+  },
+  {
+   "id": "EC4-09",
+   "lv": 4,
+   "a": "h",
+   "k": "最上級",
+   "t": "（　）に入るものは？<span class=\"e\">He is the (　　) student in our school.</span>",
+   "c": [
+    "busiest",
+    "busyest",
+    "busy",
+    "busier"
+   ],
+   "ans": 0,
+   "h": [
+    "the ＋ in our school ＝「いちばん」。",
+    "busy のように y で終わる語は？"
+   ],
+   "e": "busy → busier → busiest（y を i にかえて -er / -est）。easy → easiest、happy → happiest も同じ。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-compare"
+  },
+  {
+   "id": "EC4-10",
+   "lv": 4,
+   "a": "o",
+   "k": "比較級",
+   "t": "（　）に入るものは？<span class=\"e\">It is getting (　　) day by day.</span><span class=\"e\">（日ごとに、だんだん寒くなってきています）</span>",
+   "c": [
+    "cold and cold",
+    "colder and colder",
+    "coldest and coldest",
+    "more cold and more cold"
+   ],
+   "ans": 1,
+   "h": [
+    "「だんだん〜」の言い方。",
+    "比較級 and 比較級。"
+   ],
+   "e": "比較級 and 比較級 ＝「だんだん〜、ますます〜」。It is getting colder and colder.（英検でもよく出る形）",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-compare"
   }
  ]
 }

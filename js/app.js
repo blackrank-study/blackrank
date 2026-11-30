@@ -337,7 +337,7 @@
   }
   // 正しい答えを文字にする（並べかえは番号つきの行）
   function answerText(q) {
-    if (q.ord && q.w) { const t = q.ord.map(x => x[0]).join(" "); return `<span class="en-ans">${t[0].toUpperCase() + t.slice(1)}.</span>`; }
+    if (q.ord && q.w) { const t = q.ord.map(x => x[0]).join(" "); return `<span class="en-ans">${t[0].toUpperCase() + t.slice(1)}${q.end || "."}</span>`; }
     if (q.sp) return `<span class="en-ans"><s>${[].concat(q.ans).map(i => q.sp[i]).join(" ")}</s> → ${q.fix}</span>`;
     if (q.ord) return '<ol class="ord-ans">' + q.ord.map(x => `<li>${x[0]}</li>`).join("") + "</ol>";
     if (q.c) return q.c[q.ans];
