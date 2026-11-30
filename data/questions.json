@@ -1,5 +1,5 @@
 {
- "version": "2026.11.30-3",
+ "version": "2026.11.30-4",
  "units": [
   {
    "id": "m1-plane",
@@ -42,7 +42,9 @@
    "stage": "中2いまの学年",
    "name": "三角形と四角形",
    "weak": false,
-   "status": "soon"
+   "status": "open",
+   "sub": "二等辺三角形・平行四辺形",
+   "focus": "2027-01-31"
   },
   {
    "id": "m2-prob",
@@ -4333,6 +4335,1277 @@
    "steps": 4,
    "novel": 1,
    "unit": "m2-figure"
+  },
+  {
+   "id": "T1-01",
+   "lv": 1,
+   "a": "b",
+   "k": "二等辺三角形",
+   "t": "AB ＝ AC の二等辺三角形 ABC で、∠A ＝ 40° です。∠x の大きさは？",
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 200 255\" role=\"img\" aria-label=\"図\" style=\"max-width:330px;margin:0 auto\"><polygon points=\"100.0,26.0 26.0,229.3 174.0,229.3\" fill=\"#cfd0d8\" fill-opacity=\"0.1\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><line x1=\"68.6\" y1=\"129.7\" x2=\"57.4\" y2=\"125.6\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"142.6\" y1=\"125.6\" x2=\"131.4\" y2=\"129.7\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><polyline points=\"91.8,48.6 92.2,48.7 92.6,48.8 93.0,49.0 93.4,49.1 93.8,49.2 94.2,49.3 94.6,49.4 95.0,49.5 95.4,49.6 95.8,49.6 96.2,49.7 96.7,49.8 97.1,49.8 97.5,49.9 97.9,49.9 98.3,49.9 98.7,50.0 99.2,50.0 99.6,50.0 100.0,50.0 100.4,50.0 100.8,50.0 101.3,50.0 101.7,49.9 102.1,49.9 102.5,49.9 102.9,49.8 103.3,49.8 103.8,49.7 104.2,49.6 104.6,49.6 105.0,49.5 105.4,49.4 105.8,49.3 106.2,49.2 106.6,49.1 107.0,49.0 107.4,48.8 107.8,48.7 108.2,48.6\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.8\"/><polyline points=\"46.0,229.3 46.0,228.7 46.0,228.1 45.9,227.5 45.9,226.9 45.8,226.3 45.7,225.7 45.5,225.1 45.4,224.5 45.2,223.9 45.1,223.3 44.9,222.7 44.7,222.1 44.4,221.6 44.2,221.0 43.9,220.5 43.7,219.9 43.4,219.4 43.1,218.9 42.7,218.3 42.4,217.8 42.0,217.3 41.7,216.9 41.3,216.4 40.9,215.9 40.4,215.5 40.0,215.0 39.6,214.6 39.1,214.2 38.7,213.8 38.2,213.4 37.7,213.1 37.2,212.7 36.7,212.4 36.2,212.1 35.6,211.8 35.1,211.5 34.5,211.2 34.0,211.0 33.4,210.7 32.8,210.5\" fill=\"none\" stroke=\"#ffd36e\" stroke-width=\"1.8\"/><text x=\"100.0\" y=\"77.0\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">40°</text><text x=\"53.0\" y=\"215.4\" fill=\"#ffd36e\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">x</text><text x=\"100.0\" y=\"18.0\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">A</text><text x=\"16.4\" y=\"243.1\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">B</text><text x=\"183.6\" y=\"243.1\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">C</text></svg><div class=\"cap\">※ 図は正確とは限りません</div>"
+   },
+   "inp": [
+    {
+     "l": "∠x ＝",
+     "u": "°"
+    }
+   ],
+   "ans": [
+    "70"
+   ],
+   "h": [
+    "二等辺三角形の2つの底角（∠B と ∠C）は等しい。",
+    "∠B ＋ ∠C ＝ 180 − 40 ＝ 140。それを2つに分ける。"
+   ],
+   "e": "底角は等しいので、∠x ＝ (180 − 40) ÷ 2 ＝ 70°。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T1-02",
+   "lv": 1,
+   "a": "b",
+   "k": "二等辺三角形",
+   "t": "AB ＝ AC の二等辺三角形 ABC で、∠B ＝ 65° です。∠x（頂角）の大きさは？",
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 210 222\" role=\"img\" aria-label=\"図\" style=\"max-width:330px;margin:0 auto\"><polygon points=\"105.0,26.0 26.0,195.8 184.0,195.8\" fill=\"#cfd0d8\" fill-opacity=\"0.1\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><line x1=\"70.9\" y1=\"113.5\" x2=\"60.1\" y2=\"108.4\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"149.9\" y1=\"108.4\" x2=\"139.1\" y2=\"113.5\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><polyline points=\"46.0,195.8 46.0,195.3 46.0,194.7 45.9,194.1 45.9,193.6 45.8,193.0 45.7,192.5 45.6,191.9 45.5,191.3 45.4,190.8 45.2,190.2 45.0,189.7 44.9,189.2 44.7,188.6 44.4,188.1 44.2,187.6 44.0,187.1 43.7,186.6 43.4,186.1 43.2,185.6 42.9,185.1 42.6,184.6 42.2,184.2 41.9,183.7 41.5,183.3 41.2,182.8 40.8,182.4 40.4,182.0 40.0,181.6 39.6,181.2 39.2,180.8 38.7,180.4 38.3,180.1 37.8,179.7 37.4,179.4 36.9,179.1 36.4,178.8 35.9,178.5 35.5,178.2 34.9,178.0 34.4,177.7\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.8\"/><polyline points=\"95.7,45.9 96.2,46.1 96.6,46.3 97.0,46.5 97.5,46.7 97.9,46.8 98.4,47.0 98.9,47.1 99.3,47.3 99.8,47.4 100.2,47.5 100.7,47.6 101.2,47.7 101.7,47.7 102.1,47.8 102.6,47.9 103.1,47.9 103.6,48.0 104.0,48.0 104.5,48.0 105.0,48.0 105.5,48.0 106.0,48.0 106.4,48.0 106.9,47.9 107.4,47.9 107.9,47.8 108.3,47.7 108.8,47.7 109.3,47.6 109.8,47.5 110.2,47.4 110.7,47.3 111.1,47.1 111.6,47.0 112.1,46.8 112.5,46.7 113.0,46.5 113.4,46.3 113.8,46.1 114.3,45.9\" fill=\"none\" stroke=\"#ffd36e\" stroke-width=\"1.8\"/><text x=\"53.8\" y=\"183.1\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">65°</text><text x=\"105.0\" y=\"66.0\" fill=\"#ffd36e\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">x</text><text x=\"105.0\" y=\"18.0\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">A</text><text x=\"15.4\" y=\"208.5\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">B</text><text x=\"194.6\" y=\"208.5\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">C</text></svg><div class=\"cap\">※ 図は正確とは限りません</div>"
+   },
+   "inp": [
+    {
+     "l": "∠x ＝",
+     "u": "°"
+    }
+   ],
+   "ans": [
+    "50"
+   ],
+   "h": [
+    "∠B ＝ 65° なら、もう1つの底角 ∠C は？",
+    "∠C も 65°。三角形の角の和は 180°。"
+   ],
+   "e": "∠C ＝ ∠B ＝ 65°。∠x ＝ 180 − 65 × 2 ＝ 50°。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T1-03",
+   "lv": 1,
+   "a": "b",
+   "k": "二等辺三角形",
+   "t": "二等辺三角形の「定義」はどれ？",
+   "c": [
+    "2つの辺が等しい三角形",
+    "2つの角が等しい三角形",
+    "2つの底角が等しい三角形",
+    "頂角の二等分線が底辺を垂直に2等分する三角形"
+   ],
+   "ans": 0,
+   "h": [
+    "定義 ＝ ことばの意味を決めたもの。定理 ＝ 定義から証明して言えること。",
+    "「底角が等しい」は証明して言える性質（定理）。"
+   ],
+   "e": "定義は「2つの辺が等しい三角形」。「底角が等しい」「頂角の二等分線は底辺を垂直に2等分する」は、定義から証明できる定理。テストでよく問われるちがい。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T1-04",
+   "lv": 1,
+   "a": "b",
+   "k": "定理の逆・正三角形",
+   "t": "「a ＝ 2、b ＝ 3 ならば、a ＋ b ＝ 5」の逆はどれ？",
+   "c": [
+    "a ＋ b ＝ 5 ならば、a ＝ 2、b ＝ 3",
+    "a ＝ 2、b ＝ 3 ならば、a ＋ b ≠ 5",
+    "a ＋ b ≠ 5 ならば、a ≠ 2",
+    "a ＝ 3、b ＝ 2 ならば、a ＋ b ＝ 5"
+   ],
+   "ans": 0,
+   "h": [
+    "「〇〇ならば△△」の逆は、〇〇（仮定）と△△（結論）を入れかえたもの。",
+    "a ＋ b ＝ 5 が前にくる。"
+   ],
+   "e": "逆は仮定と結論を入れかえて「a ＋ b ＝ 5 ならば、a ＝ 2、b ＝ 3」。これは正しくない（a ＝ 1、b ＝ 4 でも a ＋ b ＝ 5）。元が正しくても、逆が正しいとは限らない。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T1-05",
+   "lv": 1,
+   "a": "b",
+   "k": "直角三角形の合同",
+   "t": "∠C ＝ ∠F ＝ 90° の直角三角形 ABC と DEF。次のうち、直角三角形の合同条件はどれ？",
+   "c": [
+    "斜辺と1つの鋭角がそれぞれ等しい",
+    "1つの鋭角がそれぞれ等しい",
+    "斜辺がそれぞれ等しい",
+    "2つの鋭角がそれぞれ等しい"
+   ],
+   "ans": 0,
+   "h": [
+    "直角三角形の合同条件は2つある。どちらも「斜辺」が入っている。",
+    "角だけだと、大きさのちがう三角形がつくれる。"
+   ],
+   "e": "直角三角形の合同条件は ①斜辺と1つの鋭角 ②斜辺と他の1辺 がそれぞれ等しい。角だけ・斜辺だけでは決まらない。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T1-06",
+   "lv": 1,
+   "a": "b",
+   "k": "平行四辺形の性質",
+   "t": "平行四辺形 ABCD で、∠A ＝ 110° です。∠x と ∠y の大きさは？",
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 240 146\" role=\"img\" aria-label=\"図\" style=\"max-width:330px;margin:0 auto\"><polygon points=\"60.2,26.0 26.0,119.9 179.8,119.9 214.0,26.0\" fill=\"#cfd0d8\" fill-opacity=\"0.1\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><polyline points=\"78.2,26.0 78.2,26.9 78.1,27.7 78.0,28.6 77.9,29.4 77.7,30.3 77.5,31.1 77.2,31.9 76.9,32.7 76.5,33.5 76.2,34.3 75.7,35.1 75.3,35.8 74.8,36.5 74.3,37.2 73.7,37.9 73.1,38.5 72.5,39.1 71.9,39.7 71.2,40.2 70.5,40.7 69.8,41.2 69.1,41.7 68.3,42.1 67.5,42.4 66.7,42.8 65.9,43.1 65.1,43.3 64.2,43.5 63.4,43.7 62.5,43.8 61.7,43.9 60.8,44.0 60.0,44.0 59.1,44.0 58.2,43.9 57.4,43.8 56.5,43.6 55.7,43.4 54.9,43.2 54.0,42.9\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.8\"/><polyline points=\"46.0,119.9 46.0,119.3 46.0,118.7 45.9,118.1 45.9,117.5 45.8,116.9 45.7,116.3 45.5,115.7 45.4,115.1 45.2,114.5 45.1,113.9 44.9,113.4 44.7,112.8 44.4,112.2 44.2,111.7 43.9,111.1 43.7,110.6 43.4,110.0 43.1,109.5 42.7,109.0 42.4,108.5 42.0,108.0 41.7,107.5 41.3,107.0 40.9,106.6 40.4,106.1 40.0,105.7 39.6,105.3 39.1,104.9 38.7,104.5 38.2,104.1 37.7,103.7 37.2,103.4 36.7,103.0 36.2,102.7 35.6,102.4 35.1,102.1 34.5,101.9 34.0,101.6 33.4,101.4 32.8,101.2\" fill=\"none\" stroke=\"#ffd36e\" stroke-width=\"1.8\"/><polyline points=\"186.0,103.0 185.1,102.8 184.3,102.5 183.5,102.3 182.6,102.2 181.8,102.1 180.9,102.0 180.0,101.9 179.2,102.0 178.3,102.0 177.5,102.1 176.6,102.2 175.8,102.4 174.9,102.6 174.1,102.9 173.3,103.2 172.5,103.5 171.7,103.9 170.9,104.3 170.2,104.7 169.5,105.2 168.8,105.7 168.1,106.3 167.5,106.8 166.9,107.4 166.3,108.1 165.7,108.7 165.2,109.4 164.7,110.1 164.3,110.9 163.8,111.6 163.5,112.4 163.1,113.2 162.8,114.0 162.5,114.8 162.3,115.7 162.1,116.5 162.0,117.4 161.9,118.2 161.8,119.1 161.8,119.9\" fill=\"none\" stroke=\"#ffd36e\" stroke-width=\"1.8\"/><text x=\"78.0\" y=\"56.4\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">110°</text><text x=\"53.0\" y=\"106.1\" fill=\"#ffd36e\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">x</text><text x=\"162.0\" y=\"99.6\" fill=\"#ffd36e\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">y</text><text x=\"50.0\" y=\"23.0\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">A</text><text x=\"14.4\" y=\"130.8\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">B</text><text x=\"190.0\" y=\"133.0\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">C</text><text x=\"225.6\" y=\"25.2\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">D</text></svg><div class=\"cap\">※ 図は正確とは限りません</div>"
+   },
+   "inp": [
+    {
+     "l": "∠x ＝",
+     "u": "°"
+    },
+    {
+     "l": "∠y ＝",
+     "u": "°"
+    }
+   ],
+   "ans": [
+    "70",
+    "110"
+   ],
+   "h": [
+    "平行四辺形の向かい合う角（対角）は等しい。",
+    "となりあう角をたすと 180°（AD <span class=\"par\"><i>//</i></span> BC の同側内角）。"
+   ],
+   "e": "∠x ＝ 180 − 110 ＝ 70°（となりの角の和は 180°）。∠y は ∠A の向かいの角なので 110°。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T1-07",
+   "lv": 1,
+   "a": "b",
+   "k": "平行四辺形の性質",
+   "t": "平行四辺形 ABCD で、AB ＝ 5cm、BC ＝ 8cm、対角線 AC ＝ 12cm です。O は対角線の交点。CD と AO の長さは？",
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 260 118\" role=\"img\" aria-label=\"図\" style=\"max-width:330px;margin:0 auto\"><polygon points=\"26.0,26.0 88.5,92.0 234.0,92.0 171.5,26.0\" fill=\"#cfd0d8\" fill-opacity=\"0.1\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><line x1=\"26.0\" y1=\"26.0\" x2=\"234.0\" y2=\"92.0\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"88.5\" y1=\"92.0\" x2=\"171.5\" y2=\"26.0\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><text x=\"13.6\" y=\"27.1\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">A</text><text x=\"78.3\" y=\"105.2\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">B</text><text x=\"246.4\" y=\"101.0\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">C</text><text x=\"181.7\" y=\"22.9\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">D</text><text x=\"130.0\" y=\"51.1\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">O</text><text x=\"48.5\" y=\"71.9\" fill=\"#a0a0ad\" font-size=\"13\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">5cm</text><text x=\"161.3\" y=\"110.7\" fill=\"#a0a0ad\" font-size=\"13\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">8cm</text></svg><div class=\"cap\">※ 図は正確とは限りません</div>"
+   },
+   "inp": [
+    {
+     "l": "CD ＝",
+     "u": "cm"
+    },
+    {
+     "l": "AO ＝",
+     "u": "cm"
+    }
+   ],
+   "ans": [
+    "5",
+    "6"
+   ],
+   "h": [
+    "向かい合う辺は等しい。",
+    "対角線はそれぞれの中点で交わる。"
+   ],
+   "e": "CD ＝ AB ＝ 5cm。対角線はそれぞれの中点で交わるので AO ＝ 12 ÷ 2 ＝ 6cm。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T1-08",
+   "lv": 1,
+   "a": "b",
+   "k": "平行四辺形の性質",
+   "t": "平行四辺形の「定義」はどれ？",
+   "c": [
+    "2組の向かい合う辺がそれぞれ平行な四角形",
+    "2組の向かい合う辺がそれぞれ等しい四角形",
+    "対角線がそれぞれの中点で交わる四角形",
+    "2組の向かい合う角がそれぞれ等しい四角形"
+   ],
+   "ans": 0,
+   "h": [
+    "名前に「平行」が入っている。",
+    "ほかの3つは、定義から証明できる性質。"
+   ],
+   "e": "定義は「2組の向かい合う辺がそれぞれ平行な四角形」。辺・角・対角線の性質は定理。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T1-09",
+   "lv": 1,
+   "a": "b",
+   "k": "平行四辺形になる条件",
+   "t": "次のうち、四角形が平行四辺形になる条件「ではない」ものはどれ？",
+   "c": [
+    "1組の向かい合う辺が平行で、もう1組の向かい合う辺が等しい",
+    "2組の向かい合う辺がそれぞれ等しい",
+    "対角線がそれぞれの中点で交わる",
+    "1組の向かい合う辺が平行で、その長さが等しい"
+   ],
+   "ans": 0,
+   "h": [
+    "「平行」と「等しい」は、同じ組の辺でないといけない。",
+    "台形の足が同じ長さのとき（等脚台形）を思い出そう。"
+   ],
+   "e": "1組が平行で、別の組が等しいだけだと、等脚台形になることがある。「平行」と「等しい」が同じ1組の辺なら平行四辺形。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T1-10",
+   "lv": 1,
+   "a": "b",
+   "k": "長方形・ひし形・正方形",
+   "t": "対角線の長さがいつも等しい四角形はどれ？",
+   "c": [
+    "長方形",
+    "ひし形",
+    "平行四辺形",
+    "台形"
+   ],
+   "ans": 0,
+   "h": [
+    "長方形・正方形は対角線が等しい。",
+    "ひし形は対角線が垂直に交わる（長さは等しいとは限らない）。"
+   ],
+   "e": "長方形の対角線は長さが等しい（正方形も）。ひし形は「垂直に交わる」。平行四辺形は「中点で交わる」だけ。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T1-11",
+   "lv": 1,
+   "a": "b",
+   "k": "長方形・ひし形・正方形",
+   "t": "正しいものはどれ？",
+   "c": [
+    "正方形は、長方形でもあり、ひし形でもある",
+    "長方形は、すべてひし形である",
+    "ひし形は、すべて正方形である",
+    "平行四辺形は、すべて長方形である"
+   ],
+   "ans": 0,
+   "h": [
+    "正方形 ＝ 4つの角が等しい ＋ 4つの辺が等しい。",
+    "長方形の条件も、ひし形の条件も、正方形は両方みたしている。"
+   ],
+   "e": "正方形は角が全部 90°（長方形の条件）で、辺が全部等しい（ひし形の条件）。逆に、長方形やひし形がいつも正方形とは限らない。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T1-12",
+   "lv": 1,
+   "a": "b",
+   "k": "平行線と面積",
+   "t": "AD <span class=\"par\"><i>//</i></span> BC の台形 ABCD で、対角線の交点を O とします。△ABC と面積が等しい三角形はどれ？",
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 240 146\" role=\"img\" aria-label=\"図\" style=\"max-width:330px;margin:0 auto\"><polygon points=\"63.6,26.0 26.0,120.0 214.0,120.0 157.6,26.0\" fill=\"#cfd0d8\" fill-opacity=\"0.1\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><line x1=\"63.6\" y1=\"26.0\" x2=\"214.0\" y2=\"120.0\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"26.0\" y1=\"120.0\" x2=\"157.6\" y2=\"26.0\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"106.3\" y1=\"31.0\" x2=\"115.3\" y2=\"26.0\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"106.3\" y1=\"21.0\" x2=\"115.3\" y2=\"26.0\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"120.4\" y1=\"125.0\" x2=\"129.4\" y2=\"120.0\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"120.4\" y1=\"115.0\" x2=\"129.4\" y2=\"120.0\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"53.7\" y=\"22.6\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">A</text><text x=\"14.7\" y=\"131.4\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">B</text><text x=\"225.6\" y=\"130.9\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">C</text><text x=\"166.7\" y=\"21.7\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">D</text><text x=\"113.7\" y=\"49.4\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">O</text></svg><div class=\"cap\">※ 図は正確とは限りません</div>"
+   },
+   "c": [
+    "△DBC",
+    "△ABD",
+    "△AOD",
+    "△OBC"
+   ],
+   "ans": 0,
+   "h": [
+    "底辺が同じ BC で、高さも同じ三角形をさがす。",
+    "A と D は BC に平行な直線 AD の上にある → BC からの高さが同じ。"
+   ],
+   "e": "△ABC と △DBC は底辺 BC が共通で、AD <span class=\"par\"><i>//</i></span> BC なので高さも等しい。だから面積が等しい。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T2-01",
+   "lv": 2,
+   "a": "k",
+   "k": "二等辺三角形",
+   "kind": "ミス探し",
+   "t": "Cさんは「AB ＝ AC の二等辺三角形で ∠B ＝ 80° だから、∠A も 80°」と答えました。正しい ∠A は何度？",
+   "inp": [
+    {
+     "l": "∠A ＝",
+     "u": "°"
+    }
+   ],
+   "ans": [
+    "20"
+   ],
+   "h": [
+    "等しい辺が AB と AC のとき、等しい角はどこ？",
+    "底角は ∠B と ∠C。∠A は頂角。"
+   ],
+   "e": "AB ＝ AC なので等しいのは ∠B と ∠C。∠A ＝ 180 − 80 × 2 ＝ 20°。「どの辺が等しいか」から底角を見つけるのがポイント。",
+   "steps": 2,
+   "novel": 1,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T2-02",
+   "lv": 2,
+   "a": "o",
+   "k": "二等辺三角形",
+   "t": "AB ＝ AC、∠A ＝ 32° の二等辺三角形 ABC。∠B の二等分線と辺 AC の交点を D とします。∠x（∠BDC）の大きさは？",
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 190 293\" role=\"img\" aria-label=\"図\" style=\"max-width:330px;margin:0 auto\"><polygon points=\"95.0,26.0 26.0,266.6 164.0,266.6\" fill=\"#cfd0d8\" fill-opacity=\"0.1\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><line x1=\"26.0\" y1=\"266.6\" x2=\"139.5\" y2=\"181.1\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"66.3\" y1=\"148.0\" x2=\"54.7\" y2=\"144.7\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"121.5\" y1=\"96.5\" x2=\"109.9\" y2=\"99.8\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><polyline points=\"87.8,51.0 88.2,51.1 88.5,51.2 88.9,51.3 89.2,51.4 89.6,51.4 89.9,51.5 90.3,51.6 90.7,51.6 91.0,51.7 91.4,51.7 91.7,51.8 92.1,51.8 92.5,51.9 92.8,51.9 93.2,51.9 93.5,52.0 93.9,52.0 94.3,52.0 94.6,52.0 95.0,52.0 95.4,52.0 95.7,52.0 96.1,52.0 96.5,52.0 96.8,51.9 97.2,51.9 97.5,51.9 97.9,51.8 98.3,51.8 98.6,51.7 99.0,51.7 99.3,51.6 99.7,51.6 100.1,51.5 100.4,51.4 100.8,51.4 101.1,51.3 101.5,51.2 101.8,51.1 102.2,51.0\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.8\"/><polyline points=\"42.0,266.6 42.0,266.4 42.0,266.1 42.0,265.9 42.0,265.6 41.9,265.3 41.9,265.1 41.9,264.8 41.9,264.6 41.8,264.3 41.8,264.1 41.7,263.8 41.7,263.6 41.6,263.3 41.6,263.0 41.5,262.8 41.5,262.5 41.4,262.3 41.3,262.0 41.3,261.8 41.2,261.6 41.1,261.3 41.0,261.1 40.9,260.8 40.8,260.6 40.7,260.3 40.6,260.1 40.5,259.9 40.4,259.6 40.3,259.4 40.2,259.2 40.0,259.0 39.9,258.7 39.8,258.5 39.6,258.3 39.5,258.1 39.4,257.8 39.2,257.6 39.1,257.4 38.9,257.2 38.8,257.0\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.8\"/><polyline points=\"42.0,254.6 41.8,254.3 41.6,254.1 41.4,253.8 41.2,253.6 41.0,253.3 40.7,253.1 40.5,252.9 40.3,252.6 40.1,252.4 39.8,252.2 39.6,252.0 39.4,251.7 39.1,251.5 38.9,251.3 38.6,251.1 38.4,250.9 38.1,250.7 37.9,250.5 37.6,250.3 37.3,250.1 37.1,250.0 36.8,249.8 36.5,249.6 36.2,249.5 36.0,249.3 35.7,249.1 35.4,249.0 35.1,248.8 34.8,248.7 34.5,248.5 34.2,248.4 33.9,248.3 33.6,248.2 33.3,248.0 33.0,247.9 32.7,247.8 32.4,247.7 32.1,247.6 31.8,247.5 31.5,247.4\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.8\"/><polyline points=\"126.7,190.7 127.0,191.1 127.3,191.5 127.6,191.9 128.0,192.2 128.3,192.6 128.6,192.9 129.0,193.2 129.4,193.5 129.7,193.8 130.1,194.1 130.5,194.4 130.9,194.6 131.3,194.9 131.8,195.1 132.2,195.4 132.6,195.6 133.1,195.8 133.5,196.0 133.9,196.1 134.4,196.3 134.9,196.4 135.3,196.6 135.8,196.7 136.3,196.8 136.7,196.9 137.2,197.0 137.7,197.0 138.2,197.1 138.6,197.1 139.1,197.1 139.6,197.1 140.1,197.1 140.6,197.1 141.1,197.0 141.5,197.0 142.0,196.9 142.5,196.8 143.0,196.7 143.4,196.6 143.9,196.5\" fill=\"none\" stroke=\"#ffd36e\" stroke-width=\"1.8\"/><text x=\"95.0\" y=\"70.0\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">32°</text><text x=\"130.3\" y=\"213.7\" fill=\"#ffd36e\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">x</text><text x=\"94.1\" y=\"18.1\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">A</text><text x=\"16.9\" y=\"280.9\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">B</text><text x=\"171.5\" y=\"282.3\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">C</text><text x=\"151.5\" y=\"184.2\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">D</text></svg><div class=\"cap\">※ 図は正確とは限りません</div>"
+   },
+   "inp": [
+    {
+     "l": "∠x ＝",
+     "u": "°"
+    }
+   ],
+   "ans": [
+    "69"
+   ],
+   "h": [
+    "まず ∠B と ∠C を出す。",
+    "∠B ＝ ∠C ＝ 74°。∠DBC はその半分。"
+   ],
+   "e": "∠B ＝ ∠C ＝ (180 − 32) ÷ 2 ＝ 74°。∠DBC ＝ 37°。△DBC で ∠x ＝ 180 − 37 − 74 ＝ 69°。",
+   "steps": 3,
+   "novel": 0,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T2-03",
+   "lv": 2,
+   "a": "o",
+   "k": "定理の逆・正三角形",
+   "t": "次のうち、逆が正しいものはどれ？",
+   "c": [
+    "2直線が平行ならば、同位角は等しい",
+    "△ABC ≡ △DEF ならば、△ABC と △DEF の面積は等しい",
+    "x が 6 の倍数ならば、x は 3 の倍数",
+    "2つの角が対頂角ならば、その2つの角は等しい"
+   ],
+   "ans": 0,
+   "h": [
+    "1つずつ、仮定と結論を入れかえて読んでみよう。",
+    "「面積が等しければ合同」「3の倍数なら6の倍数」「等しい角なら対頂角」は正しい？"
+   ],
+   "e": "逆「同位角が等しければ2直線は平行」は正しい。ほかの逆は反例がある（面積が同じでも形がちがう三角形、9 は 3 の倍数だが 6 の倍数ではない、など）。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T2-04",
+   "lv": 2,
+   "a": "h",
+   "k": "定理の逆・正三角形",
+   "t": "「x が 6 の倍数ならば、x は 3 の倍数」の逆は正しくありません。逆が正しくないことを示す反例はどれ？",
+   "c": [
+    "9",
+    "12",
+    "18",
+    "6"
+   ],
+   "ans": 0,
+   "h": [
+    "まず逆を作る：「x が 3 の倍数ならば、x は 6 の倍数」。",
+    "3 の倍数なのに 6 の倍数でない数をさがす。"
+   ],
+   "e": "逆は「3 の倍数ならば 6 の倍数」。9 は 3 の倍数だが 6 の倍数ではないので反例になる。12・18・6 はどれも 6 の倍数なので反例にならない。",
+   "steps": 2,
+   "novel": 1,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T2-05",
+   "lv": 2,
+   "a": "o",
+   "k": "定理の逆・正三角形",
+   "t": "正三角形 ABC の辺 BC を C のほうへのばし、CA ＝ CD となる点 D をとります。∠x（∠ADC）の大きさは？",
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 250 138\" role=\"img\" aria-label=\"図\" style=\"max-width:330px;margin:0 auto\"><polygon points=\"75.5,26.0 26.0,111.7 125.0,111.7\" fill=\"#cfd0d8\" fill-opacity=\"0.1\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><line x1=\"75.5\" y1=\"26.0\" x2=\"224.0\" y2=\"111.7\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"125.0\" y1=\"111.7\" x2=\"224.0\" y2=\"111.7\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"96.2\" y1=\"73.8\" x2=\"106.6\" y2=\"67.8\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"93.9\" y1=\"69.9\" x2=\"104.3\" y2=\"63.9\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"172.2\" y1=\"105.7\" x2=\"172.2\" y2=\"117.7\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"176.8\" y1=\"105.7\" x2=\"176.8\" y2=\"117.7\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><polyline points=\"201.5,98.7 201.3,99.0 201.2,99.3 201.0,99.6 200.8,99.9 200.7,100.2 200.5,100.5 200.4,100.9 200.2,101.2 200.1,101.5 200.0,101.8 199.9,102.1 199.7,102.4 199.6,102.7 199.5,103.1 199.4,103.4 199.3,103.7 199.2,104.0 199.1,104.4 199.0,104.7 198.9,105.0 198.8,105.3 198.7,105.7 198.6,106.0 198.6,106.3 198.5,106.7 198.4,107.0 198.4,107.3 198.3,107.7 198.3,108.0 198.2,108.3 198.2,108.7 198.1,109.0 198.1,109.4 198.1,109.7 198.1,110.0 198.0,110.4 198.0,110.7 198.0,111.1 198.0,111.4 198.0,111.7\" fill=\"none\" stroke=\"#ffd36e\" stroke-width=\"1.8\"/><text x=\"186.3\" y=\"106.7\" fill=\"#ffd36e\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">x</text><text x=\"69.0\" y=\"19.8\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">A</text><text x=\"13.4\" y=\"119.9\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">B</text><text x=\"131.5\" y=\"128.0\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">C</text><text x=\"236.8\" y=\"119.2\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">D</text></svg><div class=\"cap\">※ 図は正確とは限りません</div>"
+   },
+   "inp": [
+    {
+     "l": "∠x ＝",
+     "u": "°"
+    }
+   ],
+   "ans": [
+    "30"
+   ],
+   "h": [
+    "正三角形の1つの角は 60°。∠ACD は？",
+    "∠ACD ＝ 180 − 60 ＝ 120°。△ACD は CA ＝ CD の二等辺三角形。"
+   ],
+   "e": "∠ACD ＝ 120°。△ACD は二等辺三角形なので、∠x ＝ (180 − 120) ÷ 2 ＝ 30°。",
+   "steps": 3,
+   "novel": 0,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T2-06",
+   "lv": 2,
+   "a": "o",
+   "k": "直角三角形の合同",
+   "t": "∠C ＝ ∠F ＝ 90° の直角三角形 ABC と DEF。次のうち、△ABC ≡ △DEF と言えるのはどれ？",
+   "c": [
+    "AB ＝ DE、AC ＝ DF",
+    "∠A ＝ ∠D、∠B ＝ ∠E",
+    "AC ＝ DF、∠B ＝ ∠D",
+    "AB ＝ DE"
+   ],
+   "ans": 0,
+   "h": [
+    "直角の向かいの辺（斜辺）は AB と DE。",
+    "斜辺 ＋ もう1辺、または 斜辺 ＋ 対応する鋭角 が必要。"
+   ],
+   "e": "AB ＝ DE は斜辺、AC ＝ DF は他の1辺なので「斜辺と他の1辺」で合同。角だけ（2つ目）は形だけ同じ。3つ目は ∠B と ∠D が対応する角ではない。4つ目は条件が足りない。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T2-07",
+   "lv": 2,
+   "a": "o",
+   "k": "平行四辺形の性質",
+   "t": "平行四辺形 ABCD で ∠B ＝ 64° です。∠A の二等分線と辺 BC の交点を E とするとき、∠x（∠AEB）の大きさは？",
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 250 144\" role=\"img\" aria-label=\"図\" style=\"max-width:330px;margin:0 auto\"><polygon points=\"70.8,26.0 26.0,117.8 179.2,117.8 224.0,26.0\" fill=\"#cfd0d8\" fill-opacity=\"0.1\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><line x1=\"70.8\" y1=\"26.0\" x2=\"128.1\" y2=\"117.8\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polyline points=\"63.8,40.4 64.1,40.6 64.5,40.7 64.9,40.9 65.3,41.0 65.6,41.2 66.0,41.3 66.4,41.4 66.8,41.5 67.2,41.6 67.6,41.7 68.0,41.8 68.4,41.8 68.8,41.9 69.2,41.9 69.6,42.0 70.0,42.0 70.4,42.0 70.8,42.0 71.2,42.0 71.6,42.0 72.0,42.0 72.4,41.9 72.8,41.9 73.2,41.8 73.6,41.7 74.0,41.7 74.4,41.6 74.8,41.5 75.2,41.4 75.6,41.3 76.0,41.1 76.4,41.0 76.7,40.9 77.1,40.7 77.5,40.5 77.8,40.4 78.2,40.2 78.6,40.0 78.9,39.8 79.3,39.6\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.8\"/><polyline points=\"82.4,44.7 82.9,44.4 83.4,44.0 83.8,43.7 84.3,43.4 84.7,43.0 85.1,42.7 85.5,42.3 86.0,41.9 86.3,41.5 86.7,41.1 87.1,40.7 87.5,40.3 87.8,39.9 88.2,39.5 88.5,39.0 88.8,38.6 89.2,38.1 89.5,37.6 89.7,37.1 90.0,36.7 90.3,36.2 90.5,35.7 90.8,35.2 91.0,34.7 91.2,34.2 91.4,33.6 91.6,33.1 91.8,32.6 91.9,32.0 92.1,31.5 92.2,31.0 92.3,30.4 92.4,29.9 92.5,29.3 92.6,28.8 92.7,28.2 92.7,27.7 92.8,27.1 92.8,26.6 92.8,26.0\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.8\"/><polyline points=\"46.0,117.8 46.0,117.3 46.0,116.7 45.9,116.1 45.9,115.6 45.8,115.0 45.7,114.5 45.6,113.9 45.5,113.4 45.4,112.8 45.2,112.3 45.1,111.8 44.9,111.2 44.7,110.7 44.5,110.2 44.3,109.7 44.0,109.2 43.8,108.7 43.5,108.2 43.3,107.7 43.0,107.2 42.7,106.7 42.3,106.3 42.0,105.8 41.7,105.4 41.3,105.0 41.0,104.5 40.6,104.1 40.2,103.7 39.8,103.3 39.4,102.9 39.0,102.6 38.5,102.2 38.1,101.9 37.6,101.5 37.2,101.2 36.7,100.9 36.2,100.6 35.8,100.4 35.3,100.1 34.8,99.8\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.8\"/><polyline points=\"118.6,102.5 118.2,102.8 117.8,103.0 117.5,103.3 117.1,103.6 116.8,103.9 116.4,104.2 116.1,104.5 115.7,104.8 115.4,105.1 115.1,105.4 114.8,105.8 114.5,106.1 114.2,106.4 113.9,106.8 113.6,107.2 113.4,107.5 113.1,107.9 112.9,108.3 112.6,108.7 112.4,109.1 112.2,109.5 112.0,109.9 111.8,110.3 111.6,110.7 111.4,111.1 111.3,111.6 111.1,112.0 111.0,112.4 110.8,112.9 110.7,113.3 110.6,113.7 110.5,114.2 110.4,114.6 110.4,115.1 110.3,115.5 110.2,116.0 110.2,116.4 110.2,116.9 110.2,117.4 110.1,117.8\" fill=\"none\" stroke=\"#ffd36e\" stroke-width=\"1.8\"/><text x=\"54.0\" y=\"105.4\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">64°</text><text x=\"101.0\" y=\"107.8\" fill=\"#ffd36e\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">x</text><text x=\"61.6\" y=\"21.8\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">A</text><text x=\"13.8\" y=\"127.3\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">B</text><text x=\"189.9\" y=\"130.2\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">C</text><text x=\"235.3\" y=\"24.7\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">D</text><text x=\"128.1\" y=\"136.8\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">E</text></svg><div class=\"cap\">※ 図は正確とは限りません</div>"
+   },
+   "inp": [
+    {
+     "l": "∠x ＝",
+     "u": "°"
+    }
+   ],
+   "ans": [
+    "58"
+   ],
+   "h": [
+    "∠A ＝ 180 − 64 ＝ 116°。その半分が ∠BAE。",
+    "または：AD <span class=\"par\"><i>//</i></span> BC の錯角で、∠AEB ＝ ∠DAE。"
+   ],
+   "e": "∠A ＝ 116°、∠BAE ＝ ∠DAE ＝ 58°。AD <span class=\"par\"><i>//</i></span> BC の錯角より ∠x ＝ ∠DAE ＝ 58°。",
+   "steps": 3,
+   "novel": 0,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T2-08",
+   "lv": 2,
+   "a": "h",
+   "k": "平行四辺形の性質",
+   "t": "平行四辺形 ABCD で AB ＝ 6cm、AD ＝ 10cm です。∠A の二等分線と辺 BC の交点を E とするとき、EC の長さは？",
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 260 135\" role=\"img\" aria-label=\"図\" style=\"max-width:330px;margin:0 auto\"><polygon points=\"74.0,26.0 26.0,109.1 186.0,109.1 234.0,26.0\" fill=\"#cfd0d8\" fill-opacity=\"0.1\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><line x1=\"74.0\" y1=\"26.0\" x2=\"122.0\" y2=\"109.1\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polyline points=\"66.0,39.9 66.4,40.1 66.7,40.3 67.1,40.4 67.5,40.6 67.9,40.8 68.3,40.9 68.7,41.1 69.1,41.2 69.5,41.3 69.9,41.5 70.3,41.6 70.7,41.7 71.1,41.7 71.5,41.8 71.9,41.9 72.3,41.9 72.7,42.0 73.2,42.0 73.6,42.0 74.0,42.0 74.4,42.0 74.8,42.0 75.3,42.0 75.7,41.9 76.1,41.9 76.5,41.8 76.9,41.7 77.3,41.7 77.7,41.6 78.1,41.5 78.5,41.3 78.9,41.2 79.3,41.1 79.7,40.9 80.1,40.8 80.5,40.6 80.9,40.4 81.3,40.3 81.6,40.1 82.0,39.9\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.8\"/><polyline points=\"84.5,44.2 85.0,43.9 85.4,43.6 85.9,43.3 86.3,43.0 86.8,42.7 87.2,42.3 87.6,42.0 88.1,41.6 88.5,41.2 88.8,40.8 89.2,40.5 89.6,40.1 90.0,39.6 90.3,39.2 90.7,38.8 91.0,38.3 91.3,37.9 91.6,37.4 91.9,37.0 92.2,36.5 92.5,36.0 92.7,35.5 93.0,35.0 93.2,34.5 93.4,34.0 93.6,33.5 93.8,33.0 94.0,32.5 94.1,32.0 94.3,31.4 94.4,30.9 94.5,30.4 94.6,29.8 94.7,29.3 94.8,28.7 94.9,28.2 94.9,27.6 95.0,27.1 95.0,26.5 95.0,26.0\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.8\"/><text x=\"39.6\" y=\"66.2\" fill=\"#a0a0ad\" font-size=\"13\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">6cm</text><text x=\"154.0\" y=\"42.7\" fill=\"#a0a0ad\" font-size=\"13\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">10cm</text><text x=\"64.4\" y=\"22.3\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">A</text><text x=\"13.6\" y=\"118.2\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">B</text><text x=\"197.3\" y=\"120.7\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">C</text><text x=\"245.8\" y=\"25.5\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">D</text><text x=\"122.0\" y=\"128.2\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">E</text></svg><div class=\"cap\">※ 図は正確とは限りません</div>"
+   },
+   "inp": [
+    {
+     "l": "EC ＝",
+     "u": "cm"
+    }
+   ],
+   "ans": [
+    "4"
+   ],
+   "h": [
+    "∠BAE ＝ ∠DAE（二等分線）、∠DAE ＝ ∠AEB（錯角）。",
+    "だから ∠BAE ＝ ∠AEB → △ABE は二等辺三角形。BE ＝ AB。"
+   ],
+   "e": "∠BAE ＝ ∠DAE ＝ ∠AEB なので △ABE は BA ＝ BE の二等辺三角形。BE ＝ 6cm、BC ＝ 10cm なので EC ＝ 4cm。「角の二等分線 ＋ 平行線 → 二等辺三角形」はよく出る形。",
+   "steps": 3,
+   "novel": 1,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T2-09",
+   "lv": 2,
+   "a": "o",
+   "k": "平行四辺形になる条件",
+   "t": "四角形 ABCD の対角線の交点を O とします。次のうち、いつでも平行四辺形になるものはどれ？",
+   "c": [
+    "AO ＝ CO、BO ＝ DO",
+    "AB <span class=\"par\"><i>//</i></span> DC、AD ＝ BC",
+    "AC ＝ BD",
+    "∠A ＝ ∠B"
+   ],
+   "ans": 0,
+   "h": [
+    "平行四辺形になる条件の1つに「対角線がそれぞれの中点で交わる」がある。",
+    "2つ目は等脚台形になることがある。"
+   ],
+   "e": "AO ＝ CO、BO ＝ DO は「対角線がそれぞれの中点で交わる」なので平行四辺形。ほかは等脚台形や、形がくずれた四角形になることがある。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T2-10",
+   "lv": 2,
+   "a": "o",
+   "k": "平行四辺形になる条件",
+   "t": "四角形 ABCD で、AB ＝ 3x ＋ 1、DC ＝ 2x ＋ 5、AD ＝ y ＋ 2、BC ＝ 2y − 3（単位は cm）です。2組の向かい合う辺がそれぞれ等しくなって平行四辺形になるのは、x、y がいくつのとき？",
+   "inp": [
+    {
+     "l": "x ＝"
+    },
+    {
+     "l": "y ＝"
+    }
+   ],
+   "ans": [
+    "4",
+    "5"
+   ],
+   "h": [
+    "AB ＝ DC と AD ＝ BC の2つの式を作る。",
+    "3x ＋ 1 ＝ 2x ＋ 5、y ＋ 2 ＝ 2y − 3。"
+   ],
+   "e": "3x ＋ 1 ＝ 2x ＋ 5 より x ＝ 4（AB ＝ DC ＝ 13cm）。y ＋ 2 ＝ 2y − 3 より y ＝ 5（AD ＝ BC ＝ 7cm）。",
+   "steps": 3,
+   "novel": 0,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T2-11",
+   "lv": 2,
+   "a": "h",
+   "k": "平行四辺形になる条件",
+   "t": "AD <span class=\"par\"><i>//</i></span> BC の台形 ABCD で、AB ＝ DC です。この四角形は平行四辺形と言える？",
+   "c": [
+    "言えない（等脚台形のことがある）",
+    "言える（1組の向かい合う辺が平行で、その長さが等しい）",
+    "言える（2組の向かい合う辺がそれぞれ等しい）",
+    "言える（対角線がそれぞれの中点で交わる）"
+   ],
+   "ans": 0,
+   "h": [
+    "平行なのは AD と BC。等しいのは AB と DC。同じ組？",
+    "足の長さが同じ台形（等脚台形）を思いうかべよう。"
+   ],
+   "e": "平行な組（AD と BC）と、等しい組（AB と DC）が別々なので、条件にあてはまらない。等脚台形がまさにこの形で、平行四辺形ではない。",
+   "steps": 2,
+   "novel": 1,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T2-12",
+   "lv": 2,
+   "a": "k",
+   "k": "長方形・ひし形・正方形",
+   "t": "平行四辺形 ABCD で、すでに AC ⊥ BD（対角線が垂直）です。あと1つ条件を加えて正方形にしたい。加える条件はどれ？",
+   "c": [
+    "AC ＝ BD",
+    "AB ＝ BC",
+    "AB <span class=\"par\"><i>//</i></span> DC",
+    "∠A ＝ ∠C"
+   ],
+   "ans": 0,
+   "h": [
+    "AC ⊥ BD の平行四辺形は、もうひし形。",
+    "ひし形に「長方形の条件」を足すと正方形。長方形の対角線の性質は？"
+   ],
+   "e": "対角線が垂直な平行四辺形はひし形。そこに「対角線の長さが等しい（長方形の条件）」を加えると正方形。AB ＝ BC はひし形の条件なので、ひし形のまま。",
+   "steps": 2,
+   "novel": 1,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T2-13",
+   "lv": 2,
+   "a": "h",
+   "k": "長方形・ひし形・正方形",
+   "t": "ひし形 ABCD で、∠ABD ＝ 28° です。∠x（∠A）の大きさは？",
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 240 152\" role=\"img\" aria-label=\"図\" style=\"max-width:330px;margin:0 auto\"><polygon points=\"93.4,26.0 26.0,126.0 146.6,126.0 214.0,26.0\" fill=\"#cfd0d8\" fill-opacity=\"0.1\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><line x1=\"26.0\" y1=\"126.0\" x2=\"214.0\" y2=\"26.0\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"64.7\" y1=\"79.3\" x2=\"54.7\" y2=\"72.6\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"86.3\" y1=\"120.0\" x2=\"86.3\" y2=\"132.0\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"175.3\" y1=\"72.6\" x2=\"185.3\" y2=\"79.3\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"153.7\" y1=\"32.0\" x2=\"153.7\" y2=\"20.0\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><polyline points=\"50.7,112.8 50.6,112.5 50.4,112.2 50.2,111.9 50.1,111.6 49.9,111.3 49.7,111.0 49.5,110.8 49.3,110.5 49.1,110.2 48.9,109.9 48.7,109.6 48.5,109.3 48.3,109.1 48.1,108.8 47.9,108.5 47.7,108.3 47.5,108.0 47.3,107.7 47.0,107.5 46.8,107.2 46.6,107.0 46.3,106.7 46.1,106.5 45.9,106.2 45.6,106.0 45.4,105.8 45.1,105.5 44.9,105.3 44.6,105.1 44.4,104.8 44.1,104.6 43.8,104.4 43.6,104.2 43.3,104.0 43.0,103.7 42.8,103.5 42.5,103.3 42.2,103.1 41.9,102.9 41.7,102.7\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.8\"/><polyline points=\"83.4,40.9 84.2,41.4 85.0,41.9 85.9,42.4 86.8,42.7 87.7,43.1 88.6,43.4 89.6,43.6 90.5,43.8 91.5,43.9 92.5,44.0 93.5,44.0 94.4,44.0 95.4,43.9 96.4,43.8 97.3,43.6 98.3,43.3 99.2,43.0 100.1,42.7 101.0,42.3 101.9,41.9 102.7,41.4 103.5,40.9 104.3,40.3 105.1,39.7 105.8,39.1 106.5,38.4 107.2,37.6 107.8,36.9 108.3,36.1 108.9,35.3 109.3,34.4 109.8,33.6 110.1,32.7 110.5,31.7 110.8,30.8 111.0,29.9 111.2,28.9 111.3,27.9 111.4,27.0 111.4,26.0\" fill=\"none\" stroke=\"#ffd36e\" stroke-width=\"1.8\"/><text x=\"60.2\" y=\"100.2\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">28°</text><text x=\"108.0\" y=\"58.4\" fill=\"#ffd36e\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">x</text><text x=\"87.3\" y=\"19.6\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">A</text><text x=\"14.5\" y=\"137.1\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">B</text><text x=\"152.7\" y=\"142.5\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">C</text><text x=\"225.5\" y=\"24.9\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">D</text></svg><div class=\"cap\">※ 図は正確とは限りません</div>"
+   },
+   "inp": [
+    {
+     "l": "∠x ＝",
+     "u": "°"
+    }
+   ],
+   "ans": [
+    "124"
+   ],
+   "h": [
+    "ひし形は4つの辺が等しい → △ABD は AB ＝ AD の二等辺三角形。",
+    "∠ADB ＝ ∠ABD ＝ 28°。"
+   ],
+   "e": "AB ＝ AD なので ∠ADB ＝ 28°。∠x ＝ 180 − 28 × 2 ＝ 124°。（ひし形の対角線は角を2等分するので ∠B ＝ 56°、∠A ＝ 180 − 56 でもよい）",
+   "steps": 2,
+   "novel": 0,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T2-14",
+   "lv": 2,
+   "a": "h",
+   "k": "平行線と面積",
+   "t": "AD <span class=\"par\"><i>//</i></span> BC の台形 ABCD で、対角線の交点を O とします。△ABO の面積が 6cm² のとき、△DOC の面積は？",
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 240 146\" role=\"img\" aria-label=\"図\" style=\"max-width:330px;margin:0 auto\"><polygon points=\"63.6,26.0 26.0,120.0 113.7,57.3\" fill=\"#cfd0d8\" fill-opacity=\"0.25\"/><polygon points=\"63.6,26.0 26.0,120.0 214.0,120.0 157.6,26.0\" fill=\"#cfd0d8\" fill-opacity=\"0\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><line x1=\"63.6\" y1=\"26.0\" x2=\"214.0\" y2=\"120.0\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"26.0\" y1=\"120.0\" x2=\"157.6\" y2=\"26.0\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"106.3\" y1=\"31.0\" x2=\"115.3\" y2=\"26.0\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"106.3\" y1=\"21.0\" x2=\"115.3\" y2=\"26.0\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"120.4\" y1=\"125.0\" x2=\"129.4\" y2=\"120.0\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"120.4\" y1=\"115.0\" x2=\"129.4\" y2=\"120.0\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"53.7\" y=\"22.6\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">A</text><text x=\"14.7\" y=\"131.4\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">B</text><text x=\"225.6\" y=\"130.9\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">C</text><text x=\"166.7\" y=\"21.7\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">D</text><text x=\"113.7\" y=\"49.4\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">O</text></svg><div class=\"cap\">※ 図は正確とは限りません</div>"
+   },
+   "inp": [
+    {
+     "l": "△DOC ＝",
+     "u": "cm²"
+    }
+   ],
+   "ans": [
+    "6"
+   ],
+   "h": [
+    "△ABC と △DBC は面積が等しい（底辺 BC、高さが同じ）。",
+    "どちらからも △OBC を引くと？"
+   ],
+   "e": "△ABC ＝ △DBC。両方から共通の △OBC を引くと △ABO ＝ △DCO。だから 6cm²。",
+   "steps": 2,
+   "novel": 1,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T3-01",
+   "lv": 3,
+   "a": "h",
+   "k": "二等辺三角形",
+   "t": "AB ＝ AC、∠A ＝ 36° の二等辺三角形 ABC の辺 AC 上に、BD ＝ BC となる点 D をとります。∠x（∠ABD）の大きさは？",
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 170 234\" role=\"img\" aria-label=\"図\" style=\"max-width:330px;margin:0 auto\"><polygon points=\"85.0,26.0 26.0,207.6 144.0,207.6\" fill=\"#cfd0d8\" fill-opacity=\"0.1\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><line x1=\"26.0\" y1=\"207.6\" x2=\"121.5\" y2=\"138.2\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"61.2\" y1=\"118.6\" x2=\"49.8\" y2=\"114.9\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"108.4\" y1=\"78.6\" x2=\"97.0\" y2=\"82.3\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"68.4\" y1=\"169.4\" x2=\"75.4\" y2=\"179.1\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"72.0\" y1=\"166.7\" x2=\"79.1\" y2=\"176.4\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"82.8\" y1=\"201.6\" x2=\"82.8\" y2=\"213.6\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"87.2\" y1=\"201.6\" x2=\"87.2\" y2=\"213.6\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><polyline points=\"75.7,54.5 76.2,54.7 76.6,54.8 77.1,54.9 77.5,55.1 78.0,55.2 78.5,55.3 78.9,55.4 79.4,55.5 79.8,55.6 80.3,55.6 80.8,55.7 81.2,55.8 81.7,55.8 82.2,55.9 82.6,55.9 83.1,55.9 83.6,56.0 84.1,56.0 84.5,56.0 85.0,56.0 85.5,56.0 85.9,56.0 86.4,56.0 86.9,55.9 87.4,55.9 87.8,55.9 88.3,55.8 88.8,55.8 89.2,55.7 89.7,55.6 90.2,55.6 90.6,55.5 91.1,55.4 91.5,55.3 92.0,55.2 92.5,55.1 92.9,54.9 93.4,54.8 93.8,54.7 94.3,54.5\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.8\"/><polyline points=\"32.8,186.7 33.1,186.8 33.5,186.9 33.8,187.0 34.1,187.1 34.4,187.3 34.7,187.4 35.1,187.5 35.4,187.7 35.7,187.8 36.0,188.0 36.3,188.1 36.6,188.3 36.9,188.5 37.2,188.6 37.5,188.8 37.8,189.0 38.1,189.2 38.4,189.4 38.7,189.6 38.9,189.8 39.2,190.0 39.5,190.2 39.8,190.4 40.0,190.6 40.3,190.9 40.5,191.1 40.8,191.3 41.1,191.5 41.3,191.8 41.6,192.0 41.8,192.3 42.0,192.5 42.3,192.8 42.5,193.0 42.7,193.3 43.0,193.6 43.2,193.8 43.4,194.1 43.6,194.4 43.8,194.7\" fill=\"none\" stroke=\"#ffd36e\" stroke-width=\"1.8\"/><text x=\"85.0\" y=\"74.0\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">36°</text><text x=\"48.3\" y=\"181.9\" fill=\"#ffd36e\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">x</text><text x=\"84.0\" y=\"18.1\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">A</text><text x=\"16.4\" y=\"221.4\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">B</text><text x=\"152.1\" y=\"222.8\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">C</text><text x=\"133.5\" y=\"143.3\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">D</text></svg><div class=\"cap\">※ 図は正確とは限りません</div>"
+   },
+   "inp": [
+    {
+     "l": "∠x ＝",
+     "u": "°"
+    }
+   ],
+   "ans": [
+    "36"
+   ],
+   "h": [
+    "△ABC の底角は (180 − 36) ÷ 2 ＝ 72°。",
+    "△BCD も BD ＝ BC の二等辺三角形。∠BDC ＝ ∠C ＝ 72° → ∠DBC は？"
+   ],
+   "e": "∠ABC ＝ ∠C ＝ 72°。△BCD は二等辺三角形なので ∠BDC ＝ 72°、∠DBC ＝ 180 − 72 × 2 ＝ 36°。∠x ＝ 72 − 36 ＝ 36°。（このとき △ABD も DA ＝ DB の二等辺三角形になる）",
+   "steps": 4,
+   "novel": 1,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T3-02",
+   "lv": 3,
+   "a": "o",
+   "k": "二等辺三角形",
+   "t": "図で、点 D は辺 BC 上にあり、BD ＝ AD ＝ AC です。∠B ＝ 25° のとき、∠x（∠DAC）の大きさは？",
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 260 122\" role=\"img\" aria-label=\"図\" style=\"max-width:330px;margin:0 auto\"><polygon points=\"175.5,26.0 26.0,95.7 234.0,95.7\" fill=\"#cfd0d8\" fill-opacity=\"0.1\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><line x1=\"175.5\" y1=\"26.0\" x2=\"117.0\" y2=\"95.7\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"89.7\" y1=\"89.7\" x2=\"89.7\" y2=\"101.7\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"150.9\" y1=\"64.7\" x2=\"141.7\" y2=\"57.0\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"209.3\" y1=\"57.0\" x2=\"200.2\" y2=\"64.7\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><polyline points=\"56.0,95.7 56.0,95.4 56.0,95.1 56.0,94.7 56.0,94.4 56.0,94.1 55.9,93.8 55.9,93.4 55.9,93.1 55.9,92.8 55.8,92.4 55.8,92.1 55.7,91.8 55.7,91.5 55.7,91.2 55.6,90.8 55.5,90.5 55.5,90.2 55.4,89.9 55.4,89.5 55.3,89.2 55.2,88.9 55.1,88.6 55.1,88.3 55.0,87.9 54.9,87.6 54.8,87.3 54.7,87.0 54.6,86.7 54.5,86.4 54.4,86.1 54.3,85.8 54.2,85.5 54.1,85.1 54.0,84.8 53.8,84.5 53.7,84.2 53.6,83.9 53.5,83.6 53.3,83.3 53.2,83.0\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.8\"/><polyline points=\"163.9,39.8 164.4,40.2 164.9,40.6 165.4,40.9 166.0,41.3 166.5,41.6 167.1,41.9 167.6,42.2 168.2,42.4 168.8,42.7 169.3,42.9 169.9,43.1 170.5,43.3 171.1,43.5 171.8,43.6 172.4,43.7 173.0,43.8 173.6,43.9 174.2,44.0 174.9,44.0 175.5,44.0 176.1,44.0 176.8,44.0 177.4,43.9 178.0,43.8 178.6,43.7 179.2,43.6 179.9,43.5 180.5,43.3 181.1,43.1 181.7,42.9 182.2,42.7 182.8,42.4 183.4,42.2 184.0,41.9 184.5,41.6 185.0,41.3 185.6,40.9 186.1,40.6 186.6,40.2 187.1,39.8\" fill=\"none\" stroke=\"#ffd36e\" stroke-width=\"1.8\"/><text x=\"74.8\" y=\"89.9\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">25°</text><text x=\"175.5\" y=\"62.0\" fill=\"#ffd36e\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">x</text><text x=\"183.1\" y=\"20.5\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">A</text><text x=\"13.2\" y=\"102.8\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">B</text><text x=\"246.8\" y=\"103.1\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">C</text><text x=\"117.0\" y=\"114.8\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">D</text></svg><div class=\"cap\">※ 図は正確とは限りません</div>"
+   },
+   "inp": [
+    {
+     "l": "∠x ＝",
+     "u": "°"
+    }
+   ],
+   "ans": [
+    "80"
+   ],
+   "h": [
+    "△ABD は DB ＝ DA の二等辺三角形 → ∠BAD ＝ 25°。",
+    "∠ADC は △ABD の外角なので 25 ＋ 25。△ADC も二等辺三角形。"
+   ],
+   "e": "∠BAD ＝ 25°、外角 ∠ADC ＝ 50°。△ADC は AD ＝ AC なので ∠ACD ＝ 50°。∠x ＝ 180 − 50 × 2 ＝ 80°。",
+   "steps": 4,
+   "novel": 1,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T3-03",
+   "lv": 3,
+   "a": "k",
+   "k": "二等辺三角形",
+   "t": "AB ＝ AC の二等辺三角形 ABC で、∠A の二等分線と辺 BC の交点を D とします。∠B ＝ ∠C の証明になるように、文を正しい順にならべなさい。",
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 200 200\" role=\"img\" aria-label=\"図\" style=\"max-width:330px;margin:0 auto\"><polygon points=\"100.0,26.0 26.0,174.0 174.0,174.0\" fill=\"#cfd0d8\" fill-opacity=\"0.1\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><line x1=\"100.0\" y1=\"26.0\" x2=\"100.0\" y2=\"174.0\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"68.4\" y1=\"102.7\" x2=\"57.6\" y2=\"97.3\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"142.4\" y1=\"97.3\" x2=\"131.6\" y2=\"102.7\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><polyline points=\"90.2,45.7 90.4,45.8 90.6,45.9 90.9,46.0 91.1,46.1 91.3,46.2 91.6,46.3 91.8,46.4 92.0,46.5 92.3,46.6 92.5,46.7 92.7,46.8 93.0,46.9 93.2,46.9 93.5,47.0 93.7,47.1 94.0,47.2 94.2,47.2 94.5,47.3 94.7,47.4 94.9,47.4 95.2,47.5 95.4,47.5 95.7,47.6 95.9,47.6 96.2,47.7 96.4,47.7 96.7,47.8 96.9,47.8 97.2,47.8 97.5,47.9 97.7,47.9 98.0,47.9 98.2,47.9 98.5,47.9 98.7,48.0 99.0,48.0 99.2,48.0 99.5,48.0 99.7,48.0 100.0,48.0\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.8\"/><polyline points=\"100.0,54.0 100.3,54.0 100.6,54.0 101.0,54.0 101.3,54.0 101.6,54.0 101.9,53.9 102.3,53.9 102.6,53.9 102.9,53.8 103.2,53.8 103.6,53.8 103.9,53.7 104.2,53.7 104.5,53.6 104.8,53.6 105.2,53.5 105.5,53.5 105.8,53.4 106.1,53.3 106.4,53.3 106.7,53.2 107.1,53.1 107.4,53.0 107.7,52.9 108.0,52.8 108.3,52.7 108.6,52.6 108.9,52.5 109.2,52.4 109.5,52.3 109.8,52.2 110.1,52.1 110.5,52.0 110.8,51.9 111.1,51.7 111.3,51.6 111.6,51.5 111.9,51.3 112.2,51.2 112.5,51.0\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.8\"/><text x=\"100.0\" y=\"18.0\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">A</text><text x=\"14.4\" y=\"184.9\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">B</text><text x=\"185.6\" y=\"184.9\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">C</text><text x=\"100.0\" y=\"193.0\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">D</text></svg><div class=\"cap\">※ 図は正確とは限りません</div>"
+   },
+   "ord": [
+    [
+     "△ABD と △ACD において",
+     0
+    ],
+    [
+     "仮定より、AB ＝ AC",
+     1
+    ],
+    [
+     "AD は ∠A の二等分線なので、∠BAD ＝ ∠CAD",
+     1
+    ],
+    [
+     "AD は共通",
+     1
+    ],
+    [
+     "2組の辺とその間の角がそれぞれ等しいので",
+     2
+    ],
+    [
+     "△ABD ≡ △ACD",
+     3
+    ],
+    [
+     "合同な図形の対応する角は等しいので、∠B ＝ ∠C",
+     4
+    ]
+   ],
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "h": [
+    "「底角が等しい」は、まず三角形の合同を示してから言う。",
+    "合同を言ったあとに「対応する角は等しい」で結論。"
+   ],
+   "e": "①三角形を決める → ②〜④等しい辺・角を集める（AD は共通）→ ⑤合同条件 → ⑥合同 → ⑦対応する角。「合同を使って辺や角が等しいことを示す」証明の型。②〜④は入れかえてもよい。",
+   "steps": 7,
+   "novel": 1,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T3-04",
+   "lv": 3,
+   "a": "k",
+   "k": "直角三角形の合同",
+   "t": "∠XOY の二等分線上の点 P から、辺 OX、OY に垂線 PA、PB をひきます。PA ＝ PB の証明になるように、文を正しい順にならべなさい。",
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 230 188\" role=\"img\" aria-label=\"図\" style=\"max-width:330px;margin:0 auto\"><line x1=\"26.0\" y1=\"162.4\" x2=\"204.0\" y2=\"162.4\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"26.0\" y1=\"162.4\" x2=\"140.4\" y2=\"26.0\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"26.0\" y1=\"162.4\" x2=\"135.7\" y2=\"111.2\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"135.7\" y1=\"111.2\" x2=\"135.7\" y2=\"162.4\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"135.7\" y1=\"111.2\" x2=\"96.5\" y2=\"78.3\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polyline points=\"126.7,162.4 126.7,153.4 135.7,153.4\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.6\"/><polyline points=\"90.7,85.2 97.6,91.0 103.4,84.1\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.6\"/><polyline points=\"56.0,162.4 56.0,162.0 56.0,161.7 56.0,161.4 56.0,161.0 56.0,160.7 55.9,160.4 55.9,160.1 55.9,159.7 55.9,159.4 55.8,159.1 55.8,158.8 55.7,158.4 55.7,158.1 55.7,157.8 55.6,157.5 55.5,157.1 55.5,156.8 55.4,156.5 55.4,156.2 55.3,155.9 55.2,155.5 55.1,155.2 55.1,154.9 55.0,154.6 54.9,154.3 54.8,154.0 54.7,153.6 54.6,153.3 54.5,153.0 54.4,152.7 54.3,152.4 54.2,152.1 54.1,151.8 54.0,151.5 53.8,151.2 53.7,150.9 53.6,150.6 53.5,150.3 53.3,150.0 53.2,149.7\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.8\"/><polyline points=\"56.8,148.0 56.7,147.7 56.5,147.3 56.3,147.0 56.2,146.7 56.0,146.3 55.8,146.0 55.6,145.7 55.4,145.4 55.3,145.0 55.1,144.7 54.9,144.4 54.7,144.1 54.5,143.8 54.3,143.5 54.1,143.2 53.9,142.9 53.6,142.6 53.4,142.3 53.2,142.0 53.0,141.7 52.7,141.4 52.5,141.1 52.3,140.8 52.0,140.5 51.8,140.2 51.6,139.9 51.3,139.7 51.1,139.4 50.8,139.1 50.6,138.8 50.3,138.6 50.0,138.3 49.8,138.1 49.5,137.8 49.2,137.5 49.0,137.3 48.7,137.0 48.4,136.8 48.1,136.6 47.9,136.3\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.8\"/><text x=\"16.0\" y=\"173.4\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">O</text><text x=\"214.0\" y=\"167.4\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">X</text><text x=\"146.4\" y=\"21.0\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">Y</text><text x=\"147.7\" y=\"116.2\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">P</text><text x=\"135.7\" y=\"181.4\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">A</text><text x=\"86.5\" y=\"77.4\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">B</text></svg><div class=\"cap\">※ 図は正確とは限りません</div>"
+   },
+   "ord": [
+    [
+     "△POA と △POB において",
+     0
+    ],
+    [
+     "仮定より、∠PAO ＝ ∠PBO ＝ 90°",
+     1
+    ],
+    [
+     "OP は共通",
+     1
+    ],
+    [
+     "OP は ∠XOY の二等分線なので、∠POA ＝ ∠POB",
+     1
+    ],
+    [
+     "直角三角形の斜辺と1つの鋭角がそれぞれ等しいので",
+     2
+    ],
+    [
+     "△POA ≡ △POB",
+     3
+    ],
+    [
+     "合同な図形の対応する辺は等しいので、PA ＝ PB",
+     4
+    ]
+   ],
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "h": [
+    "直角があるので、直角三角形の合同条件が使える。",
+    "斜辺は OP（直角の向かい）。それと、等しい鋭角。"
+   ],
+   "e": "直角三角形で、斜辺 OP が共通、鋭角 ∠POA ＝ ∠POB。だから「斜辺と1つの鋭角」。「角の二等分線上の点は、角の2辺から等しいきょりにある」という大事な性質。",
+   "steps": 7,
+   "novel": 1,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T3-05",
+   "lv": 3,
+   "a": "h",
+   "k": "直角三角形の合同",
+   "t": "AB ＝ AC の二等辺三角形 ABC で、B から AC へ垂線 BD、C から AB へ垂線 CE をひきます。△DBC と △ECB が合同であることを、直角三角形の合同条件で示します。使う条件は？",
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 190 233\" role=\"img\" aria-label=\"図\" style=\"max-width:330px;margin:0 auto\"><polygon points=\"95.0,26.0 26.0,207.1 164.0,207.1\" fill=\"#cfd0d8\" fill-opacity=\"0.1\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><line x1=\"26.0\" y1=\"207.1\" x2=\"146.5\" y2=\"161.2\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"207.1\" x2=\"43.5\" y2=\"161.2\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"76.5\" y1=\"91.5\" x2=\"65.2\" y2=\"87.3\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"124.8\" y1=\"87.3\" x2=\"113.5\" y2=\"91.5\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><polyline points=\"149.0,167.8 142.5,170.2 140.0,163.7\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.6\"/><polyline points=\"41.0,167.8 47.5,170.2 50.0,163.7\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.6\"/><text x=\"95.0\" y=\"18.0\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">A</text><text x=\"15.8\" y=\"220.2\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">B</text><text x=\"174.2\" y=\"220.2\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">C</text><text x=\"157.5\" y=\"166.3\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">D</text><text x=\"32.5\" y=\"166.3\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">E</text></svg><div class=\"cap\">※ 図は正確とは限りません</div>"
+   },
+   "c": [
+    "斜辺と1つの鋭角がそれぞれ等しい",
+    "斜辺と他の1辺がそれぞれ等しい",
+    "2つの鋭角がそれぞれ等しい",
+    "直角をはさむ2辺がそれぞれ等しい"
+   ],
+   "ans": 0,
+   "h": [
+    "2つの直角三角形の斜辺はどちらも BC（共通）。",
+    "二等辺三角形の底角 ∠DCB ＝ ∠EBC が使える。"
+   ],
+   "e": "斜辺 BC が共通、∠DCB ＝ ∠EBC（底角）なので「斜辺と1つの鋭角」。これで BD ＝ CE（二等辺三角形の2本の高さは等しい）が言える。",
+   "steps": 2,
+   "novel": 1,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T3-06",
+   "lv": 3,
+   "a": "k",
+   "k": "平行四辺形の性質",
+   "t": "平行四辺形 ABCD の対角線の交点 O を通る直線が、辺 AD、BC と E、F で交わります。OE ＝ OF の証明になるように、文を正しい順にならべなさい。",
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 250 130\" role=\"img\" aria-label=\"図\" style=\"max-width:330px;margin:0 auto\"><polygon points=\"67.7,26.0 26.0,104.2 182.3,104.2 224.0,26.0\" fill=\"#cfd0d8\" fill-opacity=\"0.1\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><line x1=\"67.7\" y1=\"26.0\" x2=\"182.3\" y2=\"104.2\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"100.6\" y1=\"26.0\" x2=\"149.4\" y2=\"104.2\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><text x=\"56.9\" y=\"23.7\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">A</text><text x=\"13.9\" y=\"114.0\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">B</text><text x=\"193.1\" y=\"116.5\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">C</text><text x=\"236.1\" y=\"26.3\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">D</text><text x=\"100.6\" y=\"18.0\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">E</text><text x=\"149.4\" y=\"123.2\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">F</text><text x=\"138.0\" y=\"68.1\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">O</text></svg><div class=\"cap\">※ 図は正確とは限りません</div>"
+   },
+   "ord": [
+    [
+     "△AOE と △COF において",
+     0
+    ],
+    [
+     "平行四辺形の対角線はそれぞれの中点で交わるので、AO ＝ CO",
+     1
+    ],
+    [
+     "対頂角は等しいので、∠AOE ＝ ∠COF",
+     1
+    ],
+    [
+     "AD <span class=\"par\"><i>//</i></span> BC で、錯角は等しいので、∠EAO ＝ ∠FCO",
+     1
+    ],
+    [
+     "1組の辺とその両端の角がそれぞれ等しいので",
+     2
+    ],
+    [
+     "△AOE ≡ △COF",
+     3
+    ],
+    [
+     "合同な図形の対応する辺は等しいので、OE ＝ OF",
+     4
+    ]
+   ],
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "h": [
+    "平行四辺形の性質（対角線）、対頂角、錯角の3つを集める。",
+    "辺 AO の両はしの角は ∠EAO と ∠AOE。"
+   ],
+   "e": "AO ＝ CO（対角線の性質）、∠AOE ＝ ∠COF（対頂角）、∠EAO ＝ ∠FCO（錯角）。辺 AO とその両端の角なので「1組の辺とその両端の角」。平行四辺形の性質を根拠に使うのがポイント。",
+   "steps": 7,
+   "novel": 1,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T3-07",
+   "lv": 3,
+   "a": "h",
+   "k": "平行四辺形の性質",
+   "t": "平行四辺形 ABCD で、∠B の二等分線と ∠C の二等分線が点 P で交わります。∠x（∠BPC）の大きさは？（∠B が何度でも同じ答えになります）",
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"図\" style=\"max-width:330px;margin:0 auto\"><polygon points=\"67.3,26.0 26.0,103.7 172.7,103.7 214.0,26.0\" fill=\"#cfd0d8\" fill-opacity=\"0.1\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><line x1=\"26.0\" y1=\"103.7\" x2=\"133.8\" y2=\"39.0\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"172.7\" y1=\"103.7\" x2=\"133.8\" y2=\"39.0\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polyline points=\"52.0,103.7 52.0,103.4 52.0,103.0 52.0,102.7 52.0,102.3 51.9,102.0 51.9,101.6 51.9,101.2 51.8,100.9 51.8,100.6 51.8,100.2 51.7,99.9 51.7,99.5 51.6,99.2 51.5,98.8 51.5,98.5 51.4,98.1 51.3,97.8 51.2,97.4 51.1,97.1 51.1,96.8 51.0,96.4 50.9,96.1 50.8,95.7 50.6,95.4 50.5,95.1 50.4,94.8 50.3,94.4 50.2,94.1 50.0,93.8 49.9,93.4 49.7,93.1 49.6,92.8 49.5,92.5 49.3,92.2 49.1,91.9 49.0,91.5 48.8,91.2 48.6,90.9 48.5,90.6 48.3,90.3\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.8\"/><polyline points=\"52.6,87.7 52.4,87.4 52.1,87.0 51.9,86.7 51.7,86.3 51.4,86.0 51.2,85.6 50.9,85.3 50.7,85.0 50.4,84.6 50.2,84.3 49.9,84.0 49.6,83.7 49.4,83.3 49.1,83.0 48.8,82.7 48.5,82.4 48.2,82.1 47.9,81.8 47.6,81.5 47.3,81.2 47.0,80.9 46.7,80.7 46.4,80.4 46.1,80.1 45.8,79.8 45.4,79.6 45.1,79.3 44.8,79.0 44.5,78.8 44.1,78.5 43.8,78.3 43.4,78.1 43.1,77.8 42.7,77.6 42.4,77.4 42.0,77.2 41.7,76.9 41.3,76.7 40.9,76.5 40.6,76.3\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.8\"/><polyline points=\"181.1,87.8 180.7,87.6 180.3,87.4 179.9,87.2 179.5,87.0 179.0,86.9 178.6,86.7 178.1,86.6 177.7,86.4 177.3,86.3 176.8,86.2 176.4,86.1 175.9,86.0 175.4,85.9 175.0,85.9 174.5,85.8 174.1,85.8 173.6,85.7 173.1,85.7 172.7,85.7 172.2,85.7 171.7,85.7 171.3,85.8 170.8,85.8 170.4,85.9 169.9,85.9 169.4,86.0 169.0,86.1 168.5,86.2 168.1,86.3 167.6,86.4 167.2,86.6 166.8,86.7 166.3,86.9 165.9,87.0 165.5,87.2 165.0,87.4 164.6,87.6 164.2,87.8 163.8,88.0 163.4,88.3\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.8\"/><polyline points=\"183.0,84.3 182.5,84.0 182.0,83.8 181.5,83.5 181.0,83.3 180.4,83.1 179.9,82.9 179.4,82.7 178.8,82.6 178.3,82.4 177.7,82.3 177.2,82.2 176.6,82.1 176.1,82.0 175.5,81.9 174.9,81.8 174.4,81.8 173.8,81.7 173.2,81.7 172.7,81.7 172.1,81.7 171.5,81.7 171.0,81.8 170.4,81.8 169.8,81.9 169.3,82.0 168.7,82.1 168.2,82.2 167.6,82.3 167.1,82.4 166.5,82.6 166.0,82.8 165.4,82.9 164.9,83.1 164.4,83.3 163.9,83.6 163.3,83.8 162.8,84.0 162.3,84.3 161.8,84.6 161.4,84.8\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.8\"/><polyline points=\"163.4,88.3 163.0,88.5 162.6,88.8 162.2,89.0 161.9,89.3 161.5,89.6 161.1,89.9 160.8,90.2 160.5,90.5 160.1,90.8 159.8,91.1 159.5,91.5 159.2,91.8 158.9,92.2 158.6,92.5 158.3,92.9 158.0,93.3 157.7,93.7 157.5,94.0 157.2,94.4 157.0,94.8 156.8,95.3 156.6,95.7 156.4,96.1 156.2,96.5 156.0,96.9 155.8,97.4 155.7,97.8 155.5,98.2 155.4,98.7 155.3,99.1 155.2,99.6 155.1,100.0 155.0,100.5 154.9,100.9 154.8,101.4 154.8,101.9 154.7,102.3 154.7,102.8 154.7,103.2 154.7,103.7\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.8\"/><polyline points=\"161.4,84.8 160.9,85.1 160.4,85.5 159.9,85.8 159.5,86.1 159.0,86.5 158.6,86.8 158.2,87.2 157.7,87.6 157.3,88.0 156.9,88.4 156.5,88.8 156.2,89.2 155.8,89.6 155.4,90.1 155.1,90.5 154.7,91.0 154.4,91.4 154.1,91.9 153.8,92.4 153.5,92.9 153.3,93.4 153.0,93.9 152.8,94.4 152.5,94.9 152.3,95.4 152.1,95.9 151.9,96.5 151.7,97.0 151.6,97.6 151.4,98.1 151.3,98.7 151.1,99.2 151.0,99.8 150.9,100.3 150.9,100.9 150.8,101.4 150.7,102.0 150.7,102.6 150.7,103.1 150.7,103.7\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.8\"/><polyline points=\"121.8,46.2 122.1,46.6 122.4,47.1 122.7,47.5 123.0,48.0 123.4,48.4 123.8,48.8 124.2,49.1 124.6,49.5 125.0,49.9 125.4,50.2 125.9,50.5 126.4,50.8 126.8,51.1 127.3,51.4 127.8,51.6 128.3,51.8 128.8,52.0 129.3,52.2 129.9,52.4 130.4,52.5 130.9,52.7 131.5,52.8 132.0,52.8 132.6,52.9 133.1,52.9 133.7,53.0 134.2,52.9 134.7,52.9 135.3,52.9 135.8,52.8 136.4,52.7 136.9,52.6 137.5,52.5 138.0,52.3 138.5,52.1 139.0,51.9 139.5,51.7 140.0,51.5 140.5,51.2 141.0,51.0\" fill=\"none\" stroke=\"#ffd36e\" stroke-width=\"1.8\"/><text x=\"127.0\" y=\"71.2\" fill=\"#ffd36e\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">x</text><text x=\"56.2\" y=\"24.3\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">A</text><text x=\"14.2\" y=\"114.1\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">B</text><text x=\"182.4\" y=\"117.3\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">C</text><text x=\"226.2\" y=\"26.5\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">D</text><text x=\"147.8\" y=\"52.0\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">P</text></svg><div class=\"cap\">※ 図は正確とは限りません</div>"
+   },
+   "inp": [
+    {
+     "l": "∠x ＝",
+     "u": "°"
+    }
+   ],
+   "ans": [
+    "90"
+   ],
+   "h": [
+    "となりあう角の和 ∠B ＋ ∠C ＝ 180°。",
+    "∠PBC ＋ ∠PCB はその半分。"
+   ],
+   "e": "∠B ＋ ∠C ＝ 180° なので、∠PBC ＋ ∠PCB ＝ 90°。△PBC で ∠x ＝ 180 − 90 ＝ 90°。数字がなくても、性質だけで決まる問題。",
+   "steps": 3,
+   "novel": 2,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T3-08",
+   "lv": 3,
+   "a": "k",
+   "k": "平行四辺形になる条件",
+   "t": "平行四辺形 ABCD の対角線 BD 上に、BE ＝ DF となる点 E、F をとります。四角形 AECF が平行四辺形であることの証明になるように、文を正しい順にならべなさい。",
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 250 133\" role=\"img\" aria-label=\"図\" style=\"max-width:330px;margin:0 auto\"><polygon points=\"71.7,26.0 26.0,107.2 178.3,107.2 224.0,26.0\" fill=\"#cfd0d8\" fill-opacity=\"0.1\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><line x1=\"26.0\" y1=\"107.2\" x2=\"224.0\" y2=\"26.0\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\"/><line x1=\"71.7\" y1=\"26.0\" x2=\"178.3\" y2=\"107.2\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\"/><line x1=\"71.7\" y1=\"26.0\" x2=\"75.5\" y2=\"86.9\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"75.5\" y1=\"86.9\" x2=\"178.3\" y2=\"107.2\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"178.3\" y1=\"107.2\" x2=\"174.5\" y2=\"46.3\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"174.5\" y1=\"46.3\" x2=\"71.7\" y2=\"26.0\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"48.5\" y1=\"91.5\" x2=\"53.0\" y2=\"102.6\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"197.0\" y1=\"30.6\" x2=\"201.5\" y2=\"41.7\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"61.4\" y=\"23.2\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">A</text><text x=\"14.0\" y=\"117.2\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">B</text><text x=\"188.6\" y=\"120.1\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">C</text><text x=\"236.0\" y=\"26.1\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">D</text><text x=\"75.5\" y=\"105.0\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">E</text><text x=\"174.5\" y=\"38.3\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">F</text><text x=\"138.0\" y=\"75.7\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">O</text></svg><div class=\"cap\">※ 図は正確とは限りません</div>"
+   },
+   "ord": [
+    [
+     "対角線 AC と BD の交点を O とする",
+     0
+    ],
+    [
+     "平行四辺形の対角線はそれぞれの中点で交わるので、AO ＝ CO … ①、BO ＝ DO",
+     1
+    ],
+    [
+     "仮定より BE ＝ DF なので、EO ＝ BO − BE ＝ DO − DF ＝ FO … ②",
+     2
+    ],
+    [
+     "①、②より、対角線がそれぞれの中点で交わるので",
+     3
+    ],
+    [
+     "四角形 AECF は平行四辺形",
+     4
+    ]
+   ],
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "h": [
+    "四角形 AECF の対角線は AC と EF。",
+    "その2本がそれぞれの中点（O）で交わることを示せばよい。"
+   ],
+   "e": "AECF の対角線 AC と EF は、どちらも O が中点（AO ＝ CO、EO ＝ FO）。「対角線がそれぞれの中点で交わる」ので平行四辺形。三角形の合同を使わずに短く書ける。",
+   "steps": 5,
+   "novel": 1,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T3-09",
+   "lv": 3,
+   "a": "o",
+   "k": "平行四辺形になる条件",
+   "t": "平行四辺形 ABCD の辺 AD、BC の中点を M、N とします。四角形 ANCM が平行四辺形であることを、いちばん短く示せる条件はどれ？",
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 250 128\" role=\"img\" aria-label=\"図\" style=\"max-width:330px;margin:0 auto\"><polygon points=\"71.7,26.0 26.0,102.2 178.3,102.2 224.0,26.0\" fill=\"#cfd0d8\" fill-opacity=\"0.1\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><line x1=\"71.7\" y1=\"26.0\" x2=\"102.2\" y2=\"102.2\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"147.8\" y1=\"26.0\" x2=\"178.3\" y2=\"102.2\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"109.8\" y1=\"20.0\" x2=\"109.8\" y2=\"32.0\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"185.9\" y1=\"20.0\" x2=\"185.9\" y2=\"32.0\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"61.8\" y1=\"96.2\" x2=\"61.8\" y2=\"108.2\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"66.3\" y1=\"96.2\" x2=\"66.3\" y2=\"108.2\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"138.0\" y1=\"96.2\" x2=\"138.0\" y2=\"108.2\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"142.5\" y1=\"96.2\" x2=\"142.5\" y2=\"108.2\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"61.1\" y=\"23.5\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">A</text><text x=\"13.9\" y=\"111.9\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">B</text><text x=\"188.9\" y=\"114.7\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">C</text><text x=\"236.1\" y=\"26.4\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">D</text><text x=\"147.8\" y=\"18.0\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">M</text><text x=\"102.2\" y=\"121.2\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">N</text></svg><div class=\"cap\">※ 図は正確とは限りません</div>"
+   },
+   "c": [
+    "1組の向かい合う辺が平行で、その長さが等しい",
+    "2組の向かい合う辺がそれぞれ等しい",
+    "2組の向かい合う角がそれぞれ等しい",
+    "対角線がそれぞれの中点で交わる"
+   ],
+   "ans": 0,
+   "h": [
+    "AM と NC に注目。AD <span class=\"par\"><i>//</i></span> BC なので AM <span class=\"par\"><i>//</i></span> NC。",
+    "AM ＝ AD の半分、NC ＝ BC の半分。AD ＝ BC だから…"
+   ],
+   "e": "AM <span class=\"par\"><i>//</i></span> NC（AD <span class=\"par\"><i>//</i></span> BC の一部）で、AM ＝ ½AD ＝ ½BC ＝ NC。1組の向かい合う辺が平行で等しいので平行四辺形。合同を使わずに言える。",
+   "steps": 3,
+   "novel": 1,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T3-10",
+   "lv": 3,
+   "a": "o",
+   "k": "長方形・ひし形・正方形",
+   "t": "長方形 ABCD の対角線の交点を O とします。∠AOB ＝ 118° のとき、∠x（∠ACB）の大きさは？",
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 170 249\" role=\"img\" aria-label=\"図\" style=\"max-width:330px;margin:0 auto\"><polygon points=\"26.0,26.0 26.0,222.7 144.0,222.7 144.0,26.0\" fill=\"#cfd0d8\" fill-opacity=\"0.1\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><line x1=\"26.0\" y1=\"26.0\" x2=\"144.0\" y2=\"222.7\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"26.0\" y1=\"222.7\" x2=\"144.0\" y2=\"26.0\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polyline points=\"77.8,136.3 77.2,136.0 76.6,135.5 76.0,135.1 75.5,134.6 75.0,134.1 74.5,133.6 74.0,133.0 73.6,132.4 73.2,131.8 72.8,131.2 72.5,130.6 72.2,129.9 71.9,129.3 71.7,128.6 71.5,127.9 71.3,127.2 71.2,126.5 71.1,125.8 71.0,125.1 71.0,124.3 71.0,123.6 71.1,122.9 71.2,122.2 71.3,121.5 71.5,120.8 71.7,120.1 71.9,119.4 72.2,118.7 72.5,118.1 72.8,117.4 73.2,116.8 73.6,116.2 74.0,115.6 74.5,115.1 75.0,114.6 75.5,114.1 76.0,113.6 76.6,113.1 77.2,112.7 77.8,112.3\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.8\"/><polyline points=\"130.6,200.4 130.1,200.7 129.5,201.1 128.9,201.5 128.4,201.9 127.9,202.3 127.4,202.7 126.8,203.1 126.3,203.6 125.9,204.0 125.4,204.5 124.9,205.0 124.5,205.5 124.0,206.0 123.6,206.5 123.2,207.1 122.8,207.6 122.4,208.1 122.1,208.7 121.7,209.3 121.4,209.9 121.1,210.4 120.7,211.0 120.5,211.6 120.2,212.3 119.9,212.9 119.7,213.5 119.4,214.1 119.2,214.8 119.0,215.4 118.9,216.0 118.7,216.7 118.6,217.3 118.4,218.0 118.3,218.7 118.2,219.3 118.1,220.0 118.1,220.7 118.0,221.3 118.0,222.0 118.0,222.7\" fill=\"none\" stroke=\"#ffd36e\" stroke-width=\"1.8\"/><text x=\"56.0\" y=\"129.4\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">118°</text><text x=\"109.2\" y=\"208.0\" fill=\"#ffd36e\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">x</text><text x=\"19.3\" y=\"19.9\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">A</text><text x=\"19.3\" y=\"238.9\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">B</text><text x=\"150.7\" y=\"238.9\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">C</text><text x=\"150.7\" y=\"19.9\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">D</text><text x=\"99.0\" y=\"129.4\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">O</text></svg><div class=\"cap\">※ 図は正確とは限りません</div>"
+   },
+   "inp": [
+    {
+     "l": "∠x ＝",
+     "u": "°"
+    }
+   ],
+   "ans": [
+    "59"
+   ],
+   "h": [
+    "長方形の対角線は長さが等しく、それぞれの中点で交わる → OB ＝ OC。",
+    "∠BOC ＝ 180 − 118 ＝ 62°。△OBC は二等辺三角形。"
+   ],
+   "e": "OB ＝ OC なので △OBC は二等辺三角形。∠BOC ＝ 62°、∠x ＝ (180 − 62) ÷ 2 ＝ 59°。（∠AOB の外角として ∠OBC ＋ ∠OCB ＝ 118° から 118 ÷ 2 でもよい）",
+   "steps": 3,
+   "novel": 1,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T3-11",
+   "lv": 3,
+   "a": "k",
+   "k": "平行線と面積",
+   "t": "四角形 ABCD と面積が等しい △ABE を作ります（E は辺 BC の延長上）。点 E はどうやって決める？",
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 260 140\" role=\"img\" aria-label=\"図\" style=\"max-width:330px;margin:0 auto\"><polygon points=\"47.9,26.0 26.0,113.6 135.5,113.6 162.8,42.4\" fill=\"#cfd0d8\" fill-opacity=\"0.1\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><line x1=\"47.9\" y1=\"26.0\" x2=\"135.5\" y2=\"113.6\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\"/><line x1=\"135.5\" y1=\"113.6\" x2=\"234.0\" y2=\"113.6\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\"/><line x1=\"162.8\" y1=\"42.4\" x2=\"234.0\" y2=\"113.6\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\"/><line x1=\"47.9\" y1=\"26.0\" x2=\"234.0\" y2=\"113.6\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\"/><text x=\"37.6\" y=\"23.2\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">A</text><text x=\"13.7\" y=\"122.7\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">B</text><text x=\"140.8\" y=\"130.5\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">C</text><text x=\"172.3\" y=\"38.5\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">D</text><text x=\"242.0\" y=\"131.6\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">E</text></svg><div class=\"cap\">※ 図は正確とは限りません</div>"
+   },
+   "c": [
+    "点 D を通り AC に平行な直線と、BC の延長の交点",
+    "点 D を通り BC に平行な直線と、BC の延長の交点",
+    "点 D を通り AB に平行な直線と、BC の延長の交点",
+    "点 A を通り CD に平行な直線と、BC の延長の交点"
+   ],
+   "ans": 0,
+   "h": [
+    "四角形 ＝ △ABC ＋ △ACD。△ACD を、面積を変えずに形を変える。",
+    "AC を底辺と見て、D を AC に平行に動かすと高さは変わらない。"
+   ],
+   "e": "DE <span class=\"par\"><i>//</i></span> AC なら △ACD ＝ △ACE（底辺 AC、高さが同じ）。だから 四角形ABCD ＝ △ABC ＋ △ACE ＝ △ABE。これが「等積変形」。",
+   "steps": 3,
+   "novel": 1,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T3-12",
+   "lv": 3,
+   "a": "o",
+   "k": "平行線と面積",
+   "kind": "日常の場面",
+   "t": "長方形の土地が、折れ線 A → P → B で ア と イ に分かれています。面積を変えずに、A を通るまっすぐな境界線 AQ（Q は下の辺の上）に引き直します。Q の決め方は？",
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 260 171\" role=\"img\" aria-label=\"図\" style=\"max-width:330px;margin:0 auto\"><polygon points=\"26.0,26.0 85.4,26.0 150.8,73.5 103.3,144.9 26.0,144.9\" fill=\"#cfd0d8\" fill-opacity=\"0.18\"/><line x1=\"26.0\" y1=\"26.0\" x2=\"234.0\" y2=\"26.0\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"234.0\" y1=\"26.0\" x2=\"234.0\" y2=\"144.9\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"234.0\" y1=\"144.9\" x2=\"26.0\" y2=\"144.9\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"26.0\" y1=\"144.9\" x2=\"26.0\" y2=\"26.0\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"85.4\" y1=\"26.0\" x2=\"150.8\" y2=\"73.5\" stroke=\"#f3f3f6\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"150.8\" y1=\"73.5\" x2=\"103.3\" y2=\"144.9\" stroke=\"#f3f3f6\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"85.4\" y1=\"26.0\" x2=\"103.3\" y2=\"144.9\" stroke=\"#cfd0d8\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\"/><line x1=\"150.8\" y1=\"73.5\" x2=\"161.5\" y2=\"144.9\" stroke=\"#cfd0d8\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\"/><line x1=\"85.4\" y1=\"26.0\" x2=\"161.5\" y2=\"144.9\" stroke=\"#ffd36e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\"/><text x=\"85.4\" y=\"19.0\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">A</text><text x=\"162.8\" y=\"78.6\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">P</text><text x=\"103.3\" y=\"163.9\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">B</text><text x=\"161.5\" y=\"163.9\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">Q</text><text x=\"55.7\" y=\"90.5\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">ア</text><text x=\"198.3\" y=\"90.5\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">イ</text></svg><div class=\"cap\">※ 図は正確とは限りません</div>"
+   },
+   "c": [
+    "P を通り AB に平行な直線と、下の辺との交点",
+    "A を通り下の辺に垂直な直線と、下の辺との交点",
+    "P を通り下の辺に垂直な直線と、下の辺との交点",
+    "AB の中点と P を結んだ直線と、下の辺との交点"
+   ],
+   "ans": 0,
+   "h": [
+    "△APB と面積が同じで、A、B を通る三角形を作りたい。",
+    "AB を底辺と見て、P を AB に平行に動かす。"
+   ],
+   "e": "PQ <span class=\"par\"><i>//</i></span> AB なら △APB ＝ △AQB（底辺 AB、高さが同じ）。だから折れ線 APB を AQ にかえても、ア と イ の面積は変わらない。",
+   "steps": 3,
+   "novel": 2,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T4-01",
+   "lv": 4,
+   "a": "k",
+   "k": "二等辺三角形",
+   "tag": "C問題ふう",
+   "t": "長方形 ABCD の紙を、対角線 BD で折り返しました。C が移った点を E、BE と AD の交点を F とします。∠ADB ＝ 28° のとき、∠x（∠BFD）の大きさは？",
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 250 216\" role=\"img\" aria-label=\"図\" style=\"max-width:330px;margin:0 auto\"><polygon points=\"26.0,190.1 97.0,84.9 224.0,84.9\" fill=\"#cfd0d8\" fill-opacity=\"0.22\"/><line x1=\"26.0\" y1=\"84.9\" x2=\"26.0\" y2=\"190.1\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"26.0\" y1=\"84.9\" x2=\"224.0\" y2=\"84.9\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"26.0\" y1=\"190.1\" x2=\"224.0\" y2=\"84.9\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"26.0\" y1=\"190.1\" x2=\"136.7\" y2=\"26.0\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"136.7\" y1=\"26.0\" x2=\"224.0\" y2=\"84.9\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"26.0\" y1=\"190.1\" x2=\"224.0\" y2=\"190.1\" stroke=\"#cfd0d8\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\"/><line x1=\"224.0\" y1=\"190.1\" x2=\"224.0\" y2=\"84.9\" stroke=\"#cfd0d8\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\"/><polyline points=\"188.0,84.9 188.0,85.3 188.0,85.8 188.0,86.2 188.0,86.6 188.1,87.1 188.1,87.5 188.1,87.9 188.2,88.4 188.2,88.8 188.3,89.3 188.3,89.7 188.4,90.1 188.5,90.6 188.5,91.0 188.6,91.4 188.7,91.9 188.8,92.3 188.9,92.7 189.0,93.2 189.1,93.6 189.2,94.0 189.3,94.4 189.4,94.9 189.5,95.3 189.7,95.7 189.8,96.1 189.9,96.5 190.1,96.9 190.2,97.4 190.4,97.8 190.6,98.2 190.7,98.6 190.9,99.0 191.1,99.4 191.2,99.8 191.4,100.2 191.6,100.6 191.8,101.0 192.0,101.4 192.2,101.8\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.8\"/><polyline points=\"90.3,94.8 90.8,95.2 91.4,95.5 92.0,95.8 92.6,96.0 93.2,96.3 93.8,96.4 94.5,96.6 95.1,96.7 95.7,96.8 96.4,96.9 97.0,96.9 97.7,96.9 98.3,96.8 99.0,96.7 99.6,96.6 100.2,96.4 100.9,96.2 101.5,96.0 102.1,95.8 102.6,95.5 103.2,95.1 103.8,94.8 104.3,94.4 104.8,94.0 105.3,93.6 105.7,93.1 106.2,92.6 106.6,92.1 106.9,91.6 107.3,91.1 107.6,90.5 107.9,89.9 108.2,89.3 108.4,88.7 108.6,88.1 108.7,87.4 108.9,86.8 108.9,86.2 109.0,85.5 109.0,84.9\" fill=\"none\" stroke=\"#ffd36e\" stroke-width=\"1.8\"/><text x=\"173.5\" y=\"102.5\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">28°</text><text x=\"108.3\" y=\"111.1\" fill=\"#ffd36e\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">x</text><text x=\"13.4\" y=\"86.6\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">A</text><text x=\"16.0\" y=\"203.5\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">B</text><text x=\"234.2\" y=\"203.2\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">C</text><text x=\"236.6\" y=\"86.8\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">D</text><text x=\"136.7\" y=\"19.0\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">E</text><text x=\"95.0\" y=\"76.9\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">F</text></svg><div class=\"cap\">※ 図は正確とは限りません</div>"
+   },
+   "inp": [
+    {
+     "l": "∠x ＝",
+     "u": "°"
+    }
+   ],
+   "ans": [
+    "124"
+   ],
+   "h": [
+    "折り返した角は、もとの角と等しい：∠EBD ＝ ∠CBD。",
+    "AD <span class=\"par\"><i>//</i></span> BC の錯角で ∠CBD ＝ ∠ADB ＝ 28°。△FBD はどんな三角形？"
+   ],
+   "e": "∠FBD ＝ ∠CBD（折り返し）＝ ∠ADB（錯角）＝ 28°。△FBD は2つの角が等しいので FB ＝ FD の二等辺三角形。∠x ＝ 180 − 28 × 2 ＝ 124°。「折り返し ＋ 平行線 → 二等辺三角形」は入試の定番。",
+   "steps": 4,
+   "novel": 2,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T4-02",
+   "lv": 4,
+   "a": "h",
+   "k": "定理の逆・正三角形",
+   "tag": "C問題ふう",
+   "t": "一直線上に B、C、D をとり、正三角形 ABC と正三角形 ECD を同じ側に作ります。AD と BE の交点を P とするとき、∠x（∠BPD）の大きさは？",
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 260 158\" role=\"img\" aria-label=\"図\" style=\"max-width:330px;margin:0 auto\"><polygon points=\"87.2,26.0 26.0,132.0 148.4,132.0\" fill=\"#cfd0d8\" fill-opacity=\"0.08\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><polygon points=\"148.4,132.0 234.0,132.0 191.2,57.8\" fill=\"#cfd0d8\" fill-opacity=\"0.08\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><line x1=\"87.2\" y1=\"26.0\" x2=\"234.0\" y2=\"132.0\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"26.0\" y1=\"132.0\" x2=\"191.2\" y2=\"57.8\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polyline points=\"143.3,79.3 143.5,79.9 143.8,80.4 144.2,81.0 144.5,81.5 144.9,82.0 145.3,82.4 145.8,82.9 146.2,83.3 146.7,83.7 147.2,84.1 147.7,84.5 148.3,84.8 148.8,85.1 149.4,85.4 150.0,85.6 150.5,85.8 151.2,86.0 151.8,86.1 152.4,86.2 153.0,86.3 153.6,86.4 154.3,86.4 154.9,86.4 155.5,86.3 156.1,86.2 156.8,86.1 157.4,86.0 158.0,85.8 158.6,85.6 159.1,85.3 159.7,85.1 160.3,84.8 160.8,84.4 161.3,84.1 161.8,83.7 162.3,83.3 162.7,82.8 163.2,82.4 163.6,81.9 163.9,81.4\" fill=\"none\" stroke=\"#ffd36e\" stroke-width=\"1.8\"/><text x=\"151.8\" y=\"103.3\" fill=\"#ffd36e\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">x</text><text x=\"79.1\" y=\"20.9\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">A</text><text x=\"13.7\" y=\"141.3\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">B</text><text x=\"151.0\" y=\"149.7\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">C</text><text x=\"246.0\" y=\"142.1\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">D</text><text x=\"199.2\" y=\"52.8\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">E</text><text x=\"154.2\" y=\"65.4\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">P</text></svg><div class=\"cap\">※ 図は正確とは限りません</div>"
+   },
+   "inp": [
+    {
+     "l": "∠x ＝",
+     "u": "°"
+    }
+   ],
+   "ans": [
+    "120"
+   ],
+   "h": [
+    "△BCE と △ACD は合同（BC ＝ AC、CE ＝ CD、∠BCE ＝ ∠ACD ＝ 120°）。",
+    "合同なので ∠CBE ＝ ∠CAD。△PBD の2つの角 ∠PBD ＋ ∠PDB は、△ACD の ∠CAD ＋ ∠CDA と同じ。"
+   ],
+   "e": "△BCE ≡ △ACD（2組の辺とその間の角）より ∠CBE ＝ ∠CAD。△PBD で ∠PBD ＋ ∠PDB ＝ ∠CAD ＋ ∠ADC ＝ 180 − 120 ＝ 60°。∠x ＝ 180 − 60 ＝ 120°。正三角形の大きさが変わっても同じ。",
+   "steps": 5,
+   "novel": 2,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T4-03",
+   "lv": 4,
+   "a": "k",
+   "k": "直角三角形の合同",
+   "tag": "C問題ふう",
+   "t": "正方形 ABCD の頂点 A を通る直線 l に、B、D から垂線 BE、DF をひきます。BE ＝ 3cm、DF ＝ 7cm のとき、EF の長さは？",
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 240 197\" role=\"img\" aria-label=\"図\" style=\"max-width:330px;margin:0 auto\"><polygon points=\"148.9,170.6 47.7,127.2 91.1,26.0 192.3,69.4\" fill=\"#cfd0d8\" fill-opacity=\"0.08\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><line x1=\"26.0\" y1=\"170.6\" x2=\"214.0\" y2=\"170.6\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"47.7\" y1=\"127.2\" x2=\"47.7\" y2=\"170.6\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"192.3\" y1=\"69.4\" x2=\"192.3\" y2=\"170.6\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polyline points=\"47.7,163.6 54.7,163.6 54.7,170.6\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.6\"/><polyline points=\"192.3,163.6 185.3,163.6 185.3,170.6\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.6\"/><text x=\"31.7\" y=\"153.6\" fill=\"#a0a0ad\" font-size=\"13\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">3cm</text><text x=\"208.3\" y=\"124.7\" fill=\"#a0a0ad\" font-size=\"13\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">7cm</text><text x=\"148.9\" y=\"189.7\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">A</text><text x=\"36.7\" y=\"130.3\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">B</text><text x=\"91.1\" y=\"19.0\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">C</text><text x=\"203.3\" y=\"74.4\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">D</text><text x=\"47.7\" y=\"189.7\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">E</text><text x=\"192.3\" y=\"189.7\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">F</text><text x=\"211.1\" y=\"162.6\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Georgia,serif\" font-style=\"italic\" font-weight=\"400\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">l</text></svg><div class=\"cap\">※ 図は正確とは限りません</div>"
+   },
+   "inp": [
+    {
+     "l": "EF ＝",
+     "u": "cm"
+    }
+   ],
+   "ans": [
+    "10"
+   ],
+   "h": [
+    "△ABE と △DAF が合同になる。斜辺は AB と DA（正方形の辺で等しい）。",
+    "∠BAE ＋ ∠DAF ＝ 90° なので ∠ABE ＝ ∠DAF。"
+   ],
+   "e": "∠ABE ＝ 90° − ∠BAE ＝ ∠DAF。斜辺 AB ＝ DA と鋭角が等しいので △ABE ≡ △DAF（斜辺と1つの鋭角）。AE ＝ DF ＝ 7、AF ＝ BE ＝ 3。EF ＝ 7 ＋ 3 ＝ 10cm。",
+   "steps": 5,
+   "novel": 2,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T4-04",
+   "lv": 4,
+   "a": "h",
+   "k": "平行四辺形の性質",
+   "tag": "C問題ふう",
+   "t": "平行四辺形 ABCD で AB ＝ 8cm、BC ＝ 13cm です。∠B の二等分線と辺 AD の交点を E、∠C の二等分線と辺 AD の交点を F とします。EF の長さは？",
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 270 141\" role=\"img\" aria-label=\"図\" style=\"max-width:330px;margin:0 auto\"><polygon points=\"77.3,26.0 26.0,114.8 192.7,114.8 244.0,26.0\" fill=\"#cfd0d8\" fill-opacity=\"0.1\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><line x1=\"26.0\" y1=\"114.8\" x2=\"179.9\" y2=\"26.0\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"192.7\" y1=\"114.8\" x2=\"141.4\" y2=\"26.0\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polyline points=\"46.0,114.8 46.0,114.6 46.0,114.3 46.0,114.1 46.0,113.8 46.0,113.5 45.9,113.3 45.9,113.0 45.9,112.8 45.9,112.5 45.8,112.2 45.8,112.0 45.8,111.7 45.7,111.5 45.7,111.2 45.6,110.9 45.6,110.7 45.5,110.4 45.4,110.2 45.4,109.9 45.3,109.7 45.2,109.4 45.2,109.2 45.1,108.9 45.0,108.7 44.9,108.4 44.9,108.2 44.8,107.9 44.7,107.7 44.6,107.4 44.5,107.2 44.4,106.9 44.3,106.7 44.2,106.5 44.1,106.2 43.9,106.0 43.8,105.8 43.7,105.5 43.6,105.3 43.4,105.1 43.3,104.8\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.8\"/><polyline points=\"47.7,102.3 47.5,102.1 47.3,101.8 47.1,101.5 47.0,101.2 46.8,101.0 46.6,100.7 46.4,100.4 46.2,100.1 46.0,99.9 45.8,99.6 45.6,99.4 45.4,99.1 45.2,98.9 45.0,98.6 44.8,98.4 44.6,98.1 44.4,97.9 44.1,97.6 43.9,97.4 43.7,97.2 43.4,96.9 43.2,96.7 43.0,96.5 42.7,96.3 42.5,96.0 42.2,95.8 42.0,95.6 41.7,95.4 41.5,95.2 41.2,95.0 41.0,94.8 40.7,94.6 40.4,94.4 40.2,94.2 39.9,94.1 39.6,93.9 39.3,93.7 39.1,93.5 38.8,93.4 38.5,93.2\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.8\"/><polyline points=\"184.7,101.0 184.3,101.2 184.0,101.4 183.6,101.7 183.3,101.9 183.0,102.2 182.6,102.4 182.3,102.7 182.0,103.0 181.7,103.2 181.4,103.5 181.1,103.8 180.8,104.1 180.5,104.5 180.3,104.8 180.0,105.1 179.8,105.4 179.5,105.8 179.3,106.1 179.1,106.5 178.8,106.8 178.6,107.2 178.4,107.6 178.3,108.0 178.1,108.3 177.9,108.7 177.8,109.1 177.6,109.5 177.5,109.9 177.4,110.3 177.3,110.7 177.1,111.1 177.1,111.5 177.0,111.9 176.9,112.3 176.8,112.8 176.8,113.2 176.8,113.6 176.7,114.0 176.7,114.4 176.7,114.8\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.8\"/><polyline points=\"182.7,97.5 182.3,97.8 181.8,98.1 181.4,98.4 181.0,98.7 180.5,99.0 180.1,99.3 179.7,99.6 179.3,100.0 178.9,100.3 178.6,100.7 178.2,101.1 177.8,101.5 177.5,101.9 177.2,102.3 176.8,102.7 176.5,103.1 176.2,103.5 175.9,104.0 175.7,104.4 175.4,104.8 175.1,105.3 174.9,105.8 174.7,106.2 174.4,106.7 174.2,107.2 174.0,107.7 173.9,108.2 173.7,108.7 173.5,109.2 173.4,109.7 173.3,110.2 173.1,110.7 173.0,111.2 173.0,111.7 172.9,112.2 172.8,112.8 172.8,113.3 172.7,113.8 172.7,114.3 172.7,114.8\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.8\"/><polyline points=\"200.7,101.0 200.3,100.8 200.0,100.6 199.6,100.4 199.2,100.2 198.8,100.1 198.4,99.9 198.0,99.8 197.7,99.6 197.3,99.5 196.8,99.4 196.4,99.3 196.0,99.2 195.6,99.1 195.2,99.0 194.8,99.0 194.4,98.9 194.0,98.9 193.5,98.9 193.1,98.8 192.7,98.8 192.3,98.8 191.9,98.9 191.5,98.9 191.0,98.9 190.6,99.0 190.2,99.0 189.8,99.1 189.4,99.2 189.0,99.3 188.6,99.4 188.2,99.5 187.8,99.6 187.4,99.8 187.0,99.9 186.6,100.1 186.2,100.2 185.8,100.4 185.4,100.6 185.1,100.8 184.7,101.0\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.8\"/><polyline points=\"202.7,97.5 202.2,97.3 201.8,97.0 201.3,96.8 200.8,96.6 200.4,96.4 199.9,96.2 199.4,96.0 198.9,95.8 198.4,95.7 197.9,95.5 197.4,95.4 196.9,95.3 196.4,95.2 195.8,95.1 195.3,95.0 194.8,95.0 194.3,94.9 193.8,94.9 193.2,94.9 192.7,94.8 192.2,94.9 191.7,94.9 191.1,94.9 190.6,95.0 190.1,95.0 189.6,95.1 189.1,95.2 188.5,95.3 188.0,95.4 187.5,95.5 187.0,95.7 186.5,95.8 186.0,96.0 185.5,96.2 185.1,96.4 184.6,96.6 184.1,96.8 183.6,97.0 183.2,97.3 182.7,97.5\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.8\"/><text x=\"41.3\" y=\"69.1\" fill=\"#a0a0ad\" font-size=\"13\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">8cm</text><text x=\"109.4\" y=\"107.5\" fill=\"#a0a0ad\" font-size=\"13\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">13cm</text><text x=\"65.4\" y=\"25.7\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">A</text><text x=\"14.4\" y=\"125.7\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">B</text><text x=\"201.0\" y=\"129.9\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">C</text><text x=\"256.5\" y=\"27.4\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">D</text><text x=\"183.9\" y=\"18.0\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">E</text><text x=\"137.4\" y=\"18.0\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">F</text></svg><div class=\"cap\">※ 図は正確とは限りません</div>"
+   },
+   "inp": [
+    {
+     "l": "EF ＝",
+     "u": "cm"
+    }
+   ],
+   "ans": [
+    "3"
+   ],
+   "h": [
+    "∠ABE ＝ ∠EBC ＝ ∠AEB（錯角）→ △ABE は二等辺三角形で AE ＝ AB。",
+    "同じように DF ＝ DC ＝ 8cm。AD ＝ 13cm。"
+   ],
+   "e": "AE ＝ AB ＝ 8cm、DF ＝ DC ＝ 8cm。AF ＝ 13 − 8 ＝ 5cm なので、EF ＝ AE − AF ＝ 8 − 5 ＝ 3cm。（AE ＋ DF ＝ 16 が AD ＝ 13 より長いので、E と F は入れちがう）",
+   "steps": 5,
+   "novel": 2,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T4-05",
+   "lv": 4,
+   "a": "k",
+   "k": "平行四辺形になる条件",
+   "tag": "C問題ふう",
+   "t": "AD <span class=\"par\"><i>//</i></span> BC の台形 ABCD（AD ＝ 12cm、BC ＝ 20cm）。点 P は A から D へ毎秒 1cm、点 Q は C から B へ毎秒 3cm で、同時に出発します。(1) 四角形 PQCD が平行四辺形になるのは何秒後？ (2) 四角形 ABQP が平行四辺形になるのは何秒後？",
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 270 96\" role=\"img\" aria-label=\"図\" style=\"max-width:330px;margin:0 auto\"><polygon points=\"47.8,26.0 26.0,69.6 244.0,69.6 178.6,26.0\" fill=\"#cfd0d8\" fill-opacity=\"0.06\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><line x1=\"75.1\" y1=\"26.0\" x2=\"189.5\" y2=\"69.6\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\"/><line x1=\"136.9\" y1=\"31.0\" x2=\"145.9\" y2=\"26.0\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"136.9\" y1=\"21.0\" x2=\"145.9\" y2=\"26.0\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"104.2\" y1=\"74.6\" x2=\"113.2\" y2=\"69.6\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"104.2\" y1=\"64.6\" x2=\"113.2\" y2=\"69.6\" stroke=\"#a0a0ad\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><circle cx=\"75.1\" cy=\"26.0\" r=\"3\" fill=\"#f3f3f6\"/><circle cx=\"189.5\" cy=\"69.6\" r=\"3\" fill=\"#f3f3f6\"/><text x=\"113.2\" y=\"16.7\" fill=\"#a0a0ad\" font-size=\"13\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">12cm</text><text x=\"135.0\" y=\"90.3\" fill=\"#a0a0ad\" font-size=\"13\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">20cm</text><text x=\"35.3\" y=\"27.6\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">A</text><text x=\"13.3\" y=\"77.4\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">B</text><text x=\"256.8\" y=\"77.0\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">C</text><text x=\"190.6\" y=\"26.0\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">D</text><text x=\"75.1\" y=\"18.0\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">P</text><text x=\"189.5\" y=\"88.6\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">Q</text></svg><div class=\"cap\">※ 図は正確とは限りません</div>"
+   },
+   "inp": [
+    {
+     "l": "(1)",
+     "u": "秒後"
+    },
+    {
+     "l": "(2)",
+     "u": "秒後"
+    }
+   ],
+   "ans": [
+    "3",
+    "5"
+   ],
+   "h": [
+    "PD <span class=\"par\"><i>//</i></span> QC はいつも成り立つ。あとは「平行な1組の辺の長さが等しい」。",
+    "t 秒後、PD ＝ 12 − t、QC ＝ 3t、AP ＝ t、BQ ＝ 20 − 3t。"
+   ],
+   "e": "(1) PD ＝ QC：12 − t ＝ 3t → t ＝ 3。(2) AP ＝ BQ：t ＝ 20 − 3t → t ＝ 5。どちらも「1組の向かい合う辺が平行で、その長さが等しい」を使う。",
+   "steps": 5,
+   "novel": 2,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T4-06",
+   "lv": 4,
+   "a": "h",
+   "k": "長方形・ひし形・正方形",
+   "tag": "C問題ふう",
+   "t": "正方形 ABCD の対角線 BD 上に点 P をとります。∠PCB ＝ 23° のとき、∠x（∠APD）の大きさは？",
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 220 220\" role=\"img\" aria-label=\"図\" style=\"max-width:330px;margin:0 auto\"><polygon points=\"26.0,26.0 26.0,194.0 194.0,194.0 194.0,26.0\" fill=\"#cfd0d8\" fill-opacity=\"0.1\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><line x1=\"26.0\" y1=\"194.0\" x2=\"194.0\" y2=\"26.0\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"26.0\" y1=\"26.0\" x2=\"76.1\" y2=\"143.9\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"194.0\" y1=\"194.0\" x2=\"76.1\" y2=\"143.9\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polyline points=\"160.0,194.0 160.0,193.7 160.0,193.3 160.0,193.0 160.0,192.6 160.0,192.3 160.1,192.0 160.1,191.6 160.1,191.3 160.1,190.9 160.2,190.6 160.2,190.3 160.2,189.9 160.3,189.6 160.3,189.2 160.4,188.9 160.4,188.6 160.5,188.2 160.6,187.9 160.6,187.6 160.7,187.2 160.8,186.9 160.8,186.6 160.9,186.2 161.0,185.9 161.1,185.6 161.2,185.2 161.2,184.9 161.3,184.6 161.4,184.2 161.5,183.9 161.6,183.6 161.7,183.3 161.8,182.9 162.0,182.6 162.1,182.3 162.2,182.0 162.3,181.7 162.4,181.3 162.6,181.0 162.7,180.7\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.8\"/><polyline points=\"70.6,131.1 71.0,130.9 71.4,130.7 71.8,130.6 72.2,130.5 72.6,130.4 73.0,130.3 73.4,130.2 73.8,130.1 74.2,130.1 74.6,130.0 75.0,130.0 75.4,130.0 75.8,129.9 76.3,129.9 76.7,130.0 77.1,130.0 77.5,130.0 77.9,130.1 78.3,130.1 78.7,130.2 79.1,130.3 79.5,130.4 79.9,130.5 80.3,130.6 80.7,130.7 81.1,130.9 81.5,131.0 81.9,131.2 82.3,131.4 82.6,131.6 83.0,131.8 83.4,132.0 83.7,132.2 84.1,132.4 84.4,132.7 84.7,132.9 85.0,133.2 85.4,133.5 85.7,133.7 86.0,134.0\" fill=\"none\" stroke=\"#ffd36e\" stroke-width=\"1.8\"/><text x=\"145.0\" y=\"189.1\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">23°</text><text x=\"81.0\" y=\"123.5\" fill=\"#ffd36e\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">x</text><text x=\"17.6\" y=\"21.1\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">A</text><text x=\"16.8\" y=\"208.2\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">B</text><text x=\"203.9\" y=\"207.5\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">C</text><text x=\"203.2\" y=\"21.8\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">D</text><text x=\"86.1\" y=\"155.0\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">P</text></svg><div class=\"cap\">※ 図は正確とは限りません</div>"
+   },
+   "inp": [
+    {
+     "l": "∠x ＝",
+     "u": "°"
+    }
+   ],
+   "ans": [
+    "68"
+   ],
+   "h": [
+    "△ABP と △CBP は合同（AB ＝ CB、∠ABP ＝ ∠CBP ＝ 45°、BP 共通）。",
+    "だから ∠BAP ＝ ∠BCP ＝ 23°。∠APD は △ABP の外角。"
+   ],
+   "e": "△ABP ≡ △CBP（2組の辺とその間の角）より ∠BAP ＝ 23°。∠x は △ABP の頂点 P の外角なので ∠BAP ＋ ∠ABP ＝ 23 ＋ 45 ＝ 68°。",
+   "steps": 5,
+   "novel": 2,
+   "unit": "m2-tri"
+  },
+  {
+   "id": "T4-07",
+   "lv": 4,
+   "a": "h",
+   "k": "平行線と面積",
+   "tag": "C問題ふう",
+   "t": "面積が 60cm² の平行四辺形 ABCD の対角線 BD 上に点 P をとります。△ABP と △CDP の面積の和は？（P がどこにあっても同じ答えになります）",
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 250 138\" role=\"img\" aria-label=\"図\" style=\"max-width:330px;margin:0 auto\"><polygon points=\"178.3,112.3 224.0,26.0 95.3,82.1\" fill=\"#cfd0d8\" fill-opacity=\"0.25\"/><polygon points=\"71.7,26.0 26.0,112.3 95.3,82.1\" fill=\"#cfd0d8\" fill-opacity=\"0.25\"/><polygon points=\"71.7,26.0 26.0,112.3 178.3,112.3 224.0,26.0\" fill=\"#cfd0d8\" fill-opacity=\"0\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><line x1=\"26.0\" y1=\"112.3\" x2=\"224.0\" y2=\"26.0\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"71.7\" y1=\"26.0\" x2=\"95.3\" y2=\"82.1\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"178.3\" y1=\"112.3\" x2=\"95.3\" y2=\"82.1\" stroke=\"#cfd0d8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><text x=\"62.3\" y=\"22.0\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">A</text><text x=\"14.1\" y=\"122.5\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">B</text><text x=\"189.0\" y=\"124.7\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">C</text><text x=\"235.9\" y=\"25.8\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">D</text><text x=\"95.3\" y=\"101.1\" fill=\"#a0a0ad\" font-size=\"14\" font-family=\"Chakra,ZKG,sans-serif\" font-weight=\"600\" text-anchor=\"middle\" stroke=\"#0d0d11\" stroke-width=\"3\" paint-order=\"stroke\">P</text></svg><div class=\"cap\">※ 図は正確とは限りません</div>"
+   },
+   "inp": [
+    {
+     "l": "",
+     "u": "cm²"
+    }
+   ],
+   "ans": [
+    "30"
+   ],
+   "h": [
+    "A と C は、対角線 BD から同じきょりにある（△ABD ≡ △CDB）。",
+    "だから △ABP ＝ △CBP（底辺 BP が共通、高さが同じ）。"
+   ],
+   "e": "△ABP ＝ △CBP（底辺 BP、高さが等しい）。△ABP ＋ △CDP ＝ △CBP ＋ △CDP ＝ △BCD ＝ 60 ÷ 2 ＝ 30cm²。P を動かしても変わらない。",
+   "steps": 4,
+   "novel": 2,
+   "unit": "m2-tri"
   }
  ]
 }
