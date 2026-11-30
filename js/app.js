@@ -148,7 +148,7 @@
       const met = q.met && !q.unlimited;
       const days = ["日", "月", "火", "水", "木", "金", "土"];
       const wk = Array.from({ length: 7 }, (_, i) => { const ds = Engine.addDays(t, i - 6); const [y, m, d] = ds.split("-").map(Number); const dt = new Date(y, m - 1, d); const done = Engine.isMet(ds), frz = Engine.isFrozen(ds); return `<div class="${done ? "done" : frz ? "frz" : ""}${i === 6 ? " today" : ""}"><b>${done ? "✓" : frz ? IC.moon : d}</b>${days[dt.getDay()]}</div>`; }).join("");
-      const u = Engine.openUnits()[0], us = Engine.unitStats(u.id);
+      const uid = Engine.autoUnit(), u = Engine.data.units.find(x => x.id === uid), us = Engine.unitStats(uid);
       return `${header()}${installHint()}<div class="stack">
         ${streakCard()}
         ${rankCard()}
@@ -157,7 +157,7 @@
           <div class="row between"><div><div class="k">TODAY</div><h2>${met ? "今日のノルマ達成！" : q.unlimited ? "テスト前モード" : "今日のレッスン"}</h2></div>
           <div class="num" style="font-size:15px;font-weight:700">${q.unlimited ? "∞" : `${Math.min(q.done, q.lessons)} / ${q.lessons}`}</div></div>
           ${q.unlimited ? '<p class="sub" style="margin:6px 0 14px;font-size:13px">テスト前なので、何回でもポイントがもらえます</p>' : `<div class="quota-dots">${dots}</div>`}
-          <div class="row" style="gap:12px;margin-bottom:14px"><div class="grow"><div class="sub" style="font-size:12px;font-weight:700">いまの単元</div><div style="font-weight:900">${u.name}　<span class="num sub" style="font-size:13px">Lv${us.lv} ${LVN[us.lv]}</span></div></div>
+          <div class="row" style="gap:12px;margin-bottom:14px"><div class="grow"><div class="sub" style="font-size:12px;font-weight:700">次の単元（おまかせ）</div><div style="font-weight:900">${u.name}　<span class="num sub" style="font-size:13px">Lv${us.lv} ${LVN[us.lv]}</span></div></div>
           <div class="sub num" style="font-size:12px;text-align:right">${q.size}問<br>${q.week}週目</div></div>
           <button class="btn" id="start"><span class="sheen"></span>${IC.play}${met ? "おかわり練習（ポイントなし）" : "レッスンをはじめる"}</button>
         </div>
@@ -238,6 +238,7 @@
       return `<div class="hdr"><button class="icon-btn" id="back" aria-label="もどる">${IC.back}</button><div style="font-weight:900;font-size:18px">${u.name}</div><span style="width:44px"></span></div>
         <div class="card"><div class="row between"><div><div class="k">UNIT ・ ${u.stage}</div><h2>${u.name}</h2><div class="sub" style="font-size:13px">${u.sub || ""}</div></div><div class="ring" style="width:64px;height:64px">${ring(us.mastered / us.total, 64)}<b>${us.mastered}</b></div></div>
         <p class="note" style="margin:10px 0 0">日をあけて3回正解すると「習得」。ヒント2まで見た正解は数えません。</p></div>
+        ${themeCard(Engine.themeStats(null, id), Engine.weakThemes(null, 3, id))}
         <div class="path">${nodes}</div>
         <div class="stack" style="margin-top:8px"><button class="btn" id="go"><span class="sheen"></span>${IC.play}この単元でレッスン</button>
         ${due ? `<button class="btn dark" id="rv">${IC.redo}出し直し ${due}問</button>` : ""}</div>`;
@@ -253,6 +254,13 @@
       });
     }
   };
+
+  /* テーマごとの正解率（単元の画面・親の画面） */
+  function themeCard(all, weak, showUnit) {
+    const pct = b => b.rate === null ? "−" : Math.round(b.rate * 100) + "%";
+    const rows = all.map(b => `<div class="kv"><span>${showUnit ? `<span class="sub" style="font-size:12px">${b.unitName}</span> ` : ""}${b.k}${weak.some(w => w.unit === b.unit && w.k === b.k) ? ' <span class="badge w">ニガテ</span>' : ""}</span><span class="num">${pct(b)}<span class="sub" style="font-size:12px">（${b.tries}回）</span></span></div>`).join("");
+    return `<div class="card flat"><div class="row between" style="margin-bottom:4px"><div class="k">THEME ・ テーマ別</div><span class="note">正解率</span></div>${rows || '<div class="empty" style="padding:8px">まだありません</div>'}<p class="note" style="margin:6px 0 0">3回以上解いて正解率が80%より低いテーマに「ニガテ」がつきます</p></div>`;
+  }
 
   /* ---------- レッスン ---------- */
   function startLesson(unit, opts) {
@@ -379,11 +387,14 @@
     sheet.className = "sheet " + (res.ok ? "ok" : "ng");
     sheet.innerHTML = `<div class="in"><h3>${res.ok ? IC.ok : IC.ng}${head}${res.pts ? `<span class="pts num" style="margin-left:auto">+${res.pts}pt</span>` : ""}</h3>
       <div class="ex">${res.ok ? "" : `<div class="ans">正しい答え：${ansText}</div>`}${q.e}</div>
+      <button class="req-btn" id="reqq">🙋 こういう問題をもっとやりたい</button>
       <button class="btn ${res.ok ? "ok" : "ng"}" id="next">${sess.i >= sess.size ? "結果を見る" : "つぎへ"}</button></div>`;
     requestAnimationFrame(() => sheet.classList.add("show"));
     document.body.style.paddingBottom = sheet.offsetHeight + "px";
     const nb = $("#next", sheet); bindPress(sheet);
     nb.onclick = () => { document.body.style.paddingBottom = ""; nextQ(); };
+    const rq = $("#reqq", sheet);
+    rq.onclick = () => { const okR = Engine.request(q); SFX.play("pick"); rq.disabled = true; rq.textContent = okR ? "✓ おうちの人に伝えたよ" : "✓ 今日はもう伝えてあるよ"; };
     setTimeout(() => nb.focus({ preventScroll: true }), 350);
     if (res.lvChange > 0) setTimeout(() => { SFX.play("lvup"); toast(`LEVEL UP！ Lv${res.lv} ${LVN[res.lv]} へ`, 2600); }, 500);
     if (res.lvChange < 0) setTimeout(() => toast(`Lv${res.lv} で足場をかためよう`, 2400), 500);
@@ -600,8 +611,17 @@
           ${[1, 2, 3, 4].map(l => `<div class="lvrow"><b>Lv${l}</b><div class="meter ok"><i style="width:${by[l].t ? by[l].m / by[l].t * 100 : 0}%"></i></div><span>${by[l].tr ? Math.round(by[l].ok / by[l].tr * 100) + "%" : "−"}</span></div>`).join("")}
           <p class="note" style="margin:6px 0 0">バー＝習得の割合　右の数字＝正解率</p></div>`;
     }).join("")}
+      ${parentWeak(P)}
       <div class="card flat"><div class="k" style="margin-bottom:6px">まちがいが多い問題</div>${weak.length ? weak.map(q => `<div class="kv"><span>${q.id}　<span class="sub" style="font-size:12px">${ANG[q.a]}</span></span><span>✕${qsP[q.id].ng} ○${qsP[q.id].ok}</span></div>`).join("") : '<div class="empty" style="padding:8px">まだありません</div>'}</div>
       <div class="card flat"><div class="kv"><span>ランク</span><span>${RANKS[P.rank].id}</span></div><div class="kv"><span>ポイント（たまった合計）</span><span>${fmt(P.points.earned)}pt</span></div><div class="kv"><span>連続記録（最高）</span><span>${(P.streak || {}).n || 0}日（${(P.streak || {}).best || 0}日）</span></div><div class="kv"><span>おやすみチケット</span><span>${(P.tickets || {}).have || 0}枚（使った日 ${(P.frozen || []).length}日）</span></div><div class="kv"><span>今月のクエストクリア</span><span>${((P.questDays || {})[t.slice(0, 7)]) || 0}日${(P.badges || []).includes(t.slice(0, 7)) ? " ・ バッジ獲得" : ""}</span></div><div class="kv"><span>最後に勉強した日</span><span>${P.lastStudy || "−"}</span></div><div class="kv"><span>はじめた日</span><span>${P.startDate || "−"}</span></div></div>`;
+  }
+  function parentWeak(P) {
+    const weak = Engine.weakThemes(P.qs || {}, 3);
+    const req = (P.requests || []).slice(0, 10);
+    const qn = id => { const q = Engine.data.questions.find(x => x.id === id); return q ? q : null; };
+    return `<div class="card flat"><div class="k" style="margin-bottom:6px">苦手なテーマ TOP3</div>${weak.length ? weak.map((b, i) => `<div class="kv"><span><b class="num">${i + 1}</b>　<span class="sub" style="font-size:12px">${b.unitName}</span> ${b.k}</span><span class="num">${Math.round(b.rate * 100)}%<span class="sub" style="font-size:12px">（${b.tries}回）</span></span></div>`).join("") : '<div class="empty" style="padding:8px">まだありません（3回以上解いたテーマから出ます）</div>'}</div>
+      <div class="card flat"><div class="k" style="margin-bottom:6px">🙋 もっとやりたい（リクエスト）</div>${req.length ? req.map(r => { const q = qn(r.q); const u = q && Engine.data.units.find(x => x.id === q.unit); return `<div class="kv"><span>${r.q}　<span class="sub" style="font-size:12px">${u ? u.name : ""}・${r.k}</span></span><span class="note">${r.date.slice(5).replace("-", "/")}</span></div>`; }).join("") : '<div class="empty" style="padding:8px">まだありません</div>'}<p class="note" style="margin:6px 0 0">リクエストがたまったら、Claudeに「この問題に似た問題を作って」とたのめます</p></div>
+      ${themeCard(Engine.themeStats(P.qs || {}), weak, true)}`;
   }
   function parentGifts(P) {
     const pend = P.redeems.filter(r => r.status === "pending");

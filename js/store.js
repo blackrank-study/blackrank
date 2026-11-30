@@ -30,7 +30,10 @@
       tickets: { have: 0, spent: 0, bought: 0 },
       quests: null,
       questDays: {},
-      badges: []
+      badges: [],
+      // v1.2.0
+      unitLast: {},
+      requests: []
     };
   }
   let S = null, saveT = 0;

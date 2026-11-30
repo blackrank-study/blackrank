@@ -66,7 +66,7 @@
   function newSession(unitId, opts) {
     opts = opts || {};
     const qt = quota();
-    const unit = unitId || (openUnits()[0] || {}).id;
+    const unit = unitId || autoUnit();
     const due = dueList().filter(q => !unitId || q.unit === unitId).map(q => q.id);
     const size = opts.size || qt.size;
     const nReview = opts.reviewOnly ? Math.min(size, due.length) : Math.min(due.length, Math.ceil(size / 2));
@@ -78,6 +78,16 @@
       award: qt.unlimited || !qt.met, reviewOnly: !!opts.reviewOnly,
       started: Date.now()
     };
+  }
+  /* ---------- おまかせ：しばらくやっていない単元から ---------- */
+  function autoUnit() {
+    const L = S().unitLast || {};
+    const list = openUnits().map((u, i) => {
+      const st = unitStats(u.id);
+      return { id: u.id, last: L[u.id] || 0, m: st.total ? st.mastered / st.total : 0, i };
+    });
+    list.sort((a, b) => a.last - b.last || a.m - b.m || a.i - b.i);
+    return (list[0] || {}).id;
   }
   function pick(sess) {
     if (sess.i >= sess.size) return null;
@@ -163,7 +173,7 @@
     const t = today(), d = S().days[t] = S().days[t] || { q: 0, ok: 0, pts: 0, lessons: 0, sec: 0 };
     let bonus = 0;
     if (sess.award && !sess.reviewOnly && sess.results.length >= sess.size) { bonus = C.POINTS.lessonBonus; S().points.earned += bonus; d.pts += bonus; }
-    if (!sess.reviewOnly) d.lessons = (d.lessons || 0) + 1;
+    if (!sess.reviewOnly) { d.lessons = (d.lessons || 0) + 1; S().unitLast[sess.unit] = Date.now(); }
     const full = !sess.reviewOnly && sess.results.length >= sess.size;
     if (full && sess.results.filter(r => r.ok).length / sess.results.length >= 0.8) questStep({ acc: true });
     if (!sess.reviewOnly && !d.met && d.lessons >= quota().lessons) markMet(t, d);
@@ -345,6 +355,39 @@
     return w ? got / w : 0;
   }
 
+  /* ---------- 苦手なテーマ ---------- */
+  // テーマごとの正解率（qsMap を渡すと親のスマホの記録でも計算できる）
+  function themeStats(qsMap, unitId) {
+    qsMap = qsMap || S().qs;
+    const by = {};
+    D.questions.forEach(q => {
+      if (!q.k || (unitId && q.unit !== unitId)) return;
+      const u = D.units.find(x => x.id === q.unit);
+      if (!u || u.status !== "open") return;
+      const key = q.unit + "|" + q.k;
+      const b = by[key] = by[key] || { unit: q.unit, unitName: u.name, k: q.k, tries: 0, ok: 0, n: 0 };
+      const s = qsMap[q.id];
+      b.n++;
+      if (s && s.seen) { b.tries += s.seen; b.ok += s.ok || 0; }
+    });
+    return Object.values(by).map(b => Object.assign(b, { rate: b.tries ? b.ok / b.tries : null }));
+  }
+  // 3回以上解いて、正解率が 80% より低いテーマを、低い順に
+  function weakThemes(qsMap, n, unitId) {
+    return themeStats(qsMap, unitId).filter(b => b.tries >= 3 && b.rate < 0.8).sort((a, b) => a.rate - b.rate || b.tries - a.tries).slice(0, n || 3);
+  }
+
+  /* ---------- リクエスト（こういう問題をもっとやりたい） ---------- */
+  function request(q) {
+    const t = today(), R = S().requests;
+    if (R.some(r => r.q === q.id && r.date === t)) return false;
+    R.unshift({ q: q.id, unit: q.unit, k: q.k || "", date: t, at: Date.now() });
+    if (R.length > 60) R.length = 60;
+    Store.log("request", { q: q.id, unit: q.unit, k: q.k || "" });
+    Store.save(true);
+    return true;
+  }
+
   /* ---------- ポイント・金券 ---------- */
   function wallet() {
     const r = S().redeems;
@@ -392,7 +435,7 @@
     qs, ctl, unitQs, openUnits, dueList, quota, week,
     newSession, pick, answer, finish,
     streak, idleDays, decayState, applyDecay, rollover, isMet, isFrozen, buyTicket, ensureQuests, drain,
-    unitStats, power, wallet, requestGift, decide, applyCommands,
+    unitStats, power, wallet, autoUnit, themeStats, weakThemes, request, requestGift, decide, applyCommands,
     _shift(days) { clockOffset += days * 864e5; }
   };
 })();

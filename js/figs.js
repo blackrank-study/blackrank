@@ -51,6 +51,7 @@
     if (f.g) h = G(f.g);
     else if (f.rect) h = RECT(f.rect);
     else if (f.table) h = "<table>" + f.table.map((r, i) => "<tr>" + r.map((c, j) => (i === 0 || j === 0) ? `<th>${c}</th>` : `<td>${c}</td>`).join("") + "</tr>").join("") + "</table>";
+    else if (f.svg) h = f.svg;
     else if (f.work) h = '<div class="work">' + f.work.map(w => `<div>${w}</div>`).join("") + "</div>";
     return `<div class="fig">${h}</div>`;
   };
