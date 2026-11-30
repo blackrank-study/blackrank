@@ -31,7 +31,7 @@
       if (p[2] !== "O") s += `<circle cx="${U(p[0])}" cy="${V(p[1])}" r=".11" fill="#f3f3f6"/>`;
       if (p[2]) s += `<text x="${U(p[0]) + p[3]}" y="${V(p[1]) + p[4]}">${p[2]}</text>`;
     });
-    (o.txt || []).forEach(t => s += `<text x="${U(t[0])}" y="${V(t[1])}" fill="#cfd0d8">${t[2]}</text>`);
+    (o.txt || []).forEach(t => { const it = /^[ℓmn]$/.test(t[2]); s += `<text x="${U(t[0])}" y="${V(t[1])}" fill="#cfd0d8"${it ? ' font-family="Georgia,serif" font-style="italic" font-weight="400"' : ""}>${t[2] === "ℓ" ? "l" : t[2]}</text>`; });
     s += "</g></svg>";
     if (!o.grid) s += '<div class="cap">※ 図は正確とは限りません</div>';
     return s;

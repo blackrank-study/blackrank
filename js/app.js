@@ -147,7 +147,7 @@
       const dots = Array.from({ length: q.lessons }, (_, i) => `<i class="${i < q.done ? "on" : ""}"></i>`).join("");
       const met = q.met && !q.unlimited;
       const days = ["日", "月", "火", "水", "木", "金", "土"];
-      const wk = Array.from({ length: 7 }, (_, i) => { const ds = Engine.addDays(t, i - 6); const [y, m, d] = ds.split("-").map(Number); const dt = new Date(y, m - 1, d); const done = Engine.isMet(ds), frz = Engine.isFrozen(ds); return `<div class="${done ? "done" : frz ? "frz" : ""}${i === 6 ? " today" : ""}"><b>${done ? "✓" : frz ? IC.moon : d}</b>${days[dt.getDay()]}</div>`; }).join("");
+      const wk = Array.from({ length: 7 }, (_, i) => { const ds = Engine.addDays(t, i - 6); const [y, m, d] = ds.split("-").map(Number); const dt = new Date(y, m - 1, d); const done = Engine.isMet(ds), frz = Engine.isFrozen(ds); return `<div class="${done ? "done" : frz ? "frz" : ""}${i === 6 ? " today" : ""}"><b>${done ? IC.check.replace("<svg", '<svg width="14" height="14"') : frz ? IC.moon : d}</b>${days[dt.getDay()]}</div>`; }).join("");
       const uid = Engine.autoUnit(), u = Engine.data.units.find(x => x.id === uid), us = Engine.unitStats(uid);
       return `${header()}${installHint()}<div class="stack">
         ${streakCard()}
@@ -163,7 +163,7 @@
         </div>
         ${questCard()}
         ${due ? `<button class="card unit" id="review" style="margin:0"><div class="ring">${ring(0)}<b>${due}</b></div><div class="grow"><div class="nm">出し直しの問題</div><div class="ds">前にまちがえた問題が ${due}問 待っています</div></div>${IC.redo.replace("<svg", '<svg width="22" height="22" style="color:var(--sub)"')}</button>` : ""}
-        <div class="sec-title"><b>THIS WEEK</b><span>✓ ノルマ達成　${IC.moon.replace("<svg", '<svg width="11" height="11" style="vertical-align:-1px"')} おやすみ</span></div>
+        <div class="sec-title"><b>THIS WEEK</b><span>${IC.check.replace("<svg", '<svg width="11" height="11" style="vertical-align:-1px"')} ノルマ達成　${IC.moon.replace("<svg", '<svg width="11" height="11" style="vertical-align:-1px"')} おやすみ</span></div>
         <div class="card flat"><div class="week">${wk}</div></div>
       </div>`;
     },
@@ -274,17 +274,26 @@
     hideSheet();
     cur = Engine.pick(sess);
     if (!cur) return endLesson();
-    lessonState = { sel: null, vals: (cur.q.inp || []).map(() => ""), field: 0, hints: 0, done: false, order: cur.q.c ? shuffle(cur.q.c.map((_, k) => k)) : [] };
+    lessonState = { sel: null, vals: (cur.q.inp || []).map(() => ""), field: 0, hints: 0, done: false, order: cur.q.c ? shuffle(cur.q.c.map((_, k) => k)) : cur.q.ord ? shuffle(cur.q.ord.map((_, k) => k)) : [], seq: [] };
     go("lesson");
+  }
+  // 正しい答えを文字にする（並べかえは番号つきの行）
+  function answerText(q) {
+    if (q.ord) return '<ol class="ord-ans">' + q.ord.map(x => `<li>${x[0]}</li>`).join("") + "</ol>";
+    if (q.c) return q.c[q.ans];
+    return q.inp.map((x, k) => `${x.l} ${String(q.ans[k]).split("|")[0].replace(/-/g, "−")} ${x.u || ""}`).join("　");
   }
   function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } return a; }
   SCREENS.lesson = {
     html() {
       const q = cur.q, ls = lessonState;
       const prog = sess.i / sess.size * 100;
-      const body = q.c
+      const piNote = q.inp && q.inp.some(x => /π/.test(x.u || "")) ? '<p class="note pi-note">π はつけずに、π の前の数を入れよう（例：45π → 45）</p>' : "";
+      const body = q.ord
+        ? `<div class="ord"><div class="k" style="margin:14px 0 6px">あなたの順番</div><div class="ord-seq" id="oseq"></div><div class="k" style="margin:14px 0 6px">タップして上にならべよう</div><div class="ord-pool" id="opool"></div></div>`
+        : q.c
         ? `<div class="chs">${ls.order.map((k, i) => `<button class="ch" data-k="${k}"><span class="ck">${"ABCD"[i]}</span><span>${q.c[k]}</span></button>`).join("")}</div>`
-        : `<div class="inps">${q.inp.map((x, k) => `<div class="inp">${x.l ? `<label>${x.l}</label>` : ""}<div class="field" data-f="${k}" role="textbox" tabindex="0" aria-label="${esc(x.l || "答え")}"></div>${x.u ? `<span class="u">${x.u}</span>` : ""}</div>`).join("")}</div>`;
+        : `<div class="inps">${q.inp.map((x, k) => `<div class="inp">${x.l ? `<label>${x.l}</label>` : ""}<div class="field" data-f="${k}" role="textbox" tabindex="0" aria-label="${esc(x.l || "答え")}"></div>${x.u ? `<span class="u">${x.u}</span>` : ""}</div>`).join("")}</div>${piNote}`;
       return `<div class="ltop"><button class="icon-btn" id="quit" aria-label="やめる">${IC.x}</button><div class="lbar"><i style="width:${prog}%"></i></div><div class="combo num" id="combo">${sess.combo >= 2 ? "×" + sess.combo : ""}</div></div>
         <div class="qtags"><span class="qtag lv">Lv${q.lv}</span><span class="qtag">${ANG[q.a]}${q.kind ? "（" + q.kind + "）" : ""}</span>${q.tag ? `<span class="qtag">${q.tag}</span>` : ""}${cur.review ? '<span class="qtag rv">出し直し</span>' : ""}</div>
         <p class="qtext">${q.t}</p>${FIG(q.fig)}${body}
@@ -294,7 +303,8 @@
     bind(r) {
       const q = cur.q, ls = lessonState;
       $("#quit", r).onclick = () => confirmBox("レッスンをやめる？", "ここまでの答えは記録されています。", "やめる", () => { if (sess.results.length) endLesson(); else go("home", null, { back: true }); }, true);
-      if (q.c) $$(".ch", r).forEach(b => b.onclick = () => {
+      if (q.ord) paintOrd();
+      else if (q.c) $$(".ch", r).forEach(b => b.onclick = () => {
         if (ls.done) return;
         $$(".ch", r).forEach(x => x.classList.remove("on")); b.classList.add("on");
         ls.sel = +b.dataset.k; SFX.play("pick"); updChk();
@@ -316,9 +326,21 @@
       $("#chk", r).onclick = check;
     }
   };
+  // 並べかえ問題の表示
+  function paintOrd() {
+    const ls = lessonState, q = cur.q, seq = $("#oseq"), pool = $("#opool");
+    if (!seq) return;
+    seq.innerHTML = ls.seq.length ? ls.seq.map((k, i) => `<button class="ord-item on" data-k="${k}"><b class="num">${i + 1}</b><span>${q.ord[k][0]}</span></button>`).join("") : '<div class="ord-empty">ここに順番にならびます</div>';
+    pool.innerHTML = ls.order.filter(k => !ls.seq.includes(k)).map(k => `<button class="ord-item" data-k="${k}"><span>${q.ord[k][0]}</span></button>`).join("") || '<div class="ord-empty">ぜんぶならべたら「チェック」</div>';
+    if (!ls.done) {
+      $$("#opool .ord-item").forEach(b => b.onclick = () => { ls.seq.push(+b.dataset.k); SFX.play("pick"); paintOrd(); });
+      $$("#oseq .ord-item").forEach(b => b.onclick = () => { ls.seq = ls.seq.filter(k => k !== +b.dataset.k); SFX.play("key"); paintOrd(); });
+    } else $$(".ord-item").forEach(b => b.disabled = true);
+    updChk();
+  }
   function updChk() {
     const ls = lessonState, q = cur.q;
-    const ready = q.c ? ls.sel !== null : ls.vals.every(v => v.trim());
+    const ready = q.ord ? ls.seq.length === q.ord.length : q.c ? ls.sel !== null : ls.vals.every(v => v.trim());
     const b = $("#chk"); if (b) b.disabled = !ready;
     const kb = $("#kchk"); if (kb) kb.disabled = !ready;
   }
@@ -363,12 +385,13 @@
   function check() {
     const ls = lessonState, q = cur.q;
     if (ls.done) return;
-    const ready = q.c ? ls.sel !== null : ls.vals.every(v => v.trim());
+    const ready = q.ord ? ls.seq.length === q.ord.length : q.c ? ls.sel !== null : ls.vals.every(v => v.trim());
     if (!ready) return;
     ls.done = true; hideKbd();
-    const res = Engine.answer(sess, cur, q.c ? ls.sel : ls.vals, ls.hints);
+    const res = Engine.answer(sess, cur, q.ord ? ls.seq.slice() : q.c ? ls.sel : ls.vals, ls.hints);
     const btn = $("#chk"), rect = btn.getBoundingClientRect();
-    if (q.c) $$(".ch").forEach(b => { const k = +b.dataset.k; b.disabled = true; if (k === q.ans) b.classList.add("good"); else if (k === ls.sel) b.classList.add("bad"); });
+    if (q.ord) { paintOrd(); $("#oseq").classList.add(res.ok ? "good" : "bad"); }
+    else if (q.c) $$(".ch").forEach(b => { const k = +b.dataset.k; b.disabled = true; if (k === q.ans) b.classList.add("good"); else if (k === ls.sel) b.classList.add("bad"); });
     else $$(".field").forEach((f, k) => { f.classList.remove("on"); f.classList.add(res.parts[k] ? "good" : "bad"); });
     $("#hint").disabled = true;
     btn.parentElement.classList.add("hide");
@@ -382,7 +405,7 @@
       app.classList.add("glitch-screen"); setTimeout(() => app.classList.remove("glitch-screen"), 1000);
     }
     $(".lbar i").style.width = (sess.i / sess.size * 100) + "%";
-    const ansText = q.c ? q.c[q.ans] : q.inp.map((x, k) => `${x.l} ${String(q.ans[k]).split("|")[0].replace(/-/g, "−")} ${x.u || ""}`).join("　");
+    const ansText = answerText(q);
     const head = res.ok ? (ls.hints >= 2 ? "正解（ヒント2使用）" : ["正解！", "ナイス！", "その調子！", "完ぺき！"][Math.floor(Math.random() * 4)]) : "おしい…";
     sheet.className = "sheet " + (res.ok ? "ok" : "ng");
     sheet.innerHTML = `<div class="in"><h3>${res.ok ? IC.ok : IC.ng}${head}${res.pts ? `<span class="pts num" style="margin-left:auto">+${res.pts}pt</span>` : ""}</h3>
@@ -394,7 +417,7 @@
     const nb = $("#next", sheet); bindPress(sheet);
     nb.onclick = () => { document.body.style.paddingBottom = ""; nextQ(); };
     const rq = $("#reqq", sheet);
-    rq.onclick = () => { const okR = Engine.request(q); SFX.play("pick"); rq.disabled = true; rq.textContent = okR ? "✓ おうちの人に伝えたよ" : "✓ 今日はもう伝えてあるよ"; };
+    rq.onclick = () => { const okR = Engine.request(q); SFX.play("pick"); rq.disabled = true; rq.innerHTML = IC.check.replace("<svg", '<svg width="14" height="14" style="vertical-align:-2px"') + (okR ? " おうちの人に伝えたよ" : " 今日はもう伝えてあるよ"); };
     setTimeout(() => nb.focus({ preventScroll: true }), 350);
     if (res.lvChange > 0) setTimeout(() => { SFX.play("lvup"); toast(`LEVEL UP！ Lv${res.lv} ${LVN[res.lv]} へ`, 2600); }, 500);
     if (res.lvChange < 0) setTimeout(() => toast(`Lv${res.lv} で足場をかためよう`, 2400), 500);
@@ -451,7 +474,7 @@
       const sw = $("#showWrong", r);
       if (sw) sw.onclick = () => {
         const box = $("#wrongList", r);
-        box.innerHTML = sess.results.filter(x => !x.ok).map(x => { const q = Engine.data.questions.find(y => y.id === x.id); const a = q.c ? q.c[q.ans] : q.inp.map((p, k) => `${p.l} ${String(q.ans[k]).split("|")[0].replace(/-/g, "−")} ${p.u || ""}`).join("　"); return `<div class="hbox" style="margin-top:10px"><b>${q.id}</b><div style="font-weight:700;margin-bottom:6px">${q.t}</div>${FIG(q.fig)}<div style="color:var(--ok);font-weight:900">答え：${a}</div>${q.e}</div>`; }).join("");
+        box.innerHTML = sess.results.filter(x => !x.ok).map(x => { const q = Engine.data.questions.find(y => y.id === x.id); const a = answerText(q); return `<div class="hbox" style="margin-top:10px"><b>${q.id}</b><div style="font-weight:700;margin-bottom:6px">${q.t}</div>${FIG(q.fig)}<div style="color:var(--ok);font-weight:900">答え：${a}</div>${q.e}</div>`; }).join("");
         box.classList.remove("hide"); sw.remove();
       };
     }
@@ -510,7 +533,7 @@
           <div class="note">実力ゲージ ${Math.round(p * 100)}% ・ 習得した問題と難しさで決まる（量では上がらない）</div></div>
         <div class="card flat" style="margin-top:14px"><div class="row"><div style="color:var(--sub)">${IC.trophy.replace("<svg", '<svg width="34" height="34"')}</div><div class="grow"><h3>${RANKS[r + 1] ? RANKS[r + 1].id + " 昇格戦" : "最高ランク"}</h3><div class="sub" style="font-size:13px">本番形式10問。苦手単元が残っていると受けられません。単元がそろったらアップデートで解放します</div></div>${IC.lock.replace("<svg", '<svg width="22" height="22" style="color:var(--mute)"')}</div></div>
         <div class="sec-title"><b>LADDER</b><span>偏差値の目安</span></div>
-        <div class="card flat">${RANKS.map((x, i) => `<div class="kv" style="${i === r ? "color:var(--ink)" : "color:var(--mute)"}"><span class="en" style="font-weight:700;letter-spacing:.12em">${i === r ? "▶ " : ""}${x.id}</span><span>${x.dev}</span></div>`).slice().reverse().join("")}</div>
+        <div class="card flat">${RANKS.map((x, i) => `<div class="kv" style="${i === r ? "color:var(--ink)" : "color:var(--mute)"}"><span class="en" style="font-weight:700;letter-spacing:.12em">${i === r ? "» " : ""}${x.id}</span><span>${x.dev}</span></div>`).slice().reverse().join("")}</div>
         <div class="sec-title"><b>STATS</b></div>
         <div class="stats"><div class="stat"><b class="num">${fmt(total)}</b><span>といた問題</span></div><div class="stat"><b class="num">${total ? Math.round(okN / total * 100) : 0}%</b><span>正解率</span></div><div class="stat"><b class="num">${mastered}</b><span>習得</span></div></div>
         <div class="sec-title"><b>BADGES</b><span>月${C.QUEST.badgeDays}日クエストクリア</span></div>
@@ -612,7 +635,7 @@
           <p class="note" style="margin:6px 0 0">バー＝習得の割合　右の数字＝正解率</p></div>`;
     }).join("")}
       ${parentWeak(P)}
-      <div class="card flat"><div class="k" style="margin-bottom:6px">まちがいが多い問題</div>${weak.length ? weak.map(q => `<div class="kv"><span>${q.id}　<span class="sub" style="font-size:12px">${ANG[q.a]}</span></span><span>✕${qsP[q.id].ng} ○${qsP[q.id].ok}</span></div>`).join("") : '<div class="empty" style="padding:8px">まだありません</div>'}</div>
+      <div class="card flat"><div class="k" style="margin-bottom:6px">まちがいが多い問題</div>${weak.length ? weak.map(q => `<div class="kv"><span>${q.id}　<span class="sub" style="font-size:12px">${ANG[q.a]}</span></span><span>×${qsP[q.id].ng} ○${qsP[q.id].ok}</span></div>`).join("") : '<div class="empty" style="padding:8px">まだありません</div>'}</div>
       <div class="card flat"><div class="kv"><span>ランク</span><span>${RANKS[P.rank].id}</span></div><div class="kv"><span>ポイント（たまった合計）</span><span>${fmt(P.points.earned)}pt</span></div><div class="kv"><span>連続記録（最高）</span><span>${(P.streak || {}).n || 0}日（${(P.streak || {}).best || 0}日）</span></div><div class="kv"><span>おやすみチケット</span><span>${(P.tickets || {}).have || 0}枚（使った日 ${(P.frozen || []).length}日）</span></div><div class="kv"><span>今月のクエストクリア</span><span>${((P.questDays || {})[t.slice(0, 7)]) || 0}日${(P.badges || []).includes(t.slice(0, 7)) ? " ・ バッジ獲得" : ""}</span></div><div class="kv"><span>最後に勉強した日</span><span>${P.lastStudy || "−"}</span></div><div class="kv"><span>はじめた日</span><span>${P.startDate || "−"}</span></div></div>`;
   }
   function parentWeak(P) {
