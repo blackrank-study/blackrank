@@ -153,6 +153,7 @@
     d.q++; if (ok) d.ok++; d.pts += pts;
     if (!S().startDate) S().startDate = t;
     S().lastStudy = t;
+    questStep({ ok, nohint: ok && !hints, lv2: ok && q.lv >= 2, review: !!item.review, combo: sess.combo });
     Store.log("answer", { q: q.id, unit: q.unit, lv: q.lv, ok, hints, review: item.review, pts, given: Array.isArray(given) ? given.join(" / ") : (q.c ? q.c[given] : given) });
     Store.save();
     return { ok, parts: g.parts, pts, mastered, lvChange, lv: c.lv };
@@ -163,6 +164,9 @@
     let bonus = 0;
     if (sess.award && !sess.reviewOnly && sess.results.length >= sess.size) { bonus = C.POINTS.lessonBonus; S().points.earned += bonus; d.pts += bonus; }
     if (!sess.reviewOnly) d.lessons = (d.lessons || 0) + 1;
+    const full = !sess.reviewOnly && sess.results.length >= sess.size;
+    if (full && sess.results.filter(r => r.ok).length / sess.results.length >= 0.8) questStep({ acc: true });
+    if (!sess.reviewOnly && !d.met && d.lessons >= quota().lessons) markMet(t, d);
     d.sec = (d.sec || 0) + Math.round((Date.now() - sess.started) / 1000);
     sess.bonus = bonus;
     Store.log("lesson", { unit: sess.unit, n: sess.results.length, ok: sess.results.filter(r => r.ok).length, pts: sess.pts + bonus, lv: ctl(sess.unit).lv, sec: Math.round((Date.now() - sess.started) / 1000) });
@@ -170,15 +174,135 @@
     return sess;
   }
 
-  /* ---------- 連続日数・サボり ---------- */
-  function streak() {
-    let n = 0, t = today();
-    const has = ds => (S().days[ds] && S().days[ds].q > 0);
-    if (!has(t)) t = addDays(t, -1);
-    while (has(t)) { n++; t = addDays(t, -1); }
+  /* ---------- できごと（画面に知らせるもの） ---------- */
+  let events = [];
+  const emit = e => events.push(e);
+  function drain(types) {
+    const out = events.filter(e => !types || types.includes(e.type));
+    events = events.filter(e => types && !types.includes(e.type));
+    return out;
+  }
+  function earn(pts) {
+    const t = today(), d = S().days[t] = S().days[t] || { q: 0, ok: 0, pts: 0, lessons: 0, sec: 0 };
+    S().points.earned += pts; d.pts += pts;
+  }
+
+  /* ---------- 連続記録 ---------- */
+  // ノルマを達成した日に +1。達成しなかった日があると 0（おやすみチケットがあれば自動で使う）
+  function markMet(t, d) {
+    d.met = true;
+    const st = S().streak;
+    st.n++; st.best = Math.max(st.best, st.n);
+    Store.log("streak", { n: st.n, best: st.best });
+    emit({ type: "streak", n: st.n });
+    const bonus = C.MILESTONES[st.n];
+    if (bonus) {
+      earn(bonus);
+      Store.log("milestone", { n: st.n, pts: bonus });
+      emit({ type: "milestone", n: st.n, pts: bonus });
+    }
+    questStep({ quota: true });
+  }
+  const isMet = ds => !!(S().days[ds] && S().days[ds].met);
+  const isFrozen = ds => S().frozen.includes(ds);
+  // 日付が変わったら、きのうまでの日をしめる
+  function rollover() {
+    const t = today(), s = S();
+    let changed = false;
+    if (!s.rolled) { s.rolled = addDays(t, -1); changed = true; }
+    let ds = addDays(s.rolled, 1);
+    while (ds < t) {
+      if (s.startDate && ds >= s.startDate && !isMet(ds) && !isFrozen(ds)) {
+        if (s.tickets.have > 0) {
+          s.tickets.have--; s.frozen.push(ds);
+          Store.log("ticket-use", { date: ds, left: s.tickets.have, streak: s.streak.n });
+          emit({ type: "ticket-use", date: ds, left: s.tickets.have });
+        } else if (s.streak.n > 0) {
+          Store.log("streak-reset", { date: ds, prev: s.streak.n });
+          emit({ type: "streak-reset", date: ds, prev: s.streak.n });
+          s.streak.n = 0;
+        }
+      }
+      s.rolled = ds; ds = addDays(ds, 1); changed = true;
+    }
+    if (s.frozen.length > 400) s.frozen = s.frozen.slice(-400);
+    if (ensureQuests(t)) changed = true;
+    if (changed) Store.save(true);
+  }
+  function streak() { return S().streak.n; }
+
+  /* ---------- おやすみチケット ---------- */
+  function buyTicket() {
+    const tk = S().tickets, w = wallet();
+    if (tk.have >= C.TICKET.max) return { error: "チケットは " + C.TICKET.max + " 枚までです" };
+    if (w.balance < C.TICKET.price) return { error: "ポイントが足りません" };
+    tk.have++; tk.spent += C.TICKET.price; tk.bought++;
+    Store.log("ticket-buy", { pts: C.TICKET.price, have: tk.have });
+    Store.save(true);
+    return { ok: true };
+  }
+
+  /* ---------- デイリークエスト ---------- */
+  const QDEF = {
+    quota:  { name: () => "今日のノルマを達成する", goal: () => 1 },
+    combo:  { name: g => g + "問連続で正解する", goal: q => q.size >= 10 ? 5 : 3 },
+    nohint: { name: g => "ヒントなしで " + g + "問 正解する", goal: q => Math.ceil(q.size * q.lessons * 0.6) },
+    lv2:    { name: g => "Lv2以上の問題を " + g + "問 正解する", goal: () => 3 },
+    acc:    { name: () => "正解率80%以上でレッスンを終える", goal: () => 1 },
+    review: { name: g => "出し直しの問題を " + g + "問 解く", goal: () => 3 }
+  };
+  function seeded(str) { let h = 2166136261; for (const c of str) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; }; }
+  function ensureQuests(t) {
+    if (!D) return false;
+    if (S().quests && S().quests.date === t) return false;
+    const q = quota(), rnd = seeded("q" + t);
+    const pool = ["combo", "nohint", "lv2", "acc"];
+    if (dueList().length >= 3) pool.push("review");
+    for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+    const ids = ["quota"].concat(pool.slice(0, 2));
+    S().quests = { date: t, cleared: false, list: ids.map(id => { const g = QDEF[id].goal(q); return { id, name: QDEF[id].name(g), goal: g, prog: 0, done: false }; }) };
+    return true;
+  }
+  function questStep(ev) {
+    const t = today();
+    ensureQuests(t);
+    const Q = S().quests;
+    if (!Q) return;
+    Q.list.forEach(x => {
+      if (x.done) return;
+      if (x.id === "combo") x.prog = Math.max(x.prog, ev.combo || 0);
+      else if (ev[x.id]) x.prog++;
+      if (x.prog >= x.goal) {
+        x.done = true; x.prog = x.goal;
+        Store.log("quest", { id: x.id, name: x.name });
+        emit({ type: "quest", name: x.name });
+      }
+    });
+    if (!Q.cleared && Q.list.every(x => x.done)) {
+      Q.cleared = true;
+      earn(C.QUEST.bonus);
+      const ym = t.slice(0, 7);
+      S().questDays[ym] = (S().questDays[ym] || 0) + 1;
+      Store.log("quest-clear", { pts: C.QUEST.bonus, monthDays: S().questDays[ym] });
+      emit({ type: "quest-clear", pts: C.QUEST.bonus, days: S().questDays[ym] });
+      if (S().questDays[ym] >= C.QUEST.badgeDays && !S().badges.includes(ym)) {
+        S().badges.push(ym);
+        Store.log("badge", { ym });
+        emit({ type: "badge", ym });
+      }
+    }
+  }
+
+  /* ---------- サボり ---------- */
+  // 勉強しなかった日数（最後に勉強した日の次の日〜きのう。チケットを使った日は数えない）
+  function idleDays() {
+    const last = S().lastStudy;
+    if (!last) return 0;
+    let n = 0, ds = addDays(last, 1);
+    const t = today();
+    while (ds < t) { if (!isFrozen(ds)) n++; ds = addDays(ds, 1); }
     return n;
   }
-  function idleDays() { return S().lastStudy ? diffDays(S().lastStudy, today()) : 0; }
   function decayState() {
     const n = idleDays();
     if (n >= C.DECAY.down) return "down";
@@ -186,7 +310,7 @@
     if (n >= C.DECAY.crack) return "crack";
     return "ok";
   }
-  // 14日あいたらランクが1つ下がる（14日ごとに1回）
+  // 7日休むとランクが1つ下がる（7日ごとに1回）
   function applyDecay() {
     const n = idleDays();
     if (n < C.DECAY.down || !S().lastStudy) return 0;
@@ -228,7 +352,8 @@
     const held = r.filter(x => x.status === "pending").reduce((a, x) => a + x.pts, 0);
     const ym = today().slice(0, 7);
     const month = r.filter(x => x.status !== "rejected" && x.ym === ym).reduce((a, x) => a + x.yen, 0);
-    return { earned: S().points.earned, balance: S().points.earned - spent - held, held, month, cap: C.GIFT_MONTHLY_CAP };
+    const tk = (S().tickets && S().tickets.spent) || 0;
+    return { earned: S().points.earned, balance: S().points.earned - spent - held - tk, held, month, cap: C.GIFT_MONTHLY_CAP };
   }
   function requestGift(gift, yen) {
     const w = wallet();
@@ -266,7 +391,7 @@
     today, addDays, diffDays, norm, grade, checkOne,
     qs, ctl, unitQs, openUnits, dueList, quota, week,
     newSession, pick, answer, finish,
-    streak, idleDays, decayState, applyDecay,
+    streak, idleDays, decayState, applyDecay, rollover, isMet, isFrozen, buyTicket, ensureQuests, drain,
     unitStats, power, wallet, requestGift, decide, applyCommands,
     _shift(days) { clockOffset += days * 864e5; }
   };

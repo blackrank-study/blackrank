@@ -30,6 +30,9 @@
     del: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M9 5h11v14H9l-6-7z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5" stroke-linecap="round"/></svg>',
     trophy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H3v2a4 4 0 0 0 4 4M17 6h4v2a4 4 0 0 1-4 4M12 14v4M8 21h8M9 18h6"/></svg>',
     cloud: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M7 18a5 5 0 0 1-.6-10A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/></svg>',
+    ticket: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/></svg>',
+    moon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>',
+    medal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M8 2h8l-2 7h-4zM12 22a6 6 0 1 0 0-12 6 6 0 0 0 0 12z"/><path d="M12 13.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="currentColor" stroke="none"/></svg>',
     share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7"/></svg>'
   };
 
@@ -103,6 +106,7 @@
   function go(r, arg, opt) {
     opt = opt || {};
     if (r !== "lesson") { hideKbd(); hideSheet(); }
+    if (r === "home" || r === "shop" || r === "rank") Engine.rollover();
     const back = opt.back;
     route = r; routeArg = arg;
     const full = ["lesson", "result", "parent", "welcome"].includes(r);
@@ -126,7 +130,8 @@
   }
   function rankCard(big) {
     const ds = Engine.decayState(), p = Engine.power(), r = S.rank, next = RANKS[r + 1];
-    const tag = ds === "crack" ? "3日サボってヒビが入った" : ds === "glitch" ? "7日サボってグリッチ中" : ds === "down" ? "14日サボってランクダウン" : "";
+    const n = Engine.idleDays();
+    const tag = ds === "crack" ? `${n}日休んでヒビが入った` : ds === "glitch" ? `${n}日休んでグリッチ中` : ds === "down" ? `${n}日休んでランクダウン` : "";
     return `<div class="card rank-card corner">${GEM(r, { crack: ds !== "ok", cls: "float" })}
       <div class="grow"><div class="k">RANK ・ 偏差値 ${RANKS[r].dev}</div><div class="rank-name glitch" data-text="${RANKS[r].id}">${RANKS[r].id}</div>
       <div class="rank-sub">${next ? `実力ゲージ（${next.id} 昇格戦まで）` : "最高ランク"}</div>
@@ -142,9 +147,10 @@
       const dots = Array.from({ length: q.lessons }, (_, i) => `<i class="${i < q.done ? "on" : ""}"></i>`).join("");
       const met = q.met && !q.unlimited;
       const days = ["日", "月", "火", "水", "木", "金", "土"];
-      const wk = Array.from({ length: 7 }, (_, i) => { const ds = Engine.addDays(t, i - 6); const [y, m, d] = ds.split("-").map(Number); const dt = new Date(y, m - 1, d); const done = S.days[ds] && S.days[ds].q > 0; return `<div class="${done ? "done" : ""}${i === 6 ? " today" : ""}"><b>${done ? "✓" : d}</b>${days[dt.getDay()]}</div>`; }).join("");
+      const wk = Array.from({ length: 7 }, (_, i) => { const ds = Engine.addDays(t, i - 6); const [y, m, d] = ds.split("-").map(Number); const dt = new Date(y, m - 1, d); const done = Engine.isMet(ds), frz = Engine.isFrozen(ds); return `<div class="${done ? "done" : frz ? "frz" : ""}${i === 6 ? " today" : ""}"><b>${done ? "✓" : frz ? IC.moon : d}</b>${days[dt.getDay()]}</div>`; }).join("");
       const u = Engine.openUnits()[0], us = Engine.unitStats(u.id);
       return `${header()}${installHint()}<div class="stack">
+        ${streakCard()}
         ${rankCard()}
         <div class="tabs" role="tablist"><button class="tab on" role="tab" aria-selected="true">数学</button>${["英語", "国語", "理科", "社会"].map(s => `<button class="tab lock" role="tab" aria-disabled="true" data-lock="${s}">${IC.lock}${s}</button>`).join("")}</div>
         <div class="card">
@@ -155,8 +161,9 @@
           <div class="sub num" style="font-size:12px;text-align:right">${q.size}問<br>${q.week}週目</div></div>
           <button class="btn" id="start"><span class="sheen"></span>${IC.play}${met ? "おかわり練習（ポイントなし）" : "レッスンをはじめる"}</button>
         </div>
+        ${questCard()}
         ${due ? `<button class="card unit" id="review" style="margin:0"><div class="ring">${ring(0)}<b>${due}</b></div><div class="grow"><div class="nm">出し直しの問題</div><div class="ds">前にまちがえた問題が ${due}問 待っています</div></div>${IC.redo.replace("<svg", '<svg width="22" height="22" style="color:var(--sub)"')}</button>` : ""}
-        <div class="sec-title"><b>THIS WEEK</b><span>連続 ${Engine.streak()}日</span></div>
+        <div class="sec-title"><b>THIS WEEK</b><span>✓ ノルマ達成　${IC.moon.replace("<svg", '<svg width="11" height="11" style="vertical-align:-1px"')} おやすみ</span></div>
         <div class="card flat"><div class="week">${wk}</div></div>
       </div>`;
     },
@@ -164,9 +171,29 @@
       $("#start", r).onclick = () => startLesson();
       const rv = $("#review", r); if (rv) rv.onclick = () => startLesson(null, { reviewOnly: true });
       $$("[data-lock]", r).forEach(b => b.onclick = () => { SFX.play("glitch"); toast(b.dataset.lock + "は準備中です"); });
+      const tk = $("#tkGo", r); if (tk) tk.onclick = () => go("shop");
       const ih = $("#ihClose", r); if (ih) ih.onclick = () => { localStorage.setItem("br.ih", "1"); ih.closest(".card").remove(); };
     }
   };
+  function nextMilestone(n) { return Object.keys(C.MILESTONES).map(Number).find(m => m > n); }
+  function streakCard() {
+    const st = S.streak, n = st.n, nm = nextMilestone(n), met = Engine.isMet(Engine.today());
+    const tk = S.tickets.have;
+    return `<div class="card streak-card corner${n ? " on" : ""}">
+      <div class="st-fire">${IC.flame}</div>
+      <div class="grow"><div class="k">STREAK ・ 連続記録</div>
+        <div class="st-num num">${n}<small>日</small></div>
+        <div class="st-sub">${met ? "今日のぶんはOK！" : n ? "今日ノルマを達成すると +1日" : "ノルマを達成すると 1日目"}${nm ? `<br>あと${nm - n}日で ${nm}日ボーナス +${C.MILESTONES[nm]}pt` : ""}</div></div>
+      <button class="st-tk" id="tkGo" aria-label="おやすみチケット ${tk}枚">${Array.from({ length: C.TICKET.max }, (_, i) => `<i class="${i < tk ? "on" : ""}">${IC.ticket}</i>`).join("")}<span>おやすみ<br>チケット</span></button></div>`;
+  }
+  function questCard() {
+    Engine.ensureQuests(Engine.today());
+    const Q = S.quests; if (!Q) return "";
+    const ym = Engine.today().slice(0, 7), md = S.questDays[ym] || 0, got = S.badges.includes(ym);
+    return `<div class="card quest-card${Q.cleared ? " clear" : ""}"><div class="row between"><div><div class="k">DAILY QUEST</div><h2>${Q.cleared ? "クエストぜんぶクリア！" : "今日のクエスト"}</h2></div><span class="badge ${Q.cleared ? "w" : "o"} num">${Q.cleared ? "+" + C.QUEST.bonus + "pt 獲得" : "ぜんぶで +" + C.QUEST.bonus + "pt"}</span></div>
+      <div class="qs-list">${Q.list.map(x => `<div class="qs${x.done ? " done" : ""}"><i>${x.done ? IC.check : ""}</i><span class="grow">${x.name}</span><b class="num">${x.prog}/${x.goal}</b></div>`).join("")}</div>
+      <div class="qs-month"><span>${got ? IC.medal.replace("<svg", '<svg width="16" height="16"') + " 今月のバッジ獲得！" : `今月 ${md}/${C.QUEST.badgeDays}日 クリアでバッジ`}</span><div class="meter ok"><i style="width:${Math.min(100, md / C.QUEST.badgeDays * 100)}%"></i></div></div></div>`;
+  }
   function installHint() {
     const standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
     if (standalone || localStorage.getItem("br.ih")) return "";
@@ -361,6 +388,8 @@
     if (res.lvChange > 0) setTimeout(() => { SFX.play("lvup"); toast(`LEVEL UP！ Lv${res.lv} ${LVN[res.lv]} へ`, 2600); }, 500);
     if (res.lvChange < 0) setTimeout(() => toast(`Lv${res.lv} で足場をかためよう`, 2400), 500);
     if (res.mastered) setTimeout(() => { SFX.play("combo"); toast(`${q.id} を習得！`); }, res.lvChange ? 2800 : 500);
+    const qd = Engine.drain(["quest"]);
+    if (qd.length) setTimeout(() => { SFX.play("coin"); toast("クエスト達成：" + qd.map(e => e.name).join("／"), 2600); }, (res.lvChange ? 2800 : 500) + (res.mastered ? 2300 : 0));
   }
   function hideSheet() { sheet.classList.remove("show"); document.body.style.paddingBottom = ""; }
   function endLesson() {
@@ -374,6 +403,7 @@
   /* ---------- 結果 ---------- */
   SCREENS.result = {
     html() {
+      const ev = sess.ev = sess.ev || Engine.drain();
       const n = sess.results.length, ok = sess.results.filter(r => r.ok).length, acc = n ? Math.round(ok / n * 100) : 0;
       const lv = Engine.ctl(sess.unit).lv, dlv = lv - sess.lvStart;
       const msg = acc === 100 ? "PERFECT" : acc >= 80 ? "GREAT" : acc >= 50 ? "GOOD" : "KEEP GOING";
@@ -384,6 +414,12 @@
         <div class="stack" style="margin-top:14px">
         ${!sess.award ? '<div class="card flat"><p class="note" style="margin:0">今日のノルマは達成ずみなので、この練習はポイントなしです。実力ゲージと習得はちゃんと進みます。</p></div>' : ""}
         ${sess.bonus ? `<div class="card flat row between"><span style="font-weight:700">レッスン完了ボーナス</span><span class="num" style="font-weight:700">+${sess.bonus}pt</span></div>` : ""}
+        ${ev.filter(e => e.type === "streak").map(e => `<div class="card flat row between"><span style="font-weight:700">${IC.flame.replace("<svg", '<svg width="18" height="18" style="vertical-align:-3px"')} ノルマ達成・連続記録</span><span class="num" style="font-weight:700">${e.n}日</span></div>`).join("")}
+        ${(() => { const qt = Engine.quota(); return !sess.reviewOnly && !Engine.isMet(Engine.today()) ? `<div class="card flat row between"><span style="font-weight:700">${IC.flame.replace("<svg", '<svg width="18" height="18" style="vertical-align:-3px;color:var(--mute)"')} ノルマまで</span><span style="font-weight:700">あと ${qt.lessons - qt.done} レッスンで連続 +1日</span></div>` : ""; })()}
+        ${ev.filter(e => e.type === "milestone").map(e => `<div class="card flat row between"><span style="font-weight:700">${e.n}日連続ボーナス</span><span class="num" style="font-weight:700;color:var(--ok)">+${e.pts}pt</span></div>`).join("")}
+        ${ev.filter(e => e.type === "quest").map(e => `<div class="card flat row between"><span style="font-weight:700">クエスト達成</span><span style="font-size:13px;color:var(--sub)">${e.name}</span></div>`).join("")}
+        ${ev.filter(e => e.type === "quest-clear").map(e => `<div class="card flat row between"><span style="font-weight:700">デイリークエスト全クリア</span><span class="num" style="font-weight:700;color:var(--ok)">+${e.pts}pt</span></div>`).join("")}
+        ${ev.filter(e => e.type === "badge").map(e => `<div class="card flat row between"><span style="font-weight:700">${IC.medal.replace("<svg", '<svg width="18" height="18" style="vertical-align:-3px"')} ${+e.ym.slice(5)}月のバッジ獲得！</span><span class="num" style="font-weight:700">${C.QUEST.badgeDays}日</span></div>`).join("")}
         ${dlv ? `<div class="card flat row between"><span style="font-weight:700">${dlv > 0 ? "レベルアップ" : "レベル調整"}</span><span class="num" style="font-weight:700">Lv${sess.lvStart} → Lv${lv}</span></div>` : ""}
         ${sess.newMastered.length ? `<div class="card flat"><div class="row between"><span style="font-weight:700">新しく習得</span><span class="num" style="font-weight:700;color:var(--ok)">+${sess.newMastered.length}</span></div><div class="qlist" style="margin-top:8px">${sess.newMastered.map(id => `<span class="ok">${id}</span>`).join("")}</div></div>` : ""}
         <div class="card flat"><div class="k" style="margin-bottom:8px">ANSWERS</div><div class="qlist">${sess.results.map(r => `<span class="${r.ok ? "ok" : "ng"}">${r.id}</span>`).join("")}</div>
@@ -398,6 +434,9 @@
       if (ok === sess.results.length && ok) setTimeout(() => { SFX.play("fanfare"); const rc = $(".res-score", r).getBoundingClientRect(); sparks(rc.left + rc.width / 2, rc.top + 40, "var(--ink)", 30); sparks(rc.left + rc.width / 2, rc.top + 40, "var(--ok)", 20); }, 900);
       else setTimeout(() => SFX.play("lvup"), 900);
       $("#home", r).onclick = () => { sess = null; go("home"); };
+      const ms = (sess.ev || []).filter(e => e.type === "milestone").pop();
+      if (ms) setTimeout(() => celebrate(ms.n, ms.pts), 1700);
+      else { const bd = (sess.ev || []).find(e => e.type === "badge"); if (bd) setTimeout(() => { SFX.play("fanfare"); toast(`${+bd.ym.slice(5)}月のバッジを手に入れた！`, 3000); }, 1700); }
       const sw = $("#showWrong", r);
       if (sw) sw.onclick = () => {
         const box = $("#wrongList", r);
@@ -417,12 +456,14 @@
         <div class="sub" style="font-size:13px;margin-top:6px">100pt ＝ 100円 ・ 今月あと ${fmt(Math.max(0, yenLeft))}円まで交換できる</div>
         <div class="meter ok" style="margin-top:12px"><i style="width:${Math.min(100, w.month / w.cap * 100)}%"></i></div>
         ${w.held ? `<div class="note" style="margin-top:8px">承認待ち ${fmt(w.held)}pt</div>` : ""}</div>
+        <div class="card ticket-card" style="margin-top:14px"><div class="gift"><div class="gift-logo tk">${IC.ticket}</div><div class="grow"><h3>おやすみチケット</h3><div class="sub" style="font-size:12px;line-height:1.6">ノルマができなかった日に自動で使われて、連続記録と宝石を守る（最大${C.TICKET.max}枚）</div></div></div>
+          <div class="row between" style="margin-top:12px"><span class="num" style="font-weight:700">持っている ${S.tickets.have} / ${C.TICKET.max}枚</span><button class="btn sm inline" id="buyTk" ${S.tickets.have >= C.TICKET.max || w.balance < C.TICKET.price ? "disabled" : ""}>${fmt(C.TICKET.price)}pt で買う</button></div></div>
         <div class="stack" style="margin-top:14px">${C.GIFTS.map(g => `<div class="card"><div class="gift"><div class="gift-logo${g.id === "SHEIN" ? " alt" : ""}">${g.name}</div><div><h3>${g.name} ギフトカード</h3><div class="sub" style="font-size:12px">親が承認したら、コードをもらえます</div></div></div>
           <div class="amounts">${g.amounts.map(a => `<button class="amt" data-g="${g.id}" data-y="${a}" ${a > w.balance || a > yenLeft ? "disabled" : ""}>${fmt(a)}円</button>`).join("")}</div></div>`).join("")}
         <div class="sec-title"><b>HISTORY</b><span>${S.redeems.length}件</span></div>
         <div class="card flat">${S.redeems.length ? S.redeems.slice(0, 20).map(r => `<div class="req"><div><div style="font-weight:700">${r.gift} ${fmt(r.yen)}円</div><div class="note">${new Date(r.at).toLocaleDateString("ja-JP")}</div></div><span class="st ${r.status}">${{ pending: "承認待ち", approved: "承認ずみ", rejected: "見送り" }[r.status]}</span></div>`).join("") : '<div class="empty">まだ交換していません。<br>レッスンでポイントをためよう</div>'}</div>
         ${S.redeems.some(r => r.status === "pending") ? '<button class="btn dark" id="approve">おうちの人が承認する（PIN）</button>' : ""}
-        <p class="note">ポイントは「がんばった量」。ランク（実力）とは別で、ポイントでランクは上がりません。</p></div>`;
+        <p class="note">ポイントは「解いた分」。ランク（実力）とは別で、ポイントでランクは上がりません。</p></div>`;
     },
     bind(r) {
       $$(".amt", r).forEach(b => b.onclick = () => {
@@ -435,6 +476,12 @@
         });
       });
       const ap = $("#approve", r); if (ap) ap.onclick = () => pinGate(() => go("parent", "gifts"));
+      const bt = $("#buyTk", r);
+      if (bt) bt.onclick = () => confirmBox("おやすみチケットを買う？", `${fmt(C.TICKET.price)}pt を使います。ノルマができなかった日に自動で1枚使われます。`, "買う", () => {
+        const res = Engine.buyTicket();
+        if (res.error) { toast(res.error); return; }
+        SFX.play("coin"); toast("おやすみチケットを買いました"); go("shop"); Sync.push();
+      });
     }
   };
 
@@ -455,8 +502,12 @@
         <div class="card flat">${RANKS.map((x, i) => `<div class="kv" style="${i === r ? "color:var(--ink)" : "color:var(--mute)"}"><span class="en" style="font-weight:700;letter-spacing:.12em">${i === r ? "▶ " : ""}${x.id}</span><span>${x.dev}</span></div>`).slice().reverse().join("")}</div>
         <div class="sec-title"><b>STATS</b></div>
         <div class="stats"><div class="stat"><b class="num">${fmt(total)}</b><span>といた問題</span></div><div class="stat"><b class="num">${total ? Math.round(okN / total * 100) : 0}%</b><span>正解率</span></div><div class="stat"><b class="num">${mastered}</b><span>習得</span></div></div>
-        <div class="card flat" style="margin-top:14px"><div class="k" style="margin-bottom:4px">サボると…</div>
-          <div class="kv"><span>3日</span><span style="font-family:var(--jp)">宝石にヒビ</span></div><div class="kv"><span>7日</span><span style="font-family:var(--jp)">グリッチ（画面がバグる）</span></div><div class="kv"><span>14日</span><span style="font-family:var(--jp)">ランクが1つ下がる</span></div></div>
+        <div class="sec-title"><b>BADGES</b><span>月${C.QUEST.badgeDays}日クエストクリア</span></div>
+        <div class="card flat">${S.badges.length ? `<div class="badges">${S.badges.map(ym => `<div class="bdg">${IC.medal}<span class="num">${ym.slice(0, 4)}.${ym.slice(5)}</span></div>`).join("")}</div>` : '<div class="empty" style="padding:8px">まだありません。デイリークエストを月' + C.QUEST.badgeDays + '日クリアすると、その月のバッジ</div>'}
+          <div class="kv" style="margin-top:6px"><span>いちばん長い連続記録</span><span class="num">${S.streak.best}日</span></div></div>
+        <div class="card flat" style="margin-top:14px"><div class="k" style="margin-bottom:4px">休みすぎると…</div>
+          <div class="kv"><span>${C.DECAY.crack}日</span><span style="font-family:var(--jp)">宝石にヒビ</span></div><div class="kv"><span>${C.DECAY.glitch}日</span><span style="font-family:var(--jp)">グリッチ（画面がバグる）</span></div><div class="kv"><span>${C.DECAY.down}日</span><span style="font-family:var(--jp)">ランクが1つ下がる</span></div>
+          <p class="note" style="margin:8px 0 0">1問でも解けば元にもどる。おやすみチケットを使った日は数えない</p></div>
         <div class="sec-title"><b>SETTINGS</b></div>
         <div class="card flat"><div class="setting"><div><div class="t">効果音</div></div><button class="switch" data-set="sound" role="switch" aria-checked="${S.settings.sound}" aria-label="効果音"></button></div>
         <div class="setting"><div><div class="t">振動</div><div class="d">対応しているスマホだけ</div></div><button class="switch" data-set="haptic" role="switch" aria-checked="${S.settings.haptic}" aria-label="振動"></button></div></div>
@@ -550,7 +601,7 @@
           <p class="note" style="margin:6px 0 0">バー＝習得の割合　右の数字＝正解率</p></div>`;
     }).join("")}
       <div class="card flat"><div class="k" style="margin-bottom:6px">まちがいが多い問題</div>${weak.length ? weak.map(q => `<div class="kv"><span>${q.id}　<span class="sub" style="font-size:12px">${ANG[q.a]}</span></span><span>✕${qsP[q.id].ng} ○${qsP[q.id].ok}</span></div>`).join("") : '<div class="empty" style="padding:8px">まだありません</div>'}</div>
-      <div class="card flat"><div class="kv"><span>ランク</span><span>${RANKS[P.rank].id}</span></div><div class="kv"><span>ポイント（たまった合計）</span><span>${fmt(P.points.earned)}pt</span></div><div class="kv"><span>最後に勉強した日</span><span>${P.lastStudy || "−"}</span></div><div class="kv"><span>はじめた日</span><span>${P.startDate || "−"}</span></div></div>`;
+      <div class="card flat"><div class="kv"><span>ランク</span><span>${RANKS[P.rank].id}</span></div><div class="kv"><span>ポイント（たまった合計）</span><span>${fmt(P.points.earned)}pt</span></div><div class="kv"><span>連続記録（最高）</span><span>${(P.streak || {}).n || 0}日（${(P.streak || {}).best || 0}日）</span></div><div class="kv"><span>おやすみチケット</span><span>${(P.tickets || {}).have || 0}枚（使った日 ${(P.frozen || []).length}日）</span></div><div class="kv"><span>今月のクエストクリア</span><span>${((P.questDays || {})[t.slice(0, 7)]) || 0}日${(P.badges || []).includes(t.slice(0, 7)) ? " ・ バッジ獲得" : ""}</span></div><div class="kv"><span>最後に勉強した日</span><span>${P.lastStudy || "−"}</span></div><div class="kv"><span>はじめた日</span><span>${P.startDate || "−"}</span></div></div>`;
   }
   function parentGifts(P) {
     const pend = P.redeems.filter(r => r.status === "pending");
@@ -633,28 +684,48 @@
     html() {
       return `<div style="min-height:calc(100vh - 60px);display:flex;flex-direction:column;justify-content:center;gap:22px;text-align:center">
         <div>${GEM(S.rank, { cls: "float" }).replace('class="gem', 'style="width:150px;height:165px" class="gem')}</div>
-        <div><div class="logo glitch" data-text="BLACK RANK" style="font-size:34px">BLACK RANK</div><p class="sub" style="margin:12px 0 0;font-size:15px">春日丘まで、ランクを上げていこう。</p></div>
-        <div class="card flat" style="text-align:left"><div class="kv"><span style="font-weight:700">ランク</span><span style="font-family:var(--jp);font-weight:500;color:var(--sub)">実力。量では上がらない</span></div>
-        <div class="kv"><span style="font-weight:700">ポイント</span><span style="font-family:var(--jp);font-weight:500;color:var(--sub)">がんばった量 → ギフトカード</span></div>
-        <div class="kv"><span style="font-weight:700">習得</span><span style="font-family:var(--jp);font-weight:500;color:var(--sub)">日をあけて3回正解</span></div>
-        <div class="kv"><span style="font-weight:700">サボると</span><span style="font-family:var(--jp);font-weight:500;color:var(--sub)">ヒビ → グリッチ → ランクダウン</span></div></div>
+        <div><div class="logo glitch" data-text="BLACK RANK" style="font-size:34px">BLACK RANK</div><p class="sub" style="margin:12px 0 0;font-size:15px">毎日すこしずつ、実力を上げていこう。</p></div>
+        <div class="card flat rules" style="text-align:left">
+        <div class="rl"><b>ランク</b><span>解く力がつくと上がる宝石</span></div>
+        <div class="rl"><b>ポイント</b><span>解いた分だけたまる → ギフトカードに交換</span></div>
+        <div class="rl"><b>習得</b><span>日をあけて3回正解でクリア</span></div>
+        <div class="rl"><b>休みすぎると</b><span>宝石にヒビ → ランクが下がる</span></div></div>
         <button class="btn" id="go"><span class="sheen"></span>はじめる</button></div>`;
     },
     bind(r) { $("#go", r).onclick = () => { SFX.unlock(); SFX.play("fanfare"); localStorage.setItem("br.welcomed", "1"); go("home"); }; }
   };
 
   /* ---------- ランクダウンなどの演出 ---------- */
-  function decayIntro() {
+  function celebrate(n, pts) {
+    const el = document.createElement("div"); el.className = "rankup milestone";
+    el.innerHTML = `<div class="rays"></div><div class="ms-fire">${IC.flame}</div><div class="ms-num num glitch" data-text="${n}">${n}</div><div class="rank-name" style="font-size:26px;margin-top:0">DAYS STREAK</div><p class="sub" style="margin:10px 0 6px">${n}日連続でノルマ達成！</p><div class="ms-pts num">+${fmt(pts)}pt</div><button class="btn" style="max-width:320px;margin-top:22px">やったね</button>`;
+    document.body.appendChild(el); SFX.play("fanfare");
+    setTimeout(() => { const rc = el.querySelector(".ms-num").getBoundingClientRect(); sparks(rc.left + rc.width / 2, rc.top + rc.height / 2, "var(--ink)", 34); sparks(rc.left + rc.width / 2, rc.top + rc.height / 2, "var(--ok)", 24); }, 400);
+    el.querySelector("button").onclick = () => el.remove();
+  }
+  function rolloverNotice() {
+    const ev = Engine.drain(["ticket-use", "streak-reset"]);
+    const used = ev.filter(e => e.type === "ticket-use"), reset = ev.find(e => e.type === "streak-reset");
+    if (!used.length && !reset) return false;
+    const md = ds => `${+ds.slice(5, 7)}/${+ds.slice(8)}`;
+    openModal(`<div style="text-align:center">${used.length ? `<div class="ms-tk">${IC.ticket}</div><h3>おやすみチケットを使いました</h3><p class="sub" style="margin:6px 0 0;font-size:14px">${used.map(e => md(e.date)).join("・")} はおやすみ扱い。<br>連続記録と宝石は守られました（のこり ${used[used.length - 1].left}枚）</p>` : ""}
+      ${reset ? `<h3 style="${used.length ? "margin-top:18px" : ""}">連続記録が 0 にもどりました</h3><p class="sub" style="margin:6px 0 0;font-size:14px">${md(reset.date)} にノルマができなかったので、${reset.prev}日でストップ。<br>今日からまた1日目！</p>` : ""}
+      <button class="btn" data-ok style="margin-top:18px">OK</button></div>`, b => { $("[data-ok]", b).onclick = closeModal; });
+    SFX.play(reset ? "glitch" : "coin");
+    return true;
+  }
+  function decayIntro(quiet) {
+    rolloverNotice();
     const down = Engine.applyDecay();
     const ds = Engine.decayState();
     document.documentElement.classList.toggle("decay-glitch", ds === "glitch" || ds === "down");
     if (down) {
       const el = document.createElement("div"); el.className = "rankup";
-      el.innerHTML = `<div class="rays"></div>${GEM(S.rank, { crack: true })}<div class="rank-name glitch" data-text="RANK DOWN" style="color:var(--ng)">RANK DOWN</div><p class="sub" style="margin:10px 0 24px">14日勉強しなかったので ${RANKS[S.rank].id} に下がりました</p><button class="btn" style="max-width:320px">取りもどす</button>`;
+      el.innerHTML = `<div class="rays"></div>${GEM(S.rank, { crack: true })}<div class="rank-name glitch" data-text="RANK DOWN" style="color:var(--ng)">RANK DOWN</div><p class="sub" style="margin:10px 0 24px">${C.DECAY.down}日勉強しなかったので ${RANKS[S.rank].id} に下がりました</p><button class="btn" style="max-width:320px">取りもどす</button>`;
       document.body.appendChild(el); SFX.play("glitch");
       el.querySelector("button").onclick = () => el.remove();
-    } else if (ds === "crack" || ds === "glitch") {
-      setTimeout(() => { SFX.play("glitch"); toast(ds === "crack" ? `${Engine.idleDays()}日ぶり！宝石にヒビが入ってる` : `${Engine.idleDays()}日ぶり…画面がバグってる。1問解けば直る`, 3200); }, 900);
+    } else if (!quiet && (ds === "crack" || ds === "glitch")) {
+      setTimeout(() => { SFX.play("glitch"); toast(ds === "crack" ? `${Engine.idleDays()}日休んだので宝石にヒビ。1問解けば直る` : `${Engine.idleDays()}日休んで画面がバグってる。1問解けば直る`, 3200); }, 900);
     }
   }
 
@@ -717,7 +788,7 @@
     registerSW();
     syncNow();
     window.addEventListener("online", syncNow);
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) { syncNow(); if (route === "home") go("home"); } });
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) { syncNow(); if (route === "home") { go("home"); decayIntro(true); } } });
     setInterval(() => { if (S.queue.length && route !== "lesson") syncNow(); }, 90 * 1000);
   }
   window.BR = { show(id) { sess = Engine.newSession(); sess.reviews = [id]; sess.size = 1; nextQ(); }, go, get sess() { return sess; }, get cur() { return cur; }, get ls() { return lessonState; }, press, check };

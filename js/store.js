@@ -22,7 +22,15 @@
       queue: [],
       acks: [],
       seenVersion: null,
-      remote: null
+      remote: null,
+      // v1.1.0
+      streak: { n: 0, best: 0 },
+      rolled: null,
+      frozen: [],
+      tickets: { have: 0, spent: 0, bought: 0 },
+      quests: null,
+      questDays: {},
+      badges: []
     };
   }
   let S = null, saveT = 0;
@@ -35,6 +43,8 @@
       for (const k in base) if (S[k] === undefined) S[k] = base[k];
       for (const k in base.settings) if (S.settings[k] === undefined) S.settings[k] = base.settings[k];
       for (const k in base.sync) if (S.sync[k] === undefined) S.sync[k] = base.sync[k];
+      for (const k in base.streak) if (S.streak[k] === undefined) S.streak[k] = base.streak[k];
+      for (const k in base.tickets) if (S.tickets[k] === undefined) S.tickets[k] = base.tickets[k];
       if (!S.sync.url && C.SYNC_URL) { S.sync.url = C.SYNC_URL; S.sync.key = C.SYNC_KEY; }
       try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
       return S;
