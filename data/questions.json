@@ -1,5 +1,5 @@
 {
- "version": "2026.11.30-7",
+ "version": "2026.12.01-1",
  "units": [
   {
    "id": "m1-plane",
@@ -89,7 +89,8 @@
    "name": "受け身",
    "sub": "be動詞＋過去分詞",
    "weak": false,
-   "status": "soon"
+   "status": "open",
+   "focus": "2027-01-31"
   },
   {
    "id": "eiken-p2-vocab",
@@ -5684,7 +5685,7 @@
     "enjoy のあとは、to と ing のどっち？",
     "enjoy は ing（動名詞）だけとセット。"
    ],
-   "e": "enjoy 〜ing で「〜して楽しむ」。enjoy は to をとらない動詞。ほかに finish・stop も ing だけ。",
+   "e": "enjoy 〜ing で「〜して楽しむ」。enjoy は to をとらない動詞。ほかに finish・mind も ing だけ。",
    "steps": 1,
    "novel": 0,
    "unit": "e2-infger"
@@ -5857,7 +5858,7 @@
     "glad（うれしい）の「理由」を続けたい。",
     "気持ちのあとの to は「〜して」。"
    ],
-   "e": "glad to see you ＝「あなたに会えてうれしい」。happy・sad・glad などの気持ちのあとの to は「〜して」と理由を表す。",
+   "e": "glad to see you ＝「あなたに会えてうれしい」。happy・sad・glad などの気持ちのあとの to は「〜して」と理由を表す。これも「〜するために」と同じ仲間（副詞的用法）。",
    "steps": 1,
    "novel": 0,
    "unit": "e2-infger"
@@ -8005,6 +8006,1117 @@
    "steps": 1,
    "novel": 0,
    "unit": "e2-compare"
+  },
+  {
+   "id": "EP1-01",
+   "lv": 1,
+   "a": "b",
+   "k": "受け身の形",
+   "t": "（　）に入るものは？<span class=\"e\">This room (　　) cleaned every day.</span>",
+   "c": [
+    "is",
+    "are",
+    "does",
+    "be"
+   ],
+   "ans": 0,
+   "h": [
+    "受け身は「be動詞 ＋ 過去分詞」。cleaned の前に be動詞が入る。",
+    "主語 This room は1つ。"
+   ],
+   "e": "This room is cleaned every day.＝「この部屋は毎日そうじされる」。受け身は be動詞 ＋ 過去分詞。主語が1つ（This room）なので is。does は受け身には使わない。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-passive"
+  },
+  {
+   "id": "EP1-02",
+   "lv": 1,
+   "a": "b",
+   "k": "過去分詞",
+   "t": "（　）に入るものは？<span class=\"e\">English is (　　) in Australia.</span>",
+   "c": [
+    "speak",
+    "spoke",
+    "spoken",
+    "speaking"
+   ],
+   "ans": 2,
+   "h": [
+    "is のあとに置いて「話されている」にしたい。",
+    "speak の過去分詞は？（speak − spoke − ?）"
+   ],
+   "e": "English is spoken in Australia.＝「オーストラリアでは英語が話されている」。speak − spoke − spoken。受け身は過去分詞なので spoken。spoke（過去形）とまちがえやすい。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-passive"
+  },
+  {
+   "id": "EP1-03",
+   "lv": 1,
+   "a": "b",
+   "k": "過去の受け身",
+   "t": "（　）に入るものは？<span class=\"e\">This temple (　　) built about 400 years ago.</span>",
+   "c": [
+    "is",
+    "was",
+    "were",
+    "did"
+   ],
+   "ans": 1,
+   "h": [
+    "about 400 years ago（約400年前）は、今？ 過去？",
+    "過去の受け身は was / were ＋ 過去分詞。主語は1つ。"
+   ],
+   "e": "This temple was built about 400 years ago.＝「この寺は約400年前に建てられた」。過去のことなので was。主語が1つ（This temple）なので were ではなく was。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-passive"
+  },
+  {
+   "id": "EP1-04",
+   "lv": 1,
+   "a": "b",
+   "k": "by 〜",
+   "t": "（　）に入るものは？<span class=\"e\">This picture was painted (　　) my sister.</span>",
+   "c": [
+    "by",
+    "of",
+    "with",
+    "to"
+   ],
+   "ans": 0,
+   "h": [
+    "「姉によって」かかれた、と言いたい。",
+    "「〜によって」は？"
+   ],
+   "e": "by 〜 ＝「〜によって」。This picture was painted by my sister.＝「この絵は姉によってかかれた」。だれがしたのかを言うときは by。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-passive"
+  },
+  {
+   "id": "EP1-05",
+   "lv": 1,
+   "a": "b",
+   "k": "否定文・疑問文",
+   "t": "（　）に入るものは？<span class=\"e\">These cars (　　) made in Japan.</span><span class=\"e\">（これらの車は日本で作られていません）</span>",
+   "c": [
+    "isn't",
+    "aren't",
+    "don't",
+    "doesn't"
+   ],
+   "ans": 1,
+   "h": [
+    "受け身の否定文は、be動詞のあとに not。",
+    "主語 These cars は2つ以上。"
+   ],
+   "e": "受け身の否定文は be動詞 ＋ not ＋ 過去分詞。主語が複数（These cars）なので aren't（＝ are not）。don't・doesn't は使わない。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-passive"
+  },
+  {
+   "id": "EP1-06",
+   "lv": 1,
+   "a": "b",
+   "k": "受け身の形",
+   "t": "下の英文の意味として正しいものは？<span class=\"e\">The window was opened by Ken.</span>",
+   "c": [
+    "窓はケンによって開けられた。",
+    "ケンは窓を開けている。",
+    "窓がケンを開けた。",
+    "ケンが窓を開けてくれるだろう。"
+   ],
+   "ans": 0,
+   "h": [
+    "was opened は「開けられた」。",
+    "by Ken は「ケンによって」。"
+   ],
+   "e": "was ＋ 過去分詞 は「〜された」。The window was opened by Ken.＝「窓はケンによって開けられた」。主語の窓が「される側」になっている。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-passive"
+  },
+  {
+   "id": "EP1-07",
+   "lv": 1,
+   "a": "k",
+   "k": "受け身の形",
+   "kind": "並べかえ",
+   "t": "日本語に合うように、単語を正しい順にならべよう。<br>「この歌はたくさんの人に愛されています。」",
+   "ord": [
+    [
+     "this",
+     0
+    ],
+    [
+     "song",
+     1
+    ],
+    [
+     "is",
+     2
+    ],
+    [
+     "loved",
+     3
+    ],
+    [
+     "by",
+     4
+    ],
+    [
+     "many",
+     5
+    ],
+    [
+     "people",
+     6
+    ]
+   ],
+   "w": 1,
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "h": [
+    "「この歌は 〜されている 愛され たくさんの人によって」の順。",
+    "is loved のあとに by many people。"
+   ],
+   "e": "This song is loved by many people. is loved ＝「愛されている」。日本語の「〜に」でも、受け身では by を使う。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "e2-passive"
+  },
+  {
+   "id": "EP1-08",
+   "lv": 1,
+   "a": "h",
+   "k": "過去分詞",
+   "kind": "見破り",
+   "t": "この英文には、まちがいが1か所あります。",
+   "sp": [
+    "This",
+    "letter",
+    "was",
+    "write",
+    "in",
+    "English."
+   ],
+   "ans": 3,
+   "fix": "written",
+   "h": [
+    "was のあとの動詞の形は合っている？",
+    "受け身は be動詞 ＋ 過去分詞。write の過去分詞は？"
+   ],
+   "e": "受け身なので was のあとは過去分詞。write − wrote − written。正しくは This letter was written in English.（この手紙は英語で書かれていた）",
+   "steps": 1,
+   "novel": 1,
+   "unit": "e2-passive"
+  },
+  {
+   "id": "EP1-09",
+   "lv": 1,
+   "a": "o",
+   "k": "否定文・疑問文",
+   "t": "会話が成り立つように、（　）に入るものは？<span class=\"e\">A: (　　) this computer used by your father?</span><span class=\"e\">B: Yes, it is.</span>",
+   "c": [
+    "Is",
+    "Does",
+    "Do",
+    "Was"
+   ],
+   "ans": 0,
+   "h": [
+    "受け身の疑問文は、be動詞を文の最初に出す。",
+    "答えが Yes, it is. なので、今のこと。"
+   ],
+   "e": "受け身の疑問文は be動詞 ＋ 主語 ＋ 過去分詞 〜?。答えが Yes, it is. なので Is。Does・Do は使わない。「このパソコンはお父さんが使っているの？」",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-passive"
+  },
+  {
+   "id": "EP1-10",
+   "lv": 1,
+   "a": "k",
+   "k": "受け身への書きかえ",
+   "t": "ほぼ同じ意味になるように、（　）に入るものは？<span class=\"e\">Ken washes the car.</span><span class=\"e\">＝ The car (　　) by Ken.</span>",
+   "c": [
+    "washes",
+    "is washed",
+    "was washed",
+    "is washing"
+   ],
+   "ans": 1,
+   "h": [
+    "「車はケンによって洗われる」に書きかえる。",
+    "washes は今のこと。今の受け身は is ＋ 過去分詞。"
+   ],
+   "e": "Ken washes the car.（ケンは車を洗う）→ The car is washed by Ken.（車はケンによって洗われる）。washes は今のことなので is、過去なら was。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-passive"
+  },
+  {
+   "id": "EP2-01",
+   "lv": 2,
+   "a": "b",
+   "k": "過去分詞",
+   "t": "（　）に入るものは？<span class=\"e\">This book was (　　) by Natsume Soseki.</span>",
+   "c": [
+    "write",
+    "wrote",
+    "written",
+    "writing"
+   ],
+   "ans": 2,
+   "h": [
+    "was のあとは過去分詞。",
+    "write − wrote − ?"
+   ],
+   "e": "This book was written by Natsume Soseki.＝「この本は夏目漱石によって書かれた」。write − wrote − written。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-passive"
+  },
+  {
+   "id": "EP2-02",
+   "lv": 2,
+   "a": "b",
+   "k": "過去の受け身",
+   "t": "（　）に入るものは？<span class=\"e\">These pictures (　　) taken in Kyoto last year.</span>",
+   "c": [
+    "are",
+    "was",
+    "were",
+    "did"
+   ],
+   "ans": 2,
+   "h": [
+    "last year（去年）なので過去。",
+    "主語 These pictures は複数。"
+   ],
+   "e": "These pictures were taken in Kyoto last year.＝「これらの写真は去年京都でとられた」。過去で、主語が複数なので were。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-passive"
+  },
+  {
+   "id": "EP2-03",
+   "lv": 2,
+   "a": "o",
+   "k": "否定文・疑問文",
+   "t": "会話が成り立つように、（　）に入るものは？<span class=\"e\">A: Was this cake made by your mother?</span><span class=\"e\">B: No, it (　　).</span>",
+   "c": [
+    "isn't",
+    "wasn't",
+    "didn't",
+    "doesn't"
+   ],
+   "ans": 1,
+   "h": [
+    "質問は Was 〜?",
+    "Was で聞かれたら、was で答える。"
+   ],
+   "e": "Was 〜? には Yes, it was. / No, it wasn't. で答える。受け身の答えも be動詞を使うので didn't にはならない。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-passive"
+  },
+  {
+   "id": "EP2-04",
+   "lv": 2,
+   "a": "b",
+   "k": "発展（by 以外）",
+   "t": "（　）に入るものは？<span class=\"e\">This chair is made (　　) wood.</span>",
+   "c": [
+    "of",
+    "by",
+    "to",
+    "at"
+   ],
+   "ans": 0,
+   "h": [
+    "wood（木）は人ではなく、いすの「材料」。",
+    "材料を言うときは by ではない。"
+   ],
+   "e": "be made of 〜 ＝「〜でできている」。木のいすのように、見て材料がわかるときは of。牛乳 → チーズのように形が変わるときは from。人がするときだけ by。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-passive"
+  },
+  {
+   "id": "EP2-05",
+   "lv": 2,
+   "a": "k",
+   "k": "否定文・疑問文",
+   "kind": "並べかえ",
+   "t": "日本語に合うように、単語を正しい順にならべよう。<br>「この部屋は毎日そうじされますか。」",
+   "ord": [
+    [
+     "is",
+     0
+    ],
+    [
+     "this",
+     1
+    ],
+    [
+     "room",
+     2
+    ],
+    [
+     "cleaned",
+     3
+    ],
+    [
+     "every",
+     4
+    ],
+    [
+     "day",
+     5
+    ]
+   ],
+   "w": 1,
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "h": [
+    "疑問文は be動詞から始める。",
+    "Is this room のあとに cleaned every day。"
+   ],
+   "e": "Is this room cleaned every day? 受け身の疑問文は be動詞 ＋ 主語 ＋ 過去分詞 〜?。Does は使わない。",
+   "steps": 2,
+   "novel": 0,
+   "end": "?",
+   "unit": "e2-passive"
+  },
+  {
+   "id": "EP2-06",
+   "lv": 2,
+   "a": "h",
+   "k": "否定文・疑問文",
+   "kind": "見破り",
+   "t": "この英文には、まちがいが1か所あります。",
+   "sp": [
+    "Did",
+    "this",
+    "bridge",
+    "built",
+    "ten",
+    "years",
+    "ago?"
+   ],
+   "ans": 0,
+   "fix": "Was",
+   "h": [
+    "「この橋は10年前に建てられましたか」と聞きたい。",
+    "受け身の疑問文で使うのは did？ be動詞？"
+   ],
+   "e": "受け身の疑問文は be動詞を前に出す。過去で主語が1つなので Was。正しくは Was this bridge built ten years ago?（この橋は10年前に建てられたの？）",
+   "steps": 1,
+   "novel": 1,
+   "unit": "e2-passive"
+  },
+  {
+   "id": "EP2-07",
+   "lv": 2,
+   "a": "b",
+   "k": "by 〜",
+   "t": "（　）に入るものは？<span class=\"e\">This song is sung by (　　).</span><span class=\"e\">（この歌は彼らによって歌われています）</span>",
+   "c": [
+    "they",
+    "their",
+    "them",
+    "theirs"
+   ],
+   "ans": 2,
+   "h": [
+    "by は前置詞。",
+    "前置詞のあとの代名詞は「〜を・〜に」の形（目的格）。"
+   ],
+   "e": "by のあとは目的格（me・him・her・us・them）。This song is sung by them. by they とはしない。sing − sang − sung。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-passive"
+  },
+  {
+   "id": "EP2-08",
+   "lv": 2,
+   "a": "k",
+   "k": "受け身への書きかえ",
+   "t": "ほぼ同じ意味になるように、（　）に入るものは？<span class=\"e\">Many people visit this museum.</span><span class=\"e\">＝ This museum (　　) by many people.</span>",
+   "c": [
+    "visits",
+    "is visited",
+    "are visited",
+    "visited"
+   ],
+   "ans": 1,
+   "h": [
+    "新しい主語は This museum（1つ）。",
+    "visit は今のこと → is ＋ 過去分詞。"
+   ],
+   "e": "書きかえると、主語は This museum（1つ）になるので is visited。are は many people につられたまちがい。「この博物館はたくさんの人がおとずれる」。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-passive"
+  },
+  {
+   "id": "EP2-09",
+   "lv": 2,
+   "a": "b",
+   "k": "受け身の形",
+   "t": "（　）に入るものは？<span class=\"e\">Many stars (　　) seen from here at night.</span>",
+   "c": [
+    "is",
+    "are",
+    "be",
+    "do"
+   ],
+   "ans": 1,
+   "h": [
+    "seen は see の過去分詞。前に be動詞が入る。",
+    "主語 Many stars は複数。"
+   ],
+   "e": "Many stars are seen from here at night.＝「夜ここからたくさんの星が見られる」。主語が複数なので are。see − saw − seen。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-passive"
+  },
+  {
+   "id": "EP2-10",
+   "lv": 2,
+   "a": "h",
+   "k": "過去分詞",
+   "kind": "見破り",
+   "t": "この英文には、まちがいが1か所あります。",
+   "sp": [
+    "This",
+    "cake",
+    "was",
+    "maked",
+    "by",
+    "my",
+    "father."
+   ],
+   "ans": 3,
+   "fix": "made",
+   "h": [
+    "make の過去分詞は -ed をつける形？",
+    "make − made − made。"
+   ],
+   "e": "make は不規則に変わる動詞で make − made − made。maked という形はない。正しくは This cake was made by my father.（このケーキは父が作った）",
+   "steps": 1,
+   "novel": 1,
+   "unit": "e2-passive"
+  },
+  {
+   "id": "EP3-01",
+   "lv": 3,
+   "a": "k",
+   "k": "否定文・疑問文",
+   "kind": "並べかえ",
+   "t": "日本語に合うように、単語を正しい順にならべよう。<br>「この部屋は昨日そうじされませんでした。」",
+   "ord": [
+    [
+     "this",
+     0
+    ],
+    [
+     "room",
+     1
+    ],
+    [
+     "was",
+     2
+    ],
+    [
+     "not",
+     3
+    ],
+    [
+     "cleaned",
+     4
+    ],
+    [
+     "yesterday",
+     5
+    ]
+   ],
+   "w": 1,
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "h": [
+    "否定文は be動詞のあとに not。",
+    "This room was not cleaned のあとに yesterday。"
+   ],
+   "e": "This room was not cleaned yesterday. 受け身の否定文は be動詞 ＋ not ＋ 過去分詞。didn't は使わない。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "e2-passive"
+  },
+  {
+   "id": "EP3-02",
+   "lv": 3,
+   "a": "b",
+   "k": "発展（by 以外）",
+   "t": "（　）に入るものは？<span class=\"e\">I am interested (　　) Japanese history.</span>",
+   "c": [
+    "in",
+    "by",
+    "to",
+    "with"
+   ],
+   "ans": 0,
+   "h": [
+    "be interested 〜 ＝「〜に興味がある」。",
+    "by ではない、決まった前置詞。"
+   ],
+   "e": "be interested in 〜 ＝「〜に興味がある」。I am interested in Japanese history.＝「私は日本の歴史に興味がある」。受け身の形だけど by を使わない決まった言い方。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-passive"
+  },
+  {
+   "id": "EP3-03",
+   "lv": 3,
+   "a": "k",
+   "k": "受け身への書きかえ",
+   "t": "ほぼ同じ意味になるように、（　）に入るものは？<span class=\"e\">Tom broke the window.</span><span class=\"e\">＝ The window (　　) by Tom.</span>",
+   "c": [
+    "broke",
+    "was broken",
+    "is broken",
+    "was broke"
+   ],
+   "ans": 1,
+   "h": [
+    "broke は過去形 → 過去の受け身にする。",
+    "break − broke − broken。"
+   ],
+   "e": "Tom broke the window.（トムが窓をわった）→ The window was broken by Tom.（窓はトムにわられた）。過去なので was、過去分詞は broken。was broke は過去形のままでまちがい。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-passive"
+  },
+  {
+   "id": "EP3-04",
+   "lv": 3,
+   "a": "o",
+   "k": "否定文・疑問文",
+   "t": "会話が成り立つように、（　）に入るものは？<span class=\"e\">A: (　　) language is spoken in Brazil?</span><span class=\"e\">B: Portuguese is.</span>",
+   "c": [
+    "What",
+    "Who",
+    "How",
+    "Where"
+   ],
+   "ans": 0,
+   "h": [
+    "答えはポルトガル語（ことばの名前）。",
+    "「何語？」と聞きたい。"
+   ],
+   "e": "What language is spoken in Brazil?＝「ブラジルでは何語が話されているの？」。What language が主語なので、そのあとに is spoken をつづける。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-passive"
+  },
+  {
+   "id": "EP3-05",
+   "lv": 3,
+   "a": "h",
+   "k": "過去の受け身",
+   "kind": "見破り",
+   "t": "この英文には、まちがいが1か所あります。",
+   "sp": [
+    "These",
+    "pictures",
+    "were",
+    "taken",
+    "in",
+    "Hokkaido",
+    "last",
+    "year,",
+    "and",
+    "this",
+    "one",
+    "were",
+    "taken",
+    "in",
+    "Okinawa."
+   ],
+   "ans": 11,
+   "fix": "was",
+   "h": [
+    "2つめの文の主語は this one（これ1枚）。",
+    "主語が1つなら was。"
+   ],
+   "e": "後ろの文の主語は this one（この1枚の写真）なので was。正しくは 〜, and this one was taken in Okinawa.（これらは去年北海道で、この1枚は沖縄でとられた）。be動詞は主語に合わせる。",
+   "steps": 2,
+   "novel": 1,
+   "unit": "e2-passive"
+  },
+  {
+   "id": "EP3-06",
+   "lv": 3,
+   "a": "k",
+   "k": "受け身の形",
+   "t": "次のうち、受け身（〜される）の文はどれ？",
+   "c": [
+    "Ken is playing tennis.",
+    "The door is closed at nine.",
+    "She was happy.",
+    "My mother is a nurse."
+   ],
+   "ans": 1,
+   "h": [
+    "be動詞のあとに「過去分詞」があるのはどれ？",
+    "playing は ing 形、happy と nurse は動詞ではない。"
+   ],
+   "e": "The door is closed at nine.＝「ドアは9時に閉められる」。is ＋ 過去分詞 closed で受け身。is playing は「〜している」（進行形）。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-passive"
+  },
+  {
+   "id": "EP3-07",
+   "lv": 3,
+   "a": "b",
+   "k": "発展（by 以外）",
+   "t": "（　）に入るものは？<span class=\"e\">The top of the mountain is covered (　　) snow.</span>",
+   "c": [
+    "with",
+    "of",
+    "to",
+    "at"
+   ],
+   "ans": 0,
+   "h": [
+    "be covered 〜 ＝「〜でおおわれている」。",
+    "by ではなく、よく使う決まった前置詞は？"
+   ],
+   "e": "be covered with 〜 ＝「〜でおおわれている」。「山の頂上は雪でおおわれている」。ほかに be filled with 〜（〜でいっぱい）も同じ with の仲間。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-passive"
+  },
+  {
+   "id": "EP3-08",
+   "lv": 3,
+   "a": "b",
+   "k": "過去分詞",
+   "t": "「過去形」と「過去分詞」が同じ形になる動詞はどれ？",
+   "c": [
+    "write",
+    "speak",
+    "make",
+    "take"
+   ],
+   "ans": 2,
+   "h": [
+    "それぞれ 原形 − 過去形 − 過去分詞 を言ってみよう。",
+    "write − wrote − written、take − took − taken …"
+   ],
+   "e": "make − made − made で、過去形と過去分詞が同じ。write − wrote − written、speak − spoke − spoken、take − took − taken は形がちがうので、テストでよく出る。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-passive"
+  },
+  {
+   "id": "EP3-09",
+   "lv": 3,
+   "a": "k",
+   "k": "by 〜",
+   "kind": "並べかえ",
+   "t": "日本語に合うように、単語を正しい順にならべよう。<br>「この絵はピカソによってかかれました。」",
+   "ord": [
+    [
+     "this",
+     0
+    ],
+    [
+     "picture",
+     1
+    ],
+    [
+     "was",
+     2
+    ],
+    [
+     "painted",
+     3
+    ],
+    [
+     "by",
+     4
+    ],
+    [
+     "Picasso",
+     5
+    ]
+   ],
+   "w": 1,
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "h": [
+    "「この絵は かかれた ピカソによって」の順。",
+    "was painted のあとに by Picasso。"
+   ],
+   "e": "This picture was painted by Picasso. 過去の受け身 was painted ＋ by 〜（だれによって）。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "e2-passive"
+  },
+  {
+   "id": "EP3-10",
+   "lv": 3,
+   "a": "o",
+   "k": "過去の受け身",
+   "t": "英文を読んで、内容に合うものを選ぼう。<span class=\"e\">This temple was built in 1603. Many people visit it every year. It is loved by people all over the world.</span>",
+   "c": [
+    "The temple was built in 1603.",
+    "The temple is built every year.",
+    "Nobody visits the temple.",
+    "The temple is loved only by Japanese people."
+   ],
+   "ans": 0,
+   "h": [
+    "1文目をよく読もう。",
+    "was built in 1603 ＝「1603年に建てられた」。"
+   ],
+   "e": "1文目と同じ The temple was built in 1603. が正解。毎年建てられるのではなく、毎年たくさんの人がおとずれる。世界中の人に愛されている。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-passive"
+  },
+  {
+   "id": "EP4-01",
+   "lv": 4,
+   "a": "k",
+   "k": "受け身への書きかえ",
+   "t": "ほぼ同じ意味になるように、（　）に入るものは？<span class=\"e\">Ken didn't make this cake.</span><span class=\"e\">＝ This cake (　　) made by Ken.</span>",
+   "c": [
+    "wasn't",
+    "didn't",
+    "isn't",
+    "weren't"
+   ],
+   "ans": 0,
+   "h": [
+    "didn't は過去の否定。",
+    "受け身の否定は be動詞 ＋ not。主語は This cake（1つ）。"
+   ],
+   "e": "This cake wasn't made by Ken.＝「このケーキはケンが作ったのではない」。もとの文の didn't は、受け身では wasn't に変わる。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-passive"
+  },
+  {
+   "id": "EP4-02",
+   "lv": 4,
+   "a": "k",
+   "k": "受け身への書きかえ",
+   "t": "ほぼ同じ意味になるように、（　）に入るものは？<span class=\"e\">Did Mika write this letter?</span><span class=\"e\">＝ (　　) this letter written by Mika?</span>",
+   "c": [
+    "Did",
+    "Was",
+    "Is",
+    "Does"
+   ],
+   "ans": 1,
+   "h": [
+    "Did 〜? は過去の疑問文。",
+    "受け身の疑問文は be動詞から。過去で主語は1つ。"
+   ],
+   "e": "Was this letter written by Mika?＝「この手紙はミカが書いたの？」。もとの文の Did は、受け身では Was に変わる。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-passive"
+  },
+  {
+   "id": "EP4-03",
+   "lv": 4,
+   "a": "h",
+   "k": "受け身の形",
+   "kind": "見破り",
+   "t": "この英文には、まちがいが1か所あります。",
+   "sp": [
+    "This",
+    "museum",
+    "visited",
+    "by",
+    "many",
+    "people",
+    "every",
+    "year."
+   ],
+   "ans": 2,
+   "fix": "is visited",
+   "h": [
+    "「この博物館は毎年たくさんの人がおとずれる」という受け身の文。",
+    "受け身に必要なものが1つ足りない。"
+   ],
+   "e": "受け身は be動詞 ＋ 過去分詞。be動詞がぬけている。正しくは This museum is visited by many people every year. visited だけだと「おとずれた」（過去形）になってしまう。",
+   "steps": 2,
+   "novel": 1,
+   "unit": "e2-passive"
+  },
+  {
+   "id": "EP4-04",
+   "lv": 4,
+   "a": "b",
+   "k": "発展（by 以外）",
+   "t": "（　）に入るものは？<span class=\"e\">This cheese is made (　　) milk.</span>",
+   "c": [
+    "from",
+    "of",
+    "by",
+    "with"
+   ],
+   "ans": 0,
+   "h": [
+    "チーズを見て、牛乳だとわかる？",
+    "形が変わって材料が見えないときは of ではない。"
+   ],
+   "e": "be made from 〜 ＝「〜から作られる」。牛乳 → チーズのように、もとの形がわからないくらい変わるときは from。木のいすのように見てわかるときは of。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-passive"
+  },
+  {
+   "id": "EP4-05",
+   "lv": 4,
+   "a": "k",
+   "k": "発展（by 以外）",
+   "kind": "並べかえ",
+   "t": "日本語に合うように、単語を正しい順にならべよう。<br>「その歌手は日本の若い人たちに知られています。」",
+   "ord": [
+    [
+     "the",
+     0
+    ],
+    [
+     "singer",
+     1
+    ],
+    [
+     "is",
+     2
+    ],
+    [
+     "known",
+     3
+    ],
+    [
+     "to",
+     4
+    ],
+    [
+     "young",
+     5
+    ],
+    [
+     "people",
+     6
+    ],
+    [
+     "in",
+     7
+    ],
+    [
+     "Japan",
+     8
+    ]
+   ],
+   "w": 1,
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "h": [
+    "「〜に知られている」は be known to 〜。",
+    "The singer is known to のあとに young people in Japan。"
+   ],
+   "e": "The singer is known to young people in Japan. be known to 〜 ＝「〜に知られている」。by ではなく to を使う決まった言い方。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "e2-passive"
+  },
+  {
+   "id": "EP4-06",
+   "lv": 4,
+   "a": "k",
+   "k": "否定文・疑問文",
+   "kind": "並べかえ",
+   "t": "日本語に合うように、単語を正しい順にならべよう。<br>「この写真はどこでとられましたか。」",
+   "ord": [
+    [
+     "where",
+     0
+    ],
+    [
+     "was",
+     1
+    ],
+    [
+     "this",
+     2
+    ],
+    [
+     "picture",
+     3
+    ],
+    [
+     "taken",
+     4
+    ]
+   ],
+   "w": 1,
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "h": [
+    "「どこで」の Where から始める。",
+    "そのあとは受け身の疑問文 was this picture taken。"
+   ],
+   "e": "Where was this picture taken? 疑問詞 ＋ be動詞 ＋ 主語 ＋ 過去分詞 〜? の順。take − took − taken。",
+   "steps": 2,
+   "novel": 0,
+   "end": "?",
+   "unit": "e2-passive"
+  },
+  {
+   "id": "EP4-07",
+   "lv": 4,
+   "a": "k",
+   "k": "否定文・疑問文",
+   "t": "「カナダでは英語とフランス語が話されていますか。」に合う英文は？",
+   "c": [
+    "Is English and French spoken in Canada?",
+    "Are English and French spoken in Canada?",
+    "Do English and French speak in Canada?",
+    "Are English and French speak in Canada?"
+   ],
+   "ans": 1,
+   "h": [
+    "主語は English and French（2つ）。",
+    "be動詞 ＋ 主語 ＋ 過去分詞 の形になっているのは？"
+   ],
+   "e": "主語が English and French で2つなので Are。受け身なので過去分詞 spoken。Is は数が合わない、Do は受け身にならない、speak は過去分詞ではない。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-passive"
+  },
+  {
+   "id": "EP4-08",
+   "lv": 4,
+   "a": "o",
+   "k": "by 〜",
+   "t": "英文を読んで、内容に合うものを選ぼう。<span class=\"e\">My grandfather made this chair 30 years ago. It is still used by my family.</span>",
+   "c": [
+    "This chair was made by my grandfather.",
+    "This chair was made 3 years ago.",
+    "My family doesn't use the chair now.",
+    "My grandfather is using the chair now."
+   ],
+   "ans": 0,
+   "h": [
+    "1文目を受け身にすると？",
+    "My grandfather made this chair → This chair was made by my grandfather。"
+   ],
+   "e": "My grandfather made this chair を受け身にすると This chair was made by my grandfather.（このいすは祖父が作った）。30年前で、今も家族が使っている。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-passive"
+  },
+  {
+   "id": "EP4-09",
+   "lv": 4,
+   "a": "h",
+   "k": "過去分詞",
+   "kind": "見破り",
+   "t": "この英文には、まちがいが1か所あります。",
+   "sp": [
+    "Many",
+    "photos",
+    "were",
+    "took",
+    "at",
+    "the",
+    "party",
+    "last",
+    "night."
+   ],
+   "ans": 3,
+   "fix": "taken",
+   "h": [
+    "were のあとの形を見て。",
+    "take − took − ? 受け身に使うのは過去分詞。"
+   ],
+   "e": "took は過去形。受け身には過去分詞 taken を使う。正しくは Many photos were taken at the party last night.（昨夜パーティーでたくさん写真がとられた）",
+   "steps": 2,
+   "novel": 1,
+   "unit": "e2-passive"
+  },
+  {
+   "id": "EP4-10",
+   "lv": 4,
+   "a": "b",
+   "k": "発展（by 以外）",
+   "t": "（　）に入るものは？<span class=\"e\">My sister was born (　　) March.</span>",
+   "c": [
+    "in",
+    "on",
+    "at",
+    "by"
+   ],
+   "ans": 0,
+   "h": [
+    "be born ＝「生まれる」。born は bear の過去分詞。",
+    "月の前につける前置詞は？"
+   ],
+   "e": "be born ＝「生まれる」。英語では「（母から）産み出された」という受け身の形で言う。月・年の前は in（in March、in 2012）。日付なら on（on May 5）。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "e2-passive"
   }
  ]
 }
