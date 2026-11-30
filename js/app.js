@@ -1,0 +1,725 @@
+/* BLACK RANK 画面 */
+(function () {
+  const C = window.BR_CONFIG;
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const app = $("#app"), nav = $("#nav"), sheet = $("#sheet"), kbd = $("#kbd"), modal = $("#modal"), toastEl = $("#toast"), fx = $("#fx");
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const fmt = n => Number(n).toLocaleString("ja-JP");
+  const RANKS = C.RANKS;
+  const ANG = { b: "① 基本", o: "② 応用", h: "③ ひとひねり", k: "④ 形を変える" };
+  const LVN = { 1: "基本", 2: "標準", 3: "応用", 4: "C問題形式" };
+  const IC = {
+    home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>',
+    map: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>',
+    bag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg>',
+    gem: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9zM2 9h20M9 3l3 18M15 3l-3 18"/></svg>',
+    gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5l1.6 2.6 3-.6.9 2.9 2.8 1.2-.8 2.9 1.9 2.4-2.2 2 .3 3-3 .5-1.5 2.6-2.7-1.3-2.7 1.3-1.5-2.6-3-.5.3-3-2.2-2 1.9-2.4-.8-2.9 2.8-1.2.9-2.9 3 .6z"/></svg>',
+    flame: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-3 0-6 1-9.5z"/></svg>',
+    pt: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l8 10-8 10-8-10z"/></svg>',
+    x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke-width="2.2"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>',
+    ng: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="12" cy="12" r="10" stroke-width="2.2"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>',
+    lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+    bulb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>',
+    back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+    star: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>',
+    play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>',
+    redo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v5h5"/></svg>',
+    del: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M9 5h11v14H9l-6-7z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5" stroke-linecap="round"/></svg>',
+    trophy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H3v2a4 4 0 0 0 4 4M17 6h4v2a4 4 0 0 1-4 4M12 14v4M8 21h8M9 18h6"/></svg>',
+    cloud: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M7 18a5 5 0 0 1-.6-10A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/></svg>',
+    share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7"/></svg>'
+  };
+
+  /* ---------- 共通 ---------- */
+  let S, route = "home", routeArg = null, sess = null, cur = null, lessonState = null;
+  function toast(msg, ms) {
+    toastEl.textContent = msg; toastEl.classList.add("show");
+    clearTimeout(toast.t); toast.t = setTimeout(() => toastEl.classList.remove("show"), ms || 2200);
+  }
+  function openModal(html, onBind) {
+    modal.innerHTML = `<div class="box">${html}</div>`;
+    modal.classList.add("show");
+    modal.onclick = e => { if (e.target === modal) closeModal(); };
+    onBind && onBind(modal.firstElementChild);
+  }
+  function closeModal() { modal.classList.remove("show"); modal.innerHTML = ""; }
+  function confirmBox(title, text, okLabel, onOk, danger) {
+    openModal(`<h3>${title}</h3><p class="sub" style="margin:0 0 18px;font-size:15px">${text}</p>
+      <div class="stack"><button class="btn ${danger ? "ng" : ""}" data-ok>${okLabel}</button><button class="btn dark" data-cancel>やめる</button></div>`, b => {
+      $("[data-ok]", b).onclick = () => { closeModal(); onOk(); };
+      $("[data-cancel]", b).onclick = closeModal;
+    });
+  }
+  function bindPress(root) {
+    // ボタンを押したときの音と振動
+    $$(".btn,.unit,.node,.amt,.tab,.icon-btn,.nav button", root).forEach(b => {
+      if (b._br) return; b._br = 1;
+      b.addEventListener("pointerdown", () => { if (!b.disabled) SFX.play("tap"); }, { passive: true });
+    });
+  }
+  function sparks(x, y, color, n) {
+    for (let i = 0; i < (n || 18); i++) {
+      const d = document.createElement("i");
+      d.className = "spark";
+      d.style.left = x + "px"; d.style.top = y + "px"; d.style.background = color || "var(--ok)";
+      fx.appendChild(d);
+      const a = Math.random() * Math.PI * 2, r = 60 + Math.random() * 110;
+      d.animate([{ transform: "translate(-50%,-50%) scale(1) rotate(0)", opacity: 1 },
+      { transform: `translate(calc(-50% + ${Math.cos(a) * r}px), calc(-50% + ${Math.sin(a) * r - 30}px)) scale(.3) rotate(${Math.random() * 360}deg)`, opacity: 0 }],
+        { duration: 650 + Math.random() * 350, easing: "cubic-bezier(.2,.8,.2,1)" }).onfinish = () => d.remove();
+    }
+  }
+  function flash(color) {
+    const f = document.createElement("div"); f.className = "flash"; f.style.background = color;
+    document.body.appendChild(f); setTimeout(() => f.remove(), 600);
+  }
+  function countUp(el, to, dur, tick) {
+    const from = 0, t0 = performance.now(); let last = -1;
+    const step = t => {
+      const p = Math.min(1, (t - t0) / dur), v = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3)));
+      el.textContent = fmt(v);
+      if (tick && v !== last && v % Math.max(1, Math.round(to / 12)) === 0) SFX.play("coin");
+      last = v;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  function ring(p, size) {
+    const r = 23, c = 2 * Math.PI * r;
+    return `<svg viewBox="0 0 54 54" width="${size || 54}" height="${size || 54}"><circle cx="27" cy="27" r="${r}" fill="none" stroke="#22222b" stroke-width="5"/><circle cx="27" cy="27" r="${r}" fill="none" stroke="${p >= 1 ? "var(--ok)" : "var(--ink)"}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c * p} ${c}"/></svg>`;
+  }
+
+  /* ---------- 画面きりかえ ---------- */
+  const NAV = [["home", "ホーム", IC.home], ["map", "マップ", IC.map], ["shop", "ショップ", IC.bag], ["rank", "ランク", IC.gem]];
+  function renderNav() {
+    const pend = S.redeems.some(r => r.status === "pending");
+    nav.innerHTML = `<div class="in">${NAV.map(([id, l, ic]) => `<button data-go="${id}" class="${route === id || (route === "unit" && id === "map") ? "on" : ""}" aria-label="${l}">${ic}<span>${l}</span>${id === "shop" && pend ? '<i class="dot"></i>' : ""}</button>`).join("")}</div>`;
+    $$("[data-go]", nav).forEach(b => b.onclick = () => go(b.dataset.go));
+    bindPress(nav);
+  }
+  function go(r, arg, opt) {
+    opt = opt || {};
+    if (r !== "lesson") { hideKbd(); hideSheet(); }
+    const back = opt.back;
+    route = r; routeArg = arg;
+    const full = ["lesson", "result", "parent", "welcome"].includes(r);
+    nav.classList.toggle("off", full);
+    app.classList.toggle("full", full);
+    const fn = SCREENS[r] || SCREENS.home;
+    app.innerHTML = `<div class="screen${back ? " back" : ""}">${fn.html(arg)}</div>`;
+    fn.bind && fn.bind(app.firstElementChild, arg);
+    bindPress(app);
+    if (!full) renderNav();
+    window.scrollTo(0, 0);
+    if (r === "home") maybeUpdate();
+  }
+
+  /* ---------- ヘッダー ---------- */
+  function header() {
+    const w = Engine.wallet(), st = Engine.streak();
+    return `<div class="hdr"><div class="logo glitch" data-text="BLACK RANK">BLACK RANK</div>
+      <div class="pills"><span class="pill${st ? " hot" : ""}" aria-label="連続${st}日">${IC.flame.replace("<svg", `<svg style="color:${st ? "var(--ink)" : "var(--mute)"}"`)}<span>${st}</span></span>
+      <span class="pill" aria-label="${w.balance}ポイント">${IC.pt}<span>${fmt(w.balance)}</span></span></div></div>`;
+  }
+  function rankCard(big) {
+    const ds = Engine.decayState(), p = Engine.power(), r = S.rank, next = RANKS[r + 1];
+    const tag = ds === "crack" ? "3日サボってヒビが入った" : ds === "glitch" ? "7日サボってグリッチ中" : ds === "down" ? "14日サボってランクダウン" : "";
+    return `<div class="card rank-card corner">${GEM(r, { crack: ds !== "ok", cls: "float" })}
+      <div class="grow"><div class="k">RANK ・ 偏差値 ${RANKS[r].dev}</div><div class="rank-name glitch" data-text="${RANKS[r].id}">${RANKS[r].id}</div>
+      <div class="rank-sub">${next ? `実力ゲージ（${next.id} 昇格戦まで）` : "最高ランク"}</div>
+      <div class="meter" style="margin-top:6px"><i style="width:${Math.round(p * 100)}%"></i></div>
+      ${tag ? `<div class="state-tag">${tag}</div>` : ""}</div></div>`;
+  }
+
+  /* ---------- ホーム ---------- */
+  const SCREENS = {};
+  SCREENS.home = {
+    html() {
+      const q = Engine.quota(), due = Engine.dueList().length, t = Engine.today();
+      const dots = Array.from({ length: q.lessons }, (_, i) => `<i class="${i < q.done ? "on" : ""}"></i>`).join("");
+      const met = q.met && !q.unlimited;
+      const days = ["日", "月", "火", "水", "木", "金", "土"];
+      const wk = Array.from({ length: 7 }, (_, i) => { const ds = Engine.addDays(t, i - 6); const [y, m, d] = ds.split("-").map(Number); const dt = new Date(y, m - 1, d); const done = S.days[ds] && S.days[ds].q > 0; return `<div class="${done ? "done" : ""}${i === 6 ? " today" : ""}"><b>${done ? "✓" : d}</b>${days[dt.getDay()]}</div>`; }).join("");
+      const u = Engine.openUnits()[0], us = Engine.unitStats(u.id);
+      return `${header()}${installHint()}<div class="stack">
+        ${rankCard()}
+        <div class="tabs" role="tablist"><button class="tab on" role="tab" aria-selected="true">数学</button>${["英語", "国語", "理科", "社会"].map(s => `<button class="tab lock" role="tab" aria-disabled="true" data-lock="${s}">${IC.lock}${s}</button>`).join("")}</div>
+        <div class="card">
+          <div class="row between"><div><div class="k">TODAY</div><h2>${met ? "今日のノルマ達成！" : q.unlimited ? "テスト前モード" : "今日のレッスン"}</h2></div>
+          <div class="num" style="font-size:15px;font-weight:700">${q.unlimited ? "∞" : `${Math.min(q.done, q.lessons)} / ${q.lessons}`}</div></div>
+          ${q.unlimited ? '<p class="sub" style="margin:6px 0 14px;font-size:13px">テスト前なので、何回でもポイントがもらえます</p>' : `<div class="quota-dots">${dots}</div>`}
+          <div class="row" style="gap:12px;margin-bottom:14px"><div class="grow"><div class="sub" style="font-size:12px;font-weight:700">いまの単元</div><div style="font-weight:900">${u.name}　<span class="num sub" style="font-size:13px">Lv${us.lv} ${LVN[us.lv]}</span></div></div>
+          <div class="sub num" style="font-size:12px;text-align:right">${q.size}問<br>${q.week}週目</div></div>
+          <button class="btn" id="start"><span class="sheen"></span>${IC.play}${met ? "おかわり練習（ポイントなし）" : "レッスンをはじめる"}</button>
+        </div>
+        ${due ? `<button class="card unit" id="review" style="margin:0"><div class="ring">${ring(0)}<b>${due}</b></div><div class="grow"><div class="nm">出し直しの問題</div><div class="ds">前にまちがえた問題が ${due}問 待っています</div></div>${IC.redo.replace("<svg", '<svg width="22" height="22" style="color:var(--sub)"')}</button>` : ""}
+        <div class="sec-title"><b>THIS WEEK</b><span>連続 ${Engine.streak()}日</span></div>
+        <div class="card flat"><div class="week">${wk}</div></div>
+      </div>`;
+    },
+    bind(r) {
+      $("#start", r).onclick = () => startLesson();
+      const rv = $("#review", r); if (rv) rv.onclick = () => startLesson(null, { reviewOnly: true });
+      $$("[data-lock]", r).forEach(b => b.onclick = () => { SFX.play("glitch"); toast(b.dataset.lock + "は準備中です"); });
+      const ih = $("#ihClose", r); if (ih) ih.onclick = () => { localStorage.setItem("br.ih", "1"); ih.closest(".card").remove(); };
+    }
+  };
+  function installHint() {
+    const standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+    if (standalone || localStorage.getItem("br.ih")) return "";
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    return `<div class="card flat" style="margin-bottom:14px;border-style:dashed"><div class="row between"><div class="k">INSTALL</div><button class="icon-btn" id="ihClose" aria-label="閉じる" style="width:36px;height:36px;margin:-8px -8px -8px 0">${IC.x}</button></div>
+      <p style="margin:4px 0 0;font-size:14px;line-height:1.7">ホーム画面に追加すると、アプリのように全画面で使えて、電波がなくても解けます。<br><span class="sub">${ios ? `Safari の ${IC.share.replace("<svg", '<svg width="16" height="16" style="vertical-align:-3px"')} 共有 →「ホーム画面に追加」` : "ブラウザのメニュー →「ホーム画面に追加」"}</span></p></div>`;
+  }
+
+  /* ---------- マップ ---------- */
+  SCREENS.map = {
+    html() {
+      const stages = [];
+      Engine.data.units.forEach(u => { if (!stages.includes(u.stage)) stages.push(u.stage); });
+      return `<div class="hdr"><div><div class="k en sub" style="font-size:11px;letter-spacing:.2em">MATH ・ 東京書籍</div><div style="font-weight:900;font-size:22px">単元マップ</div></div>
+        <span class="pill">${IC.pt}<span>${fmt(Engine.wallet().balance)}</span></span></div>
+        <p class="sub" style="margin:-6px 0 0;font-size:13px">苦手な単元から順番に解放していきます</p>
+        ${stages.map(st => `<div class="stage-h">${st}</div>` + Engine.data.units.filter(u => u.stage === st).map(u => {
+        const open = u.status === "open", us = open ? Engine.unitStats(u.id) : null, p = us && us.total ? us.mastered / us.total : 0;
+        return `<button class="unit${open ? "" : " lock"}" data-unit="${u.id}" ${open ? "" : 'aria-disabled="true"'}>
+            <div class="ring">${open ? ring(p) : ""}${open ? `<b>${Math.round(p * 100)}%</b>` : IC.lock.replace("<svg", '<svg width="22" height="22" style="color:var(--mute)"')}</div>
+            <div class="grow"><div class="nm">${u.name}</div><div class="ds">${open ? `習得 ${us.mastered}/${us.total}問 ・ いま Lv${us.lv}` : "準備中 ・ アップデートで追加"}</div></div>
+            ${u.weak ? '<span class="badge w">苦手</span>' : ""}</button>`;
+      }).join("")).join("")}`;
+    },
+    bind(r) {
+      $$("[data-unit]", r).forEach(b => b.onclick = () => {
+        const u = Engine.data.units.find(x => x.id === b.dataset.unit);
+        if (u.status === "open") go("unit", u.id); else { SFX.play("glitch"); toast(u.name + "は次のアップデートで追加します"); }
+      });
+    }
+  };
+  SCREENS.unit = {
+    html(id) {
+      const u = Engine.data.units.find(x => x.id === id), us = Engine.unitStats(id), due = Engine.dueList().filter(q => q.unit === id).length;
+      const nodes = [1, 2, 3, 4].map((lv, i) => {
+        const b = us.by[lv], done = b.t && b.m === b.t, isCur = us.lv === lv, locked = lv > us.lv && !b.seen;
+        const off = [-70, 30, 70, -20][i];
+        return `<div class="node-wrap" style="transform:translateX(${off}px)">${isCur ? '<span class="now-tag">NOW</span>' : ""}
+          <button class="node${isCur ? " cur" : done ? " done" : locked ? " lock" : ""}" data-lv="${lv}" aria-label="Lv${lv}">${locked ? IC.lock : done ? IC.check : IC.star}</button>
+          <div class="node-lbl">Lv${lv} ${LVN[lv]}<small>習得 ${b.m}/${b.t}</small></div></div>`;
+      }).join("");
+      return `<div class="hdr"><button class="icon-btn" id="back" aria-label="もどる">${IC.back}</button><div style="font-weight:900;font-size:18px">${u.name}</div><span style="width:44px"></span></div>
+        <div class="card"><div class="row between"><div><div class="k">UNIT ・ ${u.stage}</div><h2>${u.name}</h2><div class="sub" style="font-size:13px">${u.sub || ""}</div></div><div class="ring" style="width:64px;height:64px">${ring(us.mastered / us.total, 64)}<b>${us.mastered}</b></div></div>
+        <p class="note" style="margin:10px 0 0">日をあけて3回正解すると「習得」。ヒント2まで見た正解は数えません。</p></div>
+        <div class="path">${nodes}</div>
+        <div class="stack" style="margin-top:8px"><button class="btn" id="go"><span class="sheen"></span>${IC.play}この単元でレッスン</button>
+        ${due ? `<button class="btn dark" id="rv">${IC.redo}出し直し ${due}問</button>` : ""}</div>`;
+    },
+    bind(r, id) {
+      $("#back", r).onclick = () => go("map", null, { back: true });
+      $("#go", r).onclick = () => startLesson(id);
+      const rv = $("#rv", r); if (rv) rv.onclick = () => startLesson(id, { reviewOnly: true });
+      $$("[data-lv]", r).forEach(b => b.onclick = () => {
+        const lv = +b.dataset.lv, us = Engine.unitStats(id);
+        if (b.classList.contains("lock")) { SFX.play("glitch"); toast(`Lv${us.lv}で3問連続正解すると Lv${lv} に進めます`, 2600); return; }
+        toast(`Lv${lv}：正答率 ${us.by[lv].tries ? Math.round(us.by[lv].ok / us.by[lv].tries * 100) : 0}%（${us.by[lv].tries}回）`);
+      });
+    }
+  };
+
+  /* ---------- レッスン ---------- */
+  function startLesson(unit, opts) {
+    SFX.unlock();
+    sess = Engine.newSession(unit, opts);
+    if (opts && opts.reviewOnly && !sess.reviews.length) { toast("出し直しの問題はありません"); return; }
+    SFX.play("whoosh");
+    nextQ();
+  }
+  function nextQ() {
+    hideSheet();
+    cur = Engine.pick(sess);
+    if (!cur) return endLesson();
+    lessonState = { sel: null, vals: (cur.q.inp || []).map(() => ""), field: 0, hints: 0, done: false, order: cur.q.c ? shuffle(cur.q.c.map((_, k) => k)) : [] };
+    go("lesson");
+  }
+  function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } return a; }
+  SCREENS.lesson = {
+    html() {
+      const q = cur.q, ls = lessonState;
+      const prog = sess.i / sess.size * 100;
+      const body = q.c
+        ? `<div class="chs">${ls.order.map((k, i) => `<button class="ch" data-k="${k}"><span class="ck">${"ABCD"[i]}</span><span>${q.c[k]}</span></button>`).join("")}</div>`
+        : `<div class="inps">${q.inp.map((x, k) => `<div class="inp">${x.l ? `<label>${x.l}</label>` : ""}<div class="field" data-f="${k}" role="textbox" tabindex="0" aria-label="${esc(x.l || "答え")}"></div>${x.u ? `<span class="u">${x.u}</span>` : ""}</div>`).join("")}</div>`;
+      return `<div class="ltop"><button class="icon-btn" id="quit" aria-label="やめる">${IC.x}</button><div class="lbar"><i style="width:${prog}%"></i></div><div class="combo num" id="combo">${sess.combo >= 2 ? "×" + sess.combo : ""}</div></div>
+        <div class="qtags"><span class="qtag lv">Lv${q.lv}</span><span class="qtag">${ANG[q.a]}${q.kind ? "（" + q.kind + "）" : ""}</span>${q.tag ? `<span class="qtag">${q.tag}</span>` : ""}${cur.review ? '<span class="qtag rv">出し直し</span>' : ""}</div>
+        <p class="qtext">${q.t}</p>${FIG(q.fig)}${body}
+        <div class="hints"><button class="hint-btn" id="hint">${IC.bulb}ヒント</button><div id="hs" class="stack" style="gap:10px"></div></div>
+        <div class="lfoot"><button class="btn" id="chk" disabled>チェック</button></div>`;
+    },
+    bind(r) {
+      const q = cur.q, ls = lessonState;
+      $("#quit", r).onclick = () => confirmBox("レッスンをやめる？", "ここまでの答えは記録されています。", "やめる", () => { if (sess.results.length) endLesson(); else go("home", null, { back: true }); }, true);
+      if (q.c) $$(".ch", r).forEach(b => b.onclick = () => {
+        if (ls.done) return;
+        $$(".ch", r).forEach(x => x.classList.remove("on")); b.classList.add("on");
+        ls.sel = +b.dataset.k; SFX.play("pick"); updChk();
+      });
+      else {
+        $$(".field", r).forEach(f => { f.onclick = () => { if (!ls.done) { ls.field = +f.dataset.f; showKbd(); paintFields(); } }; f.onkeydown = e => { if (e.key === "Enter") f.click(); }; });
+        setTimeout(() => { if (!ls.done && route === "lesson" && cur && cur.q === q && lessonState === ls) { ls.field = 0; showKbd(); paintFields(); } }, 380);
+      }
+      $("#hint", r).onclick = () => {
+        if (ls.hints >= 2 || ls.done) return;
+        const d = document.createElement("div"); d.className = "hbox";
+        d.innerHTML = `<b>HINT ${ls.hints + 1}</b>${q.h[ls.hints]}`;
+        $("#hs", r).appendChild(d); ls.hints++; SFX.play("hint");
+        const hb = $("#hint", r);
+        hb.innerHTML = IC.bulb + (ls.hints < 2 ? "ヒント2（見ると習得に数えない）" : "ヒントはここまで");
+        if (ls.hints >= 2) hb.disabled = true;
+        setTimeout(() => d.scrollIntoView({ behavior: "smooth", block: "nearest" }), 50);
+      };
+      $("#chk", r).onclick = check;
+    }
+  };
+  function updChk() {
+    const ls = lessonState, q = cur.q;
+    const ready = q.c ? ls.sel !== null : ls.vals.every(v => v.trim());
+    const b = $("#chk"); if (b) b.disabled = !ready;
+    const kb = $("#kchk"); if (kb) kb.disabled = !ready;
+  }
+  function paintFields() {
+    const ls = lessonState;
+    $$(".field").forEach(f => { const k = +f.dataset.f; f.textContent = ls.vals[k].replace(/-/g, "−"); f.classList.toggle("on", kbd.classList.contains("show") && k === ls.field && !ls.done); });
+    updChk();
+  }
+  function showKbd() {
+    const keys = [["7"], ["8"], ["9"], ["del"], ["4"], ["5"], ["6"], ["-"], ["1"], ["2"], ["3"], ["/"], ["."], ["0"], ["next"], ["close"]];
+    if (!cur || !cur.q.inp) return;
+    const many = cur.q.inp.length > 1;
+    kbd.innerHTML = `<div class="grid"><button class="btn sm" id="kchk" style="grid-column:1/-1;margin-bottom:6px" disabled>チェック</button>${keys.map(([k]) => {
+      if (k === "del") return `<button class="key fn" data-k="del" aria-label="1文字消す">${IC.del}</button>`;
+      if (k === "next") return `<button class="key fn" data-k="next" ${many ? "" : "disabled style=\"opacity:.35\""}>次の欄</button>`;
+      if (k === "close") return `<button class="key fn" data-k="close">閉じる</button>`;
+      return `<button class="key" data-k="${k}">${k === "-" ? "−" : k}</button>`;
+    }).join("")}</div>`;
+    kbd.classList.add("show"); document.body.classList.add("kbd-on");
+    document.body.style.paddingBottom = kbd.offsetHeight + "px";
+    $$(".key", kbd).forEach(b => b.addEventListener("pointerdown", e => { e.preventDefault(); press(b.dataset.k); }));
+    $("#kchk", kbd).onclick = () => { hideKbd(); check(); };
+    updChk();
+    setTimeout(() => { const f = $(`.field[data-f="${lessonState.field}"]`); f && f.scrollIntoView({ behavior: "smooth", block: "center" }); }, 60);
+  }
+  function hideKbd() { kbd.classList.remove("show"); document.body.classList.remove("kbd-on"); document.body.style.paddingBottom = ""; $$(".field.on").forEach(f => f.classList.remove("on")); }
+  function press(k) {
+    const ls = lessonState; if (!ls || ls.done) return;
+    let v = ls.vals[ls.field];
+    if (k === "del") v = v.slice(0, -1);
+    else if (k === "next") { ls.field = (ls.field + 1) % ls.vals.length; SFX.play("key"); paintFields(); return; }
+    else if (k === "close") { hideKbd(); paintFields(); return; }
+    else if (k === "-") v = v.startsWith("-") ? v.slice(1) : "-" + v;
+    else if (v.length < 8) {
+      if (k === "/" && (v.includes("/") || !v.replace("-", ""))) return;
+      if (k === "." && /\.\d*$/.test(v.split("/").pop())) return;
+      v += k;
+    }
+    ls.vals[ls.field] = v; SFX.play("key");
+    paintFields();
+  }
+  function check() {
+    const ls = lessonState, q = cur.q;
+    if (ls.done) return;
+    const ready = q.c ? ls.sel !== null : ls.vals.every(v => v.trim());
+    if (!ready) return;
+    ls.done = true; hideKbd();
+    const res = Engine.answer(sess, cur, q.c ? ls.sel : ls.vals, ls.hints);
+    const btn = $("#chk"), rect = btn.getBoundingClientRect();
+    if (q.c) $$(".ch").forEach(b => { const k = +b.dataset.k; b.disabled = true; if (k === q.ans) b.classList.add("good"); else if (k === ls.sel) b.classList.add("bad"); });
+    else $$(".field").forEach((f, k) => { f.classList.remove("on"); f.classList.add(res.parts[k] ? "good" : "bad"); });
+    $("#hint").disabled = true;
+    btn.parentElement.classList.add("hide");
+    if (res.ok) {
+      SFX.play(sess.combo >= 3 && sess.combo % 3 === 0 ? "combo" : "ok");
+      flash("rgba(62,232,181,.25)");
+      sparks(rect.left + rect.width / 2, rect.top, "var(--ok)", 20);
+      const cb = $("#combo"); if (cb && sess.combo >= 2) { cb.textContent = "×" + sess.combo; cb.classList.add("pop"); setTimeout(() => cb.classList.remove("pop"), 220); }
+    } else {
+      SFX.play("ng"); flash("rgba(255,77,94,.22)");
+      app.classList.add("glitch-screen"); setTimeout(() => app.classList.remove("glitch-screen"), 1000);
+    }
+    $(".lbar i").style.width = (sess.i / sess.size * 100) + "%";
+    const ansText = q.c ? q.c[q.ans] : q.inp.map((x, k) => `${x.l} ${String(q.ans[k]).split("|")[0].replace(/-/g, "−")} ${x.u || ""}`).join("　");
+    const head = res.ok ? (ls.hints >= 2 ? "正解（ヒント2使用）" : ["正解！", "ナイス！", "その調子！", "完ぺき！"][Math.floor(Math.random() * 4)]) : "おしい…";
+    sheet.className = "sheet " + (res.ok ? "ok" : "ng");
+    sheet.innerHTML = `<div class="in"><h3>${res.ok ? IC.ok : IC.ng}${head}${res.pts ? `<span class="pts num" style="margin-left:auto">+${res.pts}pt</span>` : ""}</h3>
+      <div class="ex">${res.ok ? "" : `<div class="ans">正しい答え：${ansText}</div>`}${q.e}</div>
+      <button class="btn ${res.ok ? "ok" : "ng"}" id="next">${sess.i >= sess.size ? "結果を見る" : "つぎへ"}</button></div>`;
+    requestAnimationFrame(() => sheet.classList.add("show"));
+    document.body.style.paddingBottom = sheet.offsetHeight + "px";
+    const nb = $("#next", sheet); bindPress(sheet);
+    nb.onclick = () => { document.body.style.paddingBottom = ""; nextQ(); };
+    setTimeout(() => nb.focus({ preventScroll: true }), 350);
+    if (res.lvChange > 0) setTimeout(() => { SFX.play("lvup"); toast(`LEVEL UP！ Lv${res.lv} ${LVN[res.lv]} へ`, 2600); }, 500);
+    if (res.lvChange < 0) setTimeout(() => toast(`Lv${res.lv} で足場をかためよう`, 2400), 500);
+    if (res.mastered) setTimeout(() => { SFX.play("combo"); toast(`${q.id} を習得！`); }, res.lvChange ? 2800 : 500);
+  }
+  function hideSheet() { sheet.classList.remove("show"); document.body.style.paddingBottom = ""; }
+  function endLesson() {
+    hideKbd(); hideSheet();
+    const prevRankPower = Engine.power();
+    Engine.finish(sess);
+    go("result");
+    Sync.push().then(j => j && j.commands && Engine.applyCommands(j.commands));
+  }
+
+  /* ---------- 結果 ---------- */
+  SCREENS.result = {
+    html() {
+      const n = sess.results.length, ok = sess.results.filter(r => r.ok).length, acc = n ? Math.round(ok / n * 100) : 0;
+      const lv = Engine.ctl(sess.unit).lv, dlv = lv - sess.lvStart;
+      const msg = acc === 100 ? "PERFECT" : acc >= 80 ? "GREAT" : acc >= 50 ? "GOOD" : "KEEP GOING";
+      const wrong = sess.results.filter(r => !r.ok);
+      return `<div class="res-hero"><div class="ttl">RESULT</div><div class="logo glitch" data-text="${msg}" style="font-size:30px;margin-top:10px;letter-spacing:.16em">${msg}</div>
+        <div class="res-score num"><span id="rs">0</span><small> / ${n}</small></div></div>
+        <div class="stats"><div class="stat hl"><b class="num">+<span id="rp">0</span></b><span>ポイント</span></div><div class="stat"><b class="num">${acc}%</b><span>正解率</span></div><div class="stat"><b class="num">${sess.maxCombo}</b><span>最大コンボ</span></div></div>
+        <div class="stack" style="margin-top:14px">
+        ${!sess.award ? '<div class="card flat"><p class="note" style="margin:0">今日のノルマは達成ずみなので、この練習はポイントなしです。実力ゲージと習得はちゃんと進みます。</p></div>' : ""}
+        ${sess.bonus ? `<div class="card flat row between"><span style="font-weight:700">レッスン完了ボーナス</span><span class="num" style="font-weight:700">+${sess.bonus}pt</span></div>` : ""}
+        ${dlv ? `<div class="card flat row between"><span style="font-weight:700">${dlv > 0 ? "レベルアップ" : "レベル調整"}</span><span class="num" style="font-weight:700">Lv${sess.lvStart} → Lv${lv}</span></div>` : ""}
+        ${sess.newMastered.length ? `<div class="card flat"><div class="row between"><span style="font-weight:700">新しく習得</span><span class="num" style="font-weight:700;color:var(--ok)">+${sess.newMastered.length}</span></div><div class="qlist" style="margin-top:8px">${sess.newMastered.map(id => `<span class="ok">${id}</span>`).join("")}</div></div>` : ""}
+        <div class="card flat"><div class="k" style="margin-bottom:8px">ANSWERS</div><div class="qlist">${sess.results.map(r => `<span class="${r.ok ? "ok" : "ng"}">${r.id}</span>`).join("")}</div>
+        ${wrong.length ? `<button class="link-btn" id="showWrong" style="padding-left:0">まちがえた問題の解説を見る</button><div id="wrongList" class="hide"></div>` : ""}</div>
+        ${wrong.length ? '<p class="note" style="text-align:center;margin:0">まちがえた問題は、1日後・3日後・7日後にもう一度出ます</p>' : ""}
+        <button class="btn" id="home"><span class="sheen"></span>ホームへ</button></div>`;
+    },
+    bind(r) {
+      const ok = sess.results.filter(x => x.ok).length;
+      setTimeout(() => { countUp($("#rs", r), ok, 700); }, 300);
+      setTimeout(() => { countUp($("#rp", r), sess.pts + (sess.bonus || 0), 1100, true); }, 700);
+      if (ok === sess.results.length && ok) setTimeout(() => { SFX.play("fanfare"); const rc = $(".res-score", r).getBoundingClientRect(); sparks(rc.left + rc.width / 2, rc.top + 40, "var(--ink)", 30); sparks(rc.left + rc.width / 2, rc.top + 40, "var(--ok)", 20); }, 900);
+      else setTimeout(() => SFX.play("lvup"), 900);
+      $("#home", r).onclick = () => { sess = null; go("home"); };
+      const sw = $("#showWrong", r);
+      if (sw) sw.onclick = () => {
+        const box = $("#wrongList", r);
+        box.innerHTML = sess.results.filter(x => !x.ok).map(x => { const q = Engine.data.questions.find(y => y.id === x.id); const a = q.c ? q.c[q.ans] : q.inp.map((p, k) => `${p.l} ${String(q.ans[k]).split("|")[0].replace(/-/g, "−")} ${p.u || ""}`).join("　"); return `<div class="hbox" style="margin-top:10px"><b>${q.id}</b><div style="font-weight:700;margin-bottom:6px">${q.t}</div>${FIG(q.fig)}<div style="color:var(--ok);font-weight:900">答え：${a}</div>${q.e}</div>`; }).join("");
+        box.classList.remove("hide"); sw.remove();
+      };
+    }
+  };
+
+  /* ---------- ショップ ---------- */
+  SCREENS.shop = {
+    html() {
+      const w = Engine.wallet();
+      const yenLeft = w.cap - w.month;
+      return `<div class="hdr"><div style="font-weight:900;font-size:22px">ショップ</div><span class="pill">${IC.pt}<span>${fmt(w.balance)}</span></span></div>
+        <div class="card wallet corner"><div class="k">POINTS</div><div class="big num" style="margin-top:8px"><span id="wb">${fmt(w.balance)}</span><small>pt</small></div>
+        <div class="sub" style="font-size:13px;margin-top:6px">100pt ＝ 100円 ・ 今月あと ${fmt(Math.max(0, yenLeft))}円まで交換できる</div>
+        <div class="meter ok" style="margin-top:12px"><i style="width:${Math.min(100, w.month / w.cap * 100)}%"></i></div>
+        ${w.held ? `<div class="note" style="margin-top:8px">承認待ち ${fmt(w.held)}pt</div>` : ""}</div>
+        <div class="stack" style="margin-top:14px">${C.GIFTS.map(g => `<div class="card"><div class="gift"><div class="gift-logo${g.id === "SHEIN" ? " alt" : ""}">${g.name}</div><div><h3>${g.name} ギフトカード</h3><div class="sub" style="font-size:12px">親が承認したら、コードをもらえます</div></div></div>
+          <div class="amounts">${g.amounts.map(a => `<button class="amt" data-g="${g.id}" data-y="${a}" ${a > w.balance || a > yenLeft ? "disabled" : ""}>${fmt(a)}円</button>`).join("")}</div></div>`).join("")}
+        <div class="sec-title"><b>HISTORY</b><span>${S.redeems.length}件</span></div>
+        <div class="card flat">${S.redeems.length ? S.redeems.slice(0, 20).map(r => `<div class="req"><div><div style="font-weight:700">${r.gift} ${fmt(r.yen)}円</div><div class="note">${new Date(r.at).toLocaleDateString("ja-JP")}</div></div><span class="st ${r.status}">${{ pending: "承認待ち", approved: "承認ずみ", rejected: "見送り" }[r.status]}</span></div>`).join("") : '<div class="empty">まだ交換していません。<br>レッスンでポイントをためよう</div>'}</div>
+        ${S.redeems.some(r => r.status === "pending") ? '<button class="btn dark" id="approve">おうちの人が承認する（PIN）</button>' : ""}
+        <p class="note">ポイントは「がんばった量」。ランク（実力）とは別で、ポイントでランクは上がりません。</p></div>`;
+    },
+    bind(r) {
+      $$(".amt", r).forEach(b => b.onclick = () => {
+        const g = b.dataset.g, y = +b.dataset.y;
+        confirmBox(`${g} ${fmt(y)}円 と交換する？`, `${fmt(y)}pt を使います。おうちの人が承認すると交換できます。`, "交換をお願いする", () => {
+          const res = Engine.requestGift(g, y);
+          if (res.error) { toast(res.error); return; }
+          SFX.play("coin"); toast("お願いを送りました！"); go("shop");
+          Sync.push();
+        });
+      });
+      const ap = $("#approve", r); if (ap) ap.onclick = () => pinGate(() => go("parent", "gifts"));
+    }
+  };
+
+  /* ---------- ランク ---------- */
+  SCREENS.rank = {
+    html() {
+      const r = S.rank, p = Engine.power(), ds = Engine.decayState();
+      const total = Object.values(S.days).reduce((a, d) => a + (d.q || 0), 0), okN = Object.values(S.days).reduce((a, d) => a + (d.ok || 0), 0);
+      const mastered = Object.values(S.qs).filter(s => s.mastered).length;
+      return `<div class="hdr"><div style="font-weight:900;font-size:22px">ランク</div><button class="icon-btn" id="parent" aria-label="おうちの人">${IC.gear}</button></div>
+        <div class="card" style="text-align:center;padding:24px 16px">${GEM(r, { crack: ds !== "ok", cls: "float" }).replace('class="gem', 'style="width:130px;height:143px" class="gem')}
+          <div class="rank-name glitch" data-text="${RANKS[r].id}" style="font-size:34px;margin-top:10px">${RANKS[r].id}</div>
+          <div class="sub" style="font-size:13px;margin-top:6px">偏差値 ${RANKS[r].dev} のレベル</div>
+          <div class="meter" style="margin:16px 0 6px"><i style="width:${Math.round(p * 100)}%"></i></div>
+          <div class="note">実力ゲージ ${Math.round(p * 100)}% ・ 習得した問題と難しさで決まる（量では上がらない）</div></div>
+        <div class="card flat" style="margin-top:14px"><div class="row"><div style="color:var(--sub)">${IC.trophy.replace("<svg", '<svg width="34" height="34"')}</div><div class="grow"><h3>${RANKS[r + 1] ? RANKS[r + 1].id + " 昇格戦" : "最高ランク"}</h3><div class="sub" style="font-size:13px">本番形式10問。苦手単元が残っていると受けられません。単元がそろったらアップデートで解放します</div></div>${IC.lock.replace("<svg", '<svg width="22" height="22" style="color:var(--mute)"')}</div></div>
+        <div class="sec-title"><b>LADDER</b><span>偏差値の目安</span></div>
+        <div class="card flat">${RANKS.map((x, i) => `<div class="kv" style="${i === r ? "color:var(--ink)" : "color:var(--mute)"}"><span class="en" style="font-weight:700;letter-spacing:.12em">${i === r ? "▶ " : ""}${x.id}</span><span>${x.dev}</span></div>`).slice().reverse().join("")}</div>
+        <div class="sec-title"><b>STATS</b></div>
+        <div class="stats"><div class="stat"><b class="num">${fmt(total)}</b><span>といた問題</span></div><div class="stat"><b class="num">${total ? Math.round(okN / total * 100) : 0}%</b><span>正解率</span></div><div class="stat"><b class="num">${mastered}</b><span>習得</span></div></div>
+        <div class="card flat" style="margin-top:14px"><div class="k" style="margin-bottom:4px">サボると…</div>
+          <div class="kv"><span>3日</span><span style="font-family:var(--jp)">宝石にヒビ</span></div><div class="kv"><span>7日</span><span style="font-family:var(--jp)">グリッチ（画面がバグる）</span></div><div class="kv"><span>14日</span><span style="font-family:var(--jp)">ランクが1つ下がる</span></div></div>
+        <div class="sec-title"><b>SETTINGS</b></div>
+        <div class="card flat"><div class="setting"><div><div class="t">効果音</div></div><button class="switch" data-set="sound" role="switch" aria-checked="${S.settings.sound}" aria-label="効果音"></button></div>
+        <div class="setting"><div><div class="t">振動</div><div class="d">対応しているスマホだけ</div></div><button class="switch" data-set="haptic" role="switch" aria-checked="${S.settings.haptic}" aria-label="振動"></button></div></div>
+        <p class="note" style="text-align:center">BLACK RANK v${C.APP_VERSION} ・ 問題データ ${Engine.data.version}</p>`;
+    },
+    bind(r) {
+      $("#parent", r).onclick = () => pinGate(() => go("parent"));
+      $$("[data-set]", r).forEach(b => b.onclick = () => {
+        const k = b.dataset.set; S.settings[k] = !S.settings[k]; b.setAttribute("aria-checked", S.settings[k]);
+        SFX.set({ on: S.settings.sound, haptic: S.settings.haptic }); Store.save(); SFX.play("pick");
+      });
+    }
+  };
+
+  /* ---------- PIN ---------- */
+  function pinHash() { return S.role === "parent" ? (S.remote && S.remote.snap && S.remote.snap.pin) : S.pin; }
+  function pinGate(onOk) {
+    const setting = !pinHash();
+    let val = "", first = null;
+    const draw = (msg) => {
+      openModal(`<h3 style="text-align:center">${setting ? (first ? "もう一度入力" : "おうちの人のPINを決める") : "おうちの人のPIN"}</h3>
+        <p class="sub" style="text-align:center;margin:0;font-size:13px">${msg || (setting ? "4けたの数字。娘さんに見られないように" : "4けたの数字を入力")}</p>
+        <div class="pin-dots" id="pd">${[0, 1, 2, 3].map(i => `<i class="${i < val.length ? "on" : ""}"></i>`).join("")}</div>
+        <div class="pinpad">${["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "del"].map(k => k ? `<button class="key${k === "del" ? " fn" : ""}" data-p="${k}" aria-label="${k === "del" ? "消す" : k}">${k === "del" ? IC.del : k}</button>` : "<span></span>").join("")}</div>
+        <button class="link-btn" data-cancel style="display:block;margin:12px auto 0">キャンセル</button>`, b => {
+        $("[data-cancel]", b).onclick = closeModal;
+        $$("[data-p]", b).forEach(x => x.addEventListener("pointerdown", async e => {
+          e.preventDefault(); SFX.play("key");
+          const k = x.dataset.p;
+          if (k === "del") val = val.slice(0, -1); else if (val.length < 4) val += k;
+          $$("#pd i", b).forEach((d, i) => d.classList.toggle("on", i < val.length));
+          if (val.length === 4) {
+            const h = await Store.hash(val);
+            if (setting) {
+              if (!first) { first = h; val = ""; setTimeout(() => draw(), 150); return; }
+              if (first !== h) { first = null; val = ""; SFX.play("ng"); setTimeout(() => draw("一致しませんでした。もう一度"), 150); return; }
+              S.pin = h; Store.save(true); Store.log("pin-set", {}); closeModal(); SFX.play("ok"); onOk(); return;
+            }
+            if (h === pinHash()) { closeModal(); SFX.play("ok"); onOk(); }
+            else { SFX.play("ng"); $("#pd", b).classList.add("bad"); setTimeout(() => { val = ""; draw("ちがいます"); }, 400); }
+          }
+        }));
+      });
+    };
+    if (setting && S.role === "parent") { toast("娘さんのスマホでPINを決めて、同期してください", 3000); return; }
+    draw();
+  }
+
+  /* ---------- 親の画面 ---------- */
+  function pdata() { return S.role === "parent" ? (S.remote && S.remote.snap) : S; }
+  SCREENS.parent = {
+    html(tab) {
+      tab = tab || "home";
+      const P = pdata();
+      const isRemote = S.role === "parent";
+      const tabs = [["home", "記録"], ["gifts", "交換"], ["set", "設定"]];
+      let body = "";
+      if (!P) body = `<div class="card flat empty">まだ娘さんのスマホから記録が届いていません。<br>娘さんのスマホで「設定」→「同期」を入れてから、1回レッスンをすると届きます。</div>`;
+      else if (tab === "home") body = parentHome(P);
+      else if (tab === "gifts") body = parentGifts(P);
+      if (tab === "set") body = parentSettings(P);
+      return `<div class="hdr"><button class="icon-btn" id="pback" aria-label="もどる">${isRemote ? IC.redo : IC.back}</button><div style="font-weight:900;font-size:18px">おうちの人</div><span class="pill" style="font-size:12px">${isRemote ? IC.cloud + "親のスマホ" : "PIN OK"}</span></div>
+        ${isRemote && S.remote ? `<p class="note" style="margin:-6px 0 10px;text-align:center">最終更新 ${S.remote.at ? new Date(S.remote.at).toLocaleString("ja-JP") : "-"}</p>` : ""}
+        <div class="tabs" style="margin-bottom:14px">${tabs.map(([id, l]) => `<button class="tab${tab === id ? " on" : ""}" data-pt="${id}">${l}</button>`).join("")}</div>
+        <div class="stack">${body}</div>`;
+    },
+    bind(r, tab) {
+      $("#pback", r).onclick = () => { if (S.role === "parent") { Sync.pull().then(() => go("parent", tab)); toast("読みこみ中…"); } else go("rank", null, { back: true }); };
+      $$("[data-pt]", r).forEach(b => b.onclick = () => go("parent", b.dataset.pt));
+      bindParent(r, tab || "home");
+    }
+  };
+  function parentHome(P) {
+    const t = Engine.today();
+    const days = Array.from({ length: 14 }, (_, i) => Engine.addDays(t, i - 13));
+    const vals = days.map(d => (P.days[d] && P.days[d].q) || 0), mx = Math.max(10, ...vals);
+    const sum = (n, k) => days.slice(-n).reduce((a, d) => a + ((P.days[d] && P.days[d][k]) || 0), 0);
+    const q7 = sum(7, "q"), ok7 = sum(7, "ok"), sec7 = sum(7, "sec");
+    const units = Engine.openUnits();
+    const qsP = P.qs || {};
+    const weak = Engine.data.questions.filter(q => qsP[q.id] && qsP[q.id].ng).sort((a, b) => qsP[b.id].ng - qsP[a.id].ng).slice(0, 8);
+    return `<div class="stats"><div class="stat"><b class="num">${(P.days[t] && P.days[t].q) || 0}</b><span>今日の問題</span></div><div class="stat"><b class="num">${q7 ? Math.round(ok7 / q7 * 100) : 0}%</b><span>7日の正解率</span></div><div class="stat"><b class="num">${Math.round(sec7 / 60)}</b><span>7日の分数</span></div></div>
+      <div class="card flat"><div class="row between"><div class="k">14 DAYS</div><span class="note">1日の問題数</span></div>
+      <div class="bars">${days.map((d, i) => `<div><i class="${vals[i] ? "" : "zero"}" style="height:${vals[i] / mx * 100}%"></i><span>${+d.slice(8)}</span></div>`).join("")}</div></div>
+      ${units.map(u => {
+      const list = Engine.unitQs(u.id), by = {};
+      [1, 2, 3, 4].forEach(l => by[l] = { t: 0, m: 0, ok: 0, tr: 0 });
+      list.forEach(q => { const s = qsP[q.id] || {}; by[q.lv].t++; if (s.mastered) by[q.lv].m++; by[q.lv].ok += s.ok || 0; by[q.lv].tr += s.seen || 0; });
+      return `<div class="card flat"><div class="row between"><h3>${u.name}</h3><span class="num sub" style="font-size:13px">いま Lv${(P.unitCtl[u.id] || { lv: 1 }).lv}</span></div>
+          ${[1, 2, 3, 4].map(l => `<div class="lvrow"><b>Lv${l}</b><div class="meter ok"><i style="width:${by[l].t ? by[l].m / by[l].t * 100 : 0}%"></i></div><span>${by[l].tr ? Math.round(by[l].ok / by[l].tr * 100) + "%" : "−"}</span></div>`).join("")}
+          <p class="note" style="margin:6px 0 0">バー＝習得の割合　右の数字＝正解率</p></div>`;
+    }).join("")}
+      <div class="card flat"><div class="k" style="margin-bottom:6px">まちがいが多い問題</div>${weak.length ? weak.map(q => `<div class="kv"><span>${q.id}　<span class="sub" style="font-size:12px">${ANG[q.a]}</span></span><span>✕${qsP[q.id].ng} ○${qsP[q.id].ok}</span></div>`).join("") : '<div class="empty" style="padding:8px">まだありません</div>'}</div>
+      <div class="card flat"><div class="kv"><span>ランク</span><span>${RANKS[P.rank].id}</span></div><div class="kv"><span>ポイント（たまった合計）</span><span>${fmt(P.points.earned)}pt</span></div><div class="kv"><span>最後に勉強した日</span><span>${P.lastStudy || "−"}</span></div><div class="kv"><span>はじめた日</span><span>${P.startDate || "−"}</span></div></div>`;
+  }
+  function parentGifts(P) {
+    const pend = P.redeems.filter(r => r.status === "pending");
+    const sentIds = (S.remote && S.remote.pending || []).map(c => c.payload && c.payload.id);
+    return `<div class="card"><div class="k" style="margin-bottom:6px">承認待ち</div>${pend.length ? pend.map(r => `<div class="req"><div><div style="font-weight:900">${r.gift} ${fmt(r.yen)}円</div><div class="note">${new Date(r.at).toLocaleString("ja-JP")}</div></div>
+      ${sentIds.includes(r.id) ? '<span class="st pending">送信ずみ</span>' : `<div class="row" style="gap:8px"><button class="btn ng sm inline" data-rj="${r.id}">見送る</button><button class="btn ok sm inline" data-ap="${r.id}">承認</button></div>`}</div>`).join("") : '<div class="empty">承認待ちはありません</div>'}</div>
+      <p class="note">承認したら、${S.role === "parent" ? "娘さんのスマホが次に同期したときに反映されます。" : ""}ギフトカードを買ってコードを娘さんに渡してください。</p>
+      <div class="card flat"><div class="k" style="margin-bottom:6px">これまで</div>${P.redeems.filter(r => r.status !== "pending").slice(0, 30).map(r => `<div class="req"><span>${r.gift} ${fmt(r.yen)}円　<span class="note">${new Date(r.at).toLocaleDateString("ja-JP")}</span></span><span class="st ${r.status}">${r.status === "approved" ? "承認" : "見送り"}</span></div>`).join("") || '<div class="empty" style="padding:8px">まだありません</div>'}</div>`;
+  }
+  function parentSettings(P) {
+    const remote = S.role === "parent";
+    const st = (P && P.settings) || S.settings;
+    const base = location.href.split("#")[0];
+    return `<div class="card flat"><div class="setting"><div><div class="t">テスト前モード</div><div class="d">ノルマなし・何回でもポイント</div></div><button class="switch" id="tm" role="switch" aria-checked="${!!st.testMode}" aria-label="テスト前モード"></button></div>
+      <div class="setting"><div><div class="t">ランク</div><div class="d">模試の結果に合わせて直せます</div></div><select class="txt-in" id="rk" style="width:150px">${RANKS.map((x, i) => `<option value="${i}" ${P && P.rank === i ? "selected" : ""}>${x.id}（${x.dev}）</option>`).join("")}</select></div>
+      ${remote ? "" : '<div class="setting"><div><div class="t">PINを変える</div></div><button class="btn dark sm inline" id="pinc">変える</button></div>'}</div>
+      <div class="sec-title"><b>SYNC</b><span>スプレッドシート</span></div>
+      <div class="card flat stack" style="gap:10px">
+        <label class="sub" style="font-size:13px;font-weight:700" for="su">Apps Script のURL</label><input class="txt-in" id="su" value="${esc(S.sync.url)}" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
+        <label class="sub" style="font-size:13px;font-weight:700" for="sk">あいことば</label><input class="txt-in" id="sk" value="${esc(S.sync.key)}" placeholder="スプレッドシートと同じもの" autocomplete="off">
+        <div class="row"><button class="btn sm" id="ss">保存してテスト</button></div>
+        <div class="note" id="sst">${S.sync.lastOk ? "最後に同期：" + new Date(S.sync.lastOk).toLocaleString("ja-JP") : "まだ同期していません"}${S.sync.err ? "<br>エラー：" + esc(S.sync.err) : ""}${!remote && S.queue.length ? `<br>送信待ち ${S.queue.length}件` : ""}</div>
+      </div>
+      ${!remote && S.sync.url ? `<div class="card flat"><div class="k" style="margin-bottom:6px">親のスマホで見る</div><p class="note" style="margin:0 0 10px">このリンクを親のスマホで開くと、娘さんの記録を見たり、交換を承認したりできます（LINEなどで自分に送ってください）。</p><button class="btn dark sm" id="plink">${IC.share}親用リンクをコピー</button></div>` : ""}
+      ${!remote ? `<div class="sec-title"><b>DATA</b></div><div class="card flat"><div class="setting"><div><div class="t">記録をファイルに保存</div><div class="d">機種変更のときのバックアップ</div></div><button class="btn dark sm inline" id="exp">保存</button></div>
+      <div class="setting"><div><div class="t">ファイルから戻す</div></div><button class="btn dark sm inline" id="imp">選ぶ</button><input type="file" id="impf" accept="application/json" class="hide"></div>
+      <div class="setting"><div><div class="t" style="color:var(--ng)">記録をぜんぶ消す</div></div><button class="btn ng sm inline" id="rst">消す</button></div></div>` : `<div class="card flat"><div class="setting"><div><div class="t">このスマホを娘さん用にもどす</div></div><button class="btn dark sm inline" id="tostu">もどす</button></div></div>`}
+      <input type="hidden" id="baseurl" value="${esc(base)}">`;
+  }
+  function bindParent(r, tab) {
+    const remote = S.role === "parent";
+    const send = async (type, payload, local) => {
+      if (!remote) { local(); return true; }
+      try { await Sync.command(type, payload); await Sync.pull(); toast("送信しました"); return true; } catch (e) { toast("送信できませんでした：" + e.message, 3000); return false; }
+    };
+    $$("[data-ap],[data-rj]", r).forEach(b => b.onclick = async () => {
+      const id = b.dataset.ap || b.dataset.rj, ok = !!b.dataset.ap;
+      await send(ok ? "approve" : "reject", { id }, () => { Engine.decide(id, ok); Sync.push(); });
+      SFX.play(ok ? "coin" : "tap"); go("parent", "gifts");
+    });
+    const tm = $("#tm", r);
+    if (tm) tm.onclick = async () => {
+      const v = tm.getAttribute("aria-checked") !== "true";
+      const ok = await send("set", { testMode: v }, () => { S.settings.testMode = v; Store.save(true); Store.log("setting", { testMode: v }); });
+      if (ok) tm.setAttribute("aria-checked", v);
+    };
+    const rk = $("#rk", r);
+    if (rk) rk.onchange = async () => { const v = +rk.value; await send("rank", { rank: v }, () => { S.rank = v; Store.save(true); Store.log("rank-set", { rank: v }); }); toast("ランクを " + RANKS[v].id + " にしました"); };
+    const pc = $("#pinc", r); if (pc) pc.onclick = () => { S.pin = null; pinGate(() => { toast("PINを変えました"); go("parent", "set"); }); };
+    const ss = $("#ss", r);
+    if (ss) ss.onclick = async () => {
+      S.sync.url = $("#su", r).value.trim(); S.sync.key = $("#sk", r).value.trim(); Store.save(true);
+      $("#sst", r).textContent = "つないでいます…";
+      try { await Sync.test(); toast("つながりました！"); if (remote) await Sync.pull(); else await Sync.push(); go("parent", "set"); }
+      catch (e) { $("#sst", r).textContent = "つながりません：" + e.message; SFX.play("ng"); }
+    };
+    const pl = $("#plink", r);
+    if (pl) pl.onclick = async () => {
+      const code = btoa(unescape(encodeURIComponent(JSON.stringify({ u: S.sync.url, k: S.sync.key }))));
+      const link = $("#baseurl", r).value + "#parent=" + code;
+      try { if (navigator.share) await navigator.share({ title: "BLACK RANK（親用）", url: link }); else { await navigator.clipboard.writeText(link); toast("コピーしました"); } }
+      catch (e) { try { await navigator.clipboard.writeText(link); toast("コピーしました"); } catch (e2) { prompt("このリンクをコピーしてください", link); } }
+    };
+    const ex = $("#exp", r);
+    if (ex) ex.onclick = () => {
+      const blob = new Blob([JSON.stringify(Store.snapshot(), null, 1)], { type: "application/json" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `blackrank-backup-${Engine.today()}.json`; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    };
+    const im = $("#imp", r), imf = $("#impf", r);
+    if (im) { im.onclick = () => imf.click(); imf.onchange = async () => { try { const j = JSON.parse(await imf.files[0].text()); if (!j.qs || !j.days) throw 0; confirmBox("この記録に置きかえる？", "いまのスマホの記録は上書きされます。", "置きかえる", () => { const sync = S.sync; Store.replace(j); S = Store.s; S.sync = sync; Store.save(true); toast("戻しました"); go("home"); }, true); } catch (e) { toast("ファイルが読めませんでした"); } }; }
+    const rs = $("#rst", r);
+    if (rs) rs.onclick = () => confirmBox("記録をぜんぶ消す？", "ポイント・ランク・習得がすべて最初にもどります。元にはもどせません。", "ぜんぶ消す", () => { const sync = S.sync; Store.reset(); S = Store.s; S.sync = sync; Store.save(true); go("welcome"); }, true);
+    const ts = $("#tostu", r);
+    if (ts) ts.onclick = () => confirmBox("娘さん用にもどす？", "このスマホは親用ではなくなります。", "もどす", () => { S.role = "student"; S.remote = null; Store.save(true); go("home"); });
+  }
+
+  /* ---------- はじめての画面 ---------- */
+  SCREENS.welcome = {
+    html() {
+      return `<div style="min-height:calc(100vh - 60px);display:flex;flex-direction:column;justify-content:center;gap:22px;text-align:center">
+        <div>${GEM(S.rank, { cls: "float" }).replace('class="gem', 'style="width:150px;height:165px" class="gem')}</div>
+        <div><div class="logo glitch" data-text="BLACK RANK" style="font-size:34px">BLACK RANK</div><p class="sub" style="margin:12px 0 0;font-size:15px">春日丘まで、ランクを上げていこう。</p></div>
+        <div class="card flat" style="text-align:left"><div class="kv"><span style="font-weight:700">ランク</span><span style="font-family:var(--jp);font-weight:500;color:var(--sub)">実力。量では上がらない</span></div>
+        <div class="kv"><span style="font-weight:700">ポイント</span><span style="font-family:var(--jp);font-weight:500;color:var(--sub)">がんばった量 → ギフトカード</span></div>
+        <div class="kv"><span style="font-weight:700">習得</span><span style="font-family:var(--jp);font-weight:500;color:var(--sub)">日をあけて3回正解</span></div>
+        <div class="kv"><span style="font-weight:700">サボると</span><span style="font-family:var(--jp);font-weight:500;color:var(--sub)">ヒビ → グリッチ → ランクダウン</span></div></div>
+        <button class="btn" id="go"><span class="sheen"></span>はじめる</button></div>`;
+    },
+    bind(r) { $("#go", r).onclick = () => { SFX.unlock(); SFX.play("fanfare"); localStorage.setItem("br.welcomed", "1"); go("home"); }; }
+  };
+
+  /* ---------- ランクダウンなどの演出 ---------- */
+  function decayIntro() {
+    const down = Engine.applyDecay();
+    const ds = Engine.decayState();
+    document.documentElement.classList.toggle("decay-glitch", ds === "glitch" || ds === "down");
+    if (down) {
+      const el = document.createElement("div"); el.className = "rankup";
+      el.innerHTML = `<div class="rays"></div>${GEM(S.rank, { crack: true })}<div class="rank-name glitch" data-text="RANK DOWN" style="color:var(--ng)">RANK DOWN</div><p class="sub" style="margin:10px 0 24px">14日勉強しなかったので ${RANKS[S.rank].id} に下がりました</p><button class="btn" style="max-width:320px">取りもどす</button>`;
+      document.body.appendChild(el); SFX.play("glitch");
+      el.querySelector("button").onclick = () => el.remove();
+    } else if (ds === "crack" || ds === "glitch") {
+      setTimeout(() => { SFX.play("glitch"); toast(ds === "crack" ? `${Engine.idleDays()}日ぶり！宝石にヒビが入ってる` : `${Engine.idleDays()}日ぶり…画面がバグってる。1問解けば直る`, 3200); }, 900);
+    }
+  }
+
+  /* ---------- アップデート ---------- */
+  let waitingSW = null;
+  function maybeUpdate() {
+    if (waitingSW && route === "home") { waitingSW.postMessage("skip"); waitingSW = null; }
+  }
+  function registerSW() {
+    if (!("serviceWorker" in navigator) || location.protocol === "file:") return;
+    navigator.serviceWorker.register("sw.js").then(reg => {
+      const track = w => w && w.addEventListener("statechange", () => { if (w.state === "installed" && navigator.serviceWorker.controller) { waitingSW = w; maybeUpdate(); } });
+      if (reg.waiting && navigator.serviceWorker.controller) { waitingSW = reg.waiting; }
+      reg.addEventListener("updatefound", () => track(reg.installing));
+      setInterval(() => reg.update().catch(() => { }), 30 * 60 * 1000);
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) reg.update().catch(() => { }); });
+    }).catch(() => { });
+    let reloaded = false; const hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange", () => { if (reloaded || !hadController) return; reloaded = true; sessionStorage.setItem("br.updated", "1"); location.reload(); });
+  }
+
+  /* ---------- 同期のタイミング ---------- */
+  async function syncNow() {
+    if (S.role === "parent") { await Sync.pull(); if (route === "parent") go("parent", routeArg); return; }
+    const j = await Sync.push();
+    if (j && j.commands && j.commands.length) {
+      const n = Engine.applyCommands(j.commands);
+      if (n) { toast("おうちの人から届きました"); if (route !== "lesson") go(route, routeArg); Sync.push(); }
+    }
+  }
+
+  /* ---------- 起動 ---------- */
+  async function boot() {
+    S = Store.load();
+    SFX.set({ on: S.settings.sound, haptic: S.settings.haptic });
+    // 親用リンク
+    const m = location.hash.match(/parent=([^&]+)/);
+    if (m) {
+      try { const j = JSON.parse(decodeURIComponent(escape(atob(m[1])))); S.sync.url = j.u; S.sync.key = j.k; S.role = "parent"; Store.save(true); } catch (e) { }
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+    let data;
+    try { data = await (await fetch("data/questions.json", { cache: "no-cache" })).json(); }
+    catch (e) { app.innerHTML = '<div class="empty">問題データが読みこめませんでした。電波のあるところで一度開いてください。</div>'; $("#boot").classList.add("off"); return; }
+    Engine.setData(data);
+    // スマホの記録が空で、スプレッドシートに記録があれば戻す（機種変更・消えたとき）
+    if (S.role === "student" && !S.lastStudy && Sync.ready()) {
+      try { const j = await Sync.get({ a: "pull" }); if (j.snapshot && j.snapshot.lastStudy) { const sync = S.sync; Store.replace(j.snapshot); S = Store.s; S.sync = sync; S.role = "student"; Store.save(true); toast("スプレッドシートから記録を戻しました", 3000); } } catch (e) { }
+    }
+    if (sessionStorage.getItem("br.updated")) { sessionStorage.removeItem("br.updated"); setTimeout(() => toast("アップデートしました ✨ v" + C.APP_VERSION, 3000), 600); }
+    if (S.seenVersion !== C.APP_VERSION) { S.seenVersion = C.APP_VERSION; Store.save(); }
+    setTimeout(() => $("#boot").classList.add("off"), 450);
+    if (S.role === "parent") {
+      nav.classList.add("off");
+      await Sync.pull();
+      if (pinHash()) { app.innerHTML = ""; pinGate(() => go("parent")); go("parent"); app.style.filter = "blur(12px)"; const obs = new MutationObserver(() => { if (!modal.classList.contains("show")) { app.style.filter = ""; obs.disconnect(); } }); obs.observe(modal, { attributes: true }); }
+      else go("parent");
+    } else if (!localStorage.getItem("br.welcomed") && !S.lastStudy) go("welcome");
+    else { go("home"); decayIntro(); }
+    registerSW();
+    syncNow();
+    window.addEventListener("online", syncNow);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) { syncNow(); if (route === "home") go("home"); } });
+    setInterval(() => { if (S.queue.length && route !== "lesson") syncNow(); }, 90 * 1000);
+  }
+  window.BR = { show(id) { sess = Engine.newSession(); sess.reviews = [id]; sess.size = 1; nextQ(); }, go, get sess() { return sess; }, get cur() { return cur; }, get ls() { return lessonState; }, press, check };
+  document.addEventListener("DOMContentLoaded", boot);
+})();
