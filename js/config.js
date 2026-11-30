@@ -1,6 +1,6 @@
 /* BLACK RANK 設定 — アップデートのたびに APP_VERSION を上げる */
 window.BR_CONFIG = {
-  APP_VERSION: "1.4.0",
+  APP_VERSION: "1.4.1",
   // スプレッドシート（Apps Script）のURLとあいことば。親の設定画面からも入れられる
   SYNC_URL: "",
   SYNC_KEY: "",
@@ -27,5 +27,7 @@ window.BR_CONFIG = {
   // デイリークエスト：全部できたらもらえるpt／その月のバッジに必要な日数
   QUEST: { bonus: 30, badgeDays: 20 },
   // 連続記録の節目のボーナス（日数: pt）
+  // エナジー：正解でたまる。満タンで次のポイントつきレッスンが ×boost
+  ENERGY: { max: 100, ok: 10, combo: 5, boost: 1.5 },
   MILESTONES: { 3: 30, 7: 70, 14: 150, 30: 300, 50: 500, 100: 1000 }
 };

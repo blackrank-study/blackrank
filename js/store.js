@@ -33,7 +33,9 @@
       badges: [],
       // v1.2.0
       unitLast: {},
-      requests: []
+      requests: [],
+      // v1.4.1
+      energy: { n: 0, boosts: 0 }
     };
   }
   let S = null, saveT = 0;

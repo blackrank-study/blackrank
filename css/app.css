@@ -445,3 +445,8 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:4px 0}
 .sp-w:disabled{cursor:default}
 .en-ans{font-weight:900;letter-spacing:.01em}.en-ans s{color:var(--ng);text-decoration-thickness:2px}
 .qtext .e{display:block;margin-top:8px;font-size:19px;letter-spacing:.01em}
+
+/* v1.4.1 エナジー・ニガテ特訓 */
+.energy.full{border-color:var(--ok)}
+.qtag.boost{color:var(--ok);border-color:var(--ok)}
+.unit.weak-on{border-color:#3a3a46}
