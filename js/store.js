@@ -35,7 +35,9 @@
       unitLast: {},
       requests: [],
       // v1.4.1
-      energy: { n: 0, boosts: 0 }
+      energy: { n: 0, boosts: 0 },
+      // v1.7.0 英検ボス戦
+      boss: { tries: 0, wins: 0, best: null, lastWin: null }
     };
   }
   let S = null, saveT = 0;
