@@ -9,11 +9,14 @@
   const RANKS = C.RANKS;
   const ANG = { b: "① 基本", o: "② 応用", h: "③ ひとひねり", k: "④ 形を変える" };
   const LVN = { 1: "基本", 2: "標準", 3: "応用", 4: "C問題形式" };
+  // 理科は C問題がないので Lv4 は「入試形式」
+  const lvn = (lv, unit) => lv === 4 && ((Engine.data.units.find(u => u.id === unit) || {}).subject === "sci") ? "入試形式" : LVN[lv];
   // 教科（open: 使える教科）
   const SUBJ = [
     { id: "math", name: "数学", en: "MATH ・ 東京書籍", open: true },
     { id: "eng", name: "英語", en: "ENGLISH ・ 中2＋英検準2級", open: true },
-    { id: "jpn", name: "国語" }, { id: "sci", name: "理科" }, { id: "soc", name: "社会" }
+    { id: "sci", name: "理科", en: "SCIENCE ・ 啓林館", open: true },
+    { id: "jpn", name: "国語" }, { id: "soc", name: "社会" }
   ];
   const curSubj = () => SUBJ.find(x => x.id === (S.settings.subj || "math")) || SUBJ[0];
   const subjTabs = () => `<div class="tabs" role="tablist">${SUBJ.map(x => x.open
@@ -173,7 +176,7 @@
           <div class="row between"><div><div class="k">TODAY</div><h2>${met ? "今日のノルマ達成！" : q.unlimited ? "テスト前モード" : "今日のレッスン"}</h2></div>
           <div class="num" style="font-size:15px;font-weight:700">${q.unlimited ? "∞" : `${Math.min(q.done, q.lessons)} / ${q.lessons}`}</div></div>
           ${q.unlimited ? '<p class="sub" style="margin:6px 0 14px;font-size:13px">テスト前なので、何回でもポイントがもらえます</p>' : `<div class="quota-dots">${dots}</div>`}
-          <div class="row" style="gap:12px;margin-bottom:14px"><div class="grow"><div class="sub" style="font-size:12px;font-weight:700">次の単元（おまかせ）</div><div style="font-weight:900">${u.name}　<span class="num sub" style="font-size:13px">Lv${us.lv} ${LVN[us.lv]}</span></div></div>
+          <div class="row" style="gap:12px;margin-bottom:14px"><div class="grow"><div class="sub" style="font-size:12px;font-weight:700">次の単元（おまかせ）</div><div style="font-weight:900">${u.name}　<span class="num sub" style="font-size:13px">Lv${us.lv} ${lvn(us.lv, uid)}</span></div></div>
           <div class="sub num" style="font-size:12px;text-align:right">${q.size}問<br>${q.week}週目</div></div>
           <button class="btn" id="start"><span class="sheen"></span>${IC.play}${!met ? "レッスンをはじめる" : Engine.canEarn(uid) ? "ボーナスレッスン ＋pt" : "おかわり練習（ポイントなし）"}</button>
         </div>
@@ -310,7 +313,7 @@
         const off = [-70, 30, 70, -20][i];
         return `<div class="node-wrap" style="transform:translateX(${off}px)">${isCur ? '<span class="now-tag">NOW</span>' : ""}
           <button class="node${isCur ? " cur" : done ? " done" : locked ? " lock" : ""}" data-lv="${lv}" aria-label="Lv${lv}">${locked ? IC.lock : done ? IC.check : IC.star}</button>
-          <div class="node-lbl">Lv${lv} ${LVN[lv]}<small>習得 ${b.m}/${b.t}</small></div></div>`;
+          <div class="node-lbl">Lv${lv} ${lvn(lv, id)}<small>習得 ${b.m}/${b.t}</small></div></div>`;
       }).join("");
       return `<div class="hdr"><button class="icon-btn" id="back" aria-label="もどる">${IC.back}</button><div style="font-weight:900;font-size:18px">${u.name}</div><span style="width:44px"></span></div>
         <div class="card"><div class="row between"><div><div class="k">UNIT ・ ${u.stage}</div><h2>${u.name}</h2><div class="sub" style="font-size:13px">${u.sub || ""}</div></div><div class="ring" style="width:64px;height:64px">${ring(us.mastered / us.total, 64)}<b>${us.mastered}</b></div></div>
@@ -534,7 +537,7 @@
     const rq = $("#reqq", sheet);
     rq.onclick = () => { const okR = Engine.request(q); SFX.play("pick"); rq.disabled = true; rq.innerHTML = IC.check.replace("<svg", '<svg width="14" height="14" style="vertical-align:-2px"') + (okR ? " おうちの人に伝えたよ" : " 今日はもう伝えてあるよ"); };
     setTimeout(() => nb.focus({ preventScroll: true }), 350);
-    if (res.lvChange > 0) setTimeout(() => { SFX.play("lvup"); toast(`LEVEL UP！ Lv${res.lv} ${LVN[res.lv]} へ`, 2600); }, 500);
+    if (res.lvChange > 0) setTimeout(() => { SFX.play("lvup"); toast(`LEVEL UP！ Lv${res.lv} ${lvn(res.lv, sess.unit)} へ`, 2600); }, 500);
     if (res.lvChange < 0) setTimeout(() => toast(`Lv${res.lv} で足場をかためよう`, 2400), 500);
     if (res.charged) setTimeout(() => { SFX.play("lvup"); toast(`⚡ エナジー満タン！ 次のポイントつきレッスンでポイント ×${C.ENERGY.boost}`, 2800); }, 400);
     if (res.mastered) setTimeout(() => { SFX.play("combo"); toast(`${q.id} を習得！`); }, res.lvChange ? 2800 : 500);
