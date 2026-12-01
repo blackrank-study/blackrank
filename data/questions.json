@@ -1,5 +1,5 @@
 {
- "version": "2026.12.01-3",
+ "version": "2026.12.01-4",
  "units": [
   {
    "id": "m1-plane",
@@ -118,7 +118,9 @@
    "stage": "中2いまの学年",
    "name": "電流とその性質",
    "weak": false,
-   "status": "soon"
+   "status": "open",
+   "sub": "オームの法則・磁界・静電気",
+   "focus": "2027-01-31"
   },
   {
    "id": "s2-chem",
@@ -11291,6 +11293,1025 @@
    "steps": 2,
    "novel": 0,
    "unit": "s2-weather"
+  },
+  {
+   "id": "E1-01",
+   "lv": 1,
+   "a": "b",
+   "k": "回路と電流・電圧",
+   "t": "下の電気用図記号が表すものは？",
+   "c": [
+    "電圧計",
+    "電流計",
+    "抵抗器",
+    "電源"
+   ],
+   "ans": 0,
+   "h": [
+    "○ の中の文字に注目。",
+    "電流計は A（アンペア）の A。"
+   ],
+   "e": "○ の中に V は電圧計（V はボルト）。○ に A なら電流計。抵抗器は長方形、電源は長い線と短い線。",
+   "steps": 1,
+   "novel": 0,
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 120 90\" role=\"img\" aria-label=\"図\" style=\"max-width:120px;margin:0 auto\"><circle cx=\"60\" cy=\"45\" r=\"28\" fill=\"none\" stroke=\"#f3f3f6\" stroke-width=\"2.6\"/><text x=\"60\" y=\"54\" font-family=\"ZKG,sans-serif\" font-size=\"26\" fill=\"#f3f3f6\" text-anchor=\"middle\" font-weight=\"700\">V</text><line x1=\"10\" y1=\"45\" x2=\"32\" y2=\"45\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"88\" y1=\"45\" x2=\"110\" y2=\"45\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/></svg>"
+   },
+   "kind": "図",
+   "unit": "s2-electric"
+  },
+  {
+   "id": "E1-02",
+   "lv": 1,
+   "a": "b",
+   "k": "回路と電流・電圧",
+   "t": "電流計と電圧計のつなぎ方として正しいのは？",
+   "c": [
+    "電流計は直列、電圧計は並列につなぐ",
+    "電流計は並列、電圧計は直列につなぐ",
+    "どちらも直列につなぐ",
+    "どちらも並列につなぐ"
+   ],
+   "ans": 0,
+   "h": [
+    "電流計は、はかりたい所を流れる電流が「通りぬける」ようにつなぐ。",
+    "電圧計は、はかりたい部分の両はしにつなぐ。"
+   ],
+   "e": "電流計ははかりたい点に直列、電圧計ははかりたい部分に並列につなぐ。電流計を並列につなぐと大きな電流が流れてこわれることがある。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "s2-electric"
+  },
+  {
+   "id": "E1-03",
+   "lv": 1,
+   "a": "h",
+   "k": "回路と電流・電圧",
+   "t": "電流の大きさが予想できないとき、電流計の −端子 は最初にどれにつなぐ？",
+   "c": [
+    "5A",
+    "500mA",
+    "50mA",
+    "どれでもよい"
+   ],
+   "ans": 0,
+   "h": [
+    "大きすぎる電流が流れると、針がふりきれてこわれる。",
+    "まずは「いちばん大きくはかれる」端子から。"
+   ],
+   "e": "最初は いちばん大きな電流がはかれる 5A の端子につなぐ。針のふれが小さければ 500mA → 50mA と順に切りかえる。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "s2-electric"
+  },
+  {
+   "id": "E1-04",
+   "lv": 1,
+   "a": "b",
+   "k": "オームの法則と抵抗",
+   "t": "電気抵抗（抵抗）の単位はどれ？",
+   "c": [
+    "Ω（オーム）",
+    "A（アンペア）",
+    "V（ボルト）",
+    "W（ワット）"
+   ],
+   "ans": 0,
+   "h": [
+    "電流の流れにくさを表す量。",
+    "記号はギリシャ文字のオメガ。"
+   ],
+   "e": "抵抗の単位は Ω（オーム）。A は電流、V は電圧、W は電力の単位。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "s2-electric"
+  },
+  {
+   "id": "E1-05",
+   "lv": 1,
+   "a": "o",
+   "k": "オームの法則と抵抗",
+   "t": "オームの法則を表す式として正しいのは？",
+   "c": [
+    "電圧〔V〕＝ 抵抗〔Ω〕× 電流〔A〕",
+    "電流〔A〕＝ 抵抗〔Ω〕× 電圧〔V〕",
+    "抵抗〔Ω〕＝ 電圧〔V〕× 電流〔A〕",
+    "電圧〔V〕＝ 抵抗〔Ω〕÷ 電流〔A〕"
+   ],
+   "ans": 0,
+   "h": [
+    "抵抗が大きいほど、同じ電流を流すのに大きな電圧が必要。",
+    "V ＝ R × I"
+   ],
+   "e": "オームの法則は 電圧 ＝ 抵抗 × 電流（V ＝ RI）。変形すると 電流 ＝ 電圧 ÷ 抵抗、抵抗 ＝ 電圧 ÷ 電流。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "s2-electric"
+  },
+  {
+   "id": "E1-06",
+   "lv": 1,
+   "a": "b",
+   "k": "電力と熱量",
+   "t": "電力の単位はどれ？",
+   "c": [
+    "W（ワット）",
+    "J（ジュール）",
+    "Wh（ワット時）",
+    "Ω（オーム）"
+   ],
+   "ans": 0,
+   "h": [
+    "電気器具に「100V 1200W」と書いてある。",
+    "J は熱量、Wh は電力量。"
+   ],
+   "e": "電力の単位は W（ワット）。電力 ＝ 電圧 × 電流。J（ジュール）は熱量、Wh（ワット時）は電力量の単位なので区別しよう。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "s2-electric"
+  },
+  {
+   "id": "E1-07",
+   "lv": 1,
+   "a": "k",
+   "k": "電流と磁界",
+   "t": "磁界の向きは、どのように決められている？",
+   "c": [
+    "方位磁針の N極 がさす向き",
+    "方位磁針の S極 がさす向き",
+    "電流が流れる向き",
+    "磁石の S極 から N極 へ向かう向き"
+   ],
+   "ans": 0,
+   "h": [
+    "磁力線は磁石の N極 から出て…",
+    "方位磁針をおいたとき、どちらの極を見る？"
+   ],
+   "e": "磁界の向きは、その場所に方位磁針をおいたときに N極 がさす向き。磁石のまわりでは N極 から出て S極 に入る向きになる。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "s2-electric"
+  },
+  {
+   "id": "E1-08",
+   "lv": 1,
+   "a": "b",
+   "k": "電磁誘導",
+   "t": "コイルの中の磁界が変化すると、コイルに電圧が生じて電流が流れる。この現象を何という？",
+   "c": [
+    "電磁誘導",
+    "静電気",
+    "放電",
+    "電気分解"
+   ],
+   "ans": 0,
+   "h": [
+    "発電機のしくみ。",
+    "このとき流れる電流は「誘導電流」。"
+   ],
+   "e": "電磁誘導。このとき流れる電流を誘導電流という。発電機や IH 調理器、ワイヤレス充電などに使われている。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "s2-electric"
+  },
+  {
+   "id": "E1-09",
+   "lv": 1,
+   "a": "o",
+   "k": "静電気と電流の正体",
+   "t": "静電気について正しいのは？",
+   "c": [
+    "同じ種類の電気どうしはしりぞけ合い、ちがう種類の電気どうしは引き合う",
+    "同じ種類の電気どうしは引き合い、ちがう種類の電気どうしはしりぞけ合う",
+    "同じ物質どうしをこすり合わせると発生する",
+    "+の電気だけが移動して発生する"
+   ],
+   "ans": 0,
+   "h": [
+    "磁石の N極 と S極 の関係と似ている。",
+    "ちがう種類の物質をこすり合わせると、−の電気（電子）が移動する。"
+   ],
+   "e": "同じ種類の電気（+と+、−と−）はしりぞけ合い、ちがう種類（+と−）は引き合う。静電気は、ちがう物質をこすったときに −の電気をもつ電子が一方に移って生じる。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "s2-electric"
+  },
+  {
+   "id": "E1-10",
+   "lv": 1,
+   "a": "b",
+   "k": "静電気と電流の正体",
+   "t": "金属の導線の中を電流が流れているとき、電子はどう動いている？",
+   "c": [
+    "−極 から +極 の向き（電流と逆向き）に移動している",
+    "+極 から −極 の向き（電流と同じ向き）に移動している",
+    "その場で止まっている",
+    "+の電気をもって移動している"
+   ],
+   "ans": 0,
+   "h": [
+    "電子は −の電気をもつ。",
+    "電流の向きは「+極 → −極」と決められている。"
+   ],
+   "e": "電子は −の電気をもつ小さな粒子で、電源の −極 から +極 へ移動する。電流の向き（+極 → −極）とは逆になる。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "s2-electric"
+  },
+  {
+   "id": "E2-01",
+   "lv": 2,
+   "a": "o",
+   "k": "回路と電流・電圧",
+   "t": "電流計の −端子 を 500mA につないだら、針が下のようにふれた。電流は何 mA？",
+   "inp": [
+    {
+     "l": "電流",
+     "u": "mA"
+    }
+   ],
+   "ans": [
+    "320"
+   ],
+   "h": [
+    "500mA 端子のときは、目盛りの「5」を 500mA と読む。",
+    "針は 3 と 4 の間。1目盛りは 10mA。"
+   ],
+   "e": "500mA 端子なので、目盛りの 5 が 500mA。針は 3.2 をさしているので 320mA。3.2A や 32mA と読まないように。",
+   "steps": 2,
+   "novel": 0,
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 300 200\" role=\"img\" aria-label=\"図\" style=\"max-width:300px;margin:0 auto\"><path d=\"M 46.1 100.0 A 120 120 0 0 1 253.9 100.0\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.6\"/><line x1=\"46.1\" y1=\"100.0\" x2=\"58.2\" y2=\"107.0\" stroke=\"#f3f3f6\" stroke-width=\"2\"/><text x=\"70.3\" y=\"119.0\" font-family=\"ZKG,sans-serif\" font-size=\"15\" fill=\"#f3f3f6\" text-anchor=\"middle\" font-weight=\"700\">0</text><line x1=\"48.7\" y1=\"95.7\" x2=\"52.9\" y2=\"98.4\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"51.5\" y1=\"91.5\" x2=\"55.6\" y2=\"94.4\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"54.4\" y1=\"87.4\" x2=\"58.4\" y2=\"90.5\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"57.5\" y1=\"83.5\" x2=\"61.4\" y2=\"86.7\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"60.8\" y1=\"79.7\" x2=\"67.5\" y2=\"85.7\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"64.3\" y1=\"76.0\" x2=\"67.8\" y2=\"79.5\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"67.9\" y1=\"72.5\" x2=\"71.3\" y2=\"76.2\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"71.6\" y1=\"69.2\" x2=\"74.9\" y2=\"72.9\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"75.5\" y1=\"66.0\" x2=\"78.6\" y2=\"69.9\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"79.5\" y1=\"62.9\" x2=\"87.7\" y2=\"74.2\" stroke=\"#f3f3f6\" stroke-width=\"2\"/><text x=\"95.9\" y=\"90.6\" font-family=\"ZKG,sans-serif\" font-size=\"15\" fill=\"#f3f3f6\" text-anchor=\"middle\" font-weight=\"700\">1</text><line x1=\"83.6\" y1=\"60.0\" x2=\"86.4\" y2=\"64.2\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"87.8\" y1=\"57.4\" x2=\"90.4\" y2=\"61.6\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"92.2\" y1=\"54.8\" x2=\"94.6\" y2=\"59.2\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"96.6\" y1=\"52.5\" x2=\"98.9\" y2=\"57.0\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"101.2\" y1=\"50.4\" x2=\"104.9\" y2=\"58.6\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"105.8\" y1=\"48.4\" x2=\"107.7\" y2=\"53.1\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"110.5\" y1=\"46.7\" x2=\"112.2\" y2=\"51.4\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"115.3\" y1=\"45.1\" x2=\"116.8\" y2=\"49.9\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"120.2\" y1=\"43.8\" x2=\"121.4\" y2=\"48.6\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"125.1\" y1=\"42.6\" x2=\"128.0\" y2=\"56.3\" stroke=\"#f3f3f6\" stroke-width=\"2\"/><text x=\"130.9\" y=\"75.0\" font-family=\"ZKG,sans-serif\" font-size=\"15\" fill=\"#f3f3f6\" text-anchor=\"middle\" font-weight=\"700\">2</text><line x1=\"130.0\" y1=\"41.7\" x2=\"130.8\" y2=\"46.6\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"135.0\" y1=\"40.9\" x2=\"135.6\" y2=\"45.9\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"140.0\" y1=\"40.4\" x2=\"140.4\" y2=\"45.4\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"145.0\" y1=\"40.1\" x2=\"145.2\" y2=\"45.1\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"150.0\" y1=\"40.0\" x2=\"150.0\" y2=\"49.0\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"155.0\" y1=\"40.1\" x2=\"154.8\" y2=\"45.1\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"160.0\" y1=\"40.4\" x2=\"159.6\" y2=\"45.4\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"165.0\" y1=\"40.9\" x2=\"164.4\" y2=\"45.9\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"170.0\" y1=\"41.7\" x2=\"169.2\" y2=\"46.6\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"174.9\" y1=\"42.6\" x2=\"172.0\" y2=\"56.3\" stroke=\"#f3f3f6\" stroke-width=\"2\"/><text x=\"169.1\" y=\"75.0\" font-family=\"ZKG,sans-serif\" font-size=\"15\" fill=\"#f3f3f6\" text-anchor=\"middle\" font-weight=\"700\">3</text><line x1=\"179.8\" y1=\"43.8\" x2=\"178.6\" y2=\"48.6\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"184.7\" y1=\"45.1\" x2=\"183.2\" y2=\"49.9\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"189.5\" y1=\"46.7\" x2=\"187.8\" y2=\"51.4\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"194.2\" y1=\"48.4\" x2=\"192.3\" y2=\"53.1\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"198.8\" y1=\"50.4\" x2=\"195.1\" y2=\"58.6\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"203.4\" y1=\"52.5\" x2=\"201.1\" y2=\"57.0\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"207.8\" y1=\"54.8\" x2=\"205.4\" y2=\"59.2\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"212.2\" y1=\"57.4\" x2=\"209.6\" y2=\"61.6\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"216.4\" y1=\"60.0\" x2=\"213.6\" y2=\"64.2\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"220.5\" y1=\"62.9\" x2=\"212.3\" y2=\"74.2\" stroke=\"#f3f3f6\" stroke-width=\"2\"/><text x=\"204.1\" y=\"90.6\" font-family=\"ZKG,sans-serif\" font-size=\"15\" fill=\"#f3f3f6\" text-anchor=\"middle\" font-weight=\"700\">4</text><line x1=\"224.5\" y1=\"66.0\" x2=\"221.4\" y2=\"69.9\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"228.4\" y1=\"69.2\" x2=\"225.1\" y2=\"72.9\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"232.1\" y1=\"72.5\" x2=\"228.7\" y2=\"76.2\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"235.7\" y1=\"76.0\" x2=\"232.2\" y2=\"79.5\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"239.2\" y1=\"79.7\" x2=\"232.5\" y2=\"85.7\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"242.5\" y1=\"83.5\" x2=\"238.6\" y2=\"86.7\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"245.6\" y1=\"87.4\" x2=\"241.6\" y2=\"90.5\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"248.5\" y1=\"91.5\" x2=\"244.4\" y2=\"94.4\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"251.3\" y1=\"95.7\" x2=\"247.1\" y2=\"98.4\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"253.9\" y1=\"100.0\" x2=\"241.8\" y2=\"107.0\" stroke=\"#f3f3f6\" stroke-width=\"2\"/><text x=\"229.7\" y=\"119.0\" font-family=\"ZKG,sans-serif\" font-size=\"15\" fill=\"#f3f3f6\" text-anchor=\"middle\" font-weight=\"700\">5</text><line x1=\"150\" y1=\"160\" x2=\"183.5\" y2=\"49.0\" stroke=\"#ff4d5e\" stroke-width=\"2.4\"/><circle cx=\"150\" cy=\"160\" r=\"6\" fill=\"#f3f3f6\"/><text x=\"150\" y=\"186\" font-family=\"ZKG,sans-serif\" font-size=\"14\" fill=\"#f3f3f6\" text-anchor=\"middle\" font-weight=\"700\">つないだ −端子：500mA</text></svg>"
+   },
+   "kind": "図",
+   "unit": "s2-electric"
+  },
+  {
+   "id": "E2-02",
+   "lv": 2,
+   "a": "h",
+   "k": "回路と電流・電圧",
+   "t": "同じ電流計で −端子 を 50mA にかえてはかったら、針が下のようにふれた。電流は何 mA？",
+   "inp": [
+    {
+     "l": "電流",
+     "u": "mA"
+    }
+   ],
+   "ans": [
+    "25|25.0"
+   ],
+   "h": [
+    "50mA 端子のときは、目盛りの「5」が 50mA。",
+    "1目盛り（0.1）は 1mA。"
+   ],
+   "e": "50mA 端子なので、目盛りの 5 が 50mA。針は 2.5 なので 25mA。500mA 端子と同じ読み方（250mA）をしないように。",
+   "steps": 2,
+   "novel": 0,
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 300 200\" role=\"img\" aria-label=\"図\" style=\"max-width:300px;margin:0 auto\"><path d=\"M 46.1 100.0 A 120 120 0 0 1 253.9 100.0\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.6\"/><line x1=\"46.1\" y1=\"100.0\" x2=\"58.2\" y2=\"107.0\" stroke=\"#f3f3f6\" stroke-width=\"2\"/><text x=\"70.3\" y=\"119.0\" font-family=\"ZKG,sans-serif\" font-size=\"15\" fill=\"#f3f3f6\" text-anchor=\"middle\" font-weight=\"700\">0</text><line x1=\"48.7\" y1=\"95.7\" x2=\"52.9\" y2=\"98.4\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"51.5\" y1=\"91.5\" x2=\"55.6\" y2=\"94.4\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"54.4\" y1=\"87.4\" x2=\"58.4\" y2=\"90.5\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"57.5\" y1=\"83.5\" x2=\"61.4\" y2=\"86.7\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"60.8\" y1=\"79.7\" x2=\"67.5\" y2=\"85.7\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"64.3\" y1=\"76.0\" x2=\"67.8\" y2=\"79.5\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"67.9\" y1=\"72.5\" x2=\"71.3\" y2=\"76.2\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"71.6\" y1=\"69.2\" x2=\"74.9\" y2=\"72.9\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"75.5\" y1=\"66.0\" x2=\"78.6\" y2=\"69.9\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"79.5\" y1=\"62.9\" x2=\"87.7\" y2=\"74.2\" stroke=\"#f3f3f6\" stroke-width=\"2\"/><text x=\"95.9\" y=\"90.6\" font-family=\"ZKG,sans-serif\" font-size=\"15\" fill=\"#f3f3f6\" text-anchor=\"middle\" font-weight=\"700\">1</text><line x1=\"83.6\" y1=\"60.0\" x2=\"86.4\" y2=\"64.2\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"87.8\" y1=\"57.4\" x2=\"90.4\" y2=\"61.6\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"92.2\" y1=\"54.8\" x2=\"94.6\" y2=\"59.2\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"96.6\" y1=\"52.5\" x2=\"98.9\" y2=\"57.0\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"101.2\" y1=\"50.4\" x2=\"104.9\" y2=\"58.6\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"105.8\" y1=\"48.4\" x2=\"107.7\" y2=\"53.1\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"110.5\" y1=\"46.7\" x2=\"112.2\" y2=\"51.4\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"115.3\" y1=\"45.1\" x2=\"116.8\" y2=\"49.9\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"120.2\" y1=\"43.8\" x2=\"121.4\" y2=\"48.6\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"125.1\" y1=\"42.6\" x2=\"128.0\" y2=\"56.3\" stroke=\"#f3f3f6\" stroke-width=\"2\"/><text x=\"130.9\" y=\"75.0\" font-family=\"ZKG,sans-serif\" font-size=\"15\" fill=\"#f3f3f6\" text-anchor=\"middle\" font-weight=\"700\">2</text><line x1=\"130.0\" y1=\"41.7\" x2=\"130.8\" y2=\"46.6\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"135.0\" y1=\"40.9\" x2=\"135.6\" y2=\"45.9\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"140.0\" y1=\"40.4\" x2=\"140.4\" y2=\"45.4\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"145.0\" y1=\"40.1\" x2=\"145.2\" y2=\"45.1\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"150.0\" y1=\"40.0\" x2=\"150.0\" y2=\"49.0\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"155.0\" y1=\"40.1\" x2=\"154.8\" y2=\"45.1\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"160.0\" y1=\"40.4\" x2=\"159.6\" y2=\"45.4\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"165.0\" y1=\"40.9\" x2=\"164.4\" y2=\"45.9\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"170.0\" y1=\"41.7\" x2=\"169.2\" y2=\"46.6\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"174.9\" y1=\"42.6\" x2=\"172.0\" y2=\"56.3\" stroke=\"#f3f3f6\" stroke-width=\"2\"/><text x=\"169.1\" y=\"75.0\" font-family=\"ZKG,sans-serif\" font-size=\"15\" fill=\"#f3f3f6\" text-anchor=\"middle\" font-weight=\"700\">3</text><line x1=\"179.8\" y1=\"43.8\" x2=\"178.6\" y2=\"48.6\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"184.7\" y1=\"45.1\" x2=\"183.2\" y2=\"49.9\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"189.5\" y1=\"46.7\" x2=\"187.8\" y2=\"51.4\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"194.2\" y1=\"48.4\" x2=\"192.3\" y2=\"53.1\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"198.8\" y1=\"50.4\" x2=\"195.1\" y2=\"58.6\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"203.4\" y1=\"52.5\" x2=\"201.1\" y2=\"57.0\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"207.8\" y1=\"54.8\" x2=\"205.4\" y2=\"59.2\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"212.2\" y1=\"57.4\" x2=\"209.6\" y2=\"61.6\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"216.4\" y1=\"60.0\" x2=\"213.6\" y2=\"64.2\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"220.5\" y1=\"62.9\" x2=\"212.3\" y2=\"74.2\" stroke=\"#f3f3f6\" stroke-width=\"2\"/><text x=\"204.1\" y=\"90.6\" font-family=\"ZKG,sans-serif\" font-size=\"15\" fill=\"#f3f3f6\" text-anchor=\"middle\" font-weight=\"700\">4</text><line x1=\"224.5\" y1=\"66.0\" x2=\"221.4\" y2=\"69.9\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"228.4\" y1=\"69.2\" x2=\"225.1\" y2=\"72.9\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"232.1\" y1=\"72.5\" x2=\"228.7\" y2=\"76.2\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"235.7\" y1=\"76.0\" x2=\"232.2\" y2=\"79.5\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"239.2\" y1=\"79.7\" x2=\"232.5\" y2=\"85.7\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"242.5\" y1=\"83.5\" x2=\"238.6\" y2=\"86.7\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"245.6\" y1=\"87.4\" x2=\"241.6\" y2=\"90.5\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"248.5\" y1=\"91.5\" x2=\"244.4\" y2=\"94.4\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"251.3\" y1=\"95.7\" x2=\"247.1\" y2=\"98.4\" stroke=\"#a0a0ad\" stroke-width=\"1.2\"/><line x1=\"253.9\" y1=\"100.0\" x2=\"241.8\" y2=\"107.0\" stroke=\"#f3f3f6\" stroke-width=\"2\"/><text x=\"229.7\" y=\"119.0\" font-family=\"ZKG,sans-serif\" font-size=\"15\" fill=\"#f3f3f6\" text-anchor=\"middle\" font-weight=\"700\">5</text><line x1=\"150\" y1=\"160\" x2=\"150.0\" y2=\"44.0\" stroke=\"#ff4d5e\" stroke-width=\"2.4\"/><circle cx=\"150\" cy=\"160\" r=\"6\" fill=\"#f3f3f6\"/><text x=\"150\" y=\"186\" font-family=\"ZKG,sans-serif\" font-size=\"14\" fill=\"#f3f3f6\" text-anchor=\"middle\" font-weight=\"700\">つないだ −端子：50mA</text></svg>"
+   },
+   "kind": "図",
+   "unit": "s2-electric"
+  },
+  {
+   "id": "E2-03",
+   "lv": 2,
+   "a": "b",
+   "k": "回路と電流・電圧",
+   "t": "下の回路で、点 a を流れる電流は 0.3A だった。点 c を流れる電流は何 A？",
+   "inp": [
+    {
+     "l": "電流",
+     "u": "A"
+    }
+   ],
+   "ans": [
+    "0.3"
+   ],
+   "h": [
+    "豆電球 ア・イ は1本の道でつながっている（直列）。",
+    "直列回路では、電流は豆電球を通っても へらない。"
+   ],
+   "e": "直列回路では、電流の大きさはどこでも同じ。点 a・b・c すべて 0.3A。豆電球で電流が「使われてへる」わけではない。",
+   "steps": 2,
+   "novel": 0,
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 340 170\" role=\"img\" aria-label=\"図\" style=\"max-width:340px;margin:0 auto\"><line x1=\"50\" y1=\"50\" x2=\"106.66666666666669\" y2=\"50\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"166.66666666666669\" y1=\"50\" x2=\"193.33333333333334\" y2=\"50\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"253.33333333333334\" y1=\"50\" x2=\"310\" y2=\"50\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"106.66666666666669\" y1=\"50\" x2=\"122.66666666666669\" y2=\"50\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"150.66666666666669\" y1=\"50\" x2=\"166.66666666666669\" y2=\"50\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><circle cx=\"136.66666666666669\" cy=\"50\" r=\"14\" fill=\"#0d0d11\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"126.76717173005503\" y1=\"40.10050506338833\" x2=\"146.56616160327835\" y2=\"59.89949493661167\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"126.76717173005503\" y1=\"59.89949493661167\" x2=\"146.56616160327835\" y2=\"40.10050506338833\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><text x=\"136.66666666666669\" y=\"28\" font-family=\"ZKG,sans-serif\" font-size=\"14\" fill=\"#f3f3f6\" text-anchor=\"middle\" font-weight=\"700\">ア</text><line x1=\"193.33333333333334\" y1=\"50\" x2=\"209.33333333333334\" y2=\"50\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"237.33333333333334\" y1=\"50\" x2=\"253.33333333333334\" y2=\"50\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><circle cx=\"223.33333333333334\" cy=\"50\" r=\"14\" fill=\"#0d0d11\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"213.43383839672168\" y1=\"40.10050506338833\" x2=\"233.232828269945\" y2=\"59.89949493661167\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"213.43383839672168\" y1=\"59.89949493661167\" x2=\"233.232828269945\" y2=\"40.10050506338833\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><text x=\"223.33333333333334\" y=\"28\" font-family=\"ZKG,sans-serif\" font-size=\"14\" fill=\"#f3f3f6\" text-anchor=\"middle\" font-weight=\"700\">イ</text><line x1=\"310\" y1=\"50\" x2=\"310\" y2=\"140\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"310\" y1=\"140\" x2=\"50\" y2=\"140\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"50\" y1=\"140\" x2=\"50\" y2=\"125.0\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"50\" y1=\"50\" x2=\"50\" y2=\"65.0\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"50\" y1=\"65.0\" x2=\"50\" y2=\"89.0\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"50\" y1=\"101.0\" x2=\"50\" y2=\"125.0\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"34\" y1=\"89.0\" x2=\"66\" y2=\"89.0\" stroke=\"#f3f3f6\" stroke-width=\"2.4\"/><line x1=\"42\" y1=\"101.0\" x2=\"58\" y2=\"101.0\" stroke=\"#f3f3f6\" stroke-width=\"4\"/><circle cx=\"70\" cy=\"50\" r=\"4\" fill=\"#f3f3f6\"/><text x=\"70\" y=\"38\" font-family=\"ZKG,sans-serif\" font-size=\"14\" fill=\"#f3f3f6\" text-anchor=\"middle\" font-weight=\"700\">a</text><circle cx=\"170\" cy=\"50\" r=\"4\" fill=\"#f3f3f6\"/><text x=\"170\" y=\"38\" font-family=\"ZKG,sans-serif\" font-size=\"14\" fill=\"#f3f3f6\" text-anchor=\"middle\" font-weight=\"700\">b</text><circle cx=\"240\" cy=\"140\" r=\"4\" fill=\"#f3f3f6\"/><text x=\"240\" y=\"162\" font-family=\"ZKG,sans-serif\" font-size=\"14\" fill=\"#f3f3f6\" text-anchor=\"middle\" font-weight=\"700\">c</text></svg>"
+   },
+   "kind": "図",
+   "unit": "s2-electric"
+  },
+  {
+   "id": "E2-04",
+   "lv": 2,
+   "a": "k",
+   "k": "回路と電流・電圧",
+   "t": "下の回路で、点 P を流れる電流は 0.5A、豆電球 ア を流れる電流は 0.2A だった。豆電球 イ を流れる電流は何 A？",
+   "inp": [
+    {
+     "l": "電流",
+     "u": "A"
+    }
+   ],
+   "ans": [
+    "0.3"
+   ],
+   "h": [
+    "並列回路では、電流は枝分かれする。",
+    "枝分かれした電流の和 ＝ 分かれる前の電流。"
+   ],
+   "e": "並列回路では、分かれる前の電流 ＝ 分かれたあとの電流の和。0.5 − 0.2 ＝ 0.3A。",
+   "steps": 2,
+   "novel": 0,
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 340 210\" role=\"img\" aria-label=\"図\" style=\"max-width:340px;margin:0 auto\"><line x1=\"62\" y1=\"40\" x2=\"62\" y2=\"82.5\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"62\" y1=\"185\" x2=\"62\" y2=\"142.5\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"62\" y1=\"82.5\" x2=\"62\" y2=\"106.5\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"62\" y1=\"118.5\" x2=\"62\" y2=\"142.5\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"46\" y1=\"106.5\" x2=\"78\" y2=\"106.5\" stroke=\"#f3f3f6\" stroke-width=\"2.4\"/><line x1=\"54\" y1=\"118.5\" x2=\"70\" y2=\"118.5\" stroke=\"#f3f3f6\" stroke-width=\"4\"/><line x1=\"62\" y1=\"40\" x2=\"176.0\" y2=\"40\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"62\" y1=\"185\" x2=\"176.0\" y2=\"185\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"176.0\" y1=\"40\" x2=\"176.0\" y2=\"185\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"310\" y1=\"40\" x2=\"310\" y2=\"185\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"176.0\" y1=\"40.0\" x2=\"213.0\" y2=\"40.0\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"273.0\" y1=\"40.0\" x2=\"310\" y2=\"40.0\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"213.0\" y1=\"40.0\" x2=\"229.0\" y2=\"40.0\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"257.0\" y1=\"40.0\" x2=\"273.0\" y2=\"40.0\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><circle cx=\"243.0\" cy=\"40.0\" r=\"14\" fill=\"#0d0d11\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"233.10050506338834\" y1=\"30.100505063388333\" x2=\"252.89949493661166\" y2=\"49.89949493661167\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"233.10050506338834\" y1=\"49.89949493661167\" x2=\"252.89949493661166\" y2=\"30.100505063388333\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><text x=\"243.0\" y=\"18.0\" font-family=\"ZKG,sans-serif\" font-size=\"14\" fill=\"#f3f3f6\" text-anchor=\"middle\" font-weight=\"700\">ア</text><line x1=\"176.0\" y1=\"185.0\" x2=\"213.0\" y2=\"185.0\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"273.0\" y1=\"185.0\" x2=\"310\" y2=\"185.0\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"213.0\" y1=\"185.0\" x2=\"229.0\" y2=\"185.0\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"257.0\" y1=\"185.0\" x2=\"273.0\" y2=\"185.0\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><circle cx=\"243.0\" cy=\"185.0\" r=\"14\" fill=\"#0d0d11\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"233.10050506338834\" y1=\"175.10050506338834\" x2=\"252.89949493661166\" y2=\"194.89949493661166\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"233.10050506338834\" y1=\"194.89949493661166\" x2=\"252.89949493661166\" y2=\"175.10050506338834\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><text x=\"243.0\" y=\"163.0\" font-family=\"ZKG,sans-serif\" font-size=\"14\" fill=\"#f3f3f6\" text-anchor=\"middle\" font-weight=\"700\">イ</text><circle cx=\"100\" cy=\"40\" r=\"4\" fill=\"#f3f3f6\"/><text x=\"100\" y=\"28\" font-family=\"ZKG,sans-serif\" font-size=\"14\" fill=\"#f3f3f6\" text-anchor=\"middle\" font-weight=\"700\">P</text></svg>"
+   },
+   "kind": "図",
+   "unit": "s2-electric"
+  },
+  {
+   "id": "E2-05",
+   "lv": 2,
+   "a": "o",
+   "k": "オームの法則と抵抗",
+   "t": "下のグラフは、電熱線 A・B に加えた電圧と流れた電流の関係。抵抗が大きいのはどちらで、何 Ω？",
+   "c": [
+    "A・20Ω",
+    "B・10Ω",
+    "A・10Ω",
+    "B・20Ω"
+   ],
+   "ans": 0,
+   "h": [
+    "同じ 6V を加えたとき、電流が流れにくいのはどっち？",
+    "抵抗 ＝ 電圧 ÷ 電流"
+   ],
+   "e": "6V のとき A は 0.3A、B は 0.6A。電流が流れにくい A のほうが抵抗が大きく、6 ÷ 0.3 ＝ 20Ω。グラフのかたむきが大きい B は電流が流れやすい（10Ω）。",
+   "steps": 2,
+   "novel": 0,
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 320 230\" role=\"img\" aria-label=\"図\" style=\"max-width:320px;margin:0 auto\"><line x1=\"52.0\" y1=\"20\" x2=\"52.0\" y2=\"190\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"52.0\" y=\"207\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"middle\">0</text><line x1=\"93.3\" y1=\"20\" x2=\"93.3\" y2=\"190\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"93.3\" y=\"207\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"middle\">1</text><line x1=\"134.7\" y1=\"20\" x2=\"134.7\" y2=\"190\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"134.7\" y=\"207\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"middle\">2</text><line x1=\"176.0\" y1=\"20\" x2=\"176.0\" y2=\"190\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"176.0\" y=\"207\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"middle\">3</text><line x1=\"217.3\" y1=\"20\" x2=\"217.3\" y2=\"190\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"217.3\" y=\"207\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"middle\">4</text><line x1=\"258.7\" y1=\"20\" x2=\"258.7\" y2=\"190\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"258.7\" y=\"207\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"middle\">5</text><line x1=\"300.0\" y1=\"20\" x2=\"300.0\" y2=\"190\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"300.0\" y=\"207\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"middle\">6</text><line x1=\"52\" y1=\"190.0\" x2=\"300\" y2=\"190.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"46\" y=\"194.0\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"end\">0.0</text><line x1=\"52\" y1=\"161.7\" x2=\"300\" y2=\"161.7\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"46\" y=\"165.7\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"end\">0.1</text><line x1=\"52\" y1=\"133.3\" x2=\"300\" y2=\"133.3\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"46\" y=\"137.3\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"end\">0.2</text><line x1=\"52\" y1=\"105.0\" x2=\"300\" y2=\"105.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"46\" y=\"109.0\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"end\">0.3</text><line x1=\"52\" y1=\"76.7\" x2=\"300\" y2=\"76.7\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"46\" y=\"80.7\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"end\">0.4</text><line x1=\"52\" y1=\"48.3\" x2=\"300\" y2=\"48.3\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"46\" y=\"52.3\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"end\">0.5</text><line x1=\"52\" y1=\"20.0\" x2=\"300\" y2=\"20.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"46\" y=\"24.0\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"end\">0.6</text><line x1=\"52\" y1=\"190\" x2=\"300\" y2=\"190\" stroke=\"#a0a0ad\" stroke-width=\"1.6\"/><line x1=\"52\" y1=\"190\" x2=\"52\" y2=\"20\" stroke=\"#a0a0ad\" stroke-width=\"1.6\"/><line x1=\"52.0\" y1=\"190.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#f3f3f6\" stroke-width=\"2.6\"/><text x=\"296.0\" y=\"12.0\" font-family=\"ZKG,sans-serif\" font-size=\"14\" fill=\"#f3f3f6\" text-anchor=\"end\" font-weight=\"700\">B</text><line x1=\"52.0\" y1=\"190.0\" x2=\"300.0\" y2=\"105.0\" stroke=\"#f3f3f6\" stroke-width=\"2.6\"/><text x=\"296.0\" y=\"97.0\" font-family=\"ZKG,sans-serif\" font-size=\"14\" fill=\"#f3f3f6\" text-anchor=\"end\" font-weight=\"700\">A</text><text x=\"176.0\" y=\"226\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"middle\">電圧〔V〕</text><text x=\"14\" y=\"105.0\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"middle\" transform=\"rotate(-90 14 105.0)\">電流〔A〕</text></svg>"
+   },
+   "kind": "グラフ",
+   "unit": "s2-electric"
+  },
+  {
+   "id": "E2-06",
+   "lv": 2,
+   "a": "b",
+   "k": "オームの法則と抵抗",
+   "t": "下のように 10Ω と 20Ω の抵抗器を直列につないだ。回路全体の抵抗は何 Ω？",
+   "inp": [
+    {
+     "l": "全体の抵抗",
+     "u": "Ω"
+    }
+   ],
+   "ans": [
+    "30"
+   ],
+   "h": [
+    "直列は、電流の通り道が1本。",
+    "直列の全体の抵抗 ＝ 各抵抗の和。"
+   ],
+   "e": "直列回路の全体の抵抗は各抵抗の和。10 ＋ 20 ＝ 30Ω。",
+   "steps": 1,
+   "novel": 0,
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 340 170\" role=\"img\" aria-label=\"図\" style=\"max-width:340px;margin:0 auto\"><line x1=\"50\" y1=\"50\" x2=\"106.66666666666669\" y2=\"50\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"166.66666666666669\" y1=\"50\" x2=\"193.33333333333334\" y2=\"50\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"253.33333333333334\" y1=\"50\" x2=\"310\" y2=\"50\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"106.66666666666669\" y1=\"50\" x2=\"116.66666666666669\" y2=\"50\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"156.66666666666669\" y1=\"50\" x2=\"166.66666666666669\" y2=\"50\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><rect x=\"116.66666666666669\" y=\"42\" width=\"40\" height=\"16\" fill=\"#0d0d11\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><text x=\"136.66666666666669\" y=\"35\" font-family=\"ZKG,sans-serif\" font-size=\"14\" fill=\"#f3f3f6\" text-anchor=\"middle\" font-weight=\"700\">10Ω</text><line x1=\"193.33333333333334\" y1=\"50\" x2=\"203.33333333333334\" y2=\"50\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"243.33333333333334\" y1=\"50\" x2=\"253.33333333333334\" y2=\"50\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><rect x=\"203.33333333333334\" y=\"42\" width=\"40\" height=\"16\" fill=\"#0d0d11\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><text x=\"223.33333333333334\" y=\"35\" font-family=\"ZKG,sans-serif\" font-size=\"14\" fill=\"#f3f3f6\" text-anchor=\"middle\" font-weight=\"700\">20Ω</text><line x1=\"310\" y1=\"50\" x2=\"310\" y2=\"140\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"310\" y1=\"140\" x2=\"50\" y2=\"140\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"50\" y1=\"140\" x2=\"50\" y2=\"125.0\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"50\" y1=\"50\" x2=\"50\" y2=\"65.0\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"50\" y1=\"65.0\" x2=\"50\" y2=\"89.0\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"50\" y1=\"101.0\" x2=\"50\" y2=\"125.0\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"34\" y1=\"89.0\" x2=\"66\" y2=\"89.0\" stroke=\"#f3f3f6\" stroke-width=\"2.4\"/><line x1=\"42\" y1=\"101.0\" x2=\"58\" y2=\"101.0\" stroke=\"#f3f3f6\" stroke-width=\"4\"/></svg>"
+   },
+   "kind": "図",
+   "unit": "s2-electric"
+  },
+  {
+   "id": "E2-07",
+   "lv": 2,
+   "a": "b",
+   "k": "電力と熱量",
+   "t": "100V の電圧で使うと 2A の電流が流れる電気器具がある。この器具の電力は何 W？",
+   "inp": [
+    {
+     "l": "電力",
+     "u": "W"
+    }
+   ],
+   "ans": [
+    "200"
+   ],
+   "h": [
+    "電力〔W〕＝ 電圧〔V〕× 電流〔A〕",
+    "100 × 2"
+   ],
+   "e": "電力 ＝ 電圧 × 電流 ＝ 100 × 2 ＝ 200W。",
+   "steps": 1,
+   "novel": 0,
+   "kind": "計算",
+   "unit": "s2-electric"
+  },
+  {
+   "id": "E2-08",
+   "lv": 2,
+   "a": "o",
+   "k": "電流と磁界",
+   "t": "下の図のように、まっすぐな導線に 手前から奥へ 電流を流した。図の向きで見ると、導線のまわりにできる磁界の向きはどうなる？",
+   "c": [
+    "時計回り",
+    "反時計回り",
+    "導線から外へ向かう向き",
+    "磁界はできない"
+   ],
+   "ans": 0,
+   "h": [
+    "右ねじを、電流の向き（奥）に進めるように回すと…",
+    "ねじを奥へしめるときの回す向き。"
+   ],
+   "e": "右ねじが進む向きに電流が流れるとき、ねじを回す向きが磁界の向き（右ねじの法則）。奥へ進むねじは時計回りに回すので、磁界は時計回り。",
+   "steps": 1,
+   "novel": 0,
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 220 200\" role=\"img\" aria-label=\"図\" style=\"max-width:220px;margin:0 auto\"><circle cx=\"110\" cy=\"100\" r=\"62\" fill=\"none\" stroke=\"#a0a0ad\" stroke-width=\"1.4\" stroke-dasharray=\"5 5\"/><circle cx=\"110\" cy=\"100\" r=\"16\" fill=\"#0d0d11\" stroke=\"#f3f3f6\" stroke-width=\"2.4\"/><line x1=\"99\" y1=\"89\" x2=\"121\" y2=\"111\" stroke=\"#f3f3f6\" stroke-width=\"2.4\"/><line x1=\"99\" y1=\"111\" x2=\"121\" y2=\"89\" stroke=\"#f3f3f6\" stroke-width=\"2.4\"/><text x=\"110\" y=\"192\" font-family=\"ZKG,sans-serif\" font-size=\"13\" fill=\"#f3f3f6\" text-anchor=\"middle\" font-weight=\"700\">⊗：電流が 手前 → 奥 に流れる</text></svg>"
+   },
+   "kind": "図",
+   "unit": "s2-electric"
+  },
+  {
+   "id": "E2-09",
+   "lv": 2,
+   "a": "k",
+   "k": "電流と磁界",
+   "t": "コイルに電流を流したとき、コイルの内側にできる磁界の向きの調べ方として正しいのは？",
+   "c": [
+    "右手の4本の指を電流の向きに合わせてコイルをにぎると、親指の向きが磁界の向き",
+    "右手の親指を電流の向きに合わせると、4本の指の向きが磁界の向き",
+    "左手の4本の指を電流の向きに合わせると、親指の向きが磁界の向き",
+    "コイルの内側には磁界はできない"
+   ],
+   "ans": 0,
+   "h": [
+    "まっすぐな導線のときとは、指の役わりが入れかわる。",
+    "コイルの内側の磁界 → 親指。"
+   ],
+   "e": "コイルでは、右手の4本の指を電流の向きに合わせてにぎると、親指の向きがコイルの内側の磁界の向き（親指側が N極）。まっすぐな導線では親指が電流、4本の指が磁界なので、入れかわりに注意。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "s2-electric"
+  },
+  {
+   "id": "E2-10",
+   "lv": 2,
+   "a": "h",
+   "k": "電磁誘導",
+   "t": "コイルに検流計をつなぎ、棒磁石を動かした結果が下の表。S極 を上から近づけると、検流計の針はどうなる？",
+   "c": [
+    "左にふれる",
+    "右にふれる",
+    "ふれない",
+    "右と左に交互にふれる"
+   ],
+   "ans": 0,
+   "h": [
+    "極を N → S にかえると、電流の向きは？",
+    "「近づける ↔ 遠ざける」でも向きは逆になる。"
+   ],
+   "e": "N極 を近づけると右なので、極を S にかえると逆の左。（S極 を遠ざけると、さらに逆で右。）磁石を止めているときは磁界が変化しないのでふれない。",
+   "steps": 2,
+   "novel": 0,
+   "fig": {
+    "table": [
+     [
+      "磁石の動かし方",
+      "検流計の針"
+     ],
+     [
+      "N極 を上から近づける",
+      "右にふれた"
+     ],
+     [
+      "N極 を上へ遠ざける",
+      "左にふれた"
+     ],
+     [
+      "N極 をコイルの中で止める",
+      "ふれない"
+     ],
+     [
+      "S極 を上から近づける",
+      "？"
+     ]
+    ]
+   },
+   "kind": "表",
+   "unit": "s2-electric"
+  },
+  {
+   "id": "E3-01",
+   "lv": 3,
+   "a": "b",
+   "k": "オームの法則と抵抗",
+   "t": "電熱線に 6.0V の電圧を加えたら、0.3A の電流が流れた。この電熱線の抵抗は何 Ω？",
+   "inp": [
+    {
+     "l": "抵抗",
+     "u": "Ω"
+    }
+   ],
+   "ans": [
+    "20"
+   ],
+   "h": [
+    "抵抗〔Ω〕＝ 電圧〔V〕÷ 電流〔A〕",
+    "6.0 ÷ 0.3"
+   ],
+   "e": "抵抗 ＝ 6.0 ÷ 0.3 ＝ 20Ω。",
+   "steps": 1,
+   "novel": 0,
+   "kind": "計算",
+   "unit": "s2-electric"
+  },
+  {
+   "id": "E3-02",
+   "lv": 3,
+   "a": "h",
+   "k": "オームの法則と抵抗",
+   "t": "30Ω の抵抗器に 150mA の電流が流れている。抵抗器に加わっている電圧は何 V？",
+   "inp": [
+    {
+     "l": "電圧",
+     "u": "V"
+    }
+   ],
+   "ans": [
+    "4.5"
+   ],
+   "h": [
+    "オームの法則では、電流は A で計算する。",
+    "150mA ＝ 0.15A"
+   ],
+   "e": "150mA ＝ 0.15A。電圧 ＝ 30 × 0.15 ＝ 4.5V。mA のまま 30 × 150 ＝ 4500 としないように。",
+   "steps": 2,
+   "novel": 0,
+   "kind": "計算",
+   "unit": "s2-electric"
+  },
+  {
+   "id": "E3-03",
+   "lv": 3,
+   "a": "o",
+   "k": "オームの法則と抵抗",
+   "t": "下の回路で、電源の電圧は 6.0V。回路全体を流れる電流は何 A？",
+   "inp": [
+    {
+     "l": "全体の電流",
+     "u": "A"
+    }
+   ],
+   "ans": [
+    "1|1.0"
+   ],
+   "h": [
+    "並列回路では、それぞれの抵抗に電源と同じ 6.0V が加わる。",
+    "10Ω と 15Ω に流れる電流をそれぞれ求めて、たす。"
+   ],
+   "e": "並列なのでどちらにも 6.0V。10Ω には 6.0 ÷ 10 ＝ 0.6A、15Ω には 6.0 ÷ 15 ＝ 0.4A。全体は 0.6 ＋ 0.4 ＝ 1.0A。",
+   "steps": 3,
+   "novel": 0,
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 340 210\" role=\"img\" aria-label=\"図\" style=\"max-width:340px;margin:0 auto\"><line x1=\"62\" y1=\"40\" x2=\"62\" y2=\"82.5\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"62\" y1=\"185\" x2=\"62\" y2=\"142.5\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"62\" y1=\"82.5\" x2=\"62\" y2=\"106.5\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"62\" y1=\"118.5\" x2=\"62\" y2=\"142.5\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"46\" y1=\"106.5\" x2=\"78\" y2=\"106.5\" stroke=\"#f3f3f6\" stroke-width=\"2.4\"/><line x1=\"54\" y1=\"118.5\" x2=\"70\" y2=\"118.5\" stroke=\"#f3f3f6\" stroke-width=\"4\"/><text x=\"40\" y=\"117.5\" font-family=\"ZKG,sans-serif\" font-size=\"13\" fill=\"#f3f3f6\" text-anchor=\"end\" font-weight=\"700\">6.0V</text><line x1=\"62\" y1=\"40\" x2=\"176.0\" y2=\"40\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"62\" y1=\"185\" x2=\"176.0\" y2=\"185\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"176.0\" y1=\"40\" x2=\"176.0\" y2=\"185\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"310\" y1=\"40\" x2=\"310\" y2=\"185\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"176.0\" y1=\"40.0\" x2=\"213.0\" y2=\"40.0\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"273.0\" y1=\"40.0\" x2=\"310\" y2=\"40.0\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"213.0\" y1=\"40.0\" x2=\"223.0\" y2=\"40.0\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"263.0\" y1=\"40.0\" x2=\"273.0\" y2=\"40.0\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><rect x=\"223.0\" y=\"32.0\" width=\"40\" height=\"16\" fill=\"#0d0d11\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><text x=\"243.0\" y=\"25.0\" font-family=\"ZKG,sans-serif\" font-size=\"14\" fill=\"#f3f3f6\" text-anchor=\"middle\" font-weight=\"700\">10Ω</text><line x1=\"176.0\" y1=\"185.0\" x2=\"213.0\" y2=\"185.0\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"273.0\" y1=\"185.0\" x2=\"310\" y2=\"185.0\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"213.0\" y1=\"185.0\" x2=\"223.0\" y2=\"185.0\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"263.0\" y1=\"185.0\" x2=\"273.0\" y2=\"185.0\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><rect x=\"223.0\" y=\"177.0\" width=\"40\" height=\"16\" fill=\"#0d0d11\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><text x=\"243.0\" y=\"170.0\" font-family=\"ZKG,sans-serif\" font-size=\"14\" fill=\"#f3f3f6\" text-anchor=\"middle\" font-weight=\"700\">15Ω</text></svg>"
+   },
+   "kind": "図",
+   "unit": "s2-electric"
+  },
+  {
+   "id": "E3-04",
+   "lv": 3,
+   "a": "k",
+   "k": "オームの法則と抵抗",
+   "t": "30Ω と 60Ω の抵抗器を並列につないだ。回路全体の抵抗は何 Ω？（ヒント：電源の電圧を 6V として考えてみよう）",
+   "inp": [
+    {
+     "l": "全体の抵抗",
+     "u": "Ω"
+    }
+   ],
+   "ans": [
+    "20"
+   ],
+   "h": [
+    "6V なら 30Ω に 0.2A、60Ω に 0.1A 流れる。",
+    "全体の抵抗 ＝ 6V ÷ 全体の電流"
+   ],
+   "e": "6V のとき、全体の電流は 0.2 ＋ 0.1 ＝ 0.3A。全体の抵抗 ＝ 6 ÷ 0.3 ＝ 20Ω。並列にすると、全体の抵抗はどちらの抵抗よりも小さくなる。30 ＋ 60 ＝ 90Ω は直列のとき。",
+   "steps": 3,
+   "novel": 0,
+   "kind": "計算",
+   "unit": "s2-electric"
+  },
+  {
+   "id": "E3-05",
+   "lv": 3,
+   "a": "b",
+   "k": "電力と熱量",
+   "t": "6W の電熱線に 5分間 電流を流した。発生した熱量は何 J？",
+   "inp": [
+    {
+     "l": "熱量",
+     "u": "J"
+    }
+   ],
+   "ans": [
+    "1800"
+   ],
+   "h": [
+    "熱量〔J〕＝ 電力〔W〕× 時間〔秒〕",
+    "5分 ＝ 300秒"
+   ],
+   "e": "5分 ＝ 300秒。熱量 ＝ 6 × 300 ＝ 1800J。分のまま 6 × 5 ＝ 30 としないように。",
+   "steps": 2,
+   "novel": 0,
+   "kind": "計算",
+   "unit": "s2-electric"
+  },
+  {
+   "id": "E3-06",
+   "lv": 3,
+   "a": "o",
+   "k": "電力と熱量",
+   "t": "1200W のドライヤーを 15分間 使った。使った電力量は何 Wh？",
+   "inp": [
+    {
+     "l": "電力量",
+     "u": "Wh"
+    }
+   ],
+   "ans": [
+    "300"
+   ],
+   "h": [
+    "電力量〔Wh〕＝ 電力〔W〕× 時間〔h〕",
+    "15分 ＝ 0.25時間"
+   ],
+   "e": "15分 ＝ 15 ÷ 60 ＝ 0.25時間。電力量 ＝ 1200 × 0.25 ＝ 300Wh。",
+   "steps": 2,
+   "novel": 0,
+   "kind": "計算",
+   "tag": "日常の場面",
+   "unit": "s2-electric"
+  },
+  {
+   "id": "E3-07",
+   "lv": 3,
+   "a": "k",
+   "k": "電力と熱量",
+   "t": "同じ量の水に 6W の電熱線を入れて 5分間 電流を流すと、水温が 2.0℃ 上がった。同じ条件で 9W の電熱線を使い 5分間 流すと、水温は何℃ 上がる？",
+   "inp": [
+    {
+     "l": "上昇温度",
+     "u": "℃"
+    }
+   ],
+   "ans": [
+    "3|3.0"
+   ],
+   "h": [
+    "発熱量は電力に比例する。",
+    "9W は 6W の何倍？"
+   ],
+   "e": "水の量と時間が同じなら、上昇温度は電力に比例する。9 ÷ 6 ＝ 1.5倍 なので 2.0 × 1.5 ＝ 3.0℃。",
+   "steps": 2,
+   "novel": 0,
+   "kind": "実験",
+   "unit": "s2-electric"
+  },
+  {
+   "id": "E3-08",
+   "lv": 3,
+   "a": "h",
+   "k": "電流と磁界",
+   "t": "磁石の間に置いた導線に電流を流すと、導線は手前に動いた。導線が「おく」に動くようにするには？",
+   "c": [
+    "電流の向きだけを逆にする",
+    "電流の向きと磁石の向きを両方逆にする",
+    "電流を大きくする",
+    "電圧を大きくする"
+   ],
+   "ans": 0,
+   "h": [
+    "力の向きは、電流の向きと磁界の向きで決まる。",
+    "両方とも逆にすると…？"
+   ],
+   "e": "電流の向きか磁界の向きのどちらか一方を逆にすると、力の向きは逆になる。両方とも逆にすると、もとの向き（手前）にもどる。電流を大きくすると、動きは大きくなるが向きは同じ。",
+   "steps": 2,
+   "novel": 0,
+   "kind": "実験",
+   "unit": "s2-electric"
+  },
+  {
+   "id": "E3-09",
+   "lv": 3,
+   "a": "k",
+   "k": "電磁誘導",
+   "t": "コイルに棒磁石を出し入れして誘導電流を流す実験。誘導電流を大きくする方法として正しいのは？",
+   "c": [
+    "磁石を速く動かす",
+    "磁石をコイルの中で止めておく",
+    "コイルの巻数をへらす",
+    "磁石をゆっくり動かす"
+   ],
+   "ans": 0,
+   "h": [
+    "磁界の変化が大きいほど、誘導電流は大きい。",
+    "大きくする方法は「速く・強い磁石・巻数をふやす」。"
+   ],
+   "e": "磁石を速く動かす、磁力の強い磁石を使う、コイルの巻数をふやすと誘導電流は大きくなる。磁石を止めると磁界が変化しないので、電流は流れない。",
+   "steps": 1,
+   "novel": 0,
+   "kind": "実験",
+   "unit": "s2-electric"
+  },
+  {
+   "id": "E3-10",
+   "lv": 3,
+   "a": "h",
+   "k": "静電気と電流の正体",
+   "t": "クルックス管で陰極線（電子線）を出し、上下に電極板をつけて電圧を加えると、陰極線は +極 の電極板のほうへ曲がった。わかることは？",
+   "c": [
+    "陰極線は −の電気をもった粒子（電子）の流れである",
+    "陰極線は +の電気をもった粒子の流れである",
+    "陰極線は光なので、電気をもたない",
+    "陰極線は −極 の電極板に引きよせられる"
+   ],
+   "ans": 0,
+   "h": [
+    "ちがう種類の電気は引き合う。",
+    "+極 に引かれる → −の電気をもっている。"
+   ],
+   "e": "陰極線は +極 側に曲がったので、−の電気をもつ。陰極線の正体は −極 から出る電子の流れ。磁石を近づけても曲がる。",
+   "steps": 2,
+   "novel": 0,
+   "kind": "実験",
+   "unit": "s2-electric"
+  },
+  {
+   "id": "E4-01",
+   "lv": 4,
+   "a": "k",
+   "k": "オームの法則と抵抗",
+   "t": "下の回路で、電源の電圧は 6.0V、電流計は 0.2A を示した。(1) 抵抗器 R の抵抗は何 Ω？ (2) 10Ω の抵抗器に加わる電圧は何 V？",
+   "inp": [
+    {
+     "l": "(1) R",
+     "u": "Ω"
+    },
+    {
+     "l": "(2) 電圧",
+     "u": "V"
+    }
+   ],
+   "ans": [
+    "20",
+    "2|2.0"
+   ],
+   "h": [
+    "直列なので、どの抵抗器にも 0.2A が流れる。",
+    "全体の抵抗 ＝ 6.0 ÷ 0.2。そこから 10Ω を引く。"
+   ],
+   "e": "全体の抵抗 ＝ 6.0 ÷ 0.2 ＝ 30Ω。直列なので R ＝ 30 − 10 ＝ 20Ω。10Ω に加わる電圧 ＝ 10 × 0.2 ＝ 2.0V（R には 4.0V。たすと電源の 6.0V）。",
+   "steps": 4,
+   "novel": 0,
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 360 170\" role=\"img\" aria-label=\"図\" style=\"max-width:360px;margin:0 auto\"><line x1=\"50\" y1=\"50\" x2=\"90.0\" y2=\"50\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"150.0\" y1=\"50\" x2=\"160.0\" y2=\"50\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"220.0\" y1=\"50\" x2=\"230.0\" y2=\"50\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"290.0\" y1=\"50\" x2=\"330\" y2=\"50\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"90.0\" y1=\"50\" x2=\"100.0\" y2=\"50\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"140.0\" y1=\"50\" x2=\"150.0\" y2=\"50\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><rect x=\"100.0\" y=\"42\" width=\"40\" height=\"16\" fill=\"#0d0d11\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><text x=\"120.0\" y=\"35\" font-family=\"ZKG,sans-serif\" font-size=\"14\" fill=\"#f3f3f6\" text-anchor=\"middle\" font-weight=\"700\">10Ω</text><line x1=\"160.0\" y1=\"50\" x2=\"170.0\" y2=\"50\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"210.0\" y1=\"50\" x2=\"220.0\" y2=\"50\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><rect x=\"170.0\" y=\"42\" width=\"40\" height=\"16\" fill=\"#0d0d11\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><text x=\"190.0\" y=\"35\" font-family=\"ZKG,sans-serif\" font-size=\"14\" fill=\"#f3f3f6\" text-anchor=\"middle\" font-weight=\"700\">R</text><line x1=\"230.0\" y1=\"50\" x2=\"246.0\" y2=\"50\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"274.0\" y1=\"50\" x2=\"290.0\" y2=\"50\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><circle cx=\"260.0\" cy=\"50\" r=\"14\" fill=\"#0d0d11\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><text x=\"260.0\" y=\"55\" font-family=\"ZKG,sans-serif\" font-size=\"15\" fill=\"#f3f3f6\" text-anchor=\"middle\" font-weight=\"700\">A</text><line x1=\"330\" y1=\"50\" x2=\"330\" y2=\"140\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"330\" y1=\"140\" x2=\"50\" y2=\"140\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"50\" y1=\"140\" x2=\"50\" y2=\"125.0\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"50\" y1=\"50\" x2=\"50\" y2=\"65.0\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"50\" y1=\"65.0\" x2=\"50\" y2=\"89.0\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"50\" y1=\"101.0\" x2=\"50\" y2=\"125.0\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"34\" y1=\"89.0\" x2=\"66\" y2=\"89.0\" stroke=\"#f3f3f6\" stroke-width=\"2.4\"/><line x1=\"42\" y1=\"101.0\" x2=\"58\" y2=\"101.0\" stroke=\"#f3f3f6\" stroke-width=\"4\"/><text x=\"28\" y=\"100.0\" font-family=\"ZKG,sans-serif\" font-size=\"13\" fill=\"#f3f3f6\" text-anchor=\"end\" font-weight=\"700\">6.0V</text></svg>"
+   },
+   "kind": "図",
+   "tag": "入試ふう",
+   "unit": "s2-electric"
+  },
+  {
+   "id": "E4-02",
+   "lv": 4,
+   "a": "h",
+   "k": "オームの法則と抵抗",
+   "kind": "見破り",
+   "t": "この文には、まちがいが1か所あります。",
+   "sp": [
+    "並列回路では、",
+    "それぞれの抵抗に加わる電圧は",
+    "電源の電圧と等しく、",
+    "回路全体の抵抗は",
+    "各抵抗の和になる。"
+   ],
+   "ans": 4,
+   "fix": "どの抵抗よりも小さくなる。",
+   "h": [
+    "「各抵抗の和」になるのは直列？並列？",
+    "並列にすると、電流の通り道がふえる。"
+   ],
+   "e": "並列回路では電流の通り道がふえるので、全体の抵抗は どの抵抗よりも小さくなる。「各抵抗の和」になるのは直列回路。",
+   "steps": 2,
+   "novel": 1,
+   "unit": "s2-electric"
+  },
+  {
+   "id": "E4-03",
+   "lv": 4,
+   "a": "o",
+   "k": "電力と熱量",
+   "t": "家庭のコンセント（100V）で、「100V 1000W」の電子レンジと「100V 600W」の電気ポットを同時に使った。コードに流れる電流は全部で何 A？",
+   "inp": [
+    {
+     "l": "電流",
+     "u": "A"
+    }
+   ],
+   "ans": [
+    "16"
+   ],
+   "h": [
+    "家庭のコンセントは並列につながっているので、どちらにも 100V。",
+    "電流 ＝ 電力 ÷ 電圧 を、それぞれ求めてたす。"
+   ],
+   "e": "電子レンジ 1000 ÷ 100 ＝ 10A、ポット 600 ÷ 100 ＝ 6A。並列なので合計 16A。テーブルタップ（ふつう 15A まで）だと、こえてしまって危険。",
+   "steps": 3,
+   "novel": 0,
+   "kind": "計算",
+   "tag": "入試ふう",
+   "unit": "s2-electric"
+  },
+  {
+   "id": "E4-04",
+   "lv": 4,
+   "a": "k",
+   "k": "電力と熱量",
+   "t": "下のグラフは、6W の電熱線で水をあたためたときの時間と上昇温度。同じ量の水を、12W の電熱線で 10分間 あたためると、水温は何℃ 上がる？",
+   "inp": [
+    {
+     "l": "上昇温度",
+     "u": "℃"
+    }
+   ],
+   "ans": [
+    "10"
+   ],
+   "h": [
+    "グラフから、6W では 1分あたり何℃ 上がる？",
+    "12W は 6W の 2倍。時間も 10分。"
+   ],
+   "e": "グラフより 6W では 5分で 2.5℃、1分あたり 0.5℃。12W なら 1分あたり 1.0℃。10分で 1.0 × 10 ＝ 10℃。",
+   "steps": 3,
+   "novel": 1,
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 320 230\" role=\"img\" aria-label=\"図\" style=\"max-width:320px;margin:0 auto\"><line x1=\"52.0\" y1=\"20\" x2=\"52.0\" y2=\"190\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"52.0\" y=\"207\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"middle\">0</text><line x1=\"101.6\" y1=\"20\" x2=\"101.6\" y2=\"190\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"101.6\" y=\"207\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"middle\">1</text><line x1=\"151.2\" y1=\"20\" x2=\"151.2\" y2=\"190\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"151.2\" y=\"207\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"middle\">2</text><line x1=\"200.8\" y1=\"20\" x2=\"200.8\" y2=\"190\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"200.8\" y=\"207\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"middle\">3</text><line x1=\"250.4\" y1=\"20\" x2=\"250.4\" y2=\"190\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"250.4\" y=\"207\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"middle\">4</text><line x1=\"300.0\" y1=\"20\" x2=\"300.0\" y2=\"190\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"300.0\" y=\"207\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"middle\">5</text><line x1=\"52\" y1=\"190.0\" x2=\"300\" y2=\"190.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"46\" y=\"194.0\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"end\">0.0</text><line x1=\"52\" y1=\"161.7\" x2=\"300\" y2=\"161.7\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"46\" y=\"165.7\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"end\">0.5</text><line x1=\"52\" y1=\"133.3\" x2=\"300\" y2=\"133.3\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"46\" y=\"137.3\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"end\">1.0</text><line x1=\"52\" y1=\"105.0\" x2=\"300\" y2=\"105.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"46\" y=\"109.0\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"end\">1.5</text><line x1=\"52\" y1=\"76.7\" x2=\"300\" y2=\"76.7\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"46\" y=\"80.7\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"end\">2.0</text><line x1=\"52\" y1=\"48.3\" x2=\"300\" y2=\"48.3\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"46\" y=\"52.3\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"end\">2.5</text><line x1=\"52\" y1=\"20.0\" x2=\"300\" y2=\"20.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"46\" y=\"24.0\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"end\">3.0</text><line x1=\"52\" y1=\"190\" x2=\"300\" y2=\"190\" stroke=\"#a0a0ad\" stroke-width=\"1.6\"/><line x1=\"52\" y1=\"190\" x2=\"52\" y2=\"20\" stroke=\"#a0a0ad\" stroke-width=\"1.6\"/><line x1=\"52.0\" y1=\"190.0\" x2=\"300.0\" y2=\"48.3\" stroke=\"#f3f3f6\" stroke-width=\"2.6\"/><text x=\"296.0\" y=\"40.3\" font-family=\"ZKG,sans-serif\" font-size=\"14\" fill=\"#f3f3f6\" text-anchor=\"end\" font-weight=\"700\">6W</text><text x=\"176.0\" y=\"226\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"middle\">電流を流した時間〔分〕</text><text x=\"14\" y=\"105.0\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"middle\" transform=\"rotate(-90 14 105.0)\">水の上昇温度〔℃〕</text></svg>"
+   },
+   "kind": "グラフ",
+   "tag": "入試ふう",
+   "unit": "s2-electric"
+  },
+  {
+   "id": "E4-05",
+   "lv": 4,
+   "a": "h",
+   "k": "オームの法則と抵抗",
+   "t": "下の回路で、電源の電圧は 9.0V。回路全体を流れる電流は何 A？",
+   "inp": [
+    {
+     "l": "全体の電流",
+     "u": "A"
+    }
+   ],
+   "ans": [
+    "0.45"
+   ],
+   "h": [
+    "まず並列部分（30Ω と 15Ω）の全体の抵抗を求める。",
+    "並列部分は 10Ω。それと 10Ω が直列。"
+   ],
+   "e": "並列部分：たとえば 30V なら 1A ＋ 2A ＝ 3A なので 30 ÷ 3 ＝ 10Ω。回路全体は 10 ＋ 10 ＝ 20Ω。電流 ＝ 9.0 ÷ 20 ＝ 0.45A。",
+   "steps": 5,
+   "novel": 2,
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 380 210\" role=\"img\" aria-label=\"図\" style=\"max-width:380px;margin:0 auto\"><line x1=\"62\" y1=\"40\" x2=\"62\" y2=\"82.5\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"62\" y1=\"185\" x2=\"62\" y2=\"142.5\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"62\" y1=\"82.5\" x2=\"62\" y2=\"106.5\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"62\" y1=\"118.5\" x2=\"62\" y2=\"142.5\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"46\" y1=\"106.5\" x2=\"78\" y2=\"106.5\" stroke=\"#f3f3f6\" stroke-width=\"2.4\"/><line x1=\"54\" y1=\"118.5\" x2=\"70\" y2=\"118.5\" stroke=\"#f3f3f6\" stroke-width=\"4\"/><text x=\"40\" y=\"117.5\" font-family=\"ZKG,sans-serif\" font-size=\"13\" fill=\"#f3f3f6\" text-anchor=\"end\" font-weight=\"700\">9.0V</text><line x1=\"62\" y1=\"40\" x2=\"102\" y2=\"40\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"102\" y1=\"40\" x2=\"112\" y2=\"40\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"152\" y1=\"40\" x2=\"162\" y2=\"40\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><rect x=\"112\" y=\"32\" width=\"40\" height=\"16\" fill=\"#0d0d11\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><text x=\"132\" y=\"25\" font-family=\"ZKG,sans-serif\" font-size=\"14\" fill=\"#f3f3f6\" text-anchor=\"middle\" font-weight=\"700\">10Ω</text><line x1=\"162\" y1=\"40\" x2=\"196.0\" y2=\"40\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"62\" y1=\"185\" x2=\"196.0\" y2=\"185\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"196.0\" y1=\"40\" x2=\"196.0\" y2=\"185\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"350\" y1=\"40\" x2=\"350\" y2=\"185\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"196.0\" y1=\"40.0\" x2=\"243.0\" y2=\"40.0\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"303.0\" y1=\"40.0\" x2=\"350\" y2=\"40.0\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"243.0\" y1=\"40.0\" x2=\"253.0\" y2=\"40.0\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"293.0\" y1=\"40.0\" x2=\"303.0\" y2=\"40.0\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><rect x=\"253.0\" y=\"32.0\" width=\"40\" height=\"16\" fill=\"#0d0d11\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><text x=\"273.0\" y=\"25.0\" font-family=\"ZKG,sans-serif\" font-size=\"14\" fill=\"#f3f3f6\" text-anchor=\"middle\" font-weight=\"700\">30Ω</text><line x1=\"196.0\" y1=\"185.0\" x2=\"243.0\" y2=\"185.0\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"303.0\" y1=\"185.0\" x2=\"350\" y2=\"185.0\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"243.0\" y1=\"185.0\" x2=\"253.0\" y2=\"185.0\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><line x1=\"293.0\" y1=\"185.0\" x2=\"303.0\" y2=\"185.0\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><rect x=\"253.0\" y=\"177.0\" width=\"40\" height=\"16\" fill=\"#0d0d11\" stroke=\"#f3f3f6\" stroke-width=\"2.2\"/><text x=\"273.0\" y=\"170.0\" font-family=\"ZKG,sans-serif\" font-size=\"14\" fill=\"#f3f3f6\" text-anchor=\"middle\" font-weight=\"700\">15Ω</text></svg>"
+   },
+   "kind": "図",
+   "tag": "入試ふう",
+   "unit": "s2-electric"
+  },
+  {
+   "id": "E4-06",
+   "lv": 4,
+   "a": "o",
+   "k": "電流と磁界",
+   "t": "モーター（直流モーター）の整流子とブラシのはたらきは？",
+   "c": [
+    "コイルが半回転するごとに電流の向きを切りかえ、同じ向きに回り続けるようにする",
+    "コイルに流れる電流を大きくする",
+    "磁石の N極 と S極 を半回転ごとに入れかえる",
+    "コイルの回転をおそくして、止まりやすくする"
+   ],
+   "ans": 0,
+   "h": [
+    "整流子がないと、コイルは半回転したところで行ったり来たりしてしまう。",
+    "電流の向きが変わると、力の向きも変わる。"
+   ],
+   "e": "整流子とブラシは、コイルが半回転するごとにコイルに流れる電流の向きを切りかえる。そのためコイルが受ける力の向きがそろい、同じ向きに回り続ける。",
+   "steps": 2,
+   "novel": 0,
+   "tag": "入試ふう",
+   "unit": "s2-electric"
+  },
+  {
+   "id": "E4-07",
+   "lv": 4,
+   "a": "h",
+   "k": "電磁誘導",
+   "t": "向きを逆にした2個の発光ダイオードを並列にして、家庭用コンセントの電源（変圧して使用）につなぎ、暗い所でふると、2個が交互に点線のように光った。わかることは？",
+   "c": [
+    "電流の向きが周期的に変わる交流が流れている",
+    "向きが変わらない直流が流れている",
+    "電流が流れたり止まったりしているだけで、向きは変わらない",
+    "発光ダイオードがこわれている"
+   ],
+   "ans": 0,
+   "h": [
+    "発光ダイオードは、決まった向きに電流が流れたときだけ光る。",
+    "2個が交互に光る → 電流の向きは？"
+   ],
+   "e": "発光ダイオードは一方向にしか電流を流さない。向きを逆にした2個が交互に光ったので、電流の向きが周期的に入れかわる交流。乾電池の電流は直流なので、片方だけが光り続ける。",
+   "steps": 2,
+   "novel": 1,
+   "kind": "実験",
+   "tag": "入試ふう",
+   "unit": "s2-electric"
+  },
+  {
+   "id": "E4-08",
+   "lv": 4,
+   "a": "k",
+   "k": "電流と磁界",
+   "t": "U字形磁石の間につるした導線に電流を流すと、導線がふれた。電熱線を抵抗の小さいものにかえて、同じ電圧で電流を流すと、ふれ方はどうなる？",
+   "c": [
+    "同じ向きに、大きくふれる",
+    "同じ向きに、小さくふれる",
+    "逆向きに、大きくふれる",
+    "ふれ方は変わらない"
+   ],
+   "ans": 0,
+   "h": [
+    "電圧が同じで抵抗が小さいと、電流は？",
+    "向きを決めるのは電流と磁界の「向き」。大きさではない。"
+   ],
+   "e": "抵抗が小さくなると、同じ電圧でも電流が大きくなるので、導線が受ける力も大きくなり大きくふれる。電流の向きは変わっていないので、ふれる向きは同じ。",
+   "steps": 2,
+   "novel": 0,
+   "kind": "実験",
+   "tag": "入試ふう",
+   "unit": "s2-electric"
+  },
+  {
+   "id": "E4-09",
+   "lv": 4,
+   "a": "o",
+   "k": "静電気と電流の正体",
+   "t": "放射線について正しいのは？",
+   "c": [
+    "自然界にも存在し、物質を通りぬける性質（透過性）がある",
+    "人工的につくられたものだけで、自然界には存在しない",
+    "目に見える光の一種で、物質を通りぬけない",
+    "どんなに量が少なくても、医療には使えない"
+   ],
+   "ans": 0,
+   "h": [
+    "岩石や食べ物、宇宙からも放射線は出ている。",
+    "レントゲン（X線）検査を思い出そう。"
+   ],
+   "e": "放射線は自然界にもあり（岩石・食べ物・宇宙など）、物質を通りぬける性質（透過性）がある。この性質を利用して、X線検査や作物の品種改良などに使われる。浴びる量によっては体に影響があるので注意が必要。",
+   "steps": 1,
+   "novel": 0,
+   "tag": "入試ふう",
+   "unit": "s2-electric"
+  },
+  {
+   "id": "E4-10",
+   "lv": 4,
+   "a": "b",
+   "k": "静電気と電流の正体",
+   "t": "ストロー A と B を、それぞれティッシュペーパーでよくこすった。A と B を近づけたとき、A とティッシュペーパーを近づけたとき、それぞれどうなる？",
+   "c": [
+    "A と B：しりぞけ合う ／ A とティッシュ：引き合う",
+    "A と B：引き合う ／ A とティッシュ：しりぞけ合う",
+    "A と B：引き合う ／ A とティッシュ：引き合う",
+    "A と B：しりぞけ合う ／ A とティッシュ：しりぞけ合う"
+   ],
+   "ans": 0,
+   "h": [
+    "同じ物でこすった A と B は、同じ種類の電気をもつ。",
+    "こすり合わせた A とティッシュは、ちがう種類の電気をもつ。"
+   ],
+   "e": "A と B は同じ種類の電気（−）を帯びるのでしりぞけ合う。A とティッシュは電子が移動して、ちがう種類の電気（A が −、ティッシュが +）を帯びるので引き合う。",
+   "steps": 2,
+   "novel": 0,
+   "kind": "実験",
+   "tag": "入試ふう",
+   "unit": "s2-electric"
   }
  ]
 }
