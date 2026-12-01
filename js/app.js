@@ -268,21 +268,40 @@
         <div style="margin-top:14px">${subjTabs()}</div>
         ${stages.map(st => `<div class="stage-h">${st}</div>` + units.filter(u => u.stage === st).map(u => {
         const open = u.status === "open", us = open ? Engine.unitStats(u.id) : null, p = us && us.total ? us.mastered / us.total : 0;
-        return `<button class="unit${open ? "" : " lock"}" data-unit="${u.id}" ${open ? "" : 'aria-disabled="true"'}>
+        const gold = u.id === C.BOSS.unit && S.boss && S.boss.wins;
+        return `<button class="unit${open ? "" : " lock"}${gold ? " gold" : ""}" data-unit="${u.id}" ${open ? "" : 'aria-disabled="true"'}>
             <div class="ring">${open ? ring(p) : ""}${open ? `<b>${Math.round(p * 100)}%</b>` : IC.lock.replace("<svg", '<svg width="22" height="22" style="color:var(--mute)"')}</div>
             <div class="grow"><div class="nm">${u.name}</div><div class="ds">${open ? `習得 ${us.mastered}/${us.total}問 ・ いま Lv${us.lv}` : "準備中 ・ アップデートで追加"}</div></div>
-            ${open && Engine.isMet(Engine.today()) && Engine.canEarn(u.id) ? '<span class="badge o">pt</span>' : ""}${u.weak ? '<span class="badge w">苦手</span>' : ""}</button>`;
+            ${open && Engine.isMet(Engine.today()) && Engine.canEarn(u.id) ? '<span class="badge o">pt</span>' : ""}${u.weak ? '<span class="badge w">苦手</span>' : ""}</button>${u.id === C.BOSS.unit && open ? bossCard() : ""}`;
       }).join("")).join("")}`;
     },
     bind(r) {
       bindTabs(r, "map");
       $$("[data-lock]", r).forEach(b => b.onclick = () => { SFX.play("glitch"); toast(b.dataset.lock + "は準備中です"); });
+      const bb = $("#boss", r); if (bb) bb.onclick = bossGate;
       $$("[data-unit]", r).forEach(b => b.onclick = () => {
         const u = Engine.data.units.find(x => x.id === b.dataset.unit);
         if (u.status === "open") go("unit", u.id); else { SFX.play("glitch"); toast(u.name + "は次のアップデートで追加します"); }
       });
     }
   };
+  /* ---------- 英検ボス戦の入口 ---------- */
+  function bossCard() {
+    const B = S.boss || {}, open = Engine.bossOpen(), won = Engine.bossWonToday();
+    const ds = !open ? "「単語・熟語」のレッスンを1回終えると出てくる"
+      : `${C.BOSS.size}問 ・ 1問${C.BOSS.sec}秒 ・ ミス${C.BOSS.miss}回まで${B.wins ? ` ・ 勝ち ${B.wins}回` : ""}`;
+    return `<button class="unit boss-card${open ? "" : " lock"}${B.wins ? " gold" : ""}" id="boss">
+      <div class="ring boss-face">${open ? "👹" : IC.lock.replace("<svg", '<svg width="22" height="22" style="color:var(--mute)"')}</div>
+      <div class="grow"><div class="nm">英検ボス戦</div><div class="ds">${ds}</div></div>
+      ${open && !won ? `<span class="badge o">+${C.BOSS.pts}pt</span>` : ""}${won ? '<span class="badge">今日は勝ち</span>' : ""}</button>`;
+  }
+  function bossGate() {
+    if (!Engine.bossOpen()) { SFX.play("glitch"); toast("「単語・熟語」のレッスンを1回終えると、ボスがあらわれます", 2800); return; }
+    const won = Engine.bossWonToday();
+    confirmBox("👹 英検ボス戦に挑む？",
+      `英検の大問1の形で ${C.BOSS.size}問。<br>⏱ 1問 ${C.BOSS.sec}秒（時間切れはミス）<br>❤️ ミスは ${C.BOSS.miss}回まで。${C.BOSS.miss + 1}回目で負け<br>💡 ヒントはなし<br>${won ? "今日はもう勝っているので、ポイントはなし（練習になります）" : `🏆 勝つと +${C.BOSS.pts}pt（1日1回）`}`,
+      "挑む", () => startLesson(C.BOSS.unit, { boss: true }));
+  }
   SCREENS.unit = {
     html(id) {
       const u = Engine.data.units.find(x => x.id === id), us = Engine.unitStats(id), due = Engine.dueList().filter(q => q.unit === id).length;
@@ -329,6 +348,7 @@
     nextQ();
   }
   function nextQ() {
+    stopTimer();
     hideSheet();
     cur = Engine.pick(sess);
     if (!cur) return endLesson();
@@ -360,15 +380,19 @@
         : q.c
         ? `<div class="chs">${ls.order.map((k, i) => `<button class="ch" data-k="${k}"><span class="ck">${"ABCD"[i]}</span><span>${q.c[k]}</span></button>`).join("")}</div>`
         : `<div class="inps">${q.inp.map((x, k) => `<div class="inp">${x.l ? `<label>${x.l}</label>` : ""}<div class="field" data-f="${k}" role="textbox" tabindex="0" aria-label="${esc(x.l || "答え")}"></div>${x.u ? `<span class="u">${x.u}</span>` : ""}</div>`).join("")}</div>${piNote}`;
+      const boss = sess.boss ? `<div class="boss-bar"><span class="hearts" aria-label="のこりハート">${hearts()}</span><div class="tbar"><i id="tbar"></i></div><b class="num" id="tsec">${C.BOSS.sec}</b></div>` : "";
       return `<div class="ltop"><button class="icon-btn" id="quit" aria-label="やめる">${IC.x}</button><div class="lbar"><i style="width:${prog}%"></i></div><div class="combo num" id="combo">${sess.combo >= 2 ? "×" + sess.combo : ""}</div></div>
-        <div class="qtags"><span class="qtag lv">Lv${q.lv}</span><span class="qtag">${ANG[q.a]}${q.kind ? "（" + q.kind + "）" : ""}</span>${q.tag ? `<span class="qtag">${q.tag}</span>` : ""}${cur.review ? '<span class="qtag rv">出し直し</span>' : ""}${sess.theme ? '<span class="qtag">特訓</span>' : ""}${sess.boost ? `<span class="qtag boost">${IC.bolt.replace("<svg", '<svg width="11" height="11" style="vertical-align:-1px"')} ×${sess.boost}</span>` : ""}</div>
+        ${boss}<div class="qtags">${sess.boss ? '<span class="qtag bosst">👹 ボス戦</span>' : ""}<span class="qtag lv">Lv${q.lv}</span><span class="qtag">${ANG[q.a]}${q.kind ? "（" + q.kind + "）" : ""}</span>${q.tag ? `<span class="qtag">${q.tag}</span>` : ""}${cur.review ? '<span class="qtag rv">出し直し</span>' : ""}${sess.theme ? '<span class="qtag">特訓</span>' : ""}${sess.boost ? `<span class="qtag boost">${IC.bolt.replace("<svg", '<svg width="11" height="11" style="vertical-align:-1px"')} ×${sess.boost}</span>` : ""}</div>
         <p class="qtext">${q.t}</p>${FIG(q.fig)}${body}
-        <div class="hints"><button class="hint-btn" id="hint">${IC.bulb}ヒント</button><div id="hs" class="stack" style="gap:10px"></div></div>
+        <div class="hints${sess.boss ? " hide" : ""}"><button class="hint-btn" id="hint">${IC.bulb}ヒント</button><div id="hs" class="stack" style="gap:10px"></div></div>
         <div class="lfoot"><button class="btn" id="chk" disabled>チェック</button></div>`;
     },
     bind(r) {
       const q = cur.q, ls = lessonState;
-      $("#quit", r).onclick = () => confirmBox("レッスンをやめる？", "ここまでの答えは記録されています。", "やめる", () => { if (sess.results.length) endLesson(); else go("home", null, { back: true }); }, true);
+      $("#quit", r).onclick = () => sess.boss
+        ? confirmBox("ボスから逃げる？", "逃げると負けになります。ここまでの答えは記録されています。", "逃げる", () => { sess.boss.fled = true; endLesson(); }, true)
+        : confirmBox("レッスンをやめる？", "ここまでの答えは記録されています。", "やめる", () => { if (sess.results.length) endLesson(); else go("home", null, { back: true }); }, true);
+      if (sess.boss) startTimer();
       if (q.ord) paintOrd();
       else if (q.sp) $$(".sp-w", r).forEach(b => b.onclick = () => {
         if (ls.done) return;
@@ -397,6 +421,21 @@
       $("#chk", r).onclick = check;
     }
   };
+  /* ボス戦：ハートと1問ごとのタイマー */
+  let timer = 0;
+  function hearts() { const all = C.BOSS.miss + 1, left = Math.max(0, all - sess.boss.miss); return "❤️".repeat(left) + '<span class="lost">' + "🖤".repeat(all - left) + "</span>"; }
+  function stopTimer() { clearInterval(timer); timer = 0; }
+  function startTimer() {
+    stopTimer();
+    const ls = lessonState, end = Date.now() + C.BOSS.sec * 1000;
+    timer = setInterval(() => {
+      if (ls !== lessonState || ls.done || route !== "lesson") return stopTimer();
+      const left = Math.max(0, end - Date.now()), bar = $("#tbar"), sec = $("#tsec");
+      if (bar) { bar.style.width = (left / (C.BOSS.sec * 10)) + "%"; bar.classList.toggle("low", left < 10000); }
+      if (sec) sec.textContent = Math.ceil(left / 1000);
+      if (!left) { stopTimer(); check(true); }
+    }, 100);
+  }
   // 並べかえ問題の表示
   function paintOrd() {
     const ls = lessonState, q = cur.q, seq = $("#oseq"), pool = $("#opool");
@@ -453,13 +492,15 @@
     ls.vals[ls.field] = v; SFX.play("key");
     paintFields();
   }
-  function check() {
+  function check(timeout) {
     const ls = lessonState, q = cur.q;
     if (ls.done) return;
+    timeout = timeout === true;
     const ready = q.ord ? ls.seq.length === q.ord.length : (q.c || q.sp) ? ls.sel !== null : ls.vals.every(v => v.trim());
-    if (!ready) return;
-    ls.done = true; hideKbd();
-    const res = Engine.answer(sess, cur, q.ord ? ls.seq.slice() : (q.c || q.sp) ? ls.sel : ls.vals, ls.hints);
+    if (!ready && !timeout) return;
+    ls.done = true; hideKbd(); stopTimer();
+    const given = timeout ? (q.ord ? [] : (q.c || q.sp) ? -1 : ls.vals) : q.ord ? ls.seq.slice() : (q.c || q.sp) ? ls.sel : ls.vals;
+    const res = Engine.answer(sess, cur, given, ls.hints);
     const btn = $("#chk"), rect = btn.getBoundingClientRect();
     if (q.ord) { paintOrd(); $("#oseq").classList.add(res.ok ? "good" : "bad"); }
     else if (q.sp) $$(".sp-w").forEach(b => { const k = +b.dataset.k; b.disabled = true; if ([].concat(q.ans).includes(k)) b.classList.add("good"); else if (k === ls.sel) b.classList.add("bad"); });
@@ -478,12 +519,14 @@
     }
     $(".lbar i").style.width = (sess.i / sess.size * 100) + "%";
     const ansText = answerText(q);
-    const head = res.ok ? (ls.hints >= 2 ? "正解（ヒント2使用）" : ["正解！", "ナイス！", "その調子！", "完ぺき！"][Math.floor(Math.random() * 4)]) : "おしい…";
+    const lost = sess.boss && sess.boss.miss > C.BOSS.miss;
+    const head = res.ok ? (ls.hints >= 2 ? "正解（ヒント2使用）" : ["正解！", "ナイス！", "その調子！", "完ぺき！"][Math.floor(Math.random() * 4)]) : lost ? "ボスにやられた…" : timeout ? "時間切れ…" : "おしい…";
+    if (sess.boss) { const hh = $(".hearts"); if (hh) { hh.innerHTML = hearts(); if (!res.ok) { hh.classList.add("hit"); setTimeout(() => hh.classList.remove("hit"), 500); } } }
     sheet.className = "sheet " + (res.ok ? "ok" : "ng");
     sheet.innerHTML = `<div class="in"><h3>${res.ok ? IC.ok : IC.ng}${head}${res.pts ? `<span class="pts num" style="margin-left:auto">+${res.pts}pt</span>` : ""}</h3>
       <div class="ex">${res.ok ? "" : `<div class="ans">正しい答え：${ansText}</div>`}${q.e}</div>
       <button class="req-btn" id="reqq">🙋 こういう問題をもっとやりたい</button>
-      <button class="btn ${res.ok ? "ok" : "ng"}" id="next">${sess.i >= sess.size ? "結果を見る" : "つぎへ"}</button></div>`;
+      <button class="btn ${res.ok ? "ok" : "ng"}" id="next">${sess.i >= sess.size || lost ? "結果を見る" : "つぎへ"}</button></div>`;
     requestAnimationFrame(() => sheet.classList.add("show"));
     document.body.style.paddingBottom = sheet.offsetHeight + "px";
     const nb = $("#next", sheet); bindPress(sheet);
@@ -500,7 +543,7 @@
   }
   function hideSheet() { sheet.classList.remove("show"); document.body.style.paddingBottom = ""; }
   function endLesson() {
-    hideKbd(); hideSheet();
+    stopTimer(); hideKbd(); hideSheet();
     const prevRankPower = Engine.power();
     Engine.finish(sess);
     go("result");
@@ -513,18 +556,19 @@
       const ev = sess.ev = sess.ev || Engine.drain();
       const n = sess.results.length, ok = sess.results.filter(r => r.ok).length, acc = n ? Math.round(ok / n * 100) : 0;
       const lv = Engine.ctl(sess.unit).lv, dlv = lv - sess.lvStart;
-      const msg = acc === 100 ? "PERFECT" : acc >= 80 ? "GREAT" : acc >= 50 ? "GOOD" : "KEEP GOING";
+      const msg = sess.boss ? (sess.win ? "BOSS DOWN" : "DEFEATED") : acc === 100 ? "PERFECT" : acc >= 80 ? "GREAT" : acc >= 50 ? "GOOD" : "KEEP GOING";
       const wrong = sess.results.filter(r => !r.ok);
       return `<div class="res-hero"><div class="ttl">RESULT</div><div class="logo glitch" data-text="${msg}" style="font-size:30px;margin-top:10px;letter-spacing:.16em">${msg}</div>
         <div class="res-score num"><span id="rs">0</span><small> / ${n}</small></div></div>
         <div class="stats"><div class="stat hl"><b class="num">+<span id="rp">0</span></b><span>ポイント</span></div><div class="stat"><b class="num">${acc}%</b><span>正解率</span></div><div class="stat"><b class="num">${sess.maxCombo}</b><span>最大コンボ</span></div></div>
         <div class="stack" style="margin-top:14px">
-        ${!sess.award ? '<div class="card flat"><p class="note" style="margin:0">この単元は今日もうやったので、この練習はポイントなしです。実力ゲージと習得はちゃんと進みます。<br>今日まだやっていない単元なら、ポイントがもらえます（マップの「pt」の印）。</p></div>' : ""}
+        ${sess.boss ? bossResult() : ""}
+        ${!sess.award && !sess.boss ? '<div class="card flat"><p class="note" style="margin:0">この単元は今日もうやったので、この練習はポイントなしです。実力ゲージと習得はちゃんと進みます。<br>今日まだやっていない単元なら、ポイントがもらえます（マップの「pt」の印）。</p></div>' : ""}
         ${sess.boost ? `<div class="card flat row between"><span style="font-weight:700">${IC.bolt.replace("<svg", '<svg width="18" height="18" style="vertical-align:-3px"')} エナジーブースト</span><span class="num" style="font-weight:700;color:var(--ok)">ポイント ×${sess.boost}</span></div>` : ""}
         ${sess.theme ? `<div class="card flat row between"><span style="font-weight:700">${IC.target.replace("<svg", '<svg width="18" height="18" style="vertical-align:-3px"')} ニガテ特訓</span><span style="font-size:13px;color:var(--sub)">${sess.theme}</span></div>` : ""}
-        ${sess.bonus ? `<div class="card flat row between"><span style="font-weight:700">レッスン完了ボーナス</span><span class="num" style="font-weight:700">+${sess.bonus}pt</span></div>` : ""}
+        ${sess.bonus && !sess.boss ? `<div class="card flat row between"><span style="font-weight:700">レッスン完了ボーナス</span><span class="num" style="font-weight:700">+${sess.bonus}pt</span></div>` : ""}
         ${ev.filter(e => e.type === "streak").map(e => `<div class="card flat row between"><span style="font-weight:700">${IC.flame.replace("<svg", '<svg width="18" height="18" style="vertical-align:-3px"')} ノルマ達成・連続記録</span><span class="num" style="font-weight:700">${e.n}日</span></div>`).join("")}
-        ${(() => { const qt = Engine.quota(); return !sess.reviewOnly && !Engine.isMet(Engine.today()) ? `<div class="card flat row between"><span style="font-weight:700">${IC.flame.replace("<svg", '<svg width="18" height="18" style="vertical-align:-3px;color:var(--mute)"')} ノルマまで</span><span style="font-weight:700">あと ${qt.lessons - qt.done} レッスンで連続 +1日</span></div>` : ""; })()}
+        ${(() => { const qt = Engine.quota(); return !sess.reviewOnly && !sess.boss && !Engine.isMet(Engine.today()) ? `<div class="card flat row between"><span style="font-weight:700">${IC.flame.replace("<svg", '<svg width="18" height="18" style="vertical-align:-3px;color:var(--mute)"')} ノルマまで</span><span style="font-weight:700">あと ${qt.lessons - qt.done} レッスンで連続 +1日</span></div>` : ""; })()}
         ${ev.filter(e => e.type === "milestone").map(e => `<div class="card flat row between"><span style="font-weight:700">${e.n}日連続ボーナス</span><span class="num" style="font-weight:700;color:var(--ok)">+${e.pts}pt</span></div>`).join("")}
         ${ev.filter(e => e.type === "quest").map(e => `<div class="card flat row between"><span style="font-weight:700">クエスト達成</span><span style="font-size:13px;color:var(--sub)">${e.name}</span></div>`).join("")}
         ${ev.filter(e => e.type === "quest-clear").map(e => `<div class="card flat row between"><span style="font-weight:700">デイリークエスト全クリア</span><span class="num" style="font-weight:700;color:var(--ok)">+${e.pts}pt</span></div>`).join("")}
@@ -540,7 +584,7 @@
       const ok = sess.results.filter(x => x.ok).length;
       setTimeout(() => { countUp($("#rs", r), ok, 700); }, 300);
       setTimeout(() => { countUp($("#rp", r), sess.pts + (sess.bonus || 0), 1100, true); }, 700);
-      if (ok === sess.results.length && ok) setTimeout(() => { SFX.play("fanfare"); const rc = $(".res-score", r).getBoundingClientRect(); sparks(rc.left + rc.width / 2, rc.top + 40, "var(--ink)", 30); sparks(rc.left + rc.width / 2, rc.top + 40, "var(--ok)", 20); }, 900);
+      if ((sess.boss ? sess.win : ok === sess.results.length) && ok) setTimeout(() => { SFX.play("fanfare"); const rc = $(".res-score", r).getBoundingClientRect(); sparks(rc.left + rc.width / 2, rc.top + 40, "var(--ink)", 30); sparks(rc.left + rc.width / 2, rc.top + 40, "var(--ok)", 20); }, 900);
       else setTimeout(() => SFX.play("lvup"), 900);
       $("#home", r).onclick = () => { sess = null; go("home"); };
       const ms = (sess.ev || []).filter(e => e.type === "milestone").pop();
@@ -554,6 +598,14 @@
       };
     }
   };
+
+  function bossResult() {
+    const b = sess.boss, all = C.BOSS.miss + 1;
+    const head = sess.win
+      ? `<div class="row between"><span style="font-weight:900">🏆 英検ボスをたおした！</span><span class="num" style="font-weight:700;color:var(--ok)">${sess.bonus ? "+" + sess.bonus + "pt" : "今日は2回目"}</span></div>`
+      : `<div style="font-weight:900">💀 ${b.fled ? "ボスから逃げた" : "ボスにやられた"}…</div><p class="note" style="margin:6px 0 0">まちがえた問題は「出し直し」に入ります。単語・熟語のレッスンで力をつけて、また挑戦しよう</p>`;
+    return `<div class="card flat boss-res${sess.win ? " win" : ""}">${head}<div class="hearts" style="margin-top:8px">${hearts()}</div><p class="note" style="margin:6px 0 0">ミス ${b.miss}回 ・ ${sess.results.length}/${sess.size}問${S.boss.best !== null ? ` ・ ベスト ミス${S.boss.best}回` : ""}</p></div>`;
+  }
 
   /* ---------- ショップ ---------- */
   SCREENS.shop = {

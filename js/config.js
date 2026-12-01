@@ -1,6 +1,6 @@
 /* BLACK RANK 設定 — アップデートのたびに APP_VERSION を上げる */
 window.BR_CONFIG = {
-  APP_VERSION: "1.6.0",
+  APP_VERSION: "1.7.0",
   // スプレッドシート（Apps Script）のURLとあいことば。親の設定画面からも入れられる
   SYNC_URL: "",
   SYNC_KEY: "",
@@ -29,5 +29,7 @@ window.BR_CONFIG = {
   // 連続記録の節目のボーナス（日数: pt）
   // エナジー：正解でたまる。満タンで次のポイントつきレッスンが ×boost
   ENERGY: { max: 100, ok: 10, combo: 5, boost: 1.5 },
+  // 英検ボス戦：問題数／ミスしてよい回数／1問の秒数／勝ったときのpt（1日1回）／出題する単元
+  BOSS: { unit: "eiken-p2-vocab", size: 15, miss: 4, sec: 30, pts: 50 },
   MILESTONES: { 3: 30, 7: 70, 14: 150, 30: 300, 50: 500, 100: 1000 }
 };

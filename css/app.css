@@ -450,3 +450,22 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:4px 0}
 .energy.full{border-color:var(--ok)}
 .qtag.boost{color:var(--ok);border-color:var(--ok)}
 .unit.weak-on{border-color:#3a3a46}
+
+/* v1.7.0 英検ボス戦 */
+.boss-card{border-color:#5a2230;background:linear-gradient(135deg,#1a0c11,var(--s1))}
+.boss-face{display:grid;place-items:center;font-size:26px}
+.unit.gold{border-color:#d8b35a;box-shadow:0 4px 0 #6b5420}
+.unit.gold .ring svg circle:last-child{stroke:#e8c66a}
+.boss-card.gold .boss-face{filter:drop-shadow(0 0 6px #e8c66a)}
+.boss-bar{display:flex;align-items:center;gap:10px;margin:-4px 0 12px}
+.hearts{font-size:16px;letter-spacing:1px;white-space:nowrap;display:inline-block}
+.hearts .lost{opacity:.35}
+.hearts.hit{animation:heartHit .45s}
+@keyframes heartHit{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.tbar{flex:1;height:8px;background:var(--s3);border-radius:99px;overflow:hidden;position:relative}
+.tbar i{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--ok);border-radius:99px;transition:width .1s linear}
+.tbar i.low{background:var(--ng)}
+#tsec{font:700 14px var(--en);min-width:22px;text-align:right}
+.qtag.bosst{color:#ff8a98;border-color:#7a2a38}
+.boss-res{border-color:#5a2230}
+.boss-res.win{border-color:#d8b35a}

@@ -85,6 +85,7 @@
   /* ---------- 出題 ---------- */
   function newSession(unitId, opts) {
     opts = opts || {};
+    if (opts.boss) return bossSession();
     const qt = quota();
     const unit = unitId || autoUnit();
     const th = opts.theme || null;
@@ -127,6 +128,12 @@
   }
   function pick(sess) {
     if (sess.i >= sess.size) return null;
+    if (sess.boss) {
+      if (sess.boss.miss > C.BOSS.miss) return null;
+      const id = sess.boss.list[sess.i], q = D.questions.find(x => x.id === id);
+      sess.used.push(id);
+      return q ? { q, review: false } : null;
+    }
     // 1) 出し直しの問題
     while (sess.reviews.length) {
       const id = sess.reviews.shift();
@@ -176,7 +183,7 @@
       s.ng++; s.box = 0; s.mastered = false; s.due = addDays(t, 1); // 1日後→3日後→7日後
     }
     // Lv 自動調整（3問連続正解でアップ、2回つづけてまちがえたらダウン）
-    if (!item.review) {
+    if (!item.review && !sess.boss) {
       if (ok && !h2) { c.okRun++; c.ngRun = 0; } else if (!ok) { c.ngRun++; c.okRun = 0; } else { c.okRun = 0; }
       if (c.okRun >= 3 && c.lv < 4) { c.lv++; c.okRun = 0; lvChange = 1; }
       if (c.ngRun >= 2 && c.lv > 1) { c.lv--; c.ngRun = 0; lvChange = -1; }
@@ -186,7 +193,7 @@
     let pts = 0;
     // 同じ問題でポイントがつくのは1日1回まで（テスト前モードは別）
     const dd = dayRec(t), firstToday = !(dd.ptQs || []).includes(q.id);
-    if (sess.award && (firstToday || quota().unlimited)) {
+    if (sess.award && !sess.boss && (firstToday || quota().unlimited)) {
       pts = ok ? C.POINTS.lv[q.lv] : C.POINTS.wrong;
       if (ok && h2) pts = Math.ceil(pts / 2);
       if (ok && item.review) pts += C.POINTS.reviewBonus;
@@ -194,6 +201,7 @@
       if (sess.boost) pts = Math.round(pts * sess.boost);
     }
     sess.combo = ok ? sess.combo + 1 : 0;
+    if (sess.boss && !ok) sess.boss.miss++;
     // エナジー：ヒント2なしの正解でたまる（3連続以上はおまけ）
     let charged = false;
     if (ok && !h2) { const E = S().energy, was = E.n; E.n = Math.min(C.ENERGY.max, E.n + C.ENERGY.ok + (sess.combo >= 3 ? C.ENERGY.combo : 0)); charged = was < C.ENERGY.max && E.n >= C.ENERGY.max; }
@@ -206,6 +214,7 @@
     d.q++; if (ok) d.ok++; d.pts += pts;
     if (!S().startDate) S().startDate = t;
     S().lastStudy = t;
+    if (sess.boss) Store.log("boss-answer", { q: q.id, ok, timeout: given === -1 || (Array.isArray(given) && !given.length) });
     questStep({ ok, nohint: ok && !hints, lv2: ok && q.lv >= 2, review: !!item.review, combo: sess.combo });
     Store.log("answer", { q: q.id, unit: q.unit, lv: q.lv, ok, hints, review: item.review, pts, given: String(q.ord && q.w ? given.map(i => q.ord[i][0]).join(" ") : q.sp ? "見破り:" + q.sp[given] : q.ord ? given.map(i => i + 1).join("→") : Array.isArray(given) ? given.join(" / ") : (q.c ? q.c[given] : given)).replace(/<[^>]+>/g, "") });
     Store.save();
@@ -213,6 +222,7 @@
   }
 
   function finish(sess) {
+    if (sess.boss) return bossFinish(sess);
     const t = today(), d = S().days[t] = S().days[t] || { q: 0, ok: 0, pts: 0, lessons: 0, sec: 0 };
     let bonus = 0;
     if (sess.award && !sess.reviewOnly && sess.results.length >= sess.size) { bonus = Math.round(C.POINTS.lessonBonus * (sess.boost || 1)); S().points.earned += bonus; d.pts += bonus; }
@@ -223,6 +233,41 @@
     d.sec = (d.sec || 0) + Math.round((Date.now() - sess.started) / 1000);
     sess.bonus = bonus;
     Store.log("lesson", { unit: sess.unit, theme: sess.theme || "", boost: sess.boost || 0, n: sess.results.length, ok: sess.results.filter(r => r.ok).length, pts: sess.pts + bonus, lv: ctl(sess.unit).lv, sec: Math.round((Date.now() - sess.started) / 1000) });
+    Store.save(true);
+    return sess;
+  }
+
+  /* ---------- 英検ボス戦 ---------- */
+  // 単元を1回でもクリア（レッスンを終える）すると出てくる
+  const bossOpen = () => !!(S().unitLast || {})[C.BOSS.unit];
+  const bossWonToday = () => (S().boss || {}).lastWin === today();
+  function bossSession() {
+    // 英検の形（Lv2〜4）から、まだ習得していない問題を多めに、ランダムに15問
+    const pool = unitQs(C.BOSS.unit).filter(q => q.lv >= 2);
+    const sc = q => (S().qs[q.id] && S().qs[q.id].mastered ? 1 : 0) + Math.random() * 1.5;
+    const list = pool.map(q => [sc(q), q.id]).sort((a, b) => a[0] - b[0]).slice(0, C.BOSS.size).map(x => x[1]);
+    for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+    S().boss.tries++;
+    Store.log("boss-start", { n: list.length });
+    return {
+      unit: C.BOSS.unit, size: list.length, reviews: [], used: [], results: [], i: 0, combo: 0, maxCombo: 0, pts: 0,
+      lvStart: ctl(C.BOSS.unit).lv, lvEvents: [], newMastered: [], award: false, reviewOnly: false, theme: null,
+      boss: { list, miss: 0 }, started: Date.now()
+    };
+  }
+  function bossFinish(sess) {
+    const t = today(), d = dayRec(t), B = S().boss, n = sess.results.length;
+    const win = sess.boss.miss <= C.BOSS.miss && n >= sess.size;
+    let bonus = 0;
+    if (win) {
+      B.wins++;
+      if (B.lastWin !== t) { bonus = C.BOSS.pts; earn(bonus); }
+      B.lastWin = t;
+      if (B.best === null || sess.boss.miss < B.best) B.best = sess.boss.miss;
+    }
+    sess.win = win; sess.bonus = bonus;
+    d.sec = (d.sec || 0) + Math.round((Date.now() - sess.started) / 1000);
+    Store.log("boss", { win, n, ok: sess.results.filter(r => r.ok).length, miss: sess.boss.miss, pts: bonus, sec: Math.round((Date.now() - sess.started) / 1000) });
     Store.save(true);
     return sess;
   }
@@ -476,7 +521,7 @@
     setData(d) { D = d; }, get data() { return D; },
     today, addDays, diffDays, norm, grade, checkOne,
     qs, ctl, unitQs, openUnits, dueList, quota, week,
-    newSession, pick, answer, finish,
+    newSession, pick, answer, finish, bossOpen, bossWonToday,
     streak, idleDays, decayState, applyDecay, rollover, isMet, isFrozen, buyTicket, ensureQuests, drain,
     unitStats, power, canEarn, startBoost, unitDoneToday, wallet, autoUnit, themeStats, weakThemes, request, requestGift, decide, applyCommands,
     _shift(days) { clockOffset += days * 864e5; }

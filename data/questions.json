@@ -1,5 +1,5 @@
 {
- "version": "2026.12.01-1",
+ "version": "2026.12.01-2",
  "units": [
   {
    "id": "m1-plane",
@@ -97,9 +97,10 @@
    "subject": "eng",
    "stage": "英検準2級",
    "name": "単語・熟語",
-   "sub": "大問1の形",
+   "sub": "大問1の形・よく出る単語と熟語",
    "weak": false,
-   "status": "soon"
+   "status": "open",
+   "focus": "2027-01-31"
   }
  ],
  "questions": [
@@ -9117,6 +9118,965 @@
    "steps": 1,
    "novel": 0,
    "unit": "e2-passive"
+  },
+  {
+   "id": "EV1-01",
+   "lv": 1,
+   "a": "b",
+   "k": "名詞",
+   "t": "この英語の意味は？<span class=\"e\">advice</span>",
+   "c": [
+    "助言",
+    "経験",
+    "機会",
+    "理由"
+   ],
+   "ans": 0,
+   "h": [
+    "人に「こうしたらいいよ」と言うこと。",
+    "give 〜 advice ＝「〜に助言する」の形でよく出る。"
+   ],
+   "e": "advice ＝「助言・アドバイス」。数えられない名詞なので an advice とは言わず、some advice / a piece of advice と言う。経験は experience、機会は chance、理由は reason。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EV1-02",
+   "lv": 1,
+   "a": "b",
+   "k": "名詞",
+   "t": "この英語の意味は？<span class=\"e\">environment</span>",
+   "c": [
+    "環境",
+    "政府",
+    "道具",
+    "天気"
+   ],
+   "ans": 0,
+   "h": [
+    "英検の長文でもよく出るテーマの単語。",
+    "protect the environment ＝「〜を守る」の形でよく使う。"
+   ],
+   "e": "environment ＝「環境」。protect the environment（環境を守る）でよく出る。政府は government、道具は tool、天気は weather。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EV1-03",
+   "lv": 1,
+   "a": "b",
+   "k": "動詞",
+   "t": "この英語の意味は？<span class=\"e\">reduce</span>",
+   "c": [
+    "減らす",
+    "集める",
+    "守る",
+    "比べる"
+   ],
+   "ans": 0,
+   "h": [
+    "reduce the amount of garbage のように使う。",
+    "反対の意味は increase（増やす）。"
+   ],
+   "e": "reduce ＝「減らす」。reduce garbage（ごみを減らす）。集めるは collect、守るは protect、比べるは compare。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EV1-04",
+   "lv": 1,
+   "a": "b",
+   "k": "動詞",
+   "t": "この英語の意味は？<span class=\"e\">prepare</span>",
+   "c": [
+    "準備する",
+    "修理する",
+    "説明する",
+    "予約する"
+   ],
+   "ans": 0,
+   "h": [
+    "prepare for the test ＝「テストの〜をする」。",
+    "pre- は「前もって」の意味。"
+   ],
+   "e": "prepare ＝「準備する」。prepare for 〜 ＝「〜の準備をする」。修理するは repair、説明するは explain、予約するは reserve。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EV1-05",
+   "lv": 1,
+   "a": "b",
+   "k": "形容詞・副詞",
+   "t": "この英語の意味は？<span class=\"e\">necessary</span>",
+   "c": [
+    "必要な",
+    "便利な",
+    "危険な",
+    "有名な"
+   ],
+   "ans": 0,
+   "h": [
+    "It is necessary to 〜 ＝「〜することが（　）だ」。",
+    "need（必要とする）と意味が近い。"
+   ],
+   "e": "necessary ＝「必要な」。It is necessary to sleep well.（よく眠ることが必要だ）。便利なは convenient、危険なは dangerous、有名なは famous。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EV1-06",
+   "lv": 1,
+   "a": "b",
+   "k": "形容詞・副詞",
+   "t": "この英語の意味は？<span class=\"e\">suddenly</span>",
+   "c": [
+    "突然",
+    "ついに",
+    "ふつうは",
+    "たぶん"
+   ],
+   "ans": 0,
+   "h": [
+    "-ly がついているので「〜に」と様子を表す副詞。",
+    "sudden ＝「急な」。"
+   ],
+   "e": "suddenly ＝「突然、急に」。Suddenly it began to rain.（突然雨がふりだした）。ついには finally、ふつうは usually、たぶんは maybe / probably。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EV1-07",
+   "lv": 1,
+   "a": "b",
+   "k": "熟語（動詞＋前置詞など）",
+   "t": "この英語の意味は？<span class=\"e\">look for 〜</span>",
+   "c": [
+    "〜をさがす",
+    "〜の世話をする",
+    "〜を楽しみに待つ",
+    "〜を見上げる"
+   ],
+   "ans": 0,
+   "h": [
+    "look ＋ for 〜。for は「〜を求めて」。",
+    "I'm looking for my key. ＝「かぎを（　）いる」。"
+   ],
+   "e": "look for 〜 ＝「〜をさがす」。〜の世話をするは look after 〜、〜を楽しみに待つは look forward to 〜、〜を見上げるは look up at 〜。look の熟語はセットで覚えよう。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EV1-08",
+   "lv": 1,
+   "a": "b",
+   "k": "熟語（be＋形容詞＋前置詞）",
+   "t": "この英語の意味は？<span class=\"e\">be proud of 〜</span>",
+   "c": [
+    "〜をほこりに思う",
+    "〜を心配する",
+    "〜にあきる",
+    "〜でいっぱいだ"
+   ],
+   "ans": 0,
+   "h": [
+    "proud ＝「ほこらしい」。",
+    "I'm proud of my team. ＝「チームを（　）」。"
+   ],
+   "e": "be proud of 〜 ＝「〜をほこりに思う」。〜を心配するは be worried about 〜、〜にあきるは be tired of 〜、〜でいっぱいだは be full of 〜。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EV1-09",
+   "lv": 1,
+   "a": "b",
+   "k": "熟語（その他）",
+   "t": "この英語の意味は？<span class=\"e\">as soon as 〜</span>",
+   "c": [
+    "〜するとすぐに",
+    "〜するまで",
+    "〜する前に",
+    "〜だけれども"
+   ],
+   "ans": 0,
+   "h": [
+    "soon ＝「すぐに」。",
+    "As soon as I got home, I ate dinner. ＝「家に着くと（　）夕食を食べた」。"
+   ],
+   "e": "as soon as 〜 ＝「〜するとすぐに」。〜するまでは until 〜、〜する前には before 〜、〜だけれどもは though 〜。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EV1-10",
+   "lv": 1,
+   "a": "b",
+   "k": "熟語（動詞＋前置詞など）",
+   "t": "この英語の意味は？<span class=\"e\">give up 〜</span>",
+   "c": [
+    "〜をあきらめる",
+    "〜を配る",
+    "〜をのばす",
+    "〜をつかまえる"
+   ],
+   "ans": 0,
+   "h": [
+    "Don't give up! ＝「（　）な！」と応援するときの言葉。",
+    "up には「すっかり〜する」の感じがある。"
+   ],
+   "e": "give up 〜 ＝「〜をあきらめる、やめる」。Don't give up!（あきらめないで！）。〜を配るは hand out 〜、〜をつかまえるは catch。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EV2-01",
+   "lv": 2,
+   "a": "b",
+   "k": "名詞",
+   "t": "（　）に入るものは？<span class=\"e\">Many people visit this old castle every year. It is a popular (　　) for tourists.</span>",
+   "c": [
+    "destination",
+    "direction",
+    "decision",
+    "distance"
+   ],
+   "ans": 0,
+   "h": [
+    "観光客にとって人気の「何」？",
+    "旅行で「行く先」を表す単語。"
+   ],
+   "e": "destination ＝「目的地、行き先」。a popular destination for tourists ＝「観光客に人気の行き先」。direction は「方向」、decision は「決定」、distance は「きょり」。d で始まる似た単語にまどわされないように。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EV2-02",
+   "lv": 2,
+   "a": "b",
+   "k": "名詞",
+   "t": "（　）に入るものは？<span class=\"e\">I like this jacket, but the (　　) is too high. I can't buy it.</span>",
+   "c": [
+    "price",
+    "rule",
+    "sign",
+    "voice"
+   ],
+   "ans": 0,
+   "h": [
+    "「高すぎて買えない」のは何？",
+    "How much is it? で聞くもの。"
+   ],
+   "e": "price ＝「値段」。The price is high.（値段が高い）。値段には expensive より high / low を使うことが多い。rule は「規則」、sign は「標識・合図」、voice は「声」。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EV2-03",
+   "lv": 2,
+   "a": "b",
+   "k": "動詞",
+   "t": "（　）に入るものは？<span class=\"e\">Could you (　　) how to use this machine? I've never used it before.</span>",
+   "c": [
+    "explain",
+    "invent",
+    "collect",
+    "protect"
+   ],
+   "ans": 0,
+   "h": [
+    "一度も使ったことがない人がたのむこと。",
+    "how to use 〜（〜の使い方）を「どうする」？"
+   ],
+   "e": "explain ＝「説明する」。explain how to 〜 ＝「〜のしかたを説明する」。invent は「発明する」、collect は「集める」、protect は「守る」。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EV2-04",
+   "lv": 2,
+   "a": "b",
+   "k": "動詞",
+   "t": "（　）に入るものは？<span class=\"e\">We should (　　) water. It is important for everyone on the earth.</span>",
+   "c": [
+    "save",
+    "spend",
+    "waste",
+    "borrow"
+   ],
+   "ans": 0,
+   "h": [
+    "水はみんなにとって大切 → 水を「どうする」べき？",
+    "「むだにする」の反対。"
+   ],
+   "e": "save ＝「節約する、たくわえる」。save water ＝「水を節約する」。waste は「むだにする」で反対の意味。spend は（お金・時間を）「使う」、borrow は「借りる」。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EV2-05",
+   "lv": 2,
+   "a": "b",
+   "k": "形容詞・副詞",
+   "t": "（　）に入るものは？<span class=\"e\">This math problem is too (　　) for me. I can't solve it.</span>",
+   "c": [
+    "difficult",
+    "delicious",
+    "polite",
+    "crowded"
+   ],
+   "ans": 0,
+   "h": [
+    "「解けない」ので、問題は「どんな」？",
+    "too 〜 for me ＝「私には〜すぎる」。"
+   ],
+   "e": "difficult ＝「難しい」。too difficult for me ＝「私には難しすぎる」。delicious は「おいしい」、polite は「礼儀正しい」、crowded は「混んでいる」。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EV2-06",
+   "lv": 2,
+   "a": "o",
+   "k": "形容詞・副詞",
+   "t": "（　）に入るものは？<span class=\"e\">The train was very (　　) this morning, so I couldn't sit down.</span>",
+   "c": [
+    "crowded",
+    "empty",
+    "quiet",
+    "cheap"
+   ],
+   "ans": 0,
+   "h": [
+    "「すわれなかった」理由になるのは？",
+    "人がたくさんいる様子。"
+   ],
+   "e": "crowded ＝「混雑した」。so I couldn't sit down（だからすわれなかった）の理由になる。empty は「からっぽの」で反対の意味。quiet は「静かな」、cheap は「安い」。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EV2-07",
+   "lv": 2,
+   "a": "o",
+   "k": "熟語（その他）",
+   "t": "（　）に入るものは？<span class=\"e\">Mike was late for school again. (　　) a result, he had to clean the classroom.</span>",
+   "c": [
+    "As",
+    "For",
+    "In",
+    "On"
+   ],
+   "ans": 0,
+   "h": [
+    "遅刻した → その「結果」そうじをすることになった。",
+    "（　）a result ＝「その結果」。"
+   ],
+   "e": "as a result ＝「その結果」。前の文が原因、後ろの文が結果になる。for example（たとえば）、in fact（実は）、on time（時間どおりに）とまぜないように。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EV2-08",
+   "lv": 2,
+   "a": "o",
+   "k": "熟語（動詞＋前置詞など）",
+   "t": "（　）に入るものは？<span class=\"e\">Ms. Brown has to (　　) care of her little brother today because her parents are out.</span>",
+   "c": [
+    "take",
+    "make",
+    "give",
+    "keep"
+   ],
+   "ans": 0,
+   "h": [
+    "（　）care of 〜 ＝「〜の世話をする」。",
+    "look after 〜 と同じ意味になる熟語。"
+   ],
+   "e": "take care of 〜 ＝「〜の世話をする」。look after 〜 と同じ意味。Take care.（気をつけてね）も同じ take care。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EV2-09",
+   "lv": 2,
+   "a": "b",
+   "k": "熟語（be＋形容詞＋前置詞）",
+   "t": "（　）に入るものは？<span class=\"e\">Yuki is good (　　) playing the piano. She practices every day.</span>",
+   "c": [
+    "at",
+    "for",
+    "in",
+    "with"
+   ],
+   "ans": 0,
+   "h": [
+    "be good（　）〜 ＝「〜が得意だ」。",
+    "あとに動詞が来るときは 〜ing（playing）にする。"
+   ],
+   "e": "be good at 〜 ＝「〜が得意だ」。at のあとに動詞を置くときは動名詞（playing）。反対は be poor at 〜（〜が苦手だ）。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EV2-10",
+   "lv": 2,
+   "a": "o",
+   "k": "熟語（その他）",
+   "t": "（　）に入るものは？<span class=\"e\">(　　) of all, let's check today's schedule. Then we'll start the meeting.</span>",
+   "c": [
+    "First",
+    "At",
+    "In",
+    "For"
+   ],
+   "ans": 0,
+   "h": [
+    "Then（それから）と組になる言葉。",
+    "（　）of all ＝「まず最初に」。"
+   ],
+   "e": "first of all ＝「まず最初に」。話の順番を表すときに使う。Then（それから）、Finally（最後に）と組で使うことが多い。at first は「最初は（でも後で変わった）」で、意味がちがう。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EV3-01",
+   "lv": 3,
+   "a": "o",
+   "k": "名詞",
+   "t": "（　）に入るものは？<span class=\"e\">A: Did you enjoy your trip to Kyoto?<br>B: Yes. It was a great (　　). I want to go there again.</span>",
+   "c": [
+    "experience",
+    "exercise",
+    "example",
+    "exam"
+   ],
+   "ans": 0,
+   "h": [
+    "旅行は、すばらしい「何」だった？",
+    "ex- で始まる単語が4つ。意味で選ぼう。"
+   ],
+   "e": "experience ＝「経験」。It was a great experience.（すばらしい経験だった）。exercise は「運動」、example は「例」、exam は「試験」。ex- の単語はまちがえやすい。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EV3-02",
+   "lv": 3,
+   "a": "o",
+   "k": "動詞",
+   "t": "（　）に入るものは？<span class=\"e\">A: Can I (　　) your eraser? I forgot mine.<br>B: Sure. Here you are.</span>",
+   "c": [
+    "borrow",
+    "lend",
+    "sell",
+    "wear"
+   ],
+   "ans": 0,
+   "h": [
+    "自分のを忘れた人が、相手の消しゴムを「どうする」？",
+    "主語は I。「貸す」と「借りる」はどっち？"
+   ],
+   "e": "borrow ＝「借りる」。Can I borrow 〜? ＝「〜を借りてもいい？」。lend は「貸す」で、Can you lend me 〜?（〜を貸してくれる？）の形になる。主語がだれかを見て決めよう。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EV3-03",
+   "lv": 3,
+   "a": "o",
+   "k": "形容詞・副詞",
+   "t": "（　）に入るものは？<span class=\"e\">A: Are you (　　) tomorrow afternoon?<br>B: Yes, I have no plans. Why?</span>",
+   "c": [
+    "free",
+    "busy",
+    "sick",
+    "late"
+   ],
+   "ans": 0,
+   "h": [
+    "B は「予定がない」と答えている。",
+    "「ひまな」を表す形容詞。"
+   ],
+   "e": "free ＝「ひまな、自由な」。Are you free 〜? ＝「〜はひま？」。B の I have no plans.（予定がない）に合う。busy（いそがしい）は反対の意味。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EV3-04",
+   "lv": 3,
+   "a": "o",
+   "k": "熟語（動詞＋前置詞など）",
+   "t": "（　）に入るものは？<span class=\"e\">A: What are you doing under the table?<br>B: I'm looking (　　) my key. I can't find it anywhere.</span>",
+   "c": [
+    "for",
+    "after",
+    "at",
+    "like"
+   ],
+   "ans": 0,
+   "h": [
+    "「どこにも見つからない」→ かぎを「さがしている」。",
+    "look（　）〜 ＝「〜をさがす」。"
+   ],
+   "e": "look for 〜 ＝「〜をさがす」。look after 〜 は「〜の世話をする」、look at 〜 は「〜を見る」、look like 〜 は「〜に似ている」。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EV3-05",
+   "lv": 3,
+   "a": "o",
+   "k": "熟語（be＋形容詞＋前置詞）",
+   "t": "（　）に入るものは？<span class=\"e\">A: You look worried. What's wrong?<br>B: I'm worried (　　) the math test tomorrow.</span>",
+   "c": [
+    "about",
+    "of",
+    "from",
+    "to"
+   ],
+   "ans": 0,
+   "h": [
+    "be worried（　）〜 ＝「〜を心配している」。",
+    "「〜について」の意味の前置詞。"
+   ],
+   "e": "be worried about 〜 ＝「〜を心配している」。Don't worry about it.（気にしないで）の about と同じ。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EV3-06",
+   "lv": 3,
+   "a": "o",
+   "k": "熟語（その他）",
+   "t": "（　）に入るものは？<span class=\"e\">A: Do you like sports?<br>B: Yes. I like soccer, baseball, tennis, (　　) so on.</span>",
+   "c": [
+    "and",
+    "or",
+    "but",
+    "so"
+   ],
+   "ans": 0,
+   "h": [
+    "例をいくつかならべて「〜など」と言うとき。",
+    "（　）so on ＝「〜など」。"
+   ],
+   "e": "and so on ＝「〜など」。例をならべた最後につける。and so forth も同じ意味。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EV3-07",
+   "lv": 3,
+   "a": "k",
+   "k": "熟語（be＋形容詞＋前置詞）",
+   "kind": "並べかえ",
+   "t": "日本語に合うように、単語を正しい順にならべよう。<br>「私は日本の歴史に興味があります。」",
+   "ord": [
+    [
+     "I",
+     0
+    ],
+    [
+     "am",
+     1
+    ],
+    [
+     "interested",
+     2
+    ],
+    [
+     "in",
+     3
+    ],
+    [
+     "Japanese",
+     4
+    ],
+    [
+     "history",
+     5
+    ]
+   ],
+   "w": 1,
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "h": [
+    "be interested in 〜 ＝「〜に興味がある」。",
+    "I am interested in のあとに「日本の歴史」。"
+   ],
+   "e": "I am interested in Japanese history. be interested in 〜 ＝「〜に興味がある」。interesting（おもしろい）ではなく interested を使う。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EV3-08",
+   "lv": 3,
+   "a": "k",
+   "k": "熟語（動詞＋前置詞など）",
+   "kind": "並べかえ",
+   "t": "日本語に合うように、単語を正しい順にならべよう。<br>「私はあなたに会えるのを楽しみにしています。」",
+   "ord": [
+    [
+     "I",
+     0
+    ],
+    [
+     "am",
+     1
+    ],
+    [
+     "looking",
+     2
+    ],
+    [
+     "forward",
+     3
+    ],
+    [
+     "to",
+     4
+    ],
+    [
+     "seeing",
+     5
+    ],
+    [
+     "you",
+     6
+    ]
+   ],
+   "w": 1,
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "h": [
+    "look forward to 〜 ＝「〜を楽しみに待つ」。",
+    "to のあとは動詞の 〜ing（seeing）。"
+   ],
+   "e": "I am looking forward to seeing you. look forward to 〜 ＝「〜を楽しみに待つ」。この to は前置詞なので、あとの動詞は 〜ing（seeing）になる。to see にしないように注意。",
+   "steps": 3,
+   "novel": 0,
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EV3-09",
+   "lv": 3,
+   "a": "o",
+   "k": "動詞",
+   "t": "（　）に入るものは？<span class=\"e\">A: Why are you running?<br>B: I don't want to (　　) the train. It leaves in five minutes.</span>",
+   "c": [
+    "miss",
+    "catch",
+    "take",
+    "ride"
+   ],
+   "ans": 0,
+   "h": [
+    "電車があと5分で出る → 走っている理由は？",
+    "「〜に乗りおくれる」を表す動詞。"
+   ],
+   "e": "miss ＝「（乗り物に）乗りおくれる、のがす」。I don't want to miss the train.（電車に乗りおくれたくない）。catch the train は「電車に間に合う」で反対の意味になる。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EV3-10",
+   "lv": 3,
+   "a": "o",
+   "k": "形容詞・副詞",
+   "t": "（　）に入るものは？<span class=\"e\">A: This soup is too hot. I can't eat it.<br>B: Wait a minute. It will be (　　) soon.</span>",
+   "c": [
+    "cool",
+    "spicy",
+    "sweet",
+    "heavy"
+   ],
+   "ans": 0,
+   "h": [
+    "熱すぎるスープは、少し待つと「どうなる」？",
+    "hot の反対に近い言葉。"
+   ],
+   "e": "cool ＝「冷めた、すずしい」。It will be cool soon.（すぐに冷めるよ）。spicy は「からい」、sweet は「あまい」、heavy は「重い」。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EV4-01",
+   "lv": 4,
+   "a": "h",
+   "k": "名詞",
+   "t": "（　）に入るものは？<span class=\"e\">My teacher gave me some good (　　) about my speech.</span>",
+   "c": [
+    "advice",
+    "advise",
+    "advance",
+    "adventure"
+   ],
+   "ans": 0,
+   "h": [
+    "some good のあとなので「名詞」が入る。",
+    "advice と advise、名詞はどっち？"
+   ],
+   "e": "advice ＝「助言」（名詞）。advise ＝「助言する」（動詞）。つづりが1文字ちがいで、名詞は c、動詞は s。advance は「前進」、adventure は「冒険」。",
+   "steps": 2,
+   "novel": 1,
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EV4-02",
+   "lv": 4,
+   "a": "h",
+   "k": "動詞",
+   "kind": "見破り",
+   "t": "この英文には、まちがいが1か所あります。",
+   "sp": [
+    "Could",
+    "you",
+    "borrow",
+    "me",
+    "your",
+    "pen?"
+   ],
+   "ans": 2,
+   "fix": "lend",
+   "h": [
+    "主語は you。相手にペンを「貸して」とたのんでいる。",
+    "borrow は「借りる」。「貸す」は？"
+   ],
+   "e": "borrow は「借りる」なので合わない。「（人に）〜を貸す」は lend（人）（物）。正しくは Could you lend me your pen?（ペンを貸してくれませんか）。自分が主語なら Could I borrow your pen? でも OK。",
+   "steps": 2,
+   "novel": 1,
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EV4-03",
+   "lv": 4,
+   "a": "h",
+   "k": "動詞",
+   "t": "（　）に入るものは？<span class=\"e\">If you have a question, please (　　) your hand.</span>",
+   "c": [
+    "raise",
+    "rise",
+    "rose",
+    "arise"
+   ],
+   "ans": 0,
+   "h": [
+    "your hand（手を）をあげる → あとに「〜を」が来る動詞。",
+    "rise は「（自分が）上がる」。「〜を上げる」は？"
+   ],
+   "e": "raise ＝「〜を上げる」（あとに目的語が来る）。rise ＝「（太陽などが）上がる」（目的語なし）。The sun rises. / Raise your hand. rose は rise の過去形。",
+   "steps": 2,
+   "novel": 1,
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EV4-04",
+   "lv": 4,
+   "a": "h",
+   "k": "形容詞・副詞",
+   "t": "（　）に入るものは？<span class=\"e\">The movie was so (　　) that I fell asleep.</span>",
+   "c": [
+    "boring",
+    "bored",
+    "excited",
+    "surprised"
+   ],
+   "ans": 0,
+   "h": [
+    "主語は The movie（映画）。映画が人を「どうさせる」？",
+    "-ing は「（人を）〜させる」、-ed は「（人が）〜する」。"
+   ],
+   "e": "boring ＝「（物が）たいくつな」。bored ＝「（人が）たいくつしている」。主語が映画なので boring。so 〜 that … ＝「とても〜なので…」。",
+   "steps": 2,
+   "novel": 1,
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EV4-05",
+   "lv": 4,
+   "a": "h",
+   "k": "形容詞・副詞",
+   "kind": "見破り",
+   "t": "この英文には、まちがいが1か所あります。",
+   "sp": [
+    "I",
+    "was",
+    "very",
+    "exciting",
+    "when",
+    "I",
+    "heard",
+    "the",
+    "news."
+   ],
+   "ans": 3,
+   "fix": "excited",
+   "h": [
+    "主語は I（人）。人の気持ちを表す形は？",
+    "exciting は「（物が）わくわくさせる」。"
+   ],
+   "e": "人が「わくわくしている」は excited。exciting は「（物事が）わくわくさせる」。正しくは I was very excited when I heard the news.（その知らせを聞いてとてもわくわくした）。",
+   "steps": 2,
+   "novel": 1,
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EV4-06",
+   "lv": 4,
+   "a": "h",
+   "k": "形容詞・副詞",
+   "t": "（　）に入るものは？<span class=\"e\">He studied (　　) for the test, so he got a good score.</span>",
+   "c": [
+    "hard",
+    "hardly",
+    "difficult",
+    "strong"
+   ],
+   "ans": 0,
+   "h": [
+    "「よい点をとった」→ どのように勉強した？",
+    "hardly は「ほとんど〜ない」。-ly がついても意味が全然ちがう。"
+   ],
+   "e": "hard ＝「一生けんめいに」（副詞）。study hard ＝「一生けんめい勉強する」。hardly は「ほとんど〜ない」で、He hardly studied. は「ほとんど勉強しなかった」。difficult、strong は形容詞なので study のあとに置けない。",
+   "steps": 2,
+   "novel": 1,
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EV4-07",
+   "lv": 4,
+   "a": "h",
+   "k": "熟語（動詞＋前置詞など）",
+   "t": "（　）に入るものは？<span class=\"e\">My grandmother lives alone, so I often (　　) after her.</span>",
+   "c": [
+    "look",
+    "take",
+    "run",
+    "get"
+   ],
+   "ans": 0,
+   "h": [
+    "一人で住むおばあさんの「世話をする」。",
+    "take after 〜 は「〜に似ている」。"
+   ],
+   "e": "look after 〜 ＝「〜の世話をする」。take after 〜 は「（親など）に似ている」、run after 〜 は「〜を追いかける」。after がつく熟語は意味がちがうので注意。",
+   "steps": 2,
+   "novel": 1,
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EV4-08",
+   "lv": 4,
+   "a": "h",
+   "k": "熟語（be＋形容詞＋前置詞）",
+   "kind": "見破り",
+   "t": "この英文には、まちがいが1か所あります。",
+   "sp": [
+    "Japan",
+    "is",
+    "famous",
+    "of",
+    "its",
+    "beautiful",
+    "mountains."
+   ],
+   "ans": 3,
+   "fix": "for",
+   "h": [
+    "be famous（　）〜 ＝「〜で有名だ」。",
+    "of ではなく「理由」を表す前置詞。"
+   ],
+   "e": "be famous for 〜 ＝「〜で有名だ」。正しくは Japan is famous for its beautiful mountains.（日本は美しい山で有名だ）。be full of 〜（〜でいっぱい）とまぜないように。",
+   "steps": 2,
+   "novel": 1,
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EV4-09",
+   "lv": 4,
+   "a": "h",
+   "k": "熟語（be＋形容詞＋前置詞）",
+   "t": "（　）に入るものは？<span class=\"e\">This desk is made (　　) wood. You can see the wood.</span>",
+   "c": [
+    "of",
+    "from",
+    "by",
+    "into"
+   ],
+   "ans": 0,
+   "h": [
+    "見てすぐに材料（木）がわかる。",
+    "形が変わらない材料なら of、形が変わって見えない材料なら from。"
+   ],
+   "e": "be made of 〜 ＝「〜（見てわかる材料）でできている」。Cheese is made from milk.（チーズは牛乳から作られる）のように、材料の形が変わるときは from。by は「〜によって（人）」。",
+   "steps": 2,
+   "novel": 1,
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EV4-10",
+   "lv": 4,
+   "a": "h",
+   "k": "熟語（その他）",
+   "t": "（　）に入るものは？<span class=\"e\">(　　) to the weather news, it will rain tomorrow.</span>",
+   "c": [
+    "According",
+    "Because",
+    "Thanks",
+    "Instead"
+   ],
+   "ans": 0,
+   "h": [
+    "天気予報「によると」、明日は雨。",
+    "（　）to 〜 ＝「〜によると」。"
+   ],
+   "e": "according to 〜 ＝「〜によると」。情報の出どころを言うときに使う。thanks to 〜 は「〜のおかげで」、instead of 〜 は「〜のかわりに」、because of 〜 は「〜のせいで」。",
+   "steps": 2,
+   "novel": 1,
+   "unit": "eiken-p2-vocab"
   }
  ]
 }
