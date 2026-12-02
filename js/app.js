@@ -570,6 +570,7 @@
         ${sess.boost ? `<div class="card flat row between"><span style="font-weight:700">${IC.bolt.replace("<svg", '<svg width="18" height="18" style="vertical-align:-3px"')} エナジーブースト</span><span class="num" style="font-weight:700;color:var(--ok)">ポイント ×${sess.boost}</span></div>` : ""}
         ${sess.theme ? `<div class="card flat row between"><span style="font-weight:700">${IC.target.replace("<svg", '<svg width="18" height="18" style="vertical-align:-3px"')} ニガテ特訓</span><span style="font-size:13px;color:var(--sub)">${sess.theme}</span></div>` : ""}
         ${sess.bonus && !sess.boss ? `<div class="card flat row between"><span style="font-weight:700">レッスン完了ボーナス</span><span class="num" style="font-weight:700">+${sess.bonus}pt</span></div>` : ""}
+        ${sess.bonusNeed && !sess.boss ? `<div class="card flat row between"><span style="font-weight:700">レッスン完了ボーナス</span><span class="num sub" style="font-weight:700;text-align:right">${sess.size}問中${sess.bonusNeed}問 正解で +${C.POINTS.lessonBonus}pt<br><small>今回は ${sess.results.filter(x => x.ok).length}問</small></span></div>` : ""}
         ${ev.filter(e => e.type === "streak").map(e => `<div class="card flat row between"><span style="font-weight:700">${IC.flame.replace("<svg", '<svg width="18" height="18" style="vertical-align:-3px"')} ノルマ達成・連続記録</span><span class="num" style="font-weight:700">${e.n}日</span></div>`).join("")}
         ${(() => { const qt = Engine.quota(); return !sess.reviewOnly && !sess.boss && !Engine.isMet(Engine.today()) ? `<div class="card flat row between"><span style="font-weight:700">${IC.flame.replace("<svg", '<svg width="18" height="18" style="vertical-align:-3px;color:var(--mute)"')} ノルマまで</span><span style="font-weight:700">あと ${qt.lessons - qt.done} レッスンで連続 +1日</span></div>` : ""; })()}
         ${ev.filter(e => e.type === "milestone").map(e => `<div class="card flat row between"><span style="font-weight:700">${e.n}日連続ボーナス</span><span class="num" style="font-weight:700;color:var(--ok)">+${e.pts}pt</span></div>`).join("")}
@@ -627,7 +628,7 @@
         <div class="sec-title"><b>HISTORY</b><span>${S.redeems.length}件</span></div>
         <div class="card flat">${S.redeems.length ? S.redeems.slice(0, 20).map(r => `<div class="req"><div><div style="font-weight:700">${r.gift} ${fmt(r.yen)}円</div><div class="note">${new Date(r.at).toLocaleDateString("ja-JP")}</div></div><span class="st ${r.status}">${{ pending: "承認待ち", approved: "承認ずみ", rejected: "見送り" }[r.status]}</span></div>`).join("") : '<div class="empty">まだ交換していません。<br>レッスンでポイントをためよう</div>'}</div>
         ${S.redeems.some(r => r.status === "pending") ? '<button class="btn dark" id="approve">おうちの人が承認する（PIN）</button>' : ""}
-        <p class="note">ポイントは「解いた分」。ランク（実力）とは別で、ポイントでランクは上がりません。</p></div>`;
+        <p class="note">ポイントは「正解した分」。ランク（実力）とは別で、ポイントでランクは上がりません。</p></div>`;
     },
     bind(r) {
       $$(".amt", r).forEach(b => b.onclick = () => {
@@ -860,7 +861,7 @@
         <div><div class="logo glitch" data-text="BLACK RANK" style="font-size:34px">BLACK RANK</div><p class="sub" style="margin:12px 0 0;font-size:15px">毎日すこしずつ、実力を上げていこう。</p></div>
         <div class="card flat rules" style="text-align:left">
         <div class="rl"><b>ランク</b><span>解く力がつくと上がる宝石</span></div>
-        <div class="rl"><b>ポイント</b><span>解いた分だけたまる → ギフトカードに交換</span></div>
+        <div class="rl"><b>ポイント</b><span>正解した分だけたまる → ギフトカードに交換</span></div>
         <div class="rl"><b>習得</b><span>日をあけて3回正解でクリア</span></div>
         <div class="rl"><b>休みすぎると</b><span>宝石にヒビ → ランクが下がる</span></div></div>
         <button class="btn" id="go"><span class="sheen"></span>はじめる</button></div>`;
