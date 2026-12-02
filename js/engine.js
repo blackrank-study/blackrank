@@ -227,7 +227,13 @@
     if (sess.boss) return bossFinish(sess);
     const t = today(), d = S().days[t] = S().days[t] || { q: 0, ok: 0, pts: 0, lessons: 0, sec: 0 };
     let bonus = 0;
-    if (sess.award && !sess.reviewOnly && sess.results.length >= sess.size) { bonus = Math.round(C.POINTS.lessonBonus * (sess.boost || 1)); S().points.earned += bonus; d.pts += bonus; }
+    // 完了ボーナスは合格ライン（正解率 bonusPass 以上）のときだけ
+    const okN = sess.results.filter(r => r.ok).length, need = Math.ceil(sess.size * (C.POINTS.bonusPass || 0));
+    sess.bonusNeed = 0;
+    if (sess.award && !sess.reviewOnly && sess.results.length >= sess.size) {
+      if (okN >= need) { bonus = Math.round(C.POINTS.lessonBonus * (sess.boost || 1)); S().points.earned += bonus; d.pts += bonus; }
+      else sess.bonusNeed = need;
+    }
     if (!sess.reviewOnly) { d.lessons = (d.lessons || 0) + 1; S().unitLast[sess.unit] = Date.now(); if (!(d.ptUnits = d.ptUnits || []).includes(sess.unit)) d.ptUnits.push(sess.unit); }
     const full = !sess.reviewOnly && sess.results.length >= sess.size;
     if (full && sess.results.filter(r => r.ok).length / sess.results.length >= 0.8) questStep({ acc: true });
