@@ -162,7 +162,7 @@
   const SCREENS = {};
   SCREENS.home = {
     html() {
-      const q = Engine.quota(), due = Engine.dueList().length, t = Engine.today();
+      const q = Engine.quota(), due = Engine.dueList(curSubj().id).length, t = Engine.today();
       const dots = Array.from({ length: q.lessons }, (_, i) => `<i class="${i < q.done ? "on" : ""}"></i>`).join("");
       const met = q.met && !q.unlimited;
       const days = ["日", "月", "火", "水", "木", "金", "土"];

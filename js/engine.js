@@ -59,9 +59,10 @@
   const openUnits = () => D.units.filter(u => u.status === "open");
   const ctl = u => (S().unitCtl[u] = S().unitCtl[u] || { lv: 1, okRun: 0, ngRun: 0 });
 
-  function dueList() {
+  // subj を渡すと、その教科の出し直しだけ（v1.9.1：英語・理科で数学が出ないように）
+  function dueList(subj) {
     const t = today();
-    return D.questions.filter(q => { const s = S().qs[q.id]; return s && !s.mastered && s.due && s.due <= t && openUnits().some(u => u.id === q.unit); });
+    return D.questions.filter(q => { const s = S().qs[q.id]; if (!(s && !s.mastered && s.due && s.due <= t)) return false; const u = openUnits().find(x => x.id === q.unit); return !!u && (!subj || (u.subject || "math") === subj); });
   }
 
   /* ---------- 1日のノルマ ---------- */
@@ -89,7 +90,8 @@
     const qt = quota();
     const unit = unitId || autoUnit();
     const th = opts.theme || null;
-    const due = dueList().filter(q => (!unitId || q.unit === unitId) && (!th || q.k === th)).map(q => q.id);
+    const sj = (D.units.find(u => u.id === unit) || {}).subject || "math";
+    const due = dueList(sj).filter(q => (!unitId || q.unit === unitId) && (!th || q.k === th)).map(q => q.id);
     let size = opts.size || qt.size;
     if (th) size = Math.min(size, unitQs(unit).filter(q => q.k === th).length);
     const nReview = opts.reviewOnly ? Math.min(size, due.length) : Math.min(due.length, Math.ceil(size / 2));
