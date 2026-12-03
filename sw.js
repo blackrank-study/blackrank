@@ -1,9 +1,24 @@
 /* BLACK RANK service worker — 電波がなくても動くように保存する */
-const VERSION = "br-1.11.0";
+const VERSION = "br-1.12.0";
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "css/app.css",
   "js/config.js", "js/sfx.js", "js/figs.js", "js/gems.js", "js/store.js", "js/engine.js", "js/app.js",
   "data/questions.json",
+  "audio/el-01_n.mp3", "audio/el-01_s.mp3", "audio/el-02_n.mp3", "audio/el-02_s.mp3",
+  "audio/el-03_n.mp3", "audio/el-03_s.mp3", "audio/el-04_n.mp3", "audio/el-04_s.mp3",
+  "audio/el-05_n.mp3", "audio/el-05_s.mp3", "audio/el-06_n.mp3", "audio/el-06_s.mp3",
+  "audio/el-07_n.mp3", "audio/el-07_s.mp3", "audio/el-08_n.mp3", "audio/el-08_s.mp3",
+  "audio/el-09_n.mp3", "audio/el-09_s.mp3", "audio/el-10_n.mp3", "audio/el-10_s.mp3",
+  "audio/el-11_n.mp3", "audio/el-11_s.mp3", "audio/el-12_n.mp3", "audio/el-12_s.mp3",
+  "audio/el-13_n.mp3", "audio/el-13_s.mp3", "audio/el-14_n.mp3", "audio/el-14_s.mp3",
+  "audio/el-15_n.mp3", "audio/el-15_s.mp3", "audio/el-16_n.mp3", "audio/el-16_s.mp3",
+  "audio/el-17_n.mp3", "audio/el-17_s.mp3", "audio/el-18_n.mp3", "audio/el-18_s.mp3",
+  "audio/el-19_n.mp3", "audio/el-19_s.mp3", "audio/el-20_n.mp3", "audio/el-20_s.mp3",
+  "audio/el-21_n.mp3", "audio/el-21_s.mp3", "audio/el-22_n.mp3", "audio/el-22_s.mp3",
+  "audio/el-23_n.mp3", "audio/el-23_s.mp3", "audio/el-24_n.mp3", "audio/el-24_s.mp3",
+  "audio/el-25_n.mp3", "audio/el-25_s.mp3", "audio/el-26_n.mp3", "audio/el-26_s.mp3",
+  "audio/el-27_n.mp3", "audio/el-27_s.mp3", "audio/el-28_n.mp3", "audio/el-28_s.mp3",
+  "audio/el-29_n.mp3", "audio/el-29_s.mp3", "audio/el-30_n.mp3", "audio/el-30_s.mp3",
   "fonts/zkg-medium.woff2", "fonts/zkg-bold.woff2", "fonts/zkg-black.woff2",
   "fonts/chakra-medium.woff2", "fonts/chakra-semibold.woff2", "fonts/chakra-bold.woff2",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/maskable-512.png"
@@ -23,6 +38,17 @@ self.addEventListener("fetch", e => {
   // 問題データは「新しいのがあれば新しいの」、なければ保存したもの
   if (url.pathname.endsWith("/data/questions.json")) {
     e.respondWith(fetch(req).then(r => { const cp = r.clone(); caches.open(VERSION).then(c => c.put("data/questions.json", cp)); return r; }).catch(() => caches.match("data/questions.json")));
+    return;
+  }
+  // v1.12.0 リスニングの音声：iPhoneは「一部だけちょうだい」（Range）で読みに来るので、保存した音声から切り出して返す
+  if (url.pathname.includes("/audio/")) {
+    e.respondWith(caches.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req.url).then(r => { if (r.ok) { const cp = r.clone(); caches.open(VERSION).then(c => c.put(req.url, cp)); } return r; })).then(async r => {
+      const range = req.headers.get("range");
+      if (!range || !r || r.status !== 200) return r;
+      const buf = await r.arrayBuffer(), m = /bytes=(\d*)-(\d*)/.exec(range) || [], size = buf.byteLength;
+      const start = m[1] ? +m[1] : 0, end = m[2] ? Math.min(+m[2], size - 1) : size - 1;
+      return new Response(buf.slice(start, end + 1), { status: 206, headers: { "Content-Type": "audio/mpeg", "Content-Range": `bytes ${start}-${end}/${size}`, "Content-Length": String(end - start + 1), "Accept-Ranges": "bytes" } });
+    }));
     return;
   }
   e.respondWith(caches.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req).catch(() => caches.match("index.html"))));

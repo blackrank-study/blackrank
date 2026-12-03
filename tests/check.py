@@ -10,6 +10,7 @@ BLACK RANK 公開前チェック（v1.10.0〜）
 チェックの中身
   1. 版番号     js/config.js の APP_VERSION と sw.js の VERSION がそろっているか／sw.js のファイルが全部あるか
   2. 問題データ  問題IDの重複なし／単元・教科がそろっている／全問「正解を入れたら正解」「まちがいを入れたらまちがい」
+               リスニングの音声（ふつう・ゆっくり）が全部あり、sw.js に入っている
   3. 出題ルール  娘さんの使い方を30日分まねして自動で解く（教科×正解率×使い方）
                ・教科まざり 0 ・単元まざり 0 ・同じレッスン内の重複 0
                ・出し直しは1レッスン最大40%（5問なら2問）・出し直しには「前にまちがえた」印
@@ -17,6 +18,7 @@ BLACK RANK 公開前チェック（v1.10.0〜）
                ・同じ日に同じ問題が新しい問題として2回出ない（その単元の問題が足りないときを除く）
   4. ポイント    まちがいは0pt／完了ボーナスは正解率60%以上のときだけ
   5. 画面        ホーム・マップ・ニガテ・ショップ・ランク・レッスン を開いてエラーが出ないか／出し直しのお知らせが出るか
+               リスニング（v1.12.0）：音声ボタンが出る／「文字で見る」はヒント2あつかい
 """
 import json, os, re, sys, threading, http.server, socketserver, functools
 from playwright.sync_api import sync_playwright
@@ -36,7 +38,7 @@ sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
 av = re.search(r'APP_VERSION:\s*"([^"]+)"', cfg).group(1)
 sv = re.search(r'VERSION\s*=\s*"br-([^"]+)"', sw).group(1)
 rec("版番号", "APP_VERSION と sw.js がそろっている", av == sv, f"config {av} / sw {sv}")
-files = re.findall(r'"([^"]+\.(?:html|css|js|json|woff2|png|webmanifest))"', sw.split("];")[0])
+files = re.findall(r'"([^"]+\.(?:html|css|js|json|woff2|png|webmanifest|mp3))"', sw.split("];")[0])
 missing = [f for f in files if not os.path.exists(os.path.join(ROOT, f))]
 rec("版番号", "sw.js に書いたファイルが全部ある", not missing, ", ".join(missing))
 
@@ -48,6 +50,14 @@ rec("問題データ", "問題IDの重複なし", not dup, ", ".join(dup[:10]))
 unit_ids = {u["id"] for u in D["units"]}
 bad_unit = [q["id"] for q in D["questions"] if q["unit"] not in unit_ids]
 rec("問題データ", "全問の単元が存在する", not bad_unit, ", ".join(bad_unit[:10]))
+# v1.12.0 リスニング：音声ファイル（ふつう・ゆっくり）がそろっていて、電波なしでも使えるように sw.js に入っている
+au_q = [q for q in D["questions"] if q.get("au")]
+au_missing = [f"{q['id']}_{r}" for q in au_q for r in ("n", "s") if not os.path.exists(os.path.join(ROOT, f"audio/{q['au']}_{r}.mp3"))]
+au_nosw = [f"{q['id']}_{r}" for q in au_q for r in ("n", "s") if f'"audio/{q["au"]}_{r}.mp3"' not in sw]
+rec("問題データ", f"リスニング{len(au_q)}問：音声（ふつう・ゆっくり）が全部ある", au_q and not au_missing, ", ".join(au_missing[:10]))
+rec("問題データ", "リスニングの音声が全部 sw.js に入っている（電波なしでも聞ける）", not au_nosw, ", ".join(au_nosw[:10]))
+au_bad = [q["id"] for q in au_q if not (q.get("say") and len(q.get("h", [])) >= 2 and q["say"] in q["h"][1])]
+rec("問題データ", "リスニング：全問「文字で見る」の英文がある", not au_bad, ", ".join(au_bad[:10]))
 no_subj = [u["id"] for u in D["units"] if u.get("subject") not in ("math", "eng", "sci", "jpn", "soc")]
 rec("問題データ", "全単元に教科がついている", not no_subj, ", ".join(no_subj))
 
@@ -220,6 +230,19 @@ def main():
         rec("画面", "ホームに版番号が出る", ui["version"])
         rec("画面", "出し直しの問題に「前にまちがえた問題」のお知らせが出る", ui["reviewNote"])
         rec("画面", "数学のホームの出し直しで英語が出ない", ui["reviewUnit"] == "m2-linear", str(ui["reviewUnit"]))
+        # v1.12.0 リスニングのレッスン画面
+        lu = pg.evaluate("""async () => {
+          const wait = ms => new Promise(r => setTimeout(r, ms)); const out = {};
+          BR.go("home"); await wait(100);
+          BR.start("e2-listen"); await wait(300);
+          out.unit = BR.cur && BR.cur.q.unit;
+          out.btns = document.querySelectorAll(".au-b").length;
+          const tb = document.querySelector("#autxt"); if (tb) tb.click(); await wait(100);
+          out.text = !!BR.cur && document.body.innerText.includes(BR.cur.q.say);
+          out.hint2 = BR.ls && BR.ls.hints === 2;
+          return out; }""")
+        rec("画面", "リスニング：🔊ふつう・🐢ゆっくり のボタンが出る", lu.get("unit") == "e2-listen" and lu.get("btns") == 2, str(lu))
+        rec("画面", "リスニング：「文字で見る」で英文が出て、ヒント2あつかいになる", lu.get("text") and lu.get("hint2"), str(lu))
         rec("画面", "画面でエラーが出ていない", not errs, " / ".join(errs[:3]))
         ctx.close()
         b.close()
