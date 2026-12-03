@@ -357,12 +357,13 @@
     hideSheet();
     cur = Engine.pick(sess);
     if (!cur) return endLesson();
-    lessonState = { sel: null, vals: (cur.q.inp || []).map(() => ""), field: 0, hints: 0, done: false, order: cur.q.c ? shuffle(cur.q.c.map((_, k) => k)) : cur.q.ord ? shuffleNot(cur.q.ord.map((_, k) => k)) : [], seq: [] };
+    lessonState = { sel: null, vals: (cur.q.inp || []).map(() => ""), field: 0, hints: 0, done: false, order: cur.q.c ? shuffle(cur.q.c.map((_, k) => k)) : cur.q.pk ? shuffle(cur.q.pk.map((_, k) => k)) : cur.q.ord ? shuffleNot(cur.q.ord.map((_, k) => k)) : [], seq: [], pick: [] };
     go("lesson");
   }
   // 正しい答えを文字にする（並べかえは番号つきの行）
   function answerText(q) {
-    if (q.ord && q.w) { const t = q.ord.map(x => x[0]).join(" "); return `<span class="en-ans">${t[0].toUpperCase() + t.slice(1)}${q.end || "."}</span>`; }
+    if (q.ord && q.w) { const t = q.ord.filter(x => x[1] >= 0).map(x => x[0]).join(" "), xs = q.ord.filter(x => x[1] < 0).map(x => x[0]); return `<span class="en-ans">${t[0].toUpperCase() + t.slice(1)}${q.end || "."}</span>${xs.length ? `<br><span class="sub">使わない語：${xs.join("・")}</span>` : ""}`; }
+    if (q.pk) return `<span class="en-ans">${q.say.split(" ").map((w, n) => q.gap.split(" ")[n].startsWith("（") ? `<u>${w}</u>` : w).join(" ")}</span>`;
     if (q.sp) return `<span class="en-ans"><s>${[].concat(q.ans).map(i => q.sp[i]).join(" ")}</s> → ${q.fix}</span>`;
     if (q.ord) return '<ol class="ord-ans">' + q.ord.map(x => `<li>${x[0]}</li>`).join("") + "</ol>";
     if (q.c) return q.c[q.ans];
@@ -376,7 +377,9 @@
       const q = cur.q, ls = lessonState;
       const prog = sess.i / sess.size * 100;
       const piNote = q.inp && q.inp.some(x => /π/.test(x.u || "")) ? '<p class="note pi-note">π はつけずに、π の前の数を入れよう（例：45π → 45）</p>' : "";
-      const body = q.sp
+      const body = q.pk
+        ? `<div class="gap">${q.gap}</div><div class="sp-lead"><span>👂 聞こえた語を2つタップ</span></div><div class="sp pk">${ls.order.map(k => `<button class="sp-w pk-w" data-k="${k}">${q.pk[k]}</button>`).join("")}</div>`
+        : q.sp
         ? `<div class="sp-lead"><span>🔍 まちがっているところを1か所タップ</span></div><div class="sp">${q.sp.map((w, k) => `<button class="sp-w" data-k="${k}">${w}</button>`).join("")}</div>`
         : q.ord && q.w
         ? `<div class="ord words"><div class="ord-seq" id="oseq"></div><div class="k" style="margin:14px 0 6px">単語をタップしてならべよう</div><div class="ord-pool" id="opool"></div></div>`
@@ -400,6 +403,14 @@
         : confirmBox("レッスンをやめる？", "ここまでの答えは記録されています。", "やめる", () => { if (sess.results.length) endLesson(); else go("home", null, { back: true }); }, true);
       if (sess.boss) startTimer();
       if (q.ord) paintOrd();
+      else if (q.pk) $$(".pk-w", r).forEach(b => b.onclick = () => {
+        if (ls.done) return;
+        const k = +b.dataset.k, n = q.ans.length;
+        if (ls.pick.includes(k)) ls.pick = ls.pick.filter(x => x !== k);
+        else { if (ls.pick.length >= n) ls.pick.shift(); ls.pick.push(k); }
+        $$(".pk-w", r).forEach(x => x.classList.toggle("on", ls.pick.includes(+x.dataset.k)));
+        SFX.play("pick"); updChk();
+      });
       else if (q.sp) $$(".sp-w", r).forEach(b => b.onclick = () => {
         if (ls.done) return;
         $$(".sp-w", r).forEach(x => x.classList.remove("on")); b.classList.add("on");
@@ -478,14 +489,16 @@
     seq.innerHTML = ls.seq.length ? ls.seq.map((k, i) => `<button class="ord-item on" data-k="${k}">${q.w ? "" : `<b class="num">${i + 1}</b>`}<span>${q.ord[k][0]}</span></button>`).join("") : `<div class="ord-empty">${q.w ? "ここに英文ができます" : "ここに順番にならびます"}</div>`;
     pool.innerHTML = ls.order.filter(k => !ls.seq.includes(k)).map(k => `<button class="ord-item" data-k="${k}"><span>${q.ord[k][0]}</span></button>`).join("") || '<div class="ord-empty">ぜんぶならべたら「チェック」</div>';
     if (!ls.done) {
-      $$("#opool .ord-item").forEach(b => b.onclick = () => { ls.seq.push(+b.dataset.k); SFX.play("ord", ls.seq.length - 1); if (ls.seq.length === q.ord.length) SFX.play("ordDone"); paintOrd(); });
+      $$("#opool .ord-item").forEach(b => b.onclick = () => { ls.seq.push(+b.dataset.k); SFX.play("ord", ls.seq.length - 1); if (ls.seq.length === ordNeed(q)) SFX.play("ordDone"); paintOrd(); });
       $$("#oseq .ord-item").forEach(b => b.onclick = () => { ls.seq = ls.seq.filter(k => k !== +b.dataset.k); SFX.play("key"); paintOrd(); });
     } else $$(".ord-item").forEach(b => b.disabled = true);
     updChk();
   }
+  // v1.13.0 「1語あまる」は、使わない語を1つ残せばチェックできる
+  function ordNeed(q) { return q.ord.length - (q.x || 0); }
   function updChk() {
     const ls = lessonState, q = cur.q;
-    const ready = q.ord ? ls.seq.length === q.ord.length : (q.c || q.sp) ? ls.sel !== null : ls.vals.every(v => v.trim());
+    const ready = q.ord ? ls.seq.length === ordNeed(q) : q.pk ? ls.pick.length === q.ans.length : (q.c || q.sp) ? ls.sel !== null : ls.vals.every(v => v.trim());
     const b = $("#chk"); if (b) b.disabled = !ready;
     const kb = $("#kchk"); if (kb) kb.disabled = !ready;
   }
@@ -531,13 +544,14 @@
     const ls = lessonState, q = cur.q;
     if (ls.done) return;
     timeout = timeout === true;
-    const ready = q.ord ? ls.seq.length === q.ord.length : (q.c || q.sp) ? ls.sel !== null : ls.vals.every(v => v.trim());
+    const ready = q.ord ? ls.seq.length === ordNeed(q) : q.pk ? ls.pick.length === q.ans.length : (q.c || q.sp) ? ls.sel !== null : ls.vals.every(v => v.trim());
     if (!ready && !timeout) return;
     ls.done = true; hideKbd(); stopTimer();
-    const given = timeout ? (q.ord ? [] : (q.c || q.sp) ? -1 : ls.vals) : q.ord ? ls.seq.slice() : (q.c || q.sp) ? ls.sel : ls.vals;
+    const given = timeout ? (q.ord || q.pk ? [] : (q.c || q.sp) ? -1 : ls.vals) : q.ord ? ls.seq.slice() : q.pk ? ls.pick.slice() : (q.c || q.sp) ? ls.sel : ls.vals;
     const res = Engine.answer(sess, cur, given, ls.hints);
     const btn = $("#chk"), rect = btn.getBoundingClientRect();
     if (q.ord) { paintOrd(); $("#oseq").classList.add(res.ok ? "good" : "bad"); }
+    else if (q.pk) { $$(".pk-w").forEach(b => { const k = +b.dataset.k; b.disabled = true; if (q.ans.includes(k)) b.classList.add("good"); else if (ls.pick.includes(k)) b.classList.add("bad"); }); const gp = $(".gap"); if (gp) gp.innerHTML = answerText(q); }
     else if (q.sp) $$(".sp-w").forEach(b => { const k = +b.dataset.k; b.disabled = true; if ([].concat(q.ans).includes(k)) b.classList.add("good"); else if (k === ls.sel) b.classList.add("bad"); });
     else if (q.c) $$(".ch").forEach(b => { const k = +b.dataset.k; b.disabled = true; if (k === q.ans) b.classList.add("good"); else if (k === ls.sel) b.classList.add("bad"); });
     else $$(".field").forEach((f, k) => { f.classList.remove("on"); f.classList.add(res.parts[k] ? "good" : "bad"); });

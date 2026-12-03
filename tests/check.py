@@ -19,6 +19,10 @@ BLACK RANK 公開前チェック（v1.10.0〜）
   4. ポイント    まちがいは0pt／完了ボーナスは正解率60%以上のときだけ
   5. 画面        ホーム・マップ・ニガテ・ショップ・ランク・レッスン を開いてエラーが出ないか／出し直しのお知らせが出るか
                リスニング（v1.12.0）：音声ボタンが出る／「文字で見る」はヒント2あつかい
+  6. 新しい形（v1.13.0）
+               返事を選ぶ：選択肢4つ・英語の返事
+               1語あまる：使わない語がちょうど1つ／使わない語を入れるとまちがい／1語残してチェックできる
+               聞き分け：5つから2つ／正解の2語は英文にあり、ほかの3語は英文にない／2つ選ぶまでチェックできない
 """
 import json, os, re, sys, threading, http.server, socketserver, functools
 from playwright.sync_api import sync_playwright
@@ -58,6 +62,25 @@ rec("問題データ", f"リスニング{len(au_q)}問：音声（ふつう・�
 rec("問題データ", "リスニングの音声が全部 sw.js に入っている（電波なしでも聞ける）", not au_nosw, ", ".join(au_nosw[:10]))
 au_bad = [q["id"] for q in au_q if not (q.get("say") and len(q.get("h", [])) >= 2 and q["say"] in q["h"][1])]
 rec("問題データ", "リスニング：全問「文字で見る」の英文がある", not au_bad, ", ".join(au_bad[:10]))
+# v1.13.0 新しい形
+L4 = [q for q in D["questions"] if q.get("kind") == "返事を選ぶ"]
+l4_bad = [q["id"] for q in L4 if not (len(q["c"]) == 4 and q["ans"] == 0 and all(re.fullmatch(r"[A-Za-z0-9 ,.'?!]+", c) for c in q["c"]) and q.get("au"))]
+rec("新しい形", f"返事を選ぶ{len(L4)}問：選択肢4つ・英語の返事・音声つき", len(L4) >= 15 and not l4_bad, ", ".join(l4_bad[:10]))
+G1 = [q for q in D["questions"] if q.get("x")]
+def g1ok(q):
+    xs = [w for w, n in q["ord"] if n < 0]; used = [w.lower() for w, n in q["ord"] if n >= 0]
+    said = [w.strip(".?,!").lower() for w in q["say"].split()]
+    return q["x"] == 1 and len(xs) == 1 and xs[0].lower() not in said and used == said
+g1_bad = [q["id"] for q in G1 if not g1ok(q)]
+rec("新しい形", f"1語あまる{len(G1)}問：使わない語がちょうど1つで、英文とならべる語が合っている", len(G1) >= 15 and not g1_bad, ", ".join(g1_bad[:10]))
+L3 = [q for q in D["questions"] if q.get("pk")]
+def l3ok(q):
+    said = [w.strip(".?,!").lower() for w in q["say"].split()]
+    gaps = [said[n] for n, w in enumerate(q["gap"].split(" ")) if w.startswith("（")]
+    right = [q["pk"][i].lower() for i in q["ans"]]; other = [w.lower() for i, w in enumerate(q["pk"]) if i not in q["ans"]]
+    return len(q["pk"]) == 5 and len(q["ans"]) == 2 and sorted(gaps) == sorted(right) and not any(w in said for w in other) and len(q["gap"].split(" ")) == len(said)
+l3_bad = [q["id"] for q in L3 if not l3ok(q)]
+rec("新しい形", f"聞き分け{len(L3)}問：5つから2つ・正解は空らんの語・ほかの3語は英文にない", len(L3) >= 15 and not l3_bad, ", ".join(l3_bad[:10]))
 no_subj = [u["id"] for u in D["units"] if u.get("subject") not in ("math", "eng", "sci", "jpn", "soc")]
 rec("問題データ", "全単元に教科がついている", not no_subj, ", ".join(no_subj))
 
@@ -74,9 +97,10 @@ URL = f"http://127.0.0.1:{httpd.server_address[1]}/index.html"
 
 # ブラウザの中で使う関数（正解・まちがいの答えを作る）
 HELPERS = r"""
-window.__right = q => q.sp ? [].concat(q.ans)[0] : q.c ? q.ans : q.ord ? q.ord.map((_, i) => i)
+window.__right = q => q.pk ? q.ans.slice() : q.sp ? [].concat(q.ans)[0] : q.c ? q.ans : q.ord ? q.ord.map((x, i) => x[1] >= 0 ? i : -1).filter(i => i >= 0)
   : q.inp.map((_, k) => String(q.ans[k]).split("|")[0]);
 window.__wrong = q => {
+  if (q.pk) { for (let i = 0; i < q.pk.length; i++) if (!q.ans.includes(i)) return [q.ans[0], i]; return []; }
   if (q.sp) { for (let i = 0; i < q.sp.length; i++) if (![].concat(q.ans).includes(i)) return i; return -1; }
   if (q.c) return (q.ans + 1) % q.c.length;
   if (q.ord) return q.ord.map((_, i) => i).reverse();
@@ -176,6 +200,14 @@ def main():
           } return { bad, bad2, n: Engine.data.questions.length }; }""")
         rec("問題データ", f"全{g['n']}問：正解を入れたら正解になる", not g["bad"], ", ".join(g["bad"][:15]))
         rec("問題データ", f"全{g['n']}問：まちがいを入れたらまちがいになる", not g["bad2"], ", ".join(g["bad2"][:15]))
+        # v1.13.0 1語あまる：使わない語を1つ入れてならべたら、まちがいになる
+        g2 = pg.evaluate("""() => { const bad = [];
+          for (const q of Engine.data.questions.filter(q => q.x)) {
+            const r = __right(q), xi = q.ord.findIndex(x => x[1] < 0);
+            for (let k = 0; k < r.length; k++) { const a = r.slice(); a[k] = xi; if (Engine.grade(q, a).ok) { bad.push(q.id); break; } }
+            if (Engine.grade(q, r.concat([xi])).ok) bad.push(q.id + "(全部)");
+          } return bad; }""")
+        rec("新しい形", "1語あまる：使わない語を入れたらまちがいになる", not g2, ", ".join(g2[:10]))
         ctx.close()
 
         # ---------- 3・4. 出題ルールとポイント（30日シミュレーション） ----------
@@ -243,12 +275,42 @@ def main():
           return out; }""")
         rec("画面", "リスニング：🔊ふつう・🐢ゆっくり のボタンが出る", lu.get("unit") == "e2-listen" and lu.get("btns") == 2, str(lu))
         rec("画面", "リスニング：「文字で見る」で英文が出て、ヒント2あつかいになる", lu.get("text") and lu.get("hint2"), str(lu))
+        # v1.13.0 新しい形を画面で解いてみる
+        nu = pg.evaluate("""async () => {
+          const wait = ms => new Promise(r => setTimeout(r, ms)); const out = {}; const Q = Engine.data.questions;
+          const chk = () => document.querySelector("#chk");
+          BR.go("home"); await wait(100);
+          // 返事を選ぶ
+          let q = Q.find(x => x.kind === "返事を選ぶ"); BR.show(q.id); await wait(250);
+          out.l4 = BR.cur.q.id === q.id && document.querySelectorAll(".ch").length === 4 && document.querySelectorAll(".au-b").length === 2;
+          [...document.querySelectorAll(".ch")].find(b => +b.dataset.k === q.ans).click(); await wait(50); chk().click(); await wait(150);
+          out.l4ok = BR.sess.results.slice(-1)[0].ok;
+          // 1語あまる：使う語を順にタップ → 1語残ってチェックできる
+          q = Q.find(x => x.x); BR.show(q.id); await wait(250);
+          for (const i of __right(q)) { document.querySelector(`#opool .ord-item[data-k="${i}"]`).click(); await wait(20); }
+          out.g1left = document.querySelectorAll("#opool .ord-item").length === 1;
+          out.g1ready = !chk().disabled; chk().click(); await wait(150);
+          out.g1ok = BR.sess.results.slice(-1)[0].ok;
+          // 聞き分け：1つではチェックできない／2つでチェック
+          q = Q.find(x => x.pk); BR.show(q.id); await wait(250);
+          out.l3btn = document.querySelectorAll(".pk-w").length === 5 && !!document.querySelector(".gap");
+          document.querySelector(`.pk-w[data-k="${q.ans[0]}"]`).click(); await wait(30);
+          out.l3one = chk().disabled;
+          document.querySelector(`.pk-w[data-k="${q.ans[1]}"]`).click(); await wait(30);
+          out.l3ready = !chk().disabled; chk().click(); await wait(150);
+          out.l3ok = BR.sess.results.slice(-1)[0].ok && document.querySelectorAll(".pk-w.good").length === 2;
+          return out; }""")
+        rec("新しい形", "画面：返事を選ぶ（4つの英語の返事＋🔊）で正解できる", nu.get("l4") and nu.get("l4ok"), str(nu))
+        rec("新しい形", "画面：1語あまる は1語残してチェックでき、正解になる", nu.get("g1left") and nu.get("g1ready") and nu.get("g1ok"), str(nu))
+        rec("新しい形", "画面：聞き分け は2つ選ぶまでチェックできず、2つで正解になる", nu.get("l3btn") and nu.get("l3one") and nu.get("l3ready") and nu.get("l3ok"), str(nu))
         rec("画面", "画面でエラーが出ていない", not errs, " / ".join(errs[:3]))
         ctx.close()
         b.close()
 
     # ---------- 結果 ----------
     w = max(len(r[1]) for r in results)
+    order = list(dict.fromkeys(r[0] for r in results))
+    results.sort(key=lambda r: order.index(r[0]))  # 分類ごとにまとめて表示
     cat = None
     for c, n, ok, d in results:
         if c != cat: print(f"\n■ {c}"); cat = c
