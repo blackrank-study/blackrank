@@ -353,7 +353,7 @@
     nextQ();
   }
   function nextQ() {
-    stopTimer();
+    stopTimer(); auStop();
     hideSheet();
     cur = Engine.pick(sess);
     if (!cur) return endLesson();
@@ -389,7 +389,7 @@
       return `<div class="ltop"><button class="icon-btn" id="quit" aria-label="やめる">${IC.x}</button><div class="lbar"><i style="width:${prog}%"></i></div><div class="combo num" id="combo">${sess.combo >= 2 ? "×" + sess.combo : ""}</div></div>
         ${boss}<div class="qtags">${sess.boss ? '<span class="qtag bosst">👹 ボス戦</span>' : ""}<span class="qtag lv">Lv${q.lv}</span><span class="qtag">${ANG[q.a]}${q.kind ? "（" + q.kind + "）" : ""}</span>${q.tag ? `<span class="qtag">${q.tag}</span>` : ""}${cur.review ? '<span class="qtag rv">出し直し</span>' : ""}${sess.theme ? '<span class="qtag">特訓</span>' : ""}${sess.boost ? `<span class="qtag boost">${IC.bolt.replace("<svg", '<svg width="11" height="11" style="vertical-align:-1px"')} ×${sess.boost}</span>` : ""}</div>
         ${cur.review ? `<div class="rv-note"><b>🔁 前にまちがえた問題${cur.ngAt ? `（${Number(cur.ngAt.slice(5, 7))}/${Number(cur.ngAt.slice(8, 10))}）` : ""}</b><span>もう一度チャレンジ！ 正解すると次は3日後、まちがえたら明日また出ます</span></div>` : ""}
-        <p class="qtext">${q.t}</p>${FIG(q.fig)}${body}
+        <p class="qtext">${q.t}</p>${q.au ? `<div class="au"><button class="au-b" data-r="n">🔊 ふつう</button><button class="au-b slow" data-r="s">🐢 ゆっくり</button></div><div class="au-sub"><span id="aumsg"></span><button class="au-txt" id="autxt">音が出ないときは：文字で見る</button></div>` : ""}${FIG(q.fig)}${body}
         <div class="hints${sess.boss ? " hide" : ""}"><button class="hint-btn" id="hint">${IC.bulb}ヒント</button><div id="hs" class="stack" style="gap:10px"></div></div>
         <div class="lfoot"><button class="btn" id="chk" disabled>チェック</button></div>`;
     },
@@ -414,6 +414,19 @@
         $$(".field", r).forEach(f => { f.onclick = () => { if (!ls.done) { ls.field = +f.dataset.f; showKbd(); paintFields(); } }; f.onkeydown = e => { if (e.key === "Enter") f.click(); }; });
         setTimeout(() => { if (!ls.done && route === "lesson" && cur && cur.q === q && lessonState === ls) { ls.field = 0; showKbd(); paintFields(); } }, 380);
       }
+      if (q.au) {
+        $$(".au-b", r).forEach(b => b.onclick = () => playAu(q, b.dataset.r));
+        $("#autxt", r).onclick = () => {
+          if (ls.textShown) return; ls.textShown = true;
+          const d = document.createElement("div"); d.className = "hbox";
+          d.innerHTML = `<b>英文（ヒント2あつかい）</b>${q.h[1]}`;
+          $("#hs", r).appendChild(d);
+          if (ls.hints < 2) { ls.hints = 2; const hb = $("#hint", r); hb.innerHTML = IC.bulb + "ヒントはここまで"; hb.disabled = true; }
+          $("#autxt", r).disabled = true; SFX.play("hint");
+          setTimeout(() => d.scrollIntoView({ behavior: "smooth", block: "nearest" }), 50);
+        };
+        setTimeout(() => { if (route === "lesson" && cur && cur.q === q && lessonState === ls && !ls.done) playAu(q, "n", true); }, 450);
+      }
       $("#hint", r).onclick = () => {
         if (ls.hints >= 2 || ls.done) return;
         const d = document.createElement("div"); d.className = "hbox";
@@ -421,12 +434,28 @@
         $("#hs", r).appendChild(d); ls.hints++; SFX.play("hint");
         const hb = $("#hint", r);
         hb.innerHTML = IC.bulb + (ls.hints < 2 ? "ヒント2（見ると習得に数えない）" : "ヒントはここまで");
-        if (ls.hints >= 2) hb.disabled = true;
+        if (ls.hints >= 2) { hb.disabled = true; ls.textShown = true; const at = $("#autxt", r); if (at) at.disabled = true; }
         setTimeout(() => d.scrollIntoView({ behavior: "smooth", block: "nearest" }), 50);
       };
       $("#chk", r).onclick = check;
     }
   };
+  /* リスニング：音声ファイルを再生（v1.12.0） */
+  const auEl = new Audio(); auEl.preload = "auto";
+  let auBtn = null;
+  function auStop() { try { auEl.pause(); } catch (e) {} if (auBtn) auBtn.classList.remove("on"); auBtn = null; }
+  auEl.onended = () => { if (auBtn) auBtn.classList.remove("on"); auBtn = null; };
+  function playAu(q, rate, auto) {
+    auStop();
+    const b = $(`.au-b[data-r="${rate}"]`), msg = $("#aumsg");
+    auEl.src = `audio/${q.au}_${rate}.mp3`;
+    let p; try { auEl.currentTime = 0; p = auEl.play(); } catch (e) { p = Promise.reject(e); }
+    if (b) { b.classList.add("on"); auBtn = b; }
+    Promise.resolve(p).then(() => { if (msg) msg.textContent = ""; }).catch(() => {
+      if (b) b.classList.remove("on"); auBtn = null;
+      if (msg) msg.textContent = auto ? "▶ 🔊 をタップして聞こう" : "音が出ないときは、消音スイッチと音量を確かめてね";
+    });
+  }
   /* ボス戦：ハートと1問ごとのタイマー */
   let timer = 0;
   function hearts() { const all = C.BOSS.miss + 1, left = Math.max(0, all - sess.boss.miss); return "❤️".repeat(left) + '<span class="lost">' + "🖤".repeat(all - left) + "</span>"; }
@@ -550,7 +579,7 @@
   }
   function hideSheet() { sheet.classList.remove("show"); document.body.style.paddingBottom = ""; }
   function endLesson() {
-    stopTimer(); hideKbd(); hideSheet();
+    stopTimer(); auStop(); hideKbd(); hideSheet();
     const prevRankPower = Engine.power();
     Engine.finish(sess);
     go("result");
@@ -970,6 +999,6 @@
     document.addEventListener("visibilitychange", () => { if (!document.hidden) { syncNow(); if (route === "home") { go("home"); decayIntro(true); } } });
     setInterval(() => { if (S.queue.length && route !== "lesson") syncNow(); }, 90 * 1000);
   }
-  window.BR = { show(id) { sess = Engine.newSession(); sess.reviews = [id]; sess.size = 1; nextQ(); }, go, get sess() { return sess; }, get cur() { return cur; }, get ls() { return lessonState; }, press, check };
+  window.BR = { show(id) { sess = Engine.newSession(); sess.reviews = [id]; sess.size = 1; nextQ(); }, go, get sess() { return sess; }, get cur() { return cur; }, get ls() { return lessonState; }, press, check, start: startLesson };
   document.addEventListener("DOMContentLoaded", boot);
 })();

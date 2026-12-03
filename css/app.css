@@ -475,3 +475,15 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:4px 0}
 .rv-note b{color:#ffd36e;font-size:14px}
 .rv-note span{color:var(--silver)}
 .rv-res{font-size:13px;font-weight:700;margin:0 0 8px}
+
+/* v1.12.0 リスニング */
+.au{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 4px}
+.au-b{min-height:58px;border-radius:15px;border:2px solid var(--ok);background:rgba(62,232,181,.12);color:var(--ink);font:900 17px var(--jp);box-shadow:0 3px 0 rgba(62,232,181,.35);touch-action:manipulation}
+.au-b.slow{border-color:var(--line2);background:var(--s1);box-shadow:0 3px 0 var(--line2)}
+.au-b.on{transform:translateY(2px);box-shadow:none;animation:aupulse 1s ease-in-out infinite}
+@keyframes aupulse{50%{filter:brightness(1.35)}}
+@media (prefers-reduced-motion:reduce){.au-b.on{animation:none}}
+.au-sub{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;min-height:36px}
+.au-sub span{color:var(--sub);font-size:13px}
+.au-txt{margin-left:auto;background:none;border:0;color:var(--sub);font:700 13px var(--jp);text-decoration:underline;padding:8px 0;min-height:36px}
+.au-txt:disabled{opacity:.4;text-decoration:none}
