@@ -1,6 +1,6 @@
 /* BLACK RANK 設定 — アップデートのたびに APP_VERSION を上げる */
 window.BR_CONFIG = {
-  APP_VERSION: "1.9.2",
+  APP_VERSION: "1.10.0",
   // スプレッドシート（Apps Script）のURLとあいことば。親の設定画面からも入れられる
   SYNC_URL: "",
   SYNC_KEY: "",
@@ -13,6 +13,8 @@ window.BR_CONFIG = {
     { id: "DIAMOND",  dev: "67" },
     { id: "KASUGA",   dev: "合格圏" }
   ],
+  // v1.10.0 出し直しは1回のレッスンの何割まで（5問なら2問）
+  REVIEW_RATE: 0.4,
   START_RANK: 1,                 // GARNET
   POINTS: { lv: [0, 5, 10, 15, 25], wrong: 0, lessonBonus: 20, reviewBonus: 5, bonusPass: 0.6 }, // v1.9.2 まちがいは0pt。完了ボーナスは正解率60%以上（5問なら3問）から
   GIFT_MONTHLY_CAP: 3000,        // 円

@@ -88,13 +88,14 @@
     opts = opts || {};
     if (opts.boss) return bossSession();
     const qt = quota();
-    const unit = unitId || autoUnit();
+    // v1.10.0 出題ルール：レッスンの問題は（出し直しも）その単元だけ
+    const unit = unitId || (opts.reviewOnly ? reviewUnit() : null) || autoUnit();
     const th = opts.theme || null;
-    const sj = (D.units.find(u => u.id === unit) || {}).subject || "math";
-    const due = dueList(sj).filter(q => (!unitId || q.unit === unitId) && (!th || q.k === th)).map(q => q.id);
+    const due = dueList().filter(q => q.unit === unit && (!th || q.k === th)).map(q => q.id);
     let size = opts.size || qt.size;
     if (th) size = Math.min(size, unitQs(unit).filter(q => q.k === th).length);
-    const nReview = opts.reviewOnly ? Math.min(size, due.length) : Math.min(due.length, Math.ceil(size / 2));
+    // 出し直しは1回のレッスンで最大 REVIEW_RATE（5問なら2問、10問なら4問）。「出し直しだけ」は最大10問
+    const nReview = opts.reviewOnly ? Math.min(10, due.length) : Math.min(due.length, Math.floor(size * C.REVIEW_RATE));
     return {
       unit, size: opts.reviewOnly ? Math.max(1, nReview) : size,
       reviews: due.slice(0, nReview),
@@ -122,6 +123,13 @@
     if (f > 0) return list[f].id;
     return (list[0] || {}).id;
   }
+  // ホームの「出し直し」：いまの教科で、出し直しが一番多い単元
+  function reviewUnit(subj) {
+    const sj = subj || S().settings.subj || "math", n = {};
+    dueList(sj).forEach(q => { n[q.unit] = (n[q.unit] || 0) + 1; });
+    const ids = Object.keys(n).sort((a, b) => n[b] - n[a]);
+    return ids[0] || null;
+  }
   // エナジー満タンなら、ポイントがもらえるレッスンでブースト発動（エナジーは0にもどる）
   function startBoost(sess) {
     const E = S().energy;
@@ -139,22 +147,26 @@
     // 1) 出し直しの問題
     while (sess.reviews.length) {
       const id = sess.reviews.shift();
-      if (!sess.used.includes(id)) { const q = D.questions.find(x => x.id === id); if (q) { sess.used.push(id); return { q, review: true }; } }
+      if (!sess.used.includes(id)) { const q = D.questions.find(x => x.id === id); if (q) { sess.used.push(id); return { q, review: true, ngAt: (S().qs[id] || {}).ngAt || null }; } }
     }
     if (sess.reviewOnly) return null;
     // 2) いまの Lv の新しい問題
     const lv = ctl(sess.unit).lv, t = today();
     const lastA = sess.used.length ? (D.questions.find(x => x.id === sess.used[sess.used.length - 1]) || {}).a : null;
-    const pool = unitQs(sess.unit).filter(q => !sess.used.includes(q.id) && (!sess.theme || q.k === sess.theme));
+    const all = unitQs(sess.unit).filter(q => !sess.used.includes(q.id) && (!sess.theme || q.k === sess.theme));
+    // 出し直し待ち（今日が出し直しの日）の問題は「出し直し」としてだけ出す。今日もう出た問題も出さない（ほかに問題がないときだけ）
+    const isDue = q => { const s = S().qs[q.id]; return !!(s && !s.mastered && s.due && s.due <= t); };
+    const fresh = all.filter(q => !isDue(q) && (S().qs[q.id] || {}).last !== t);
+    const pool = fresh.length ? fresh : all;
     const score = q => {
       const s = S().qs[q.id];
       let p = Math.abs(q.lv - lv) * 100;
       if (q.lv > lv) p += 20;               // 上より下を先に
-      if (!s || !s.seen) p += 0;            // まだ解いていない
-      else if (s.mastered) p += 400;
-      else if (s.due && s.due > t) p += 200; // 出し直しの日を待っている
-      else if (s.last === t) p += 300;
-      else p += 50;
+      if (!s || !s.seen) p += 0;            // まだ解いていない → いちばん先
+      else if (s.mastered) p += 600;        // 習得ずみ → いちばん後
+      else if (s.last === t) p += 1000;     // 今日もう出た → 出さない
+      else if (s.due && s.due > t) p += 300; // 出し直しの日を待っている
+      else p += 150;                        // 前に解いた（同じLvの新しい問題 > 前に解いた問題 > 2つ上のLvの新しい問題）
       if (q.a === lastA) p += 15;           // 角度が続かないように
       return p + Math.random() * 10;
     };
@@ -182,7 +194,7 @@
         else s.due = addDays(t, s.box === 1 ? 3 : 7);
       }
     } else {
-      s.ng++; s.box = 0; s.mastered = false; s.due = addDays(t, 1); // 1日後→3日後→7日後
+      s.ng++; s.box = 0; s.mastered = false; s.due = addDays(t, 1); s.ngAt = t; // 1日後→3日後→7日後
     }
     // Lv 自動調整（3問連続正解でアップ、2回つづけてまちがえたらダウン）
     if (!item.review && !sess.boss) {
@@ -240,7 +252,7 @@
     if (!sess.reviewOnly && !d.met && d.lessons >= quota().lessons) markMet(t, d);
     d.sec = (d.sec || 0) + Math.round((Date.now() - sess.started) / 1000);
     sess.bonus = bonus;
-    Store.log("lesson", { unit: sess.unit, theme: sess.theme || "", boost: sess.boost || 0, n: sess.results.length, ok: sess.results.filter(r => r.ok).length, pts: sess.pts + bonus, lv: ctl(sess.unit).lv, sec: Math.round((Date.now() - sess.started) / 1000) });
+    Store.log("lesson", { v: C.APP_VERSION, unit: sess.unit, theme: sess.theme || "", boost: sess.boost || 0, n: sess.results.length, ok: sess.results.filter(r => r.ok).length, pts: sess.pts + bonus, lv: ctl(sess.unit).lv, sec: Math.round((Date.now() - sess.started) / 1000) });
     Store.save(true);
     return sess;
   }
@@ -531,7 +543,7 @@
     qs, ctl, unitQs, openUnits, dueList, quota, week,
     newSession, pick, answer, finish, bossOpen, bossWonToday,
     streak, idleDays, decayState, applyDecay, rollover, isMet, isFrozen, buyTicket, ensureQuests, drain,
-    unitStats, power, canEarn, startBoost, unitDoneToday, wallet, autoUnit, themeStats, weakThemes, request, requestGift, decide, applyCommands,
+    unitStats, power, canEarn, startBoost, unitDoneToday, wallet, autoUnit, reviewUnit, themeStats, weakThemes, request, requestGift, decide, applyCommands,
     _shift(days) { clockOffset += days * 864e5; }
   };
 })();

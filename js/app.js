@@ -137,7 +137,7 @@
     bindPress(app);
     if (!full) renderNav();
     window.scrollTo(0, 0);
-    if (r === "home") maybeUpdate();
+    if (r !== "lesson") maybeUpdate();
   }
 
   /* ---------- ヘッダー ---------- */
@@ -183,9 +183,10 @@
         ${energyCard()}
         <button class="card unit" id="weakGo" style="margin:0"><div class="ring" style="display:grid;place-items:center">${IC.target.replace("<svg", '<svg width="26" height="26" style="position:absolute;inset:0;margin:auto"')}</div><div class="grow"><div class="nm">ニガテ特訓</div><div class="ds">${(() => { const w = weakList(); const n = w.filter(x => x.weak).length; return n ? `ニガテが ${n}こ。選んで集中練習` : "テーマを選んで集中練習"; })()}</div></div>${IC.back.replace("<svg", '<svg width="20" height="20" style="transform:scaleX(-1);color:var(--sub)"')}</button>
         ${questCard()}
-        ${due ? `<button class="card unit" id="review" style="margin:0"><div class="ring">${ring(0)}<b>${due}</b></div><div class="grow"><div class="nm">出し直しの問題</div><div class="ds">前にまちがえた問題が ${due}問 待っています</div></div>${IC.redo.replace("<svg", '<svg width="22" height="22" style="color:var(--sub)"')}</button>` : ""}
+        ${due ? `<button class="card unit" id="review" style="margin:0"><div class="ring">${ring(0)}<b>${due}</b></div><div class="grow"><div class="nm">出し直しの問題</div><div class="ds">前にまちがえた問題が ${due}問。${(() => { const ru = Engine.reviewUnit(curSubj().id), uu = Engine.data.units.find(x => x.id === ru); return uu ? "まずは「" + uu.name + "」から" : ""; })()}</div></div>${IC.redo.replace("<svg", '<svg width="22" height="22" style="color:var(--sub)"')}</button>` : ""}
         <div class="sec-title"><b>THIS WEEK</b><span>${IC.check.replace("<svg", '<svg width="11" height="11" style="vertical-align:-1px"')} ノルマ達成　${IC.moon.replace("<svg", '<svg width="11" height="11" style="vertical-align:-1px"')} おやすみ</span></div>
         <div class="card flat"><div class="week">${wk}</div></div>
+        <p class="note" style="text-align:center;margin:4px 0 0">v${C.APP_VERSION}</p>
       </div>`;
     },
     bind(r) {
@@ -386,6 +387,7 @@
       const boss = sess.boss ? `<div class="boss-bar"><span class="hearts" aria-label="のこりハート">${hearts()}</span><div class="tbar"><i id="tbar"></i></div><b class="num" id="tsec">${C.BOSS.sec}</b></div>` : "";
       return `<div class="ltop"><button class="icon-btn" id="quit" aria-label="やめる">${IC.x}</button><div class="lbar"><i style="width:${prog}%"></i></div><div class="combo num" id="combo">${sess.combo >= 2 ? "×" + sess.combo : ""}</div></div>
         ${boss}<div class="qtags">${sess.boss ? '<span class="qtag bosst">👹 ボス戦</span>' : ""}<span class="qtag lv">Lv${q.lv}</span><span class="qtag">${ANG[q.a]}${q.kind ? "（" + q.kind + "）" : ""}</span>${q.tag ? `<span class="qtag">${q.tag}</span>` : ""}${cur.review ? '<span class="qtag rv">出し直し</span>' : ""}${sess.theme ? '<span class="qtag">特訓</span>' : ""}${sess.boost ? `<span class="qtag boost">${IC.bolt.replace("<svg", '<svg width="11" height="11" style="vertical-align:-1px"')} ×${sess.boost}</span>` : ""}</div>
+        ${cur.review ? `<div class="rv-note"><b>🔁 前にまちがえた問題${cur.ngAt ? `（${Number(cur.ngAt.slice(5, 7))}/${Number(cur.ngAt.slice(8, 10))}）` : ""}</b><span>もう一度チャレンジ！ 正解すると次は3日後、まちがえたら明日また出ます</span></div>` : ""}
         <p class="qtext">${q.t}</p>${FIG(q.fig)}${body}
         <div class="hints${sess.boss ? " hide" : ""}"><button class="hint-btn" id="hint">${IC.bulb}ヒント</button><div id="hs" class="stack" style="gap:10px"></div></div>
         <div class="lfoot"><button class="btn" id="chk" disabled>チェック</button></div>`;
@@ -527,6 +529,7 @@
     if (sess.boss) { const hh = $(".hearts"); if (hh) { hh.innerHTML = hearts(); if (!res.ok) { hh.classList.add("hit"); setTimeout(() => hh.classList.remove("hit"), 500); } } }
     sheet.className = "sheet " + (res.ok ? "ok" : "ng");
     sheet.innerHTML = `<div class="in"><h3>${res.ok ? IC.ok : IC.ng}${head}${res.pts ? `<span class="pts num" style="margin-left:auto">+${res.pts}pt</span>` : ""}</h3>
+      ${cur.review && !sess.boss ? `<div class="rv-res">${res.ok ? "🔁 前にまちがえた問題、今回は正解！ リベンジ成功" : "🔁 前にもまちがえた問題。明日もう一度出ます"}</div>` : ""}
       <div class="ex">${res.ok ? "" : `<div class="ans">正しい答え：${ansText}</div>`}${q.e}</div>
       <button class="req-btn" id="reqq">🙋 こういう問題をもっとやりたい</button>
       <button class="btn ${res.ok ? "ok" : "ng"}" id="next">${sess.i >= sess.size || lost ? "結果を見る" : "つぎへ"}</button></div>`;
@@ -906,13 +909,14 @@
   /* ---------- アップデート ---------- */
   let waitingSW = null;
   function maybeUpdate() {
-    if (waitingSW && route === "home") { waitingSW.postMessage("skip"); waitingSW = null; }
+    if (waitingSW && route !== "lesson") { waitingSW.postMessage("skip"); waitingSW = null; }
   }
   function registerSW() {
     if (!("serviceWorker" in navigator) || location.protocol === "file:") return;
     navigator.serviceWorker.register("sw.js").then(reg => {
       const track = w => w && w.addEventListener("statechange", () => { if (w.state === "installed" && navigator.serviceWorker.controller) { waitingSW = w; maybeUpdate(); } });
-      if (reg.waiting && navigator.serviceWorker.controller) { waitingSW = reg.waiting; }
+      if (reg.waiting && navigator.serviceWorker.controller) { waitingSW = reg.waiting; maybeUpdate(); }
+      reg.update().catch(() => { }); // 開いたらすぐ新しい版を確認
       reg.addEventListener("updatefound", () => track(reg.installing));
       setInterval(() => reg.update().catch(() => { }), 30 * 60 * 1000);
       document.addEventListener("visibilitychange", () => { if (!document.hidden) reg.update().catch(() => { }); });
