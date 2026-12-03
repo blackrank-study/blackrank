@@ -37,8 +37,10 @@
     // 英語の単語ならべかえ：同じ単語どうしは入れかわってもよいので、文字で比べる
     if (q.ord && q.w) {
       const say = a => a.join(" ").toLowerCase().replace(/\s+/g, " ").trim();
-      const g = say((answer || []).map(i => q.ord[i][0]));
-      const ok = (answer || []).length === q.ord.length && [say(q.ord.map(x => x[0]))].concat((q.alt || []).map(x => say([x]))).includes(g);
+      // v1.13.0 「1語あまる」：番号が -1 の語は使わない語。使わない語が1つ残る形で正解
+      const use = q.ord.filter(x => x[1] >= 0), a = answer || [];
+      const g = say(a.map(i => q.ord[i][0]));
+      const ok = a.length === use.length && a.every(i => q.ord[i] && q.ord[i][1] >= 0) && [say(use.map(x => x[0]))].concat((q.alt || []).map(x => say([x]))).includes(g);
       return { ok, parts: [ok] };
     }
     if (q.ord) {
@@ -48,6 +50,8 @@
     }
     // 見破り：まちがっている場所をタップ
     if (q.sp) { const ok = [].concat(q.ans).includes(answer); return { ok, parts: [ok] }; }
+    // v1.13.0 聞き分け：5つから2つ（順番は自由）
+    if (q.pk) { const a = [].concat(answer == null ? [] : answer); const ok = a.length === q.ans.length && new Set(a).size === a.length && q.ans.every(i => a.includes(i)); return { ok, parts: [ok] }; }
     if (q.c) return { ok: answer === q.ans, parts: [answer === q.ans] };
     const parts = q.inp.map((_, k) => checkOne(answer[k] || "", q.ans[k]));
     return { ok: parts.every(Boolean), parts };
@@ -230,7 +234,7 @@
     S().lastStudy = t;
     if (sess.boss) Store.log("boss-answer", { q: q.id, ok, timeout: given === -1 || (Array.isArray(given) && !given.length) });
     questStep({ ok, nohint: ok && !hints, lv2: ok && q.lv >= 2, review: !!item.review, combo: sess.combo });
-    Store.log("answer", { q: q.id, unit: q.unit, lv: q.lv, ok, hints, review: item.review, pts, given: String(q.ord && q.w ? given.map(i => q.ord[i][0]).join(" ") : q.sp ? "見破り:" + q.sp[given] : q.ord ? given.map(i => i + 1).join("→") : Array.isArray(given) ? given.join(" / ") : (q.c ? q.c[given] : given)).replace(/<[^>]+>/g, "") });
+    Store.log("answer", { q: q.id, unit: q.unit, lv: q.lv, ok, hints, review: item.review, pts, given: String(q.ord && q.w ? given.map(i => q.ord[i][0]).join(" ") : q.pk ? "聞き分け:" + [].concat(given).map(i => q.pk[i]).join(" / ") : q.sp ? "見破り:" + q.sp[given] : q.ord ? given.map(i => i + 1).join("→") : Array.isArray(given) ? given.join(" / ") : (q.c ? q.c[given] : given)).replace(/<[^>]+>/g, "") });
     Store.save();
     return { ok, parts: g.parts, pts, mastered, lvChange, lv: c.lv, charged };
   }

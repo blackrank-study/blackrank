@@ -487,3 +487,11 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:4px 0}
 .au-sub span{color:var(--sub);font-size:13px}
 .au-txt{margin-left:auto;background:none;border:0;color:var(--sub);font:700 13px var(--jp);text-decoration:underline;padding:8px 0;min-height:36px}
 .au-txt:disabled{opacity:.4;text-decoration:none}
+
+/* v1.13.0 聞き分け（5つから2つ） */
+.gap{margin:14px 0 4px;padding:14px;border-radius:15px;border:2px dashed var(--line2);font:700 19px/1.6 var(--jp);letter-spacing:.01em}
+.gap u{text-decoration:none;color:var(--ok);border-bottom:2px solid var(--ok)}
+.sp.pk{justify-content:center}
+.pk-w{border-color:var(--line2);box-shadow:0 3px 0 var(--line2)}
+.pk-w.on{border-color:var(--ink);background:var(--ink);color:#0a0a0c;box-shadow:0 3px 0 var(--steel)}
+.pk-w.good{box-shadow:none}.pk-w.bad{box-shadow:none}

@@ -97,7 +97,7 @@
    "subject": "eng",
    "stage": "中2いまの学年",
    "name": "リスニング",
-   "sub": "聞いて選ぶ・聞いてならべる",
+   "sub": "聞いて選ぶ・ならべる・返事・聞き分け",
    "weak": false,
    "status": "open",
    "focus": "2027-01-31"
@@ -13493,6 +13493,1661 @@
     "英文：<span class=\"e\">When was this house built?</span>"
    ],
    "e": "英文：<span class=\"e\">When was this house built?</span><br>「この家はいつ建てられましたか。」<br>When ＋ was ＋主語＋過去分詞?＝「いつ〜されましたか」。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-31",
+   "lv": 1,
+   "a": "b",
+   "k": "不定詞",
+   "kind": "返事を選ぶ",
+   "t": "🔊 セリフを聞いて、いちばん合う返事を選ぼう。",
+   "au": "el-31",
+   "say": "What do you want to do this weekend?",
+   "c": [
+    "I want to go fishing.",
+    "I went fishing last weekend.",
+    "Yes, I do.",
+    "It's on Saturday."
+   ],
+   "ans": 0,
+   "h": [
+    "「この週末、何をしたい？」と聞いている。",
+    "英文：<span class=\"e\">What do you want to do this weekend?</span>"
+   ],
+   "e": "英文：<span class=\"e\">What do you want to do this weekend?</span><br>正解：<span class=\"e\">I want to go fishing.</span><br>What do you want to do? には want to 〜 で答える。went は「行った（過去）」なので合わない。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-32",
+   "lv": 1,
+   "a": "b",
+   "k": "動名詞",
+   "kind": "返事を選ぶ",
+   "t": "🔊 セリフを聞いて、いちばん合う返事を選ぼう。",
+   "au": "el-32",
+   "say": "Do you enjoy cooking?",
+   "c": [
+    "Yes, I often cook dinner.",
+    "Yes, it was delicious.",
+    "It's in the kitchen.",
+    "At six o'clock."
+   ],
+   "ans": 0,
+   "h": [
+    "「料理するのは楽しい？」と聞いている。",
+    "英文：<span class=\"e\">Do you enjoy cooking?</span>"
+   ],
+   "e": "英文：<span class=\"e\">Do you enjoy cooking?</span><br>正解：<span class=\"e\">Yes, I often cook dinner.</span><br>Do you 〜? には Yes / No で答えて、そのあとに説明。enjoy 〜ing＝「〜して楽しむ」。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-33",
+   "lv": 2,
+   "a": "o",
+   "k": "不定詞（目的）",
+   "kind": "返事を選ぶ",
+   "t": "🔊 セリフを聞いて、いちばん合う返事を選ぼう。",
+   "au": "el-33",
+   "say": "Why did you go to the station?",
+   "c": [
+    "To meet my aunt.",
+    "By bus.",
+    "At three o'clock.",
+    "Yes, I did."
+   ],
+   "ans": 0,
+   "h": [
+    "Why（なぜ）で始まる質問。",
+    "英文：<span class=\"e\">Why did you go to the station?</span>"
+   ],
+   "e": "英文：<span class=\"e\">Why did you go to the station?</span><br>正解：<span class=\"e\">To meet my aunt.</span><br>Why 〜? に To 〜.（〜するために）で答えられる。By bus は「どうやって」、At three は「いつ」の答え。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-34",
+   "lv": 2,
+   "a": "o",
+   "k": "不定詞（〜するための）",
+   "kind": "返事を選ぶ",
+   "t": "🔊 セリフを聞いて、いちばん合う返事を選ぼう。",
+   "au": "el-34",
+   "say": "Would you like something to drink?",
+   "c": [
+    "Yes, some tea, please.",
+    "I like eating sushi.",
+    "It's my bag.",
+    "Yes, I drank it."
+   ],
+   "ans": 0,
+   "h": [
+    "something to drink＝「何か飲むもの」。",
+    "英文：<span class=\"e\">Would you like something to drink?</span>"
+   ],
+   "e": "英文：<span class=\"e\">Would you like something to drink?</span><br>正解：<span class=\"e\">Yes, some tea, please.</span><br>Would you like 〜?＝「〜はいかが？」。Yes, 〜, please. で受け取る。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-35",
+   "lv": 3,
+   "a": "h",
+   "k": "動名詞",
+   "kind": "返事を選ぶ",
+   "t": "🔊 セリフを聞いて、いちばん合う返事を選ぼう。",
+   "au": "el-35",
+   "say": "When did you finish doing your homework?",
+   "c": [
+    "Just before dinner.",
+    "Math homework.",
+    "Because it was easy.",
+    "At my desk."
+   ],
+   "ans": 0,
+   "h": [
+    "When（いつ）で始まる質問。",
+    "英文：<span class=\"e\">When did you finish doing your homework?</span>"
+   ],
+   "e": "英文：<span class=\"e\">When did you finish doing your homework?</span><br>正解：<span class=\"e\">Just before dinner.</span><br>When 〜? には「いつ」を答える。Because は Why、At my desk は Where への答え。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-36",
+   "lv": 1,
+   "a": "b",
+   "k": "比較級",
+   "kind": "返事を選ぶ",
+   "t": "🔊 セリフを聞いて、いちばん合う返事を選ぼう。",
+   "au": "el-36",
+   "say": "Which is bigger, the sun or the moon?",
+   "c": [
+    "The sun is.",
+    "Yes, it is.",
+    "It's beautiful tonight.",
+    "I like the moon."
+   ],
+   "ans": 0,
+   "h": [
+    "Which（どちら）で始まる質問。",
+    "英文：<span class=\"e\">Which is bigger, the sun or the moon?</span>"
+   ],
+   "e": "英文：<span class=\"e\">Which is bigger, the sun or the moon?</span><br>正解：<span class=\"e\">The sun is.</span><br>Which is 〜er, A or B? には「A is.」の形で答える。Yes / No では答えない。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-37",
+   "lv": 1,
+   "a": "b",
+   "k": "最上級",
+   "kind": "返事を選ぶ",
+   "t": "🔊 セリフを聞いて、いちばん合う返事を選ぼう。",
+   "au": "el-37",
+   "say": "Who is the tallest in your family?",
+   "c": [
+    "My brother is.",
+    "He is twenty.",
+    "Yes, he is tall.",
+    "In Osaka."
+   ],
+   "ans": 0,
+   "h": [
+    "Who（だれ）＋ the tallest。",
+    "英文：<span class=\"e\">Who is the tallest in your family?</span>"
+   ],
+   "e": "英文：<span class=\"e\">Who is the tallest in your family?</span><br>正解：<span class=\"e\">My brother is.</span><br>Who is the 〜est? には「人＋is.」で答える。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-38",
+   "lv": 2,
+   "a": "o",
+   "k": "as 〜 as",
+   "kind": "返事を選ぶ",
+   "t": "🔊 セリフを聞いて、いちばん合う返事を選ぼう。",
+   "au": "el-38",
+   "say": "Is your bag as heavy as mine?",
+   "c": [
+    "No, mine is lighter.",
+    "Yes, I have a bag.",
+    "It's under the desk.",
+    "I bought it yesterday."
+   ],
+   "ans": 0,
+   "h": [
+    "as heavy as mine＝「わたしのと同じくらい重い」。",
+    "英文：<span class=\"e\">Is your bag as heavy as mine?</span>"
+   ],
+   "e": "英文：<span class=\"e\">Is your bag as heavy as mine?</span><br>正解：<span class=\"e\">No, mine is lighter.</span><br>「同じくらい重い？」に「いいえ、わたしのほうが軽い」。lighter は light（軽い）の比較級。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-39",
+   "lv": 2,
+   "a": "o",
+   "k": "最上級",
+   "kind": "返事を選ぶ",
+   "t": "🔊 セリフを聞いて、いちばん合う返事を選ぼう。",
+   "au": "el-39",
+   "say": "Which season do you like the best?",
+   "c": [
+    "I like spring the best.",
+    "It's very hot.",
+    "Yes, I like it.",
+    "Last summer."
+   ],
+   "ans": 0,
+   "h": [
+    "Which season（どの季節）が いちばん好き？",
+    "英文：<span class=\"e\">Which season do you like the best?</span>"
+   ],
+   "e": "英文：<span class=\"e\">Which season do you like the best?</span><br>正解：<span class=\"e\">I like spring the best.</span><br>like 〜 the best＝「〜がいちばん好き」。同じ形で答える。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-40",
+   "lv": 3,
+   "a": "h",
+   "k": "比較級",
+   "kind": "返事を選ぶ",
+   "t": "🔊 セリフを聞いて、いちばん合う返事を選ぼう。",
+   "au": "el-40",
+   "say": "Is math more difficult than English for you?",
+   "c": [
+    "Yes, it's harder for me.",
+    "English is spoken in Canada.",
+    "No, I'm not a student.",
+    "It's at ten."
+   ],
+   "ans": 0,
+   "h": [
+    "more difficult than＝「〜より難しい」。",
+    "英文：<span class=\"e\">Is math more difficult than English for you?</span>"
+   ],
+   "e": "英文：<span class=\"e\">Is math more difficult than English for you?</span><br>正解：<span class=\"e\">Yes, it's harder for me.</span><br>Is 〜? に Yes で答えて、harder（より難しい）で言いかえている。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-41",
+   "lv": 1,
+   "a": "b",
+   "k": "過去の受け身",
+   "kind": "返事を選ぶ",
+   "t": "🔊 セリフを聞いて、いちばん合う返事を選ぼう。",
+   "au": "el-41",
+   "say": "When was this temple built?",
+   "c": [
+    "About 500 years ago.",
+    "By a famous man.",
+    "In Kyoto.",
+    "Yes, it was."
+   ],
+   "ans": 0,
+   "h": [
+    "When（いつ）＋ was built（建てられた）。",
+    "英文：<span class=\"e\">When was this temple built?</span>"
+   ],
+   "e": "英文：<span class=\"e\">When was this temple built?</span><br>正解：<span class=\"e\">About 500 years ago.</span><br>「いつ建てられた？」には時を答える。By 〜 は「だれによって」の答え。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-42",
+   "lv": 1,
+   "a": "b",
+   "k": "受け身",
+   "kind": "返事を選ぶ",
+   "t": "🔊 セリフを聞いて、いちばん合う返事を選ぼう。",
+   "au": "el-42",
+   "say": "What language is spoken in Brazil?",
+   "c": [
+    "Portuguese.",
+    "Yes, it is.",
+    "It's a big country.",
+    "I went there last year."
+   ],
+   "ans": 0,
+   "h": [
+    "What language（何語）が話されている？",
+    "英文：<span class=\"e\">What language is spoken in Brazil?</span>"
+   ],
+   "e": "英文：<span class=\"e\">What language is spoken in Brazil?</span><br>正解：<span class=\"e\">Portuguese.</span><br>What 〜? には Yes / No で答えない。言葉の名前を答える。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-43",
+   "lv": 2,
+   "a": "o",
+   "k": "by 〜",
+   "kind": "返事を選ぶ",
+   "t": "🔊 セリフを聞いて、いちばん合う返事を選ぼう。",
+   "au": "el-43",
+   "say": "Who was this picture painted by?",
+   "c": [
+    "By my grandfather.",
+    "Last year.",
+    "It's beautiful.",
+    "In his room."
+   ],
+   "ans": 0,
+   "h": [
+    "最後の by に注目。だれによって？",
+    "英文：<span class=\"e\">Who was this picture painted by?</span>"
+   ],
+   "e": "英文：<span class=\"e\">Who was this picture painted by?</span><br>正解：<span class=\"e\">By my grandfather.</span><br>Who 〜 by? ＝「だれによって〜された？」。By 〜. で答える。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-44",
+   "lv": 2,
+   "a": "o",
+   "k": "受け身の疑問文",
+   "kind": "返事を選ぶ",
+   "t": "🔊 セリフを聞いて、いちばん合う返事を選ぼう。",
+   "au": "el-44",
+   "say": "Is this computer used by your sister?",
+   "c": [
+    "Yes, she uses it every day.",
+    "No, I don't.",
+    "It's on the desk.",
+    "It was very expensive."
+   ],
+   "ans": 0,
+   "h": [
+    "Is 〜 used by your sister?＝「お姉さんに使われている？」",
+    "英文：<span class=\"e\">Is this computer used by your sister?</span>"
+   ],
+   "e": "英文：<span class=\"e\">Is this computer used by your sister?</span><br>正解：<span class=\"e\">Yes, she uses it every day.</span><br>Is で聞かれているので「No, I don't.」は合わない。Yes のあと、she uses it と言いかえている。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-45",
+   "lv": 3,
+   "a": "h",
+   "k": "受け身の疑問文",
+   "kind": "返事を選ぶ",
+   "t": "🔊 セリフを聞いて、いちばん合う返事を選ぼう。",
+   "au": "el-45",
+   "say": "Were you invited to Ken's party?",
+   "c": [
+    "Yes, and I'm going to go.",
+    "Yes, he did.",
+    "It's Ken's birthday.",
+    "At his house."
+   ],
+   "ans": 0,
+   "h": [
+    "Were you invited＝「あなたは招待された？」",
+    "英文：<span class=\"e\">Were you invited to Ken's party?</span>"
+   ],
+   "e": "英文：<span class=\"e\">Were you invited to Ken's party?</span><br>正解：<span class=\"e\">Yes, and I'm going to go.</span><br>Were you 〜? には Yes, I was. の形。he did は合わない。招待された → 行くつもり、とつながる。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-46",
+   "lv": 1,
+   "a": "b",
+   "k": "不定詞",
+   "kind": "1語あまる",
+   "t": "🔊 聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
+   "au": "el-46",
+   "say": "I want to play the guitar.",
+   "ord": [
+    [
+     "I",
+     0
+    ],
+    [
+     "want",
+     1
+    ],
+    [
+     "to",
+     2
+    ],
+    [
+     "play",
+     3
+    ],
+    [
+     "the",
+     4
+    ],
+    [
+     "guitar",
+     5
+    ],
+    [
+     "playing",
+     -1
+    ]
+   ],
+   "w": 1,
+   "x": 1,
+   "end": ".",
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "alt": [],
+   "h": [
+    "「わたしはギターをひきたいです。」",
+    "英文：<span class=\"e\">I want to play the guitar.</span>"
+   ],
+   "e": "英文：<span class=\"e\">I want to play the guitar.</span><br>「わたしはギターをひきたいです。」<br>使わない語：<b>playing</b>　want のあとは to ＋動詞の元の形。playing は使わない。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-47",
+   "lv": 1,
+   "a": "b",
+   "k": "動名詞",
+   "kind": "1語あまる",
+   "t": "🔊 聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
+   "au": "el-47",
+   "say": "We enjoyed swimming in the sea.",
+   "ord": [
+    [
+     "we",
+     0
+    ],
+    [
+     "enjoyed",
+     1
+    ],
+    [
+     "swimming",
+     2
+    ],
+    [
+     "in",
+     3
+    ],
+    [
+     "the",
+     4
+    ],
+    [
+     "sea",
+     5
+    ],
+    [
+     "to",
+     -1
+    ]
+   ],
+   "w": 1,
+   "x": 1,
+   "end": ".",
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "alt": [],
+   "h": [
+    "「わたしたちは海で泳いで楽しみました。」",
+    "英文：<span class=\"e\">We enjoyed swimming in the sea.</span>"
+   ],
+   "e": "英文：<span class=\"e\">We enjoyed swimming in the sea.</span><br>「わたしたちは海で泳いで楽しみました。」<br>使わない語：<b>to</b>　enjoy のあとは 〜ing。enjoy to 〜 とは言わない。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-48",
+   "lv": 2,
+   "a": "o",
+   "k": "動名詞",
+   "kind": "1語あまる",
+   "t": "🔊 聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
+   "au": "el-48",
+   "say": "He finished reading the book.",
+   "ord": [
+    [
+     "he",
+     0
+    ],
+    [
+     "finished",
+     1
+    ],
+    [
+     "reading",
+     2
+    ],
+    [
+     "the",
+     3
+    ],
+    [
+     "book",
+     4
+    ],
+    [
+     "to",
+     -1
+    ]
+   ],
+   "w": 1,
+   "x": 1,
+   "end": ".",
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "alt": [],
+   "h": [
+    "「彼はその本を読み終えました。」",
+    "英文：<span class=\"e\">He finished reading the book.</span>"
+   ],
+   "e": "英文：<span class=\"e\">He finished reading the book.</span><br>「彼はその本を読み終えました。」<br>使わない語：<b>to</b>　finish のあとも 〜ing。to は使わない。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-49",
+   "lv": 2,
+   "a": "o",
+   "k": "不定詞",
+   "kind": "1語あまる",
+   "t": "🔊 聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
+   "au": "el-49",
+   "say": "I hope to see you again.",
+   "ord": [
+    [
+     "I",
+     0
+    ],
+    [
+     "hope",
+     1
+    ],
+    [
+     "to",
+     2
+    ],
+    [
+     "see",
+     3
+    ],
+    [
+     "you",
+     4
+    ],
+    [
+     "again",
+     5
+    ],
+    [
+     "seeing",
+     -1
+    ]
+   ],
+   "w": 1,
+   "x": 1,
+   "end": ".",
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "alt": [],
+   "h": [
+    "「また会えるといいな。」",
+    "英文：<span class=\"e\">I hope to see you again.</span>"
+   ],
+   "e": "英文：<span class=\"e\">I hope to see you again.</span><br>「また会えるといいな。」<br>使わない語：<b>seeing</b>　hope のあとは to ＋動詞。hope 〜ing とは言わない。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-50",
+   "lv": 3,
+   "a": "h",
+   "k": "動名詞（主語）",
+   "kind": "1語あまる",
+   "t": "🔊 聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
+   "au": "el-50",
+   "say": "Playing soccer is fun.",
+   "ord": [
+    [
+     "playing",
+     0
+    ],
+    [
+     "soccer",
+     1
+    ],
+    [
+     "is",
+     2
+    ],
+    [
+     "fun",
+     3
+    ],
+    [
+     "to",
+     -1
+    ]
+   ],
+   "w": 1,
+   "x": 1,
+   "end": ".",
+   "ans": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "alt": [],
+   "h": [
+    "「サッカーをするのは楽しいです。」",
+    "英文：<span class=\"e\">Playing soccer is fun.</span>"
+   ],
+   "e": "英文：<span class=\"e\">Playing soccer is fun.</span><br>「サッカーをするのは楽しいです。」<br>使わない語：<b>to</b>　〜ing が主語。聞こえたのは Playing。to を入れると play の形が必要になる。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-51",
+   "lv": 1,
+   "a": "b",
+   "k": "比較級",
+   "kind": "1語あまる",
+   "t": "🔊 聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
+   "au": "el-51",
+   "say": "This bag is smaller than that one.",
+   "ord": [
+    [
+     "this",
+     0
+    ],
+    [
+     "bag",
+     1
+    ],
+    [
+     "is",
+     2
+    ],
+    [
+     "smaller",
+     3
+    ],
+    [
+     "than",
+     4
+    ],
+    [
+     "that",
+     5
+    ],
+    [
+     "one",
+     6
+    ],
+    [
+     "then",
+     -1
+    ]
+   ],
+   "w": 1,
+   "x": 1,
+   "end": ".",
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "alt": [],
+   "h": [
+    "「このかばんはあのかばんより小さいです。」",
+    "英文：<span class=\"e\">This bag is smaller than that one.</span>"
+   ],
+   "e": "英文：<span class=\"e\">This bag is smaller than that one.</span><br>「このかばんはあのかばんより小さいです。」<br>使わない語：<b>then</b>　比べるときは than。then（そのとき）と音がにているので注意。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-52",
+   "lv": 1,
+   "a": "b",
+   "k": "最上級",
+   "kind": "1語あまる",
+   "t": "🔊 聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
+   "au": "el-52",
+   "say": "She is the youngest of the four.",
+   "ord": [
+    [
+     "she",
+     0
+    ],
+    [
+     "is",
+     1
+    ],
+    [
+     "the",
+     2
+    ],
+    [
+     "youngest",
+     3
+    ],
+    [
+     "of",
+     4
+    ],
+    [
+     "the",
+     5
+    ],
+    [
+     "four",
+     6
+    ],
+    [
+     "in",
+     -1
+    ]
+   ],
+   "w": 1,
+   "x": 1,
+   "end": ".",
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "alt": [],
+   "h": [
+    "「彼女は4人の中でいちばん年下です。」",
+    "英文：<span class=\"e\">She is the youngest of the four.</span>"
+   ],
+   "e": "英文：<span class=\"e\">She is the youngest of the four.</span><br>「彼女は4人の中でいちばん年下です。」<br>使わない語：<b>in</b>　the four（4人）のように数・仲間のときは of。in は場所やグループ（in my class）。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-53",
+   "lv": 2,
+   "a": "o",
+   "k": "比較級",
+   "kind": "1語あまる",
+   "t": "🔊 聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
+   "au": "el-53",
+   "say": "This question is more difficult than that one.",
+   "ord": [
+    [
+     "this",
+     0
+    ],
+    [
+     "question",
+     1
+    ],
+    [
+     "is",
+     2
+    ],
+    [
+     "more",
+     3
+    ],
+    [
+     "difficult",
+     4
+    ],
+    [
+     "than",
+     5
+    ],
+    [
+     "that",
+     6
+    ],
+    [
+     "one",
+     7
+    ],
+    [
+     "most",
+     -1
+    ]
+   ],
+   "w": 1,
+   "x": 1,
+   "end": ".",
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "alt": [],
+   "h": [
+    "「この問題はあの問題より難しいです。」",
+    "英文：<span class=\"e\">This question is more difficult than that one.</span>"
+   ],
+   "e": "英文：<span class=\"e\">This question is more difficult than that one.</span><br>「この問題はあの問題より難しいです。」<br>使わない語：<b>most</b>　than があるので比較級の more。most は「いちばん」。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-54",
+   "lv": 2,
+   "a": "o",
+   "k": "as 〜 as",
+   "kind": "1語あまる",
+   "t": "🔊 聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
+   "au": "el-54",
+   "say": "I can run as fast as Ken.",
+   "ord": [
+    [
+     "I",
+     0
+    ],
+    [
+     "can",
+     1
+    ],
+    [
+     "run",
+     2
+    ],
+    [
+     "as",
+     3
+    ],
+    [
+     "fast",
+     4
+    ],
+    [
+     "as",
+     5
+    ],
+    [
+     "Ken",
+     6
+    ],
+    [
+     "than",
+     -1
+    ]
+   ],
+   "w": 1,
+   "x": 1,
+   "end": ".",
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "alt": [],
+   "h": [
+    "「わたしはケンと同じくらい速く走れます。」",
+    "英文：<span class=\"e\">I can run as fast as Ken.</span>"
+   ],
+   "e": "英文：<span class=\"e\">I can run as fast as Ken.</span><br>「わたしはケンと同じくらい速く走れます。」<br>使わない語：<b>than</b>　as 〜 as で「同じくらい」。than は使わない。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-55",
+   "lv": 3,
+   "a": "h",
+   "k": "like 〜 better",
+   "kind": "1語あまる",
+   "t": "🔊 聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
+   "au": "el-55",
+   "say": "I like cats better than dogs.",
+   "ord": [
+    [
+     "I",
+     0
+    ],
+    [
+     "like",
+     1
+    ],
+    [
+     "cats",
+     2
+    ],
+    [
+     "better",
+     3
+    ],
+    [
+     "than",
+     4
+    ],
+    [
+     "dogs",
+     5
+    ],
+    [
+     "best",
+     -1
+    ]
+   ],
+   "w": 1,
+   "x": 1,
+   "end": ".",
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "alt": [],
+   "h": [
+    "「わたしは犬よりねこのほうが好きです。」",
+    "英文：<span class=\"e\">I like cats better than dogs.</span>"
+   ],
+   "e": "英文：<span class=\"e\">I like cats better than dogs.</span><br>「わたしは犬よりねこのほうが好きです。」<br>使わない語：<b>best</b>　than があるので better。best は「いちばん」。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-56",
+   "lv": 1,
+   "a": "b",
+   "k": "受け身",
+   "kind": "1語あまる",
+   "t": "🔊 聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
+   "au": "el-56",
+   "say": "This room is cleaned every day.",
+   "ord": [
+    [
+     "this",
+     0
+    ],
+    [
+     "room",
+     1
+    ],
+    [
+     "is",
+     2
+    ],
+    [
+     "cleaned",
+     3
+    ],
+    [
+     "every",
+     4
+    ],
+    [
+     "day",
+     5
+    ],
+    [
+     "cleaning",
+     -1
+    ]
+   ],
+   "w": 1,
+   "x": 1,
+   "end": ".",
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "alt": [],
+   "h": [
+    "「この部屋は毎日そうじされます。」",
+    "英文：<span class=\"e\">This room is cleaned every day.</span>"
+   ],
+   "e": "英文：<span class=\"e\">This room is cleaned every day.</span><br>「この部屋は毎日そうじされます。」<br>使わない語：<b>cleaning</b>　受け身は be動詞＋過去分詞（cleaned）。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-57",
+   "lv": 1,
+   "a": "b",
+   "k": "by 〜",
+   "kind": "1語あまる",
+   "t": "🔊 聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
+   "au": "el-57",
+   "say": "The cake was made by my sister.",
+   "ord": [
+    [
+     "the",
+     0
+    ],
+    [
+     "cake",
+     1
+    ],
+    [
+     "was",
+     2
+    ],
+    [
+     "made",
+     3
+    ],
+    [
+     "by",
+     4
+    ],
+    [
+     "my",
+     5
+    ],
+    [
+     "sister",
+     6
+    ],
+    [
+     "for",
+     -1
+    ]
+   ],
+   "w": 1,
+   "x": 1,
+   "end": ".",
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "alt": [],
+   "h": [
+    "「そのケーキは姉によって作られました。」",
+    "英文：<span class=\"e\">The cake was made by my sister.</span>"
+   ],
+   "e": "英文：<span class=\"e\">The cake was made by my sister.</span><br>「そのケーキは姉によって作られました。」<br>使わない語：<b>for</b>　聞こえたのは by（〜によって）。for だと「〜のために」になる。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-58",
+   "lv": 2,
+   "a": "o",
+   "k": "過去の受け身",
+   "kind": "1語あまる",
+   "t": "🔊 聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
+   "au": "el-58",
+   "say": "These pictures were taken in Kyoto.",
+   "ord": [
+    [
+     "these",
+     0
+    ],
+    [
+     "pictures",
+     1
+    ],
+    [
+     "were",
+     2
+    ],
+    [
+     "taken",
+     3
+    ],
+    [
+     "in",
+     4
+    ],
+    [
+     "Kyoto",
+     5
+    ],
+    [
+     "took",
+     -1
+    ]
+   ],
+   "w": 1,
+   "x": 1,
+   "end": ".",
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "alt": [],
+   "h": [
+    "「これらの写真は京都でとられました。」",
+    "英文：<span class=\"e\">These pictures were taken in Kyoto.</span>"
+   ],
+   "e": "英文：<span class=\"e\">These pictures were taken in Kyoto.</span><br>「これらの写真は京都でとられました。」<br>使わない語：<b>took</b>　受け身なので過去分詞 taken。took は過去形。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-59",
+   "lv": 2,
+   "a": "o",
+   "k": "受け身の疑問文",
+   "kind": "1語あまる",
+   "t": "🔊 聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
+   "au": "el-59",
+   "say": "Was this letter written by Mary?",
+   "ord": [
+    [
+     "was",
+     0
+    ],
+    [
+     "this",
+     1
+    ],
+    [
+     "letter",
+     2
+    ],
+    [
+     "written",
+     3
+    ],
+    [
+     "by",
+     4
+    ],
+    [
+     "Mary",
+     5
+    ],
+    [
+     "wrote",
+     -1
+    ]
+   ],
+   "w": 1,
+   "x": 1,
+   "end": "?",
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "alt": [],
+   "h": [
+    "「この手紙はメアリーによって書かれましたか。」",
+    "英文：<span class=\"e\">Was this letter written by Mary?</span>"
+   ],
+   "e": "英文：<span class=\"e\">Was this letter written by Mary?</span><br>「この手紙はメアリーによって書かれましたか。」<br>使わない語：<b>wrote</b>　受け身の疑問文は Was ＋主語＋過去分詞。wrote は過去形。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-60",
+   "lv": 3,
+   "a": "h",
+   "k": "助動詞＋受け身",
+   "kind": "1語あまる",
+   "t": "🔊 聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
+   "au": "el-60",
+   "say": "Many stars can be seen from here.",
+   "ord": [
+    [
+     "many",
+     0
+    ],
+    [
+     "stars",
+     1
+    ],
+    [
+     "can",
+     2
+    ],
+    [
+     "be",
+     3
+    ],
+    [
+     "seen",
+     4
+    ],
+    [
+     "from",
+     5
+    ],
+    [
+     "here",
+     6
+    ],
+    [
+     "see",
+     -1
+    ]
+   ],
+   "w": 1,
+   "x": 1,
+   "end": ".",
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "alt": [],
+   "h": [
+    "「ここからたくさんの星が見えます（見られます）。」",
+    "英文：<span class=\"e\">Many stars can be seen from here.</span>"
+   ],
+   "e": "英文：<span class=\"e\">Many stars can be seen from here.</span><br>「ここからたくさんの星が見えます（見られます）。」<br>使わない語：<b>see</b>　can be ＋過去分詞（seen）＝「〜されることができる」。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-61",
+   "lv": 1,
+   "a": "b",
+   "k": "than / then",
+   "kind": "聞き分け",
+   "t": "🔊 英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
+   "au": "el-61",
+   "say": "Ken is taller than his father.",
+   "gap": "Ken is taller （　　） his （　　）.",
+   "pk": [
+    "than",
+    "father",
+    "then",
+    "mother",
+    "brother"
+   ],
+   "ans": [
+    0,
+    1
+   ],
+   "h": [
+    "「ケンはお父さんより背が高い」",
+    "英文：<span class=\"e\">Ken is taller than his father.</span>"
+   ],
+   "e": "英文：<span class=\"e\">Ken is taller than his father.</span><br>比べる than は「ザン」と弱く聞こえる。then（ゼン）と聞き分けよう。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-62",
+   "lv": 1,
+   "a": "b",
+   "k": "by / for",
+   "kind": "聞き分け",
+   "t": "🔊 英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
+   "au": "el-62",
+   "say": "This cake was made by my mother.",
+   "gap": "This cake was （　　） （　　） my mother.",
+   "pk": [
+    "made",
+    "by",
+    "make",
+    "for",
+    "from"
+   ],
+   "ans": [
+    0,
+    1
+   ],
+   "h": [
+    "「このケーキは母が作った」",
+    "英文：<span class=\"e\">This cake was made by my mother.</span>"
+   ],
+   "e": "英文：<span class=\"e\">This cake was made by my mother.</span><br>was のあとは過去分詞 made。「〜によって」の by。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-63",
+   "lv": 1,
+   "a": "b",
+   "k": "play / pray",
+   "kind": "聞き分け",
+   "t": "🔊 英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
+   "au": "el-63",
+   "say": "I went to the park to play tennis.",
+   "gap": "I （　　） to the park to （　　） tennis.",
+   "pk": [
+    "went",
+    "play",
+    "want",
+    "pray",
+    "played"
+   ],
+   "ans": [
+    0,
+    1
+   ],
+   "h": [
+    "「テニスをしに公園へ行った」",
+    "英文：<span class=\"e\">I went to the park to play tennis.</span>"
+   ],
+   "e": "英文：<span class=\"e\">I went to the park to play tennis.</span><br>went（行った）と want（ほしい）、play（L）と pray（R）を聞き分ける。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-64",
+   "lv": 2,
+   "a": "o",
+   "k": "read / lead",
+   "kind": "聞き分け",
+   "t": "🔊 英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
+   "au": "el-64",
+   "say": "She enjoyed reading comics last night.",
+   "gap": "She （　　） （　　） comics last night.",
+   "pk": [
+    "enjoyed",
+    "reading",
+    "enjoys",
+    "leading",
+    "read"
+   ],
+   "ans": [
+    0,
+    1
+   ],
+   "h": [
+    "「昨夜マンガを読んで楽しんだ」",
+    "英文：<span class=\"e\">She enjoyed reading comics last night.</span>"
+   ],
+   "e": "英文：<span class=\"e\">She enjoyed reading comics last night.</span><br>enjoyed の最後の「ド」と、reading の R の音に注目。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-65",
+   "lv": 2,
+   "a": "o",
+   "k": "heavy / heavier",
+   "kind": "聞き分け",
+   "t": "🔊 英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
+   "au": "el-65",
+   "say": "My bag is as heavy as yours.",
+   "gap": "My bag is as （　　） as （　　）.",
+   "pk": [
+    "heavy",
+    "yours",
+    "heavier",
+    "your",
+    "ours"
+   ],
+   "ans": [
+    0,
+    1
+   ],
+   "h": [
+    "「わたしのかばんはあなたのと同じくらい重い」",
+    "英文：<span class=\"e\">My bag is as heavy as yours.</span>"
+   ],
+   "e": "英文：<span class=\"e\">My bag is as heavy as yours.</span><br>as 〜 as のあいだは元の形（heavy）。最後は yours（あなたのもの）。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-66",
+   "lv": 2,
+   "a": "o",
+   "k": "most / more",
+   "kind": "聞き分け",
+   "t": "🔊 英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
+   "au": "el-66",
+   "say": "This is the most popular game in Japan.",
+   "gap": "This is the （　　） popular game （　　） Japan.",
+   "pk": [
+    "most",
+    "in",
+    "more",
+    "of",
+    "on"
+   ],
+   "ans": [
+    0,
+    1
+   ],
+   "h": [
+    "「これは日本でいちばん人気のゲームだ」",
+    "英文：<span class=\"e\">This is the most popular game in Japan.</span>"
+   ],
+   "e": "英文：<span class=\"e\">This is the most popular game in Japan.</span><br>the most 〜＝いちばん。場所（Japan）の前は in。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-67",
+   "lv": 1,
+   "a": "b",
+   "k": "many / money",
+   "kind": "聞き分け",
+   "t": "🔊 英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
+   "au": "el-67",
+   "say": "English is spoken in many countries.",
+   "gap": "English is （　　） in （　　） countries.",
+   "pk": [
+    "spoken",
+    "many",
+    "speaking",
+    "much",
+    "money"
+   ],
+   "ans": [
+    0,
+    1
+   ],
+   "h": [
+    "「英語は多くの国で話されている」",
+    "英文：<span class=\"e\">English is spoken in many countries.</span>"
+   ],
+   "e": "英文：<span class=\"e\">English is spoken in many countries.</span><br>is spoken＝受け身。many（メニ）と money（マニ）を聞き分ける。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-68",
+   "lv": 3,
+   "a": "h",
+   "k": "were / was",
+   "kind": "聞き分け",
+   "t": "🔊 英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
+   "au": "el-68",
+   "say": "We were invited to the party.",
+   "gap": "We （　　） （　　） to the party.",
+   "pk": [
+    "were",
+    "invited",
+    "are",
+    "was",
+    "inviting"
+   ],
+   "ans": [
+    0,
+    1
+   ],
+   "h": [
+    "「わたしたちはパーティーに招待された」",
+    "英文：<span class=\"e\">We were invited to the party.</span>"
+   ],
+   "e": "英文：<span class=\"e\">We were invited to the party.</span><br>We のあとは were。受け身なので invited。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-69",
+   "lv": 3,
+   "a": "h",
+   "k": "then / than",
+   "kind": "聞き分け",
+   "t": "🔊 英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
+   "au": "el-69",
+   "say": "Then I started to study English.",
+   "gap": "（　　） I started to （　　） English.",
+   "pk": [
+    "then",
+    "study",
+    "than",
+    "stay",
+    "studied"
+   ],
+   "ans": [
+    0,
+    1
+   ],
+   "h": [
+    "「それから英語を勉強し始めた」",
+    "英文：<span class=\"e\">Then I started to study English.</span>"
+   ],
+   "e": "英文：<span class=\"e\">Then I started to study English.</span><br>文の最初の Then（それから）。to のあとは元の形 study。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-70",
+   "lv": 1,
+   "a": "b",
+   "k": "walk / work",
+   "kind": "聞き分け",
+   "t": "🔊 英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
+   "au": "el-70",
+   "say": "He walked to school this morning.",
+   "gap": "He （　　） to school （　　） morning.",
+   "pk": [
+    "walked",
+    "this",
+    "worked",
+    "walk",
+    "these"
+   ],
+   "ans": [
+    0,
+    1
+   ],
+   "h": [
+    "「彼は今朝、学校まで歩いた」",
+    "英文：<span class=\"e\">He walked to school this morning.</span>"
+   ],
+   "e": "英文：<span class=\"e\">He walked to school this morning.</span><br>walk（ウォーク）と work（ワーク）。this morning＝今朝。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-71",
+   "lv": 2,
+   "a": "o",
+   "k": "cold / called",
+   "kind": "聞き分け",
+   "t": "🔊 英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
+   "au": "el-71",
+   "say": "I want something cold to drink.",
+   "gap": "I want something （　　） to （　　）.",
+   "pk": [
+    "cold",
+    "drink",
+    "called",
+    "drank",
+    "think"
+   ],
+   "ans": [
+    0,
+    1
+   ],
+   "h": [
+    "「何か冷たい飲み物がほしい」",
+    "英文：<span class=\"e\">I want something cold to drink.</span>"
+   ],
+   "e": "英文：<span class=\"e\">I want something cold to drink.</span><br>cold（コウルド）と called（コールド）はにている。to のあとは元の形 drink。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-72",
+   "lv": 2,
+   "a": "o",
+   "k": "than / that",
+   "kind": "聞き分け",
+   "t": "🔊 英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
+   "au": "el-72",
+   "say": "This bridge is longer than that one.",
+   "gap": "This bridge is （　　） （　　） that one.",
+   "pk": [
+    "longer",
+    "than",
+    "longest",
+    "then",
+    "these"
+   ],
+   "ans": [
+    0,
+    1
+   ],
+   "h": [
+    "「この橋はあの橋より長い」",
+    "英文：<span class=\"e\">This bridge is longer than that one.</span>"
+   ],
+   "e": "英文：<span class=\"e\">This bridge is longer than that one.</span><br>longer than＝「〜より長い」。than（ザン）と then（ゼン）を聞き分けよう。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-73",
+   "lv": 3,
+   "a": "h",
+   "k": "sent / send",
+   "kind": "聞き分け",
+   "t": "🔊 英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
+   "au": "el-73",
+   "say": "The letters were sent from Canada.",
+   "gap": "The letters were （　　） （　　） Canada.",
+   "pk": [
+    "sent",
+    "from",
+    "send",
+    "for",
+    "by"
+   ],
+   "ans": [
+    0,
+    1
+   ],
+   "h": [
+    "「その手紙はカナダから送られた」",
+    "英文：<span class=\"e\">The letters were sent from Canada.</span>"
+   ],
+   "e": "英文：<span class=\"e\">The letters were sent from Canada.</span><br>were のあとは過去分詞 sent。「〜から」は from。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-74",
+   "lv": 3,
+   "a": "h",
+   "k": "word / world",
+   "kind": "聞き分け",
+   "t": "🔊 英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
+   "au": "el-74",
+   "say": "Can you read this word?",
+   "gap": "Can you （　　） this （　　）?",
+   "pk": [
+    "read",
+    "word",
+    "lead",
+    "world",
+    "walk"
+   ],
+   "ans": [
+    0,
+    1
+   ],
+   "h": [
+    "「この単語が読める？」",
+    "英文：<span class=\"e\">Can you read this word?</span>"
+   ],
+   "e": "英文：<span class=\"e\">Can you read this word?</span><br>word（ワード）と world（ワールド）。world には L の音が入る。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-75",
+   "lv": 3,
+   "a": "h",
+   "k": "every / very",
+   "kind": "聞き分け",
+   "t": "🔊 英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
+   "au": "el-75",
+   "say": "Is this room cleaned every day?",
+   "gap": "Is this room （　　） （　　） day?",
+   "pk": [
+    "cleaned",
+    "every",
+    "clean",
+    "very",
+    "each"
+   ],
+   "ans": [
+    0,
+    1
+   ],
+   "h": [
+    "「この部屋は毎日そうじされる？」",
+    "英文：<span class=\"e\">Is this room cleaned every day?</span>"
+   ],
+   "e": "英文：<span class=\"e\">Is this room cleaned every day?</span><br>Is ＋主語のあとは過去分詞 cleaned。every day＝毎日。",
    "unit": "e2-listen"
   }
  ]

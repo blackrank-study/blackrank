@@ -1,5 +1,5 @@
 /* BLACK RANK service worker — 電波がなくても動くように保存する */
-const VERSION = "br-1.12.0";
+const VERSION = "br-1.13.0";
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "css/app.css",
   "js/config.js", "js/sfx.js", "js/figs.js", "js/gems.js", "js/store.js", "js/engine.js", "js/app.js",
@@ -19,6 +19,29 @@ const FILES = [
   "audio/el-25_n.mp3", "audio/el-25_s.mp3", "audio/el-26_n.mp3", "audio/el-26_s.mp3",
   "audio/el-27_n.mp3", "audio/el-27_s.mp3", "audio/el-28_n.mp3", "audio/el-28_s.mp3",
   "audio/el-29_n.mp3", "audio/el-29_s.mp3", "audio/el-30_n.mp3", "audio/el-30_s.mp3",
+  "audio/el-31_n.mp3", "audio/el-31_s.mp3", "audio/el-32_n.mp3", "audio/el-32_s.mp3",
+  "audio/el-33_n.mp3", "audio/el-33_s.mp3", "audio/el-34_n.mp3", "audio/el-34_s.mp3",
+  "audio/el-35_n.mp3", "audio/el-35_s.mp3", "audio/el-36_n.mp3", "audio/el-36_s.mp3",
+  "audio/el-37_n.mp3", "audio/el-37_s.mp3", "audio/el-38_n.mp3", "audio/el-38_s.mp3",
+  "audio/el-39_n.mp3", "audio/el-39_s.mp3", "audio/el-40_n.mp3", "audio/el-40_s.mp3",
+  "audio/el-41_n.mp3", "audio/el-41_s.mp3", "audio/el-42_n.mp3", "audio/el-42_s.mp3",
+  "audio/el-43_n.mp3", "audio/el-43_s.mp3", "audio/el-44_n.mp3", "audio/el-44_s.mp3",
+  "audio/el-45_n.mp3", "audio/el-45_s.mp3", "audio/el-46_n.mp3", "audio/el-46_s.mp3",
+  "audio/el-47_n.mp3", "audio/el-47_s.mp3", "audio/el-48_n.mp3", "audio/el-48_s.mp3",
+  "audio/el-49_n.mp3", "audio/el-49_s.mp3", "audio/el-50_n.mp3", "audio/el-50_s.mp3",
+  "audio/el-51_n.mp3", "audio/el-51_s.mp3", "audio/el-52_n.mp3", "audio/el-52_s.mp3",
+  "audio/el-53_n.mp3", "audio/el-53_s.mp3", "audio/el-54_n.mp3", "audio/el-54_s.mp3",
+  "audio/el-55_n.mp3", "audio/el-55_s.mp3", "audio/el-56_n.mp3", "audio/el-56_s.mp3",
+  "audio/el-57_n.mp3", "audio/el-57_s.mp3", "audio/el-58_n.mp3", "audio/el-58_s.mp3",
+  "audio/el-59_n.mp3", "audio/el-59_s.mp3", "audio/el-60_n.mp3", "audio/el-60_s.mp3",
+  "audio/el-61_n.mp3", "audio/el-61_s.mp3", "audio/el-62_n.mp3", "audio/el-62_s.mp3",
+  "audio/el-63_n.mp3", "audio/el-63_s.mp3", "audio/el-64_n.mp3", "audio/el-64_s.mp3",
+  "audio/el-65_n.mp3", "audio/el-65_s.mp3", "audio/el-66_n.mp3", "audio/el-66_s.mp3",
+  "audio/el-67_n.mp3", "audio/el-67_s.mp3", "audio/el-68_n.mp3", "audio/el-68_s.mp3",
+  "audio/el-69_n.mp3", "audio/el-69_s.mp3", "audio/el-70_n.mp3", "audio/el-70_s.mp3",
+  "audio/el-71_n.mp3", "audio/el-71_s.mp3", "audio/el-72_n.mp3", "audio/el-72_s.mp3",
+  "audio/el-73_n.mp3", "audio/el-73_s.mp3", "audio/el-74_n.mp3", "audio/el-74_s.mp3",
+  "audio/el-75_n.mp3", "audio/el-75_s.mp3",
   "fonts/zkg-medium.woff2", "fonts/zkg-bold.woff2", "fonts/zkg-black.woff2",
   "fonts/chakra-medium.woff2", "fonts/chakra-semibold.woff2", "fonts/chakra-bold.woff2",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/maskable-512.png"
