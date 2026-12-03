@@ -52,8 +52,25 @@
     ticket: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/></svg>',
     moon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>',
     medal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M8 2h8l-2 7h-4zM12 22a6 6 0 1 0 0-12 6 6 0 0 0 0 12z"/><path d="M12 13.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="currentColor" stroke="none"/></svg>',
-    share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7"/></svg>'
+    share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7"/></svg>',
+    oni: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 2.5l1.3 4.6M16.5 2.5l-1.3 4.6M4.5 13.5a7.5 7.5 0 0 0 15 0c0-3.2-1.6-5.6-3.6-6.6H8.1c-2 1-3.6 3.4-3.6 6.6z"/><path d="M8 11.6l2.4 1.1M16 11.6l-2.4 1.1M9 16.6h6M10.4 16.6v1.5M13.6 16.6v1.5"/></svg>',
+    phones: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="7" rx="1.6"/><rect x="16.5" y="14" width="4.5" height="7" rx="1.6"/></svg>',
+    timer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 10v3.8l2.6 1.8M9.5 2.5h5"/></svg>',
+    heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"/></svg>',
+    heartF: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5s-8.6-5-8.6-11A5.1 5.1 0 0 1 12 6a5.1 5.1 0 0 1 8.6 3.5c0 6-8.6 11-8.6 11z"/></svg>',
+    heartX: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"/><path d="M12.6 7.6l-2 3.6 3 1.8-1.8 3.4"/></svg>',
+    pencil: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.2-4.6L15.6 5a2.1 2.1 0 0 1 3 3L8.2 18.4zM13.6 7l3 3"/></svg>',
+    ear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5a5.5 5.5 0 0 1 11 0c0 3.2-3 4.2-3 7.2a3 3 0 0 1-5.6 1.4"/><path d="M9.8 10a2.2 2.2 0 0 1 4.4 0c0 1.3-1.2 1.8-1.7 2.8"/></svg>',
+    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg>',
+    speaker: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L13 5v14l-5.5-4.5H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.6 7.6 0 0 1 0 11"/></svg>',
+    turtle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 16.5a8 7.5 0 0 1 16 0z"/><path d="M8 9.6l1.6 6.9M13 9.6l-1.6 6.9M18.2 13.2h1.6a2 2 0 1 0-1-3.7M5.5 16.5v2.6M15.5 16.5v2.6"/></svg>',
+    ask: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9.5L5 20v-4H4z"/><path d="M12 8v5M9.5 10.5h5"/></svg>',
+    sparkle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8zM18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg>',
+    help: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.6"/><circle cx="12" cy="16.8" r=".4" fill="currentColor"/></svg>'
   };
+
+  /* 文の中に入れるアイコン（絵文字のかわり）。cls: gold / beni / ok / sub */
+  const I = (name, cls) => IC[name].replace("<svg", `<svg class="ico ${cls || ""}" aria-hidden="true"`);
 
   /* ---------- 共通 ---------- */
   let S, route = "home", routeArg = null, sess = null, cur = null, lessonState = null;
@@ -142,23 +159,53 @@
   }
 
   /* ---------- ヘッダー ---------- */
+  // ロゴ：ふだんは月の金でしずかに光る。休んで宝石にヒビが入っているときだけグリッチ
   function header() {
-    const w = Engine.wallet(), st = Engine.streak();
-    return `<div class="hdr"><div class="logo glitch" data-text="BLACK RANK">BLACK RANK</div>
-      <div class="pills"><span class="pill${st ? " hot" : ""}" aria-label="連続${st}日">${IC.flame.replace("<svg", `<svg style="color:${st ? "var(--ink)" : "var(--mute)"}"`)}<span>${st}</span></span>
-      <span class="pill" aria-label="${w.balance}ポイント">${IC.pt}<span>${fmt(w.balance)}</span></span></div></div>`;
+    const w = Engine.wallet(), st = Engine.streak(), bad = Engine.decayState() !== "ok";
+    return `<div class="hdr"><div class="logo ${bad ? "glitch" : "moonlit"}" data-text="BLACK RANK">BLACK RANK</div>
+      <div class="pills"><span class="pill${st ? " hot" : ""}" aria-label="連続${st}日">${IC.flame.replace("<svg", `<svg style="color:${st ? "var(--gold)" : "var(--mute)"}"`)}<span>${st}</span></span>
+      <span class="pill" aria-label="${w.balance}ポイント">${IC.pt.replace("<svg", '<svg style="color:var(--gold)"')}<span>${fmt(w.balance)}</span></span></div></div>`;
   }
-  function rankCard(big) {
+
+  /* ---------- 月丸（ホームのひとこと） ---------- */
+  // 場面で表情とセリフが変わる。上から順に当てはまったものを使う
+  function tsukimaru() {
+    const ds = Engine.decayState(), n = Engine.idleDays(), q = Engine.quota(), st = S.streak.n;
+    const met = q.met, nm = nextMilestone(st);
+    const uid = Engine.autoUnit(), u = Engine.data.units.find(x => x.id === uid), un = u ? u.name : "";
+    const h = new Date().getHours();
+    if (ds === "down" || ds === "glitch") return ["sad", `${n}日ぶり…さみしかった。<br>1問だけでもやろ`];
+    if (ds === "crack") return ["surprised", "宝石にヒビ！<br>1問解けば直るよ"];
+    if (met && q.unlimited) return ["joy", "テスト前モード！<br>解くほどポイント"];
+    if (met) return [h >= 21 ? "sleepy" : "happy", h >= 21 ? "今日のぶんはOK。<br>おやすみ" : "ノルマ達成！<br>えらすぎる"];
+    if (q.unlimited) return ["think", "テスト前モード。<br>何回でもポイント"];
+    if (h >= 22 || h < 5) return ["sleepy", "もう遅いよ。<br>1レッスンだけやって寝よ"];
+    if (st && nm && nm - st === 1) return ["joy", `あと1日で${nm}日！<br>ボーナス +${C.MILESTONES[nm]}pt`];
+    if (st && h >= 19) return ["think", `連続${st}日、<br>今日もつなごう`];
+    if (q.done > 0 && q.done < q.lessons) return ["happy", `いいね、あと${Math.max(0, q.lessons - q.done)}回。<br>この調子`];
+    if (h < 11) return ["normal", `おはよう。<br>今日は「${un}」から`];
+    return ["normal", `今日は「${un}」、<br>${q.size}問いこう`];
+  }
+
+  /* ---------- 主役：宝石＋月丸 ---------- */
+  function heroCard() {
     const ds = Engine.decayState(), p = Engine.power(), r = S.rank, next = RANKS[r + 1];
     const n = Engine.idleDays();
     const tag = ds === "crack" ? `${n}日休んでヒビが入った` : ds === "glitch" ? `${n}日休んでグリッチ中` : ds === "down" ? `${n}日休んでランクダウン` : "";
-    return `<div class="card rank-card corner">${GEM(r, { crack: ds !== "ok", cls: "float" })}
-      <div class="grow"><div class="k">RANK ・ 偏差値 ${RANKS[r].dev}</div><div class="rank-name glitch" data-text="${RANKS[r].id}">${RANKS[r].id}</div>
-      <div class="rank-sub">${next ? `実力ゲージ（${next.id} 昇格戦まで）` : "最高ランク"}</div>
-      <div class="meter" style="margin-top:6px"><i style="width:${Math.round(p * 100)}%"></i></div>
-      ${tag ? `<div class="state-tag">${tag}</div>` : ""}</div></div>`;
+    const [face, line] = tsukimaru();
+    return `<section class="hero" aria-label="ランクと月丸">
+      <div class="hero-stage">
+        <div class="hero-gem"><i class="halo"></i>${GEM(r, { crack: ds !== "ok", cls: "float" })}</div>
+        <div class="hero-cat"><div class="bubble">${line}</div><img class="chara cat ${face}" src="img/chara/cat_${face}.webp" alt="月丸" width="120" height="146"></div>
+      </div>
+      <div class="hero-rank">
+        <div class="k">RANK ・ 偏差値 ${RANKS[r].dev}</div>
+        <div class="rank-name">${RANKS[r].id}</div>
+        <div class="meter"><i style="width:${Math.round(p * 100)}%"></i></div>
+        <div class="rank-sub">${next ? `${next.id} 昇格戦まで ${Math.round(p * 100)}%` : "最高ランク"}</div>
+        ${tag ? `<div class="state-tag">${tag}</div>` : ""}
+      </div></section>`;
   }
-
   /* ---------- ホーム ---------- */
   const SCREENS = {};
   SCREENS.home = {
@@ -169,22 +216,25 @@
       const days = ["日", "月", "火", "水", "木", "金", "土"];
       const wk = Array.from({ length: 7 }, (_, i) => { const ds = Engine.addDays(t, i - 6); const [y, m, d] = ds.split("-").map(Number); const dt = new Date(y, m - 1, d); const done = Engine.isMet(ds), frz = Engine.isFrozen(ds); return `<div class="${done ? "done" : frz ? "frz" : ""}${i === 6 ? " today" : ""}"><b>${done ? IC.check.replace("<svg", '<svg width="14" height="14"') : frz ? IC.moon : d}</b>${days[dt.getDay()]}</div>`; }).join("");
       const uid = Engine.autoUnit(), u = Engine.data.units.find(x => x.id === uid), us = Engine.unitStats(uid);
+      const weakN = weakList().filter(x => x.weak).length;
+      const chev = IC.back.replace("<svg", '<svg width="18" height="18" class="chev"');
       return `${header()}${installHint()}<div class="stack">
-        ${streakCard()}
-        ${rankCard()}
-        ${subjTabs()}
-        <div class="card">
+        ${heroCard()}
+        <div class="card lesson-card">
           <div class="row between"><div><div class="k">TODAY</div><h2>${met ? "今日のノルマ達成！" : q.unlimited ? "テスト前モード" : "今日のレッスン"}</h2></div>
-          <div class="num" style="font-size:15px;font-weight:700">${q.unlimited ? "∞" : `${Math.min(q.done, q.lessons)} / ${q.lessons}`}</div></div>
-          ${q.unlimited ? '<p class="sub" style="margin:6px 0 14px;font-size:13px">テスト前なので、何回でもポイントがもらえます</p>' : `<div class="quota-dots">${dots}</div>`}
-          <div class="row" style="gap:12px;margin-bottom:14px"><div class="grow"><div class="sub" style="font-size:12px;font-weight:700">次の単元（おまかせ）</div><div style="font-weight:900">${u.name}　<span class="num sub" style="font-size:13px">Lv${us.lv} ${lvn(us.lv, uid)}</span></div></div>
-          <div class="sub num" style="font-size:12px;text-align:right">${q.size}問<br>${q.week}週目</div></div>
+          <div class="num lc-count">${q.unlimited ? "∞" : `${Math.min(q.done, q.lessons)}<small>/${q.lessons}</small>`}</div></div>
+          ${q.unlimited ? '<p class="sub" style="margin:6px 0 12px;font-size:13px">テスト前なので、何回でもポイントがもらえます</p>' : `<div class="quota-dots">${dots}</div>`}
+          ${subjTabs()}
+          <div class="lc-next"><span class="sj-dot sj-${curSubj().id}"></span><div class="grow"><div class="nm">${u.name}</div><div class="ds num">Lv${us.lv} ${lvn(us.lv, uid)} ・ ${q.size}問</div></div><span class="ds">おまかせ</span></div>
           <button class="btn" id="start"><span class="sheen"></span>${IC.play}${!met ? "レッスンをはじめる" : Engine.canEarn(uid) ? "ボーナスレッスン ＋pt" : "おかわり練習（ポイントなし）"}</button>
         </div>
-        ${energyCard()}
-        <button class="card unit" id="weakGo" style="margin:0"><div class="ring" style="display:grid;place-items:center">${IC.target.replace("<svg", '<svg width="26" height="26" style="position:absolute;inset:0;margin:auto"')}</div><div class="grow"><div class="nm">ニガテ特訓</div><div class="ds">${(() => { const w = weakList(); const n = w.filter(x => x.weak).length; return n ? `ニガテが ${n}こ。選んで集中練習` : "テーマを選んで集中練習"; })()}</div></div>${IC.back.replace("<svg", '<svg width="20" height="20" style="transform:scaleX(-1);color:var(--sub)"')}</button>
+        ${statsRow()}
+        <div class="sec-title"><b>MORE</b><span>ほかの練習</span></div>
+        <div class="card flat more-list">
+          <button class="more" id="weakGo"><i class="mi ng">${IC.target}</i><div class="grow"><div class="nm">ニガテ特訓</div><div class="ds">${weakN ? `ニガテが ${weakN}こ。選んで集中練習` : "テーマを選んで集中練習"}</div></div>${chev}</button>
+          ${due ? `<button class="more" id="review"><i class="mi">${IC.redo}<b class="num">${due}</b></i><div class="grow"><div class="nm">出し直しの問題</div><div class="ds">前にまちがえた問題が ${due}問${(() => { const ru = Engine.reviewUnit(curSubj().id), uu = Engine.data.units.find(x => x.id === ru); return uu ? "。まずは「" + uu.name + "」から" : ""; })()}</div></div>${chev}</button>` : ""}
+        </div>
         ${questCard()}
-        ${due ? `<button class="card unit" id="review" style="margin:0"><div class="ring">${ring(0)}<b>${due}</b></div><div class="grow"><div class="nm">出し直しの問題</div><div class="ds">前にまちがえた問題が ${due}問。${(() => { const ru = Engine.reviewUnit(curSubj().id), uu = Engine.data.units.find(x => x.id === ru); return uu ? "まずは「" + uu.name + "」から" : ""; })()}</div></div>${IC.redo.replace("<svg", '<svg width="22" height="22" style="color:var(--sub)"')}</button>` : ""}
         <div class="sec-title"><b>THIS WEEK</b><span>${IC.check.replace("<svg", '<svg width="11" height="11" style="vertical-align:-1px"')} ノルマ達成　${IC.moon.replace("<svg", '<svg width="11" height="11" style="vertical-align:-1px"')} おやすみ</span></div>
         <div class="card flat"><div class="week">${wk}</div></div>
         <p class="note" style="text-align:center;margin:4px 0 0">v${C.APP_VERSION}</p>
@@ -198,13 +248,18 @@
       bindTabs(r, "home");
       const tk = $("#tkGo", r); if (tk) tk.onclick = () => go("shop");
       const ih = $("#ihClose", r); if (ih) ih.onclick = () => { localStorage.setItem("br.ih", "1"); ih.closest(".card").remove(); };
+      const cat = $(".hero-cat", r); if (cat) cat.onclick = () => { cat.classList.remove("hop"); void cat.offsetWidth; cat.classList.add("hop"); SFX.play("pick"); };
     }
   };
-  function energyCard() {
-    const E = S.energy, mx = C.ENERGY.max, full = E.n >= mx;
-    return `<div class="card flat energy${full ? " full" : ""}"><div class="row between"><div class="k">${IC.bolt.replace("<svg", '<svg width="13" height="13" style="vertical-align:-2px"')} ENERGY</div><span class="num" style="font-weight:700;font-size:14px">${Math.min(E.n, mx)} / ${mx}</span></div>
-      <div class="meter${full ? " ok" : ""}" style="margin:10px 0 8px"><i style="width:${Math.min(100, E.n / mx * 100)}%"></i></div>
-      <p class="note" style="margin:0">${full ? `満タン！ 次のポイントつきレッスンで <b>ポイント ×${C.ENERGY.boost}</b>` : `正解するとたまる。満タンで次のレッスンのポイント ×${C.ENERGY.boost}`}</p></div>`;
+  // 3つの数字：連続記録・エナジー・おやすみチケット
+  function statsRow() {
+    const n = S.streak.n, nm = nextMilestone(n), met = Engine.quota().met;
+    const E = S.energy, mx = C.ENERGY.max, full = E.n >= mx, tk = S.tickets.have;
+    return `<div class="stats">
+      <div class="stat${n ? " on" : ""}"><i class="si">${IC.flame}</i><b class="num">${n}<small>日</small></b><span>${met ? "今日はOK" : nm ? `あと${nm - n}日で+${C.MILESTONES[nm]}pt` : "連続記録"}</span></div>
+      <div class="stat${full ? " full" : ""}"><i class="si">${IC.bolt}</i><b class="num">${Math.min(E.n, mx)}<small>/${mx}</small></b><div class="meter${full ? " ok" : ""}"><i style="width:${Math.min(100, E.n / mx * 100)}%"></i></div><span>${full ? `次は ×${C.ENERGY.boost}` : "エナジー"}</span></div>
+      <button class="stat" id="tkGo" aria-label="おやすみチケット ${tk}枚"><i class="si tk">${Array.from({ length: C.TICKET.max }, (_, i) => `<em class="${i < tk ? "on" : ""}">${IC.ticket}</em>`).join("")}</i><b class="num">${tk}<small>枚</small></b><span>おやすみ券</span></button>
+    </div>`;
   }
   // ニガテ特訓：いまの教科のテーマ（ニガテ→正解率の低い順→まだ解いていない）
   function weakList() {
@@ -214,16 +269,6 @@
       .sort((a, b) => (b.weak - a.weak) || ((a.rate === null) - (b.rate === null)) || ((a.rate || 0) - (b.rate || 0)));
   }
   function nextMilestone(n) { return Object.keys(C.MILESTONES).map(Number).find(m => m > n); }
-  function streakCard() {
-    const st = S.streak, n = st.n, nm = nextMilestone(n), met = Engine.isMet(Engine.today());
-    const tk = S.tickets.have;
-    return `<div class="card streak-card corner${n ? " on" : ""}">
-      <div class="st-fire">${IC.flame}</div>
-      <div class="grow"><div class="k">STREAK ・ 連続記録</div>
-        <div class="st-num num">${n}<small>日</small></div>
-        <div class="st-sub">${met ? "今日のぶんはOK！" : n ? "今日ノルマを達成すると +1日" : "ノルマを達成すると 1日目"}${nm ? `<br>あと${nm - n}日で ${nm}日ボーナス +${C.MILESTONES[nm]}pt` : ""}</div></div>
-      <button class="st-tk" id="tkGo" aria-label="おやすみチケット ${tk}枚">${Array.from({ length: C.TICKET.max }, (_, i) => `<i class="${i < tk ? "on" : ""}">${IC.ticket}</i>`).join("")}<span>おやすみ<br>チケット</span></button></div>`;
-  }
   function questCard() {
     Engine.ensureQuests(Engine.today());
     const Q = S.quests; if (!Q) return "";
@@ -297,15 +342,15 @@
     const ds = !open ? "「単語・熟語」のレッスンを1回終えると出てくる"
       : `${C.BOSS.size}問 ・ 1問${C.BOSS.sec}秒 ・ ミス${C.BOSS.miss}回まで${B.wins ? ` ・ 勝ち ${B.wins}回` : ""}`;
     return `<button class="unit boss-card${open ? "" : " lock"}${B.wins ? " gold" : ""}" id="boss">
-      <div class="ring boss-face">${open ? "👹" : IC.lock.replace("<svg", '<svg width="22" height="22" style="color:var(--mute)"')}</div>
+      <div class="ring boss-face">${open ? IC.oni : IC.lock.replace("<svg", '<svg width="22" height="22" style="color:var(--mute)"')}</div>
       <div class="grow"><div class="nm">英検ボス戦</div><div class="ds">${ds}</div></div>
       ${open && !won ? `<span class="badge o">+${C.BOSS.pts}pt</span>` : ""}${won ? '<span class="badge">今日は勝ち</span>' : ""}</button>`;
   }
   function bossGate() {
     if (!Engine.bossOpen()) { SFX.play("glitch"); toast("「単語・熟語」のレッスンを1回終えると、ボスがあらわれます", 2800); return; }
     const won = Engine.bossWonToday();
-    confirmBox("👹 英検ボス戦に挑む？",
-      `英検の大問1の形で ${C.BOSS.size}問。<br>⏱ 1問 ${C.BOSS.sec}秒（時間切れはミス）<br>❤️ ミスは ${C.BOSS.miss}回まで。${C.BOSS.miss + 1}回目で負け<br>💡 ヒントはなし<br>${won ? "今日はもう勝っているので、ポイントはなし（練習になります）" : `🏆 勝つと +${C.BOSS.pts}pt（1日1回）`}`,
+    confirmBox(`${I("oni", "beni")} 英検ボス戦に挑む？`,
+      `英検の大問1の形で ${C.BOSS.size}問。<br>${I("timer", "gold")} 1問 ${C.BOSS.sec}秒（時間切れはミス）<br>${I("heart", "beni")} ミスは ${C.BOSS.miss}回まで。${C.BOSS.miss + 1}回目で負け<br>${I("bulb", "gold")} ヒントはなし<br>${won ? "今日はもう勝っているので、ポイントはなし（練習になります）" : `${I("trophy", "gold")} 勝つと +${C.BOSS.pts}pt（1日1回）`}`,
       "挑む", () => startLesson(C.BOSS.unit, { boss: true }));
   }
   /* ---------- v1.14.0 リスニング本番チャレンジの入口 ---------- */
@@ -314,7 +359,7 @@
     const ds = !open ? "リスニングのレッスンを1回終えると出てくる"
       : `${E.size}問 ・ 1回だけ再生 ・ ヒントなし ・ ${E.pass}問で合格${X.best !== null && X.best !== undefined ? ` ・ ベスト ${X.best}/${E.size}` : ""}`;
     return `<button class="unit exam-card${open ? "" : " lock"}${X.passes ? " gold" : ""}" id="exam">
-      <div class="ring boss-face">${open ? "🎧" : IC.lock.replace("<svg", '<svg width="22" height="22" style="color:var(--mute)"')}</div>
+      <div class="ring boss-face">${open ? IC.phones : IC.lock.replace("<svg", '<svg width="22" height="22" style="color:var(--mute)"')}</div>
       <div class="grow"><div class="nm">リスニング本番チャレンジ</div><div class="ds">${ds}</div></div>
       ${open && !done ? `<span class="badge o">+${E.pts}pt</span>` : ""}${done ? '<span class="badge">今日は合格</span>' : ""}</button>`;
   }
@@ -322,8 +367,8 @@
     const E = C.LISTEN_EXAM;
     if (!Engine.examOpen()) { SFX.play("glitch"); toast("リスニングのレッスンを1回終えると、本番チャレンジが出てきます", 2800); return; }
     const done = Engine.examPassedToday();
-    confirmBox("🎧 本番チャレンジに挑む？",
-      `英検と同じように、音声は<b>1回だけ</b>。<br>📝 いろいろな形から ${E.size}問<br>💡 ヒントと「文字で見る」はなし<br>✅ ${E.size}問中 ${E.pass}問 正解で合格<br>${done ? "今日はもう合格しているので、ポイントはなし（練習になります）" : `🏆 合格すると +${E.pts}pt（1日1回）`}<br><small>答えたあとは、何回でも聞き直せるよ</small>`,
+    confirmBox(`${I("phones", "ok")} 本番チャレンジに挑む？`,
+      `英検と同じように、音声は<b>1回だけ</b>。<br>${I("pencil", "gold")} いろいろな形から ${E.size}問<br>${I("bulb", "gold")} ヒントと「文字で見る」はなし<br>${I("check", "ok")} ${E.size}問中 ${E.pass}問 正解で合格<br>${done ? "今日はもう合格しているので、ポイントはなし（練習になります）" : `${I("trophy", "gold")} 合格すると +${E.pts}pt（1日1回）`}<br><small>答えたあとは、何回でも聞き直せるよ</small>`,
       "挑む", () => startLesson(E.unit, { exam: true }));
   }
   SCREENS.unit = {
@@ -399,9 +444,9 @@
       const prog = sess.i / sess.size * 100;
       const piNote = q.inp && q.inp.some(x => /π/.test(x.u || "")) ? '<p class="note pi-note">π はつけずに、π の前の数を入れよう（例：45π → 45）</p>' : "";
       const body = q.pk
-        ? `<div class="gap">${q.gap}</div><div class="sp-lead"><span>👂 聞こえた語を2つタップ</span></div><div class="sp pk">${ls.order.map(k => `<button class="sp-w pk-w" data-k="${k}">${q.pk[k]}</button>`).join("")}</div>`
+        ? `<div class="gap">${q.gap}</div><div class="sp-lead"><span>${I("ear")} 聞こえた語を2つタップ</span></div><div class="sp pk">${ls.order.map(k => `<button class="sp-w pk-w" data-k="${k}">${q.pk[k]}</button>`).join("")}</div>`
         : q.sp
-        ? `<div class="sp-lead"><span>🔍 まちがっているところを1か所タップ</span></div><div class="sp">${q.sp.map((w, k) => `<button class="sp-w" data-k="${k}">${w}</button>`).join("")}</div>`
+        ? `<div class="sp-lead"><span>${I("search")} まちがっているところを1か所タップ</span></div><div class="sp">${q.sp.map((w, k) => `<button class="sp-w" data-k="${k}">${w}</button>`).join("")}</div>`
         : q.ord && q.w
         ? `<div class="ord words"><div class="ord-seq" id="oseq"></div><div class="k" style="margin:14px 0 6px">単語をタップしてならべよう</div><div class="ord-pool" id="opool"></div></div>`
         : q.ord
@@ -411,9 +456,9 @@
         : `<div class="inps">${q.inp.map((x, k) => `<div class="inp">${x.l ? `<label>${x.l}</label>` : ""}<div class="field" data-f="${k}" role="textbox" tabindex="0" aria-label="${esc(x.l || "答え")}"></div>${x.u ? `<span class="u">${x.u}</span>` : ""}</div>`).join("")}</div>${piNote}`;
       const boss = sess.boss ? `<div class="boss-bar"><span class="hearts" aria-label="のこりハート">${hearts()}</span><div class="tbar"><i id="tbar"></i></div><b class="num" id="tsec">${C.BOSS.sec}</b></div>` : "";
       return `<div class="ltop"><button class="icon-btn" id="quit" aria-label="やめる">${IC.x}</button><div class="lbar"><i style="width:${prog}%"></i></div><div class="combo num" id="combo">${sess.combo >= 2 ? "×" + sess.combo : ""}</div></div>
-        ${boss}<div class="qtags">${sess.boss ? '<span class="qtag bosst">👹 ボス戦</span>' : ""}${sess.exam ? '<span class="qtag bosst">🎧 本番チャレンジ</span>' : ""}<span class="qtag lv">Lv${q.lv}</span><span class="qtag">${ANG[q.a]}${q.kind ? "（" + q.kind + "）" : ""}</span>${q.tag ? `<span class="qtag">${q.tag}</span>` : ""}${cur.review ? '<span class="qtag rv">出し直し</span>' : ""}${sess.theme ? '<span class="qtag">特訓</span>' : ""}${sess.boost ? `<span class="qtag boost">${IC.bolt.replace("<svg", '<svg width="11" height="11" style="vertical-align:-1px"')} ×${sess.boost}</span>` : ""}</div>
-        ${cur.review ? `<div class="rv-note"><b>🔁 前にまちがえた問題${cur.ngAt ? `（${Number(cur.ngAt.slice(5, 7))}/${Number(cur.ngAt.slice(8, 10))}）` : ""}</b><span>もう一度チャレンジ！ 正解すると次は3日後、まちがえたら明日また出ます</span></div>` : ""}
-        <p class="qtext">${q.t}</p>${q.au ? `<div class="au"><button class="au-b" data-r="n">🔊 <span class="au-l">${isOnce() ? "1回だけ再生" : "ふつう"}</span></button><button class="au-b slow" data-r="s">🐢 ゆっくり</button></div><div class="au-sub"><span id="aumsg"></span><button class="au-txt" id="autxt">音が出ないときは：文字で見る</button></div>${sess.exam ? "" : `<label class="once-sw"><input type="checkbox" id="onceSw"${S.settings.once ? " checked" : ""}><span>🎯 1回だけモード<small>英検の本番と同じ。音声は1回だけ・🐢なし</small></span></label>`}` : ""}${q.ask ? `<div class="ask"><b>QUESTION</b><span class="ask-t">${q.ask}</span><span class="ask-h">質問は音声の最後に流れるよ（本番と同じ）</span></div>` : ""}${FIG(q.fig)}${body}
+        ${boss}<div class="qtags">${sess.boss ? `<span class="qtag bosst">${I("oni")} ボス戦</span>` : ""}${sess.exam ? `<span class="qtag bosst">${I("phones")} 本番チャレンジ</span>` : ""}<span class="qtag lv">Lv${q.lv}</span><span class="qtag">${ANG[q.a]}${q.kind ? "（" + q.kind + "）" : ""}</span>${q.tag ? `<span class="qtag">${q.tag}</span>` : ""}${cur.review ? '<span class="qtag rv">出し直し</span>' : ""}${sess.theme ? '<span class="qtag">特訓</span>' : ""}${sess.boost ? `<span class="qtag boost">${IC.bolt.replace("<svg", '<svg width="11" height="11" style="vertical-align:-1px"')} ×${sess.boost}</span>` : ""}</div>
+        ${cur.review ? `<div class="rv-note"><b>${I("redo")} 前にまちがえた問題${cur.ngAt ? `（${Number(cur.ngAt.slice(5, 7))}/${Number(cur.ngAt.slice(8, 10))}）` : ""}</b><span>もう一度チャレンジ！ 正解すると次は3日後、まちがえたら明日また出ます</span></div>` : ""}
+        <p class="qtext">${q.t}</p>${q.au ? `<div class="au"><button class="au-b" data-r="n">${I("speaker")}<span class="au-l">${isOnce() ? "1回だけ再生" : "ふつう"}</span></button><button class="au-b slow" data-r="s">${I("turtle")}ゆっくり</button></div><div class="au-sub"><span id="aumsg"></span><button class="au-txt" id="autxt">音が出ないときは：文字で見る</button></div>${sess.exam ? "" : `<label class="once-sw"><input type="checkbox" id="onceSw"${S.settings.once ? " checked" : ""}><span>${I("target")} 1回だけモード<small>英検の本番と同じ。音声は1回だけ・ゆっくりなし</small></span></label>`}` : ""}${q.ask ? `<div class="ask"><b>QUESTION</b><span class="ask-t">${q.ask}</span><span class="ask-h">質問は音声の最後に流れるよ（本番と同じ）</span></div>` : ""}${FIG(q.fig)}${body}
         <div class="hints${sess.boss || sess.exam ? " hide" : ""}"><button class="hint-btn" id="hint">${IC.bulb}${q.cj ? "ヒント（日本語にする）" : "ヒント"}</button><div id="hs" class="stack" style="gap:10px"></div></div>
         <div class="lfoot"><button class="btn" id="chk" disabled>チェック</button></div>`;
     },
@@ -450,7 +495,7 @@
         ls.plays = 0; paintOnce();
         $$(".au-b", r).forEach(b => b.onclick = () => playAu(q, b.dataset.r));
         const os = $("#onceSw", r);
-        if (os) os.onchange = () => { S.settings.once = os.checked; Store.save(); SFX.play("pick"); paintOnce(); toast(os.checked ? "🎯 1回だけモード：音声は1回だけ。本番のつもりで！" : "1回だけモードをやめました。何回でも聞けます"); };
+        if (os) os.onchange = () => { S.settings.once = os.checked; Store.save(); SFX.play("pick"); paintOnce(); toast(os.checked ? "1回だけモード：音声は1回だけ。本番のつもりで！" : "1回だけモードをやめました。何回でも聞けます"); };
         $("#autxt", r).onclick = () => {
           if (ls.textShown) return; ls.textShown = true;
           const d = document.createElement("div"); d.className = "hbox";
@@ -510,12 +555,12 @@
     if (b) { b.classList.add("on"); auBtn = b; }
     Promise.resolve(p).then(() => { if (msg) msg.textContent = ""; if (isOnce()) { ls.plays++; paintOnce(); } }).catch(() => {
       if (b) b.classList.remove("on"); auBtn = null;
-      if (msg) msg.textContent = auto ? "▶ 🔊 をタップして聞こう" : "音が出ないときは、消音スイッチと音量を確かめてね";
+      if (msg) msg.textContent = auto ? "音声ボタンをタップして聞こう" : "音が出ないときは、消音スイッチと音量を確かめてね";
     });
   }
   /* ボス戦：ハートと1問ごとのタイマー */
   let timer = 0;
-  function hearts() { const all = C.BOSS.miss + 1, left = Math.max(0, all - sess.boss.miss); return "❤️".repeat(left) + '<span class="lost">' + "🖤".repeat(all - left) + "</span>"; }
+  function hearts() { const all = C.BOSS.miss + 1, left = Math.max(0, all - sess.boss.miss); return I("heartF").repeat(left) + '<span class="lost">' + I("heart").repeat(all - left) + "</span>"; }
   function stopTimer() { clearInterval(timer); timer = 0; }
   function startTimer() {
     stopTimer();
@@ -620,9 +665,9 @@
     if (sess.boss) { const hh = $(".hearts"); if (hh) { hh.innerHTML = hearts(); if (!res.ok) { hh.classList.add("hit"); setTimeout(() => hh.classList.remove("hit"), 500); } } }
     sheet.className = "sheet " + (res.ok ? "ok" : "ng");
     sheet.innerHTML = `<div class="in"><h3>${res.ok ? IC.ok : IC.ng}${head}${res.pts ? `<span class="pts num" style="margin-left:auto">+${res.pts}pt</span>` : ""}</h3>
-      ${cur.review && !sess.boss ? `<div class="rv-res">${res.ok ? "🔁 前にまちがえた問題、今回は正解！ リベンジ成功" : "🔁 前にもまちがえた問題。明日もう一度出ます"}</div>` : ""}
+      ${cur.review && !sess.boss ? `<div class="rv-res">${res.ok ? I("redo", "ok") + " 前にまちがえた問題、今回は正解！ リベンジ成功" : I("redo", "gold") + " 前にもまちがえた問題。明日もう一度出ます"}</div>` : ""}
       <div class="ex">${res.ok ? "" : `<div class="ans">正しい答え：${ansText}</div>`}${q.e}</div>
-      <button class="req-btn" id="reqq">🙋 こういう問題をもっとやりたい</button>
+      <button class="req-btn" id="reqq">${I("ask")} こういう問題をもっとやりたい</button>
       <button class="btn ${res.ok ? "ok" : "ng"}" id="next">${sess.i >= sess.size || lost ? "結果を見る" : "つぎへ"}</button></div>`;
     requestAnimationFrame(() => sheet.classList.add("show"));
     document.body.style.paddingBottom = sheet.offsetHeight + "px";
@@ -633,7 +678,7 @@
     setTimeout(() => nb.focus({ preventScroll: true }), 350);
     if (res.lvChange > 0) setTimeout(() => { SFX.play("lvup"); toast(`LEVEL UP！ Lv${res.lv} ${lvn(res.lv, sess.unit)} へ`, 2600); }, 500);
     if (res.lvChange < 0) setTimeout(() => toast(`Lv${res.lv} で足場をかためよう`, 2400), 500);
-    if (res.charged) setTimeout(() => { SFX.play("lvup"); toast(`⚡ エナジー満タン！ 次のポイントつきレッスンでポイント ×${C.ENERGY.boost}`, 2800); }, 400);
+    if (res.charged) setTimeout(() => { SFX.play("lvup"); toast(`エナジー満タン！ 次のポイントつきレッスンでポイント ×${C.ENERGY.boost}`, 2800); }, 400);
     if (res.mastered) setTimeout(() => { SFX.play("combo"); toast(`${q.id} を習得！`); }, res.lvChange ? 2800 : 500);
     const qd = Engine.drain(["quest"]);
     if (qd.length) setTimeout(() => { SFX.play("coin"); toast("クエスト達成：" + qd.map(e => e.name).join("／"), 2600); }, (res.lvChange ? 2800 : 500) + (res.mastered ? 2300 : 0));
@@ -700,15 +745,15 @@
   function examResult() {
     const E = C.LISTEN_EXAM, ok = sess.results.filter(x => x.ok).length, n = sess.results.length;
     const head = sess.pass
-      ? `<div class="row between"><span style="font-weight:900">🎧 本番チャレンジ 合格！</span><span class="num" style="font-weight:700;color:var(--ok)">${sess.bonus ? "+" + sess.bonus + "pt" : "今日は2回目"}</span></div>`
-      : `<div style="font-weight:900">🎧 ${n < sess.size ? "とちゅうでやめた" : "あと " + (E.pass - ok) + "問で合格"}…</div><p class="note" style="margin:6px 0 0">まちがえた問題は「出し直し」に入ります。下の解説で、どこを聞きのがしたか確かめよう</p>`;
+      ? `<div class="row between"><span class="res-ttl" style="font-weight:900">${I("phones")} 本番チャレンジ 合格！</span><span class="num" style="font-weight:700;color:var(--ok)">${sess.bonus ? "+" + sess.bonus + "pt" : "今日は2回目"}</span></div>`
+      : `<div class="res-ttl" style="font-weight:900">${I("phones", "sub")} ${n < sess.size ? "とちゅうでやめた" : "あと " + (E.pass - ok) + "問で合格"}…</div><p class="note" style="margin:6px 0 0">まちがえた問題は「出し直し」に入ります。下の解説で、どこを聞きのがしたか確かめよう</p>`;
     return `<div class="card flat boss-res${sess.pass ? " win" : ""}">${head}<p class="note" style="margin:6px 0 0">${ok}/${sess.size}問 正解（合格ライン ${E.pass}問）${S.exam.best !== null ? ` ・ ベスト ${S.exam.best}問` : ""}</p></div>`;
   }
   function bossResult() {
     const b = sess.boss, all = C.BOSS.miss + 1;
     const head = sess.win
-      ? `<div class="row between"><span style="font-weight:900">🏆 英検ボスをたおした！</span><span class="num" style="font-weight:700;color:var(--ok)">${sess.bonus ? "+" + sess.bonus + "pt" : "今日は2回目"}</span></div>`
-      : `<div style="font-weight:900">💀 ${b.fled ? "ボスから逃げた" : "ボスにやられた"}…</div><p class="note" style="margin:6px 0 0">まちがえた問題は「出し直し」に入ります。単語・熟語のレッスンで力をつけて、また挑戦しよう</p>`;
+      ? `<div class="row between"><span class="res-ttl" style="font-weight:900">${I("trophy")} 英検ボスをたおした！</span><span class="num" style="font-weight:700;color:var(--ok)">${sess.bonus ? "+" + sess.bonus + "pt" : "今日は2回目"}</span></div>`
+      : `<div class="res-ttl" style="font-weight:900">${I("heartX", "sub")} ${b.fled ? "ボスから逃げた" : "ボスにやられた"}…</div><p class="note" style="margin:6px 0 0">まちがえた問題は「出し直し」に入ります。単語・熟語のレッスンで力をつけて、また挑戦しよう</p>`;
     return `<div class="card flat boss-res${sess.win ? " win" : ""}">${head}<div class="hearts" style="margin-top:8px">${hearts()}</div><p class="note" style="margin:6px 0 0">ミス ${b.miss}回 ・ ${sess.results.length}/${sess.size}問${S.boss.best !== null ? ` ・ ベスト ミス${S.boss.best}回` : ""}</p></div>`;
   }
 
@@ -875,7 +920,7 @@
     const req = (P.requests || []).slice(0, 10);
     const qn = id => { const q = Engine.data.questions.find(x => x.id === id); return q ? q : null; };
     return `<div class="card flat"><div class="k" style="margin-bottom:6px">苦手なテーマ TOP3</div>${weak.length ? weak.map((b, i) => `<div class="kv"><span><b class="num">${i + 1}</b>　<span class="sub" style="font-size:12px">${b.unitName}</span> ${b.k}</span><span class="num">${Math.round(b.rate * 100)}%<span class="sub" style="font-size:12px">（${b.tries}回）</span></span></div>`).join("") : '<div class="empty" style="padding:8px">まだありません（3回以上解いたテーマから出ます）</div>'}</div>
-      <div class="card flat"><div class="k" style="margin-bottom:6px">🙋 もっとやりたい（リクエスト）</div>${req.length ? req.map(r => { const q = qn(r.q); const u = q && Engine.data.units.find(x => x.id === q.unit); return `<div class="kv"><span>${r.q}　<span class="sub" style="font-size:12px">${u ? u.name : ""}・${r.k}</span></span><span class="note">${r.date.slice(5).replace("-", "/")}</span></div>`; }).join("") : '<div class="empty" style="padding:8px">まだありません</div>'}<p class="note" style="margin:6px 0 0">リクエストがたまったら、Claudeに「この問題に似た問題を作って」とたのめます</p></div>
+      <div class="card flat"><div class="k" style="margin-bottom:6px">${I("ask")} もっとやりたい（リクエスト）</div>${req.length ? req.map(r => { const q = qn(r.q); const u = q && Engine.data.units.find(x => x.id === q.unit); return `<div class="kv"><span>${r.q}　<span class="sub" style="font-size:12px">${u ? u.name : ""}・${r.k}</span></span><span class="note">${r.date.slice(5).replace("-", "/")}</span></div>`; }).join("") : '<div class="empty" style="padding:8px">まだありません</div>'}<p class="note" style="margin:6px 0 0">リクエストがたまったら、Claudeに「この問題に似た問題を作って」とたのめます</p></div>
       ${themeCard(Engine.themeStats(P.qs || {}), weak, true)}`;
   }
   function parentGifts(P) {
@@ -1051,7 +1096,7 @@
     if (S.role === "student" && !S.lastStudy && Sync.ready()) {
       try { const j = await Sync.get({ a: "pull" }); if (j.snapshot && j.snapshot.lastStudy) { const sync = S.sync; Store.replace(j.snapshot); S = Store.s; S.sync = sync; S.role = "student"; Store.save(true); toast("スプレッドシートから記録を戻しました", 3000); } } catch (e) { }
     }
-    if (sessionStorage.getItem("br.updated")) { sessionStorage.removeItem("br.updated"); setTimeout(() => toast("アップデートしました ✨ v" + C.APP_VERSION, 3000), 600); }
+    if (sessionStorage.getItem("br.updated")) { sessionStorage.removeItem("br.updated"); setTimeout(() => toast("アップデートしました v" + C.APP_VERSION, 3000), 600); }
     if (S.seenVersion !== C.APP_VERSION) { S.seenVersion = C.APP_VERSION; Store.save(); }
     setTimeout(() => $("#boot").classList.add("off"), 450);
     if (S.role === "parent") {
