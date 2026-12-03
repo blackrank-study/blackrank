@@ -46,7 +46,7 @@ sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
 av = re.search(r'APP_VERSION:\s*"([^"]+)"', cfg).group(1)
 sv = re.search(r'VERSION\s*=\s*"br-([^"]+)"', sw).group(1)
 rec("版番号", "APP_VERSION と sw.js がそろっている", av == sv, f"config {av} / sw {sv}")
-files = re.findall(r'"([^"]+\.(?:html|css|js|json|woff2|png|webmanifest|mp3))"', sw.split("];")[0])
+files = re.findall(r'"([^"]+\.(?:html|css|js|json|woff2|png|webp|webmanifest|mp3))"', sw.split("];")[0])
 missing = [f for f in files if not os.path.exists(os.path.join(ROOT, f))]
 rec("版番号", "sw.js に書いたファイルが全部ある", not missing, ", ".join(missing))
 
