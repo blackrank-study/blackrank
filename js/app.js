@@ -99,13 +99,14 @@
     document.body.appendChild(f); setTimeout(() => f.remove(), 600);
   }
   function countUp(el, to, dur, tick) {
-    const from = 0, t0 = performance.now(); let last = -1;
+    const from = 0, t0 = performance.now(); let last = -1, n = 0;
     const step = t => {
       const p = Math.min(1, (t - t0) / dur), v = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3)));
       el.textContent = fmt(v);
-      if (tick && v !== last && v % Math.max(1, Math.round(to / 12)) === 0) SFX.play("coin");
+      if (tick && v !== last && v % Math.max(1, Math.round(to / 12)) === 0) SFX.play("coinUp", n++);
       last = v;
       if (p < 1) requestAnimationFrame(step);
+      else if (tick && to > 0) SFX.play("chord");
     };
     requestAnimationFrame(step);
   }
@@ -448,7 +449,7 @@
     seq.innerHTML = ls.seq.length ? ls.seq.map((k, i) => `<button class="ord-item on" data-k="${k}">${q.w ? "" : `<b class="num">${i + 1}</b>`}<span>${q.ord[k][0]}</span></button>`).join("") : `<div class="ord-empty">${q.w ? "ここに英文ができます" : "ここに順番にならびます"}</div>`;
     pool.innerHTML = ls.order.filter(k => !ls.seq.includes(k)).map(k => `<button class="ord-item" data-k="${k}"><span>${q.ord[k][0]}</span></button>`).join("") || '<div class="ord-empty">ぜんぶならべたら「チェック」</div>';
     if (!ls.done) {
-      $$("#opool .ord-item").forEach(b => b.onclick = () => { ls.seq.push(+b.dataset.k); SFX.play("pick"); paintOrd(); });
+      $$("#opool .ord-item").forEach(b => b.onclick = () => { ls.seq.push(+b.dataset.k); SFX.play("ord", ls.seq.length - 1); if (ls.seq.length === q.ord.length) SFX.play("ordDone"); paintOrd(); });
       $$("#oseq .ord-item").forEach(b => b.onclick = () => { ls.seq = ls.seq.filter(k => k !== +b.dataset.k); SFX.play("key"); paintOrd(); });
     } else $$(".ord-item").forEach(b => b.disabled = true);
     updChk();
@@ -514,7 +515,7 @@
     $("#hint").disabled = true;
     btn.parentElement.classList.add("hide");
     if (res.ok) {
-      SFX.play(sess.combo >= 3 && sess.combo % 3 === 0 ? "combo" : "ok");
+      SFX.play("combo", sess.combo);
       flash("rgba(62,232,181,.25)");
       sparks(rect.left + rect.width / 2, rect.top, "var(--ok)", 20);
       const cb = $("#combo"); if (cb && sess.combo >= 2) { cb.textContent = "×" + sess.combo; cb.classList.add("pop"); setTimeout(() => cb.classList.remove("pop"), 220); }
