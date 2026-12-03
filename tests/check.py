@@ -23,6 +23,10 @@ BLACK RANK 公開前チェック（v1.10.0〜）
                返事を選ぶ：選択肢4つ・英語の返事
                1語あまる：使わない語がちょうど1つ／使わない語を入れるとまちがい／1語残してチェックできる
                聞き分け：5つから2つ／正解の2語は英文にあり、ほかの3語は英文にない／2つ選ぶまでチェックできない
+  7. v1.14.0
+               会話：男女の会話＋質問／英語の選択肢4つと日本語訳／ヒント1で日本語が画面の順に出る
+               1回だけモード：🐢と「文字で見る」が消える／1回再生したらもう押せない／ヒントは1まで／答えたら聞き直せる
+               本番チャレンジ：リスニングだけ10問・いろいろな形・同じ問題なし・ヒントなし／6問で合格・ポイントは1日1回
 """
 import json, os, re, sys, threading, http.server, socketserver, functools
 from playwright.sync_api import sync_playwright
@@ -60,7 +64,11 @@ au_missing = [f"{q['id']}_{r}" for q in au_q for r in ("n", "s") if not os.path.
 au_nosw = [f"{q['id']}_{r}" for q in au_q for r in ("n", "s") if f'"audio/{q["au"]}_{r}.mp3"' not in sw]
 rec("問題データ", f"リスニング{len(au_q)}問：音声（ふつう・ゆっくり）が全部ある", au_q and not au_missing, ", ".join(au_missing[:10]))
 rec("問題データ", "リスニングの音声が全部 sw.js に入っている（電波なしでも聞ける）", not au_nosw, ", ".join(au_nosw[:10]))
-au_bad = [q["id"] for q in au_q if not (q.get("say") and len(q.get("h", [])) >= 2 and q["say"] in q["h"][1])]
+def textok(q):
+    if not (q.get("say") and len(q.get("h", [])) >= 2): return False
+    if q.get("conv"): return all(s in q["h"][1] for _, s in q["conv"]) and q["ask"] in q["h"][1]  # 会話は1行ずつ
+    return q["say"] in q["h"][1]
+au_bad = [q["id"] for q in au_q if not textok(q)]
 rec("問題データ", "リスニング：全問「文字で見る」の英文がある", not au_bad, ", ".join(au_bad[:10]))
 # v1.13.0 新しい形
 L4 = [q for q in D["questions"] if q.get("kind") == "返事を選ぶ"]
@@ -81,6 +89,21 @@ def l3ok(q):
     return len(q["pk"]) == 5 and len(q["ans"]) == 2 and sorted(gaps) == sorted(right) and not any(w in said for w in other) and len(q["gap"].split(" ")) == len(said)
 l3_bad = [q["id"] for q in L3 if not l3ok(q)]
 rec("新しい形", f"聞き分け{len(L3)}問：5つから2つ・正解は空らんの語・ほかの3語は英文にない", len(L3) >= 15 and not l3_bad, ", ".join(l3_bad[:10]))
+# v1.14.0 会話
+CV = [q for q in D["questions"] if q.get("kind") == "会話"]
+def cvok(q):
+    sp = {p for p, _ in q["conv"]}
+    return (len(q["conv"]) >= 4 and sp == {"W", "M"} and q.get("ask", "").endswith("?") and len(q["c"]) == 4 and len(q.get("cj", [])) == 4
+            and q["ans"] == 0 and all(re.fullmatch(r"[A-Za-z0-9 ,.'?!]+", c) for c in q["c"]) and all(re.search(r"[ぁ-んァ-ン一-龥]", j) for j in q["cj"])
+            and len(set(q["c"])) == 4 and q.get("au") and q["h"][0].startswith("質問の意味"))
+cv_bad = [q["id"] for q in CV if not cvok(q)]
+rec("v1.14.0", f"会話{len(CV)}問：男女の会話＋質問・英語の選択肢4つ・日本語訳4つ", len(CV) >= 15 and not cv_bad, ", ".join(cv_bad[:10]))
+import subprocess
+def dur(f):
+    try: return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout.strip())
+    except Exception: return -1
+cv_short = [f"{q['id']}_{r}" for q in CV for r in ("n", "s") if 0 <= dur(os.path.join(ROOT, f"audio/{q['au']}_{r}.mp3")) < 8]
+rec("v1.14.0", "会話の音声は会話＋質問の長さがある（8秒以上）", not cv_short, ", ".join(cv_short[:10]))
 no_subj = [u["id"] for u in D["units"] if u.get("subject") not in ("math", "eng", "sci", "jpn", "soc")]
 rec("問題データ", "全単元に教科がついている", not no_subj, ", ".join(no_subj))
 
@@ -303,6 +326,78 @@ def main():
         rec("新しい形", "画面：返事を選ぶ（4つの英語の返事＋🔊）で正解できる", nu.get("l4") and nu.get("l4ok"), str(nu))
         rec("新しい形", "画面：1語あまる は1語残してチェックでき、正解になる", nu.get("g1left") and nu.get("g1ready") and nu.get("g1ok"), str(nu))
         rec("新しい形", "画面：聞き分け は2つ選ぶまでチェックできず、2つで正解になる", nu.get("l3btn") and nu.get("l3one") and nu.get("l3ready") and nu.get("l3ok"), str(nu))
+        # v1.14.0 会話・1回だけモード
+        v14 = pg.evaluate("""async () => {
+          const wait = ms => new Promise(r => setTimeout(r, ms)); const out = {}; const Q = Engine.data.questions; const S = Store.s;
+          const chk = () => document.querySelector("#chk"), vis = el => !!el && el.offsetParent !== null;
+          BR.go("home"); await wait(100);
+          // 会話（ふつうモード）：質問の英文が見える／ヒント1で日本語が画面の順に出る／正解できる
+          S.settings.once = false; Store.save(true);
+          let q = Q.find(x => x.kind === "会話"); BR.show(q.id); await wait(250);
+          out.cvAsk = vis(document.querySelector(".ask-t")) && document.querySelector(".ask-t").textContent === q.ask;
+          out.cvBtns = document.querySelectorAll(".ch").length === 4 && document.querySelectorAll(".au-b").length === 2 && vis(document.querySelector(".au-b.slow"));
+          document.querySelector("#hint").click(); await wait(80);
+          const rows = [...document.querySelectorAll(".cj > div")].map(d => d.textContent);
+          const shown = [...document.querySelectorAll(".ch")].map(b => q.c[+b.dataset.k]);
+          out.cvJa = rows.length === 4 && rows.every((t, i) => t.includes(shown[i]) && t.includes(q.cj[q.c.indexOf(shown[i])]));
+          [...document.querySelectorAll(".ch")].find(b => +b.dataset.k === q.ans).click(); await wait(50); chk().click(); await wait(150);
+          out.cvOk = BR.sess.results.slice(-1)[0].ok;
+          out.cvEx = document.querySelector(".sheet").innerText.includes(q.cj[0]);
+          // 1回だけモード
+          const sw = () => document.querySelector("#onceSw");
+          q = Q.find(x => x.kind === "会話" && x.id !== q.id); BR.show(q.id); await wait(250);
+          sw().click(); await wait(80);
+          out.onSet = S.settings.once === true && document.body.classList.contains("once-on");
+          out.onHide = !vis(document.querySelector(".au-b.slow")) && !vis(document.querySelector("#autxt")) && !vis(document.querySelector(".ask-t")) && vis(document.querySelector(".ask-h"));
+          BR.ls.plays = 1; BR.paintOnce(); await wait(30);
+          out.onUsed = document.querySelector(".au-b[data-r=n]").disabled;
+          document.querySelector("#hint").click(); await wait(50); document.querySelector("#hint").click(); await wait(50);
+          out.onHint = BR.ls.hints === 1 && document.querySelector("#hint").disabled;
+          [...document.querySelectorAll(".ch")].find(b => +b.dataset.k !== q.ans).click(); await wait(50); chk().click(); await wait(150);
+          out.onAfter = !document.body.classList.contains("once-on") && !document.querySelector(".au-b[data-r=n]").disabled && vis(document.querySelector(".au-b.slow"));
+          // 次の問題もONのまま（設定が残る）
+          q = Q.find(x => x.kind === "聞いて選ぶ"); BR.show(q.id); await wait(250);
+          out.onKeep = sw().checked && document.body.classList.contains("once-on");
+          sw().click(); await wait(80);
+          out.offBack = S.settings.once === false && !document.body.classList.contains("once-on") && vis(document.querySelector(".au-b.slow"));
+          return out; }""")
+        rec("v1.14.0", "画面：会話は質問の英文が見えて、ヒント1で選択肢の日本語が画面の順に出る", v14.get("cvAsk") and v14.get("cvBtns") and v14.get("cvJa"), str(v14))
+        rec("v1.14.0", "画面：会話で正解でき、解説に日本語訳が出る", v14.get("cvOk") and v14.get("cvEx"), str(v14))
+        rec("v1.14.0", "画面：1回だけモードで🐢・文字で見る・質問の英文が消える", v14.get("onSet") and v14.get("onHide"), str(v14))
+        rec("v1.14.0", "画面：1回だけモードは1回再生したら押せない・ヒントは1まで", v14.get("onUsed") and v14.get("onHint"), str(v14))
+        rec("v1.14.0", "画面：答えたら聞き直せる／設定は次の問題にも残り、OFFでもどる", v14.get("onAfter") and v14.get("onKeep") and v14.get("offBack"), str(v14))
+        # v1.14.0 本番チャレンジ
+        ex = pg.evaluate("""async () => {
+          const wait = ms => new Promise(r => setTimeout(r, ms)); const out = {}; const S = Store.s, E = BR_CONFIG.LISTEN_EXAM;
+          S.unitLast = {}; Store.save(true);
+          out.lockedFirst = !Engine.examOpen();
+          S.unitLast[E.unit] = Date.now(); Store.save(true);
+          out.open = Engine.examOpen();
+          BR.go("unit", E.unit); await wait(150);
+          out.card = !!document.querySelector("#exam");
+          const lv0 = Engine.ctl(E.unit).lv;
+          BR.start(E.unit, { exam: true }); await wait(300);
+          const s = BR.sess;
+          out.size = s.size === E.size && s.exam.list.length === E.size && new Set(s.exam.list).size === E.size;
+          const qs = s.exam.list.map(id => Engine.data.questions.find(q => q.id === id));
+          out.unitOnly = qs.every(q => q.unit === E.unit);
+          out.kinds = new Set(qs.map(q => q.kind)).size;
+          out.noHint = document.querySelector(".hints").classList.contains("hide") && !document.querySelector("#onceSw") && document.body.classList.contains("once-on");
+          // 6問正解・4問まちがい → 合格・+pt（1日1回）・1問ごとのptなし・Lvは動かない
+          const run = nOk => { const ss = Engine.newSession(E.unit, { exam: true }); let it, k = 0;
+            while ((it = Engine.pick(ss))) { Engine.answer(ss, it, k++ < nOk ? __right(it.q) : __wrong(it.q), 0); }
+            Engine.finish(ss); return ss; };
+          const p0 = S.points.earned;
+          const a = run(6); out.pass = a.pass === true && a.bonus === E.pts && a.pts === 0 && S.points.earned - p0 === E.pts;
+          const b = run(10); out.once = b.pass === true && b.bonus === 0;
+          const c = run(5); out.fail = c.pass === false && c.bonus === 0;
+          out.lv = Engine.ctl(E.unit).lv === lv0;
+          BR.go("home"); await wait(100);
+          return out; }""")
+        rec("v1.14.0", "本番チャレンジ：リスニングを1回終えると出てくる", ex.get("lockedFirst") and ex.get("open") and ex.get("card"), str(ex))
+        rec("v1.14.0", "本番チャレンジ：リスニングだけ10問・同じ問題なし・3つ以上の形", ex.get("size") and ex.get("unitOnly") and (ex.get("kinds") or 0) >= 3, str(ex))
+        rec("v1.14.0", "本番チャレンジ：ヒントなし・1回だけ再生", ex.get("noHint"), str(ex))
+        rec("v1.14.0", "本番チャレンジ：6問で合格して+pt（1日1回）、5問は不合格、Lvは動かない", ex.get("pass") and ex.get("once") and ex.get("fail") and ex.get("lv"), str(ex))
         rec("画面", "画面でエラーが出ていない", not errs, " / ".join(errs[:3]))
         ctx.close()
         b.close()

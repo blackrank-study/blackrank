@@ -91,6 +91,7 @@
   function newSession(unitId, opts) {
     opts = opts || {};
     if (opts.boss) return bossSession();
+    if (opts.exam) return examSession();
     const qt = quota();
     // v1.10.0 出題ルール：レッスンの問題は（出し直しも）その単元だけ
     const unit = unitId || (opts.reviewOnly ? reviewUnit() : null) || autoUnit();
@@ -142,9 +143,9 @@
   }
   function pick(sess) {
     if (sess.i >= sess.size) return null;
-    if (sess.boss) {
-      if (sess.boss.miss > C.BOSS.miss) return null;
-      const id = sess.boss.list[sess.i], q = D.questions.find(x => x.id === id);
+    if (sess.boss || sess.exam) {
+      if (sess.boss && sess.boss.miss > C.BOSS.miss) return null;
+      const id = (sess.boss || sess.exam).list[sess.i], q = D.questions.find(x => x.id === id);
       sess.used.push(id);
       return q ? { q, review: false } : null;
     }
@@ -201,7 +202,7 @@
       s.ng++; s.box = 0; s.mastered = false; s.due = addDays(t, 1); s.ngAt = t; // 1日後→3日後→7日後
     }
     // Lv 自動調整（3問連続正解でアップ、2回つづけてまちがえたらダウン）
-    if (!item.review && !sess.boss) {
+    if (!item.review && !sess.boss && !sess.exam) {
       if (ok && !h2) { c.okRun++; c.ngRun = 0; } else if (!ok) { c.ngRun++; c.okRun = 0; } else { c.okRun = 0; }
       if (c.okRun >= 3 && c.lv < 4) { c.lv++; c.okRun = 0; lvChange = 1; }
       if (c.ngRun >= 2 && c.lv > 1) { c.lv--; c.ngRun = 0; lvChange = -1; }
@@ -211,7 +212,7 @@
     let pts = 0;
     // 同じ問題でポイントがつくのは1日1回まで（テスト前モードは別）
     const dd = dayRec(t), firstToday = !(dd.ptQs || []).includes(q.id);
-    if (sess.award && !sess.boss && (firstToday || quota().unlimited)) {
+    if (sess.award && !sess.boss && !sess.exam && (firstToday || quota().unlimited)) {
       pts = ok ? C.POINTS.lv[q.lv] : C.POINTS.wrong;
       if (ok && h2) pts = Math.ceil(pts / 2);
       if (ok && item.review) pts += C.POINTS.reviewBonus;
@@ -241,6 +242,7 @@
 
   function finish(sess) {
     if (sess.boss) return bossFinish(sess);
+    if (sess.exam) return examFinish(sess);
     const t = today(), d = S().days[t] = S().days[t] || { q: 0, ok: 0, pts: 0, lessons: 0, sec: 0 };
     let bonus = 0;
     // 完了ボーナスは合格ライン（正解率 bonusPass 以上）のときだけ
@@ -292,6 +294,44 @@
     sess.win = win; sess.bonus = bonus;
     d.sec = (d.sec || 0) + Math.round((Date.now() - sess.started) / 1000);
     Store.log("boss", { win, n, ok: sess.results.filter(r => r.ok).length, miss: sess.boss.miss, pts: bonus, sec: Math.round((Date.now() - sess.started) / 1000) });
+    Store.save(true);
+    return sess;
+  }
+
+  /* ---------- v1.14.0 リスニング本番チャレンジ ---------- */
+  // リスニングの単元を1回でもクリアすると出てくる。10問・1回だけ再生・ヒントなし。合格（6問以上）で +pt（1日1回）
+  const EX = C.LISTEN_EXAM;
+  const examOpen = () => !!(S().unitLast || {})[EX.unit];
+  const examPassedToday = () => (S().exam || {}).lastPass === today();
+  function examSession() {
+    // まだ習得していない問題を多めに。同じ形（kind）が続きすぎないように、形ごとに順番に取る
+    const sc = q => (S().qs[q.id] && S().qs[q.id].mastered ? 1 : 0) + Math.random() * 1.5;
+    const byKind = {};
+    unitQs(EX.unit).map(q => [sc(q), q]).sort((a, b) => a[0] - b[0]).forEach(([, q]) => (byKind[q.kind] = byKind[q.kind] || []).push(q.id));
+    const kinds = Object.keys(byKind); for (let i = kinds.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [kinds[i], kinds[j]] = [kinds[j], kinds[i]]; }
+    const list = [];
+    for (let r = 0; list.length < EX.size && kinds.some(k => byKind[k].length); r++) kinds.forEach(k => { if (list.length < EX.size && byKind[k].length) list.push(byKind[k].shift()); });
+    S().exam.tries++;
+    Store.log("exam-start", { n: list.length });
+    return {
+      unit: EX.unit, size: list.length, reviews: [], used: [], results: [], i: 0, combo: 0, maxCombo: 0, pts: 0,
+      lvStart: ctl(EX.unit).lv, lvEvents: [], newMastered: [], award: false, reviewOnly: false, theme: null,
+      exam: { list }, started: Date.now()
+    };
+  }
+  function examFinish(sess) {
+    const t = today(), d = dayRec(t), X = S().exam, n = sess.results.length, ok = sess.results.filter(r => r.ok).length;
+    const pass = n >= sess.size && ok >= EX.pass;
+    let bonus = 0;
+    if (pass) {
+      X.passes++;
+      if (X.lastPass !== t) { bonus = EX.pts; earn(bonus); }
+      X.lastPass = t;
+    }
+    if (n >= sess.size && (X.best === null || ok > X.best)) X.best = ok;
+    sess.pass = pass; sess.bonus = bonus;
+    d.sec = (d.sec || 0) + Math.round((Date.now() - sess.started) / 1000);
+    Store.log("exam", { pass, n, ok, pts: bonus, sec: Math.round((Date.now() - sess.started) / 1000) });
     Store.save(true);
     return sess;
   }
@@ -545,7 +585,7 @@
     setData(d) { D = d; }, get data() { return D; },
     today, addDays, diffDays, norm, grade, checkOne,
     qs, ctl, unitQs, openUnits, dueList, quota, week,
-    newSession, pick, answer, finish, bossOpen, bossWonToday,
+    newSession, pick, answer, finish, bossOpen, bossWonToday, examOpen, examPassedToday,
     streak, idleDays, decayState, applyDecay, rollover, isMet, isFrozen, buyTicket, ensureQuests, drain,
     unitStats, power, canEarn, startBoost, unitDoneToday, wallet, autoUnit, reviewUnit, themeStats, weakThemes, request, requestGift, decide, applyCommands,
     _shift(days) { clockOffset += days * 864e5; }

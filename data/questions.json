@@ -97,7 +97,7 @@
    "subject": "eng",
    "stage": "中2いまの学年",
    "name": "リスニング",
-   "sub": "聞いて選ぶ・ならべる・返事・聞き分け",
+   "sub": "聞いて選ぶ・ならべる・返事・聞き分け・会話",
    "weak": false,
    "status": "open",
    "focus": "2027-01-31"
@@ -15148,6 +15148,726 @@
     "英文：<span class=\"e\">Is this room cleaned every day?</span>"
    ],
    "e": "英文：<span class=\"e\">Is this room cleaned every day?</span><br>Is ＋主語のあとは過去分詞 cleaned。every day＝毎日。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-76",
+   "lv": 1,
+   "a": "b",
+   "k": "不定詞",
+   "kind": "会話",
+   "t": "🔊 会話を聞いて、質問の答えを選ぼう。",
+   "au": "el-76",
+   "say": "Mom, I want to go to the library after lunch. OK. What are you going to do there? I need to borrow some books for my report. Good. Come home by five. Question: Why is the boy going to the library?",
+   "conv": [
+    [
+     "M",
+     "Mom, I want to go to the library after lunch."
+    ],
+    [
+     "W",
+     "OK. What are you going to do there?"
+    ],
+    [
+     "M",
+     "I need to borrow some books for my report."
+    ],
+    [
+     "W",
+     "Good. Come home by five."
+    ]
+   ],
+   "ask": "Why is the boy going to the library?",
+   "c": [
+    "To borrow some books.",
+    "To meet his friends.",
+    "To study with his mother.",
+    "To eat lunch."
+   ],
+   "cj": [
+    "本を借りるため。",
+    "友だちに会うため。",
+    "お母さんと勉強するため。",
+    "昼ごはんを食べるため。"
+   ],
+   "ans": 0,
+   "h": [
+    "質問の意味：男の子はなぜ図書館へ行くのですか。",
+    "会話：<br>👨 <span class=\"e\">Mom, I want to go to the library after lunch.</span><br>👩 <span class=\"e\">OK. What are you going to do there?</span><br>👨 <span class=\"e\">I need to borrow some books for my report.</span><br>👩 <span class=\"e\">Good. Come home by five.</span><br>❓ <span class=\"e\">Why is the boy going to the library?</span>"
+   ],
+   "e": "👨 <span class=\"e\">Mom, I want to go to the library after lunch.</span><br><small>お母さん、昼ごはんのあと図書館に行きたいんだ。</small><br>👩 <span class=\"e\">OK. What are you going to do there?</span><br><small>いいわよ。そこで何をするの？</small><br>👨 <span class=\"e\">I need to borrow some books for my report.</span><br><small>レポートのために本を何冊か借りないといけないんだ。</small><br>👩 <span class=\"e\">Good. Come home by five.</span><br><small>いいわね。5時までに帰ってきてね。</small><br>❓ <span class=\"e\">Why is the boy going to the library?</span><br><small>男の子はなぜ図書館へ行くのですか。</small><br>正解：<span class=\"e\">To borrow some books.</span>（本を借りるため。）<br>男の子が I need to borrow some books と言っている。Why（なぜ）の質問には To 〜.（〜するため）で答えられる。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-77",
+   "lv": 1,
+   "a": "b",
+   "k": "動名詞",
+   "kind": "会話",
+   "t": "🔊 会話を聞いて、質問の答えを選ぼう。",
+   "au": "el-77",
+   "say": "Did you enjoy your summer vacation, Takeshi? Yes. I enjoyed swimming in the sea with my family. That sounds fun. Where did you go? We went to Okinawa. Question: What did Takeshi enjoy during his summer vacation?",
+   "conv": [
+    [
+     "W",
+     "Did you enjoy your summer vacation, Takeshi?"
+    ],
+    [
+     "M",
+     "Yes. I enjoyed swimming in the sea with my family."
+    ],
+    [
+     "W",
+     "That sounds fun. Where did you go?"
+    ],
+    [
+     "M",
+     "We went to Okinawa."
+    ]
+   ],
+   "ask": "What did Takeshi enjoy during his summer vacation?",
+   "c": [
+    "Swimming in the sea.",
+    "Playing tennis.",
+    "Visiting his friend.",
+    "Reading books."
+   ],
+   "cj": [
+    "海で泳ぐこと。",
+    "テニスをすること。",
+    "友だちをたずねること。",
+    "本を読むこと。"
+   ],
+   "ans": 0,
+   "h": [
+    "質問の意味：タケシは夏休みに何を楽しみましたか。",
+    "会話：<br>👩 <span class=\"e\">Did you enjoy your summer vacation, Takeshi?</span><br>👨 <span class=\"e\">Yes. I enjoyed swimming in the sea with my family.</span><br>👩 <span class=\"e\">That sounds fun. Where did you go?</span><br>👨 <span class=\"e\">We went to Okinawa.</span><br>❓ <span class=\"e\">What did Takeshi enjoy during his summer vacation?</span>"
+   ],
+   "e": "👩 <span class=\"e\">Did you enjoy your summer vacation, Takeshi?</span><br><small>タケシ、夏休みは楽しかった？</small><br>👨 <span class=\"e\">Yes. I enjoyed swimming in the sea with my family.</span><br><small>うん。家族と海で泳いで楽しんだよ。</small><br>👩 <span class=\"e\">That sounds fun. Where did you go?</span><br><small>楽しそうね。どこへ行ったの？</small><br>👨 <span class=\"e\">We went to Okinawa.</span><br><small>沖縄に行ったよ。</small><br>❓ <span class=\"e\">What did Takeshi enjoy during his summer vacation?</span><br><small>タケシは夏休みに何を楽しみましたか。</small><br>正解：<span class=\"e\">Swimming in the sea.</span>（海で泳ぐこと。）<br>enjoyed swimming in the sea と言っている。enjoy 〜ing＝「〜して楽しむ」。Okinawa は行った場所で、したことではない。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-78",
+   "lv": 2,
+   "a": "o",
+   "k": "不定詞（〜するための）",
+   "kind": "会話",
+   "t": "🔊 会話を聞いて、質問の答えを選ぼう。",
+   "au": "el-78",
+   "say": "I'm hungry. Is there anything to eat? There are some sandwiches in the kitchen. Great. Can I have one? Sure. But don't eat them all. Your sister wants some, too. Question: What does the boy want?",
+   "conv": [
+    [
+     "M",
+     "I'm hungry. Is there anything to eat?"
+    ],
+    [
+     "W",
+     "There are some sandwiches in the kitchen."
+    ],
+    [
+     "M",
+     "Great. Can I have one?"
+    ],
+    [
+     "W",
+     "Sure. But don't eat them all. Your sister wants some, too."
+    ]
+   ],
+   "ask": "What does the boy want?",
+   "c": [
+    "Something to eat.",
+    "Something to drink.",
+    "A new kitchen.",
+    "His sister's bag."
+   ],
+   "cj": [
+    "何か食べるもの。",
+    "何か飲むもの。",
+    "新しい台所。",
+    "妹のかばん。"
+   ],
+   "ans": 0,
+   "h": [
+    "質問の意味：男の子は何をほしがっていますか。",
+    "会話：<br>👨 <span class=\"e\">I'm hungry. Is there anything to eat?</span><br>👩 <span class=\"e\">There are some sandwiches in the kitchen.</span><br>👨 <span class=\"e\">Great. Can I have one?</span><br>👩 <span class=\"e\">Sure. But don't eat them all. Your sister wants some, too.</span><br>❓ <span class=\"e\">What does the boy want?</span>"
+   ],
+   "e": "👨 <span class=\"e\">I'm hungry. Is there anything to eat?</span><br><small>おなかすいた。何か食べるものある？</small><br>👩 <span class=\"e\">There are some sandwiches in the kitchen.</span><br><small>台所にサンドイッチがあるわよ。</small><br>👨 <span class=\"e\">Great. Can I have one?</span><br><small>やった。1つ食べてもいい？</small><br>👩 <span class=\"e\">Sure. But don't eat them all. Your sister wants some, too.</span><br><small>いいわよ。でも全部は食べないでね。妹もほしがっているから。</small><br>❓ <span class=\"e\">What does the boy want?</span><br><small>男の子は何をほしがっていますか。</small><br>正解：<span class=\"e\">Something to eat.</span>（何か食べるもの。）<br>最初に I'm hungry. Is there anything to eat? と言っている。anything to eat＝「何か食べるもの」。to drink だと「飲むもの」。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-79",
+   "lv": 2,
+   "a": "o",
+   "k": "不定詞（目的）",
+   "kind": "会話",
+   "t": "🔊 会話を聞いて、質問の答えを選ぼう。",
+   "au": "el-79",
+   "say": "Excuse me. Is there a post office near here? Yes. Go straight and turn left at the bank. Thank you. I have to send this letter to my grandmother today. Then you should hurry. It closes at five. Question: Why does the woman want to go to the post office?",
+   "conv": [
+    [
+     "W",
+     "Excuse me. Is there a post office near here?"
+    ],
+    [
+     "M",
+     "Yes. Go straight and turn left at the bank."
+    ],
+    [
+     "W",
+     "Thank you. I have to send this letter to my grandmother today."
+    ],
+    [
+     "M",
+     "Then you should hurry. It closes at five."
+    ]
+   ],
+   "ask": "Why does the woman want to go to the post office?",
+   "c": [
+    "To send a letter.",
+    "To meet her grandmother.",
+    "To go to the bank.",
+    "To buy a map."
+   ],
+   "cj": [
+    "手紙を送るため。",
+    "祖母に会うため。",
+    "銀行へ行くため。",
+    "地図を買うため。"
+   ],
+   "ans": 0,
+   "h": [
+    "質問の意味：女の人はなぜ郵便局へ行きたいのですか。",
+    "会話：<br>👩 <span class=\"e\">Excuse me. Is there a post office near here?</span><br>👨 <span class=\"e\">Yes. Go straight and turn left at the bank.</span><br>👩 <span class=\"e\">Thank you. I have to send this letter to my grandmother today.</span><br>👨 <span class=\"e\">Then you should hurry. It closes at five.</span><br>❓ <span class=\"e\">Why does the woman want to go to the post office?</span>"
+   ],
+   "e": "👩 <span class=\"e\">Excuse me. Is there a post office near here?</span><br><small>すみません。この近くに郵便局はありますか。</small><br>👨 <span class=\"e\">Yes. Go straight and turn left at the bank.</span><br><small>はい。まっすぐ行って、銀行のところを左に曲がってください。</small><br>👩 <span class=\"e\">Thank you. I have to send this letter to my grandmother today.</span><br><small>ありがとう。今日この手紙を祖母に送らないといけないんです。</small><br>👨 <span class=\"e\">Then you should hurry. It closes at five.</span><br><small>それなら急いだほうがいいですよ。5時に閉まります。</small><br>❓ <span class=\"e\">Why does the woman want to go to the post office?</span><br><small>女の人はなぜ郵便局へ行きたいのですか。</small><br>正解：<span class=\"e\">To send a letter.</span>（手紙を送るため。）<br>I have to send this letter と言っている。grandmother は手紙を送る相手で、会いに行くのではない。bank は道順の目じるし。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-80",
+   "lv": 3,
+   "a": "h",
+   "k": "動名詞",
+   "kind": "会話",
+   "t": "🔊 会話を聞いて、質問の答えを選ぼう。",
+   "au": "el-80",
+   "say": "Lisa, you look tired. I stayed up late last night. I didn't finish writing my essay until two. Wow. Is it finished now? Yes, but I'll go to bed early tonight. Question: Why is Lisa tired?",
+   "conv": [
+    [
+     "M",
+     "Lisa, you look tired."
+    ],
+    [
+     "W",
+     "I stayed up late last night. I didn't finish writing my essay until two."
+    ],
+    [
+     "M",
+     "Wow. Is it finished now?"
+    ],
+    [
+     "W",
+     "Yes, but I'll go to bed early tonight."
+    ]
+   ],
+   "ask": "Why is Lisa tired?",
+   "c": [
+    "She went to bed late.",
+    "She ran in a race.",
+    "She got up at five.",
+    "She studied with a friend."
+   ],
+   "cj": [
+    "おそく寝たから。",
+    "競走で走ったから。",
+    "5時に起きたから。",
+    "友だちと勉強したから。"
+   ],
+   "ans": 0,
+   "h": [
+    "質問の意味：リサはなぜつかれているのですか。",
+    "会話：<br>👨 <span class=\"e\">Lisa, you look tired.</span><br>👩 <span class=\"e\">I stayed up late last night. I didn't finish writing my essay until two.</span><br>👨 <span class=\"e\">Wow. Is it finished now?</span><br>👩 <span class=\"e\">Yes, but I'll go to bed early tonight.</span><br>❓ <span class=\"e\">Why is Lisa tired?</span>"
+   ],
+   "e": "👨 <span class=\"e\">Lisa, you look tired.</span><br><small>リサ、つかれているみたいだね。</small><br>👩 <span class=\"e\">I stayed up late last night. I didn't finish writing my essay until two.</span><br><small>昨夜おそくまで起きていたの。2時まで作文を書き終わらなかったの。</small><br>👨 <span class=\"e\">Wow. Is it finished now?</span><br><small>わあ。もう終わったの？</small><br>👩 <span class=\"e\">Yes, but I'll go to bed early tonight.</span><br><small>うん。でも今夜は早く寝るわ。</small><br>❓ <span class=\"e\">Why is Lisa tired?</span><br><small>リサはなぜつかれているのですか。</small><br>正解：<span class=\"e\">She went to bed late.</span>（おそく寝たから。）<br>stayed up late（おそくまで起きていた）を、正解では went to bed late（おそく寝た）と言いかえている。英検は言いかえがよく出る。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-81",
+   "lv": 1,
+   "a": "b",
+   "k": "比較級",
+   "kind": "会話",
+   "t": "🔊 会話を聞いて、質問の答えを選ぼう。",
+   "au": "el-81",
+   "say": "Which bag do you like, the black one or the white one? The black one. It's bigger than the white one. But it's more expensive. That's OK. I need a big bag for my soccer things. Question: Why does the boy like the black bag?",
+   "conv": [
+    [
+     "W",
+     "Which bag do you like, the black one or the white one?"
+    ],
+    [
+     "M",
+     "The black one. It's bigger than the white one."
+    ],
+    [
+     "W",
+     "But it's more expensive."
+    ],
+    [
+     "M",
+     "That's OK. I need a big bag for my soccer things."
+    ]
+   ],
+   "ask": "Why does the boy like the black bag?",
+   "c": [
+    "It is bigger.",
+    "It is cheaper.",
+    "It is white.",
+    "It is his sister's."
+   ],
+   "cj": [
+    "大きいから。",
+    "安いから。",
+    "白いから。",
+    "妹のものだから。"
+   ],
+   "ans": 0,
+   "h": [
+    "質問の意味：男の子はなぜ黒いかばんが好きなのですか。",
+    "会話：<br>👩 <span class=\"e\">Which bag do you like, the black one or the white one?</span><br>👨 <span class=\"e\">The black one. It's bigger than the white one.</span><br>👩 <span class=\"e\">But it's more expensive.</span><br>👨 <span class=\"e\">That's OK. I need a big bag for my soccer things.</span><br>❓ <span class=\"e\">Why does the boy like the black bag?</span>"
+   ],
+   "e": "👩 <span class=\"e\">Which bag do you like, the black one or the white one?</span><br><small>黒いかばんと白いかばん、どっちが好き？</small><br>👨 <span class=\"e\">The black one. It's bigger than the white one.</span><br><small>黒いほう。白いのより大きいから。</small><br>👩 <span class=\"e\">But it's more expensive.</span><br><small>でも、そっちのほうが高いわよ。</small><br>👨 <span class=\"e\">That's OK. I need a big bag for my soccer things.</span><br><small>いいんだ。サッカーの道具用に大きいかばんがいるんだ。</small><br>❓ <span class=\"e\">Why does the boy like the black bag?</span><br><small>男の子はなぜ黒いかばんが好きなのですか。</small><br>正解：<span class=\"e\">It is bigger.</span>（大きいから。）<br>It's bigger than the white one と言っている。more expensive は「もっと高い」なので、cheaper（もっと安い）は反対。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-82",
+   "lv": 1,
+   "a": "b",
+   "k": "最上級",
+   "kind": "会話",
+   "t": "🔊 会話を聞いて、質問の答えを選ぼう。",
+   "au": "el-82",
+   "say": "Who is the fastest runner in your class, Emi? Yuki is. She runs every morning. Really? How about you? I'm the second fastest. Question: Who is the fastest runner in Emi's class?",
+   "conv": [
+    [
+     "M",
+     "Who is the fastest runner in your class, Emi?"
+    ],
+    [
+     "W",
+     "Yuki is. She runs every morning."
+    ],
+    [
+     "M",
+     "Really? How about you?"
+    ],
+    [
+     "W",
+     "I'm the second fastest."
+    ]
+   ],
+   "ask": "Who is the fastest runner in Emi's class?",
+   "c": [
+    "Yuki.",
+    "Emi.",
+    "Emi's brother.",
+    "Their teacher."
+   ],
+   "cj": [
+    "ユキ。",
+    "エミ。",
+    "エミのお兄さん。",
+    "先生。"
+   ],
+   "ans": 0,
+   "h": [
+    "質問の意味：エミのクラスでいちばん足が速いのはだれですか。",
+    "会話：<br>👨 <span class=\"e\">Who is the fastest runner in your class, Emi?</span><br>👩 <span class=\"e\">Yuki is. She runs every morning.</span><br>👨 <span class=\"e\">Really? How about you?</span><br>👩 <span class=\"e\">I'm the second fastest.</span><br>❓ <span class=\"e\">Who is the fastest runner in Emi's class?</span>"
+   ],
+   "e": "👨 <span class=\"e\">Who is the fastest runner in your class, Emi?</span><br><small>エミ、きみのクラスでいちばん足が速いのはだれ？</small><br>👩 <span class=\"e\">Yuki is. She runs every morning.</span><br><small>ユキよ。毎朝走っているの。</small><br>👨 <span class=\"e\">Really? How about you?</span><br><small>そうなんだ。きみは？</small><br>👩 <span class=\"e\">I'm the second fastest.</span><br><small>わたしは2番目に速いの。</small><br>❓ <span class=\"e\">Who is the fastest runner in Emi's class?</span><br><small>エミのクラスでいちばん足が速いのはだれですか。</small><br>正解：<span class=\"e\">Yuki.</span>（ユキ。）<br>Who is the fastest? に Yuki is. と答えている。エミは the second fastest（2番目に速い）。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-83",
+   "lv": 2,
+   "a": "o",
+   "k": "as 〜 as",
+   "kind": "会話",
+   "t": "🔊 会話を聞いて、質問の答えを選ぼう。",
+   "au": "el-83",
+   "say": "How was the math test, Kenta? It wasn't as difficult as the last one. Good. Did you get a good score? I think so. I studied for three hours yesterday. Question: What does Kenta say about the math test?",
+   "conv": [
+    [
+     "W",
+     "How was the math test, Kenta?"
+    ],
+    [
+     "M",
+     "It wasn't as difficult as the last one."
+    ],
+    [
+     "W",
+     "Good. Did you get a good score?"
+    ],
+    [
+     "M",
+     "I think so. I studied for three hours yesterday."
+    ]
+   ],
+   "ask": "What does Kenta say about the math test?",
+   "c": [
+    "It was easier than the last one.",
+    "It was harder than the last one.",
+    "He didn't study for it.",
+    "It will be tomorrow."
+   ],
+   "cj": [
+    "この前のテストより簡単だった。",
+    "この前のテストより難しかった。",
+    "そのための勉強をしなかった。",
+    "テストは明日だ。"
+   ],
+   "ans": 0,
+   "h": [
+    "質問の意味：ケンタは数学のテストについて何と言っていますか。",
+    "会話：<br>👩 <span class=\"e\">How was the math test, Kenta?</span><br>👨 <span class=\"e\">It wasn't as difficult as the last one.</span><br>👩 <span class=\"e\">Good. Did you get a good score?</span><br>👨 <span class=\"e\">I think so. I studied for three hours yesterday.</span><br>❓ <span class=\"e\">What does Kenta say about the math test?</span>"
+   ],
+   "e": "👩 <span class=\"e\">How was the math test, Kenta?</span><br><small>ケンタ、数学のテストはどうだった？</small><br>👨 <span class=\"e\">It wasn't as difficult as the last one.</span><br><small>この前のテストほど難しくなかったよ。</small><br>👩 <span class=\"e\">Good. Did you get a good score?</span><br><small>よかったね。いい点だった？</small><br>👨 <span class=\"e\">I think so. I studied for three hours yesterday.</span><br><small>たぶんね。きのう3時間勉強したんだ。</small><br>❓ <span class=\"e\">What does Kenta say about the math test?</span><br><small>ケンタは数学のテストについて何と言っていますか。</small><br>正解：<span class=\"e\">It was easier than the last one.</span>（この前のテストより簡単だった。）<br>not as difficult as the last one＝「この前ほど難しくない」→ easier than the last one（この前より簡単）と同じ意味。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-84",
+   "lv": 2,
+   "a": "o",
+   "k": "like 〜 better",
+   "kind": "会話",
+   "t": "🔊 会話を聞いて、質問の答えを選ぼう。",
+   "au": "el-84",
+   "say": "Do you want to go to the movies or go shopping this Sunday? Hmm, I like movies better than shopping. OK. There's a new action movie at the theater. Great. Let's meet at the station at ten. Question: What will they do on Sunday?",
+   "conv": [
+    [
+     "M",
+     "Do you want to go to the movies or go shopping this Sunday?"
+    ],
+    [
+     "W",
+     "Hmm, I like movies better than shopping."
+    ],
+    [
+     "M",
+     "OK. There's a new action movie at the theater."
+    ],
+    [
+     "W",
+     "Great. Let's meet at the station at ten."
+    ]
+   ],
+   "ask": "What will they do on Sunday?",
+   "c": [
+    "See a movie.",
+    "Go shopping.",
+    "Play sports.",
+    "Stay home."
+   ],
+   "cj": [
+    "映画を見る。",
+    "買い物に行く。",
+    "スポーツをする。",
+    "家にいる。"
+   ],
+   "ans": 0,
+   "h": [
+    "質問の意味：2人は日曜日に何をしますか。",
+    "会話：<br>👨 <span class=\"e\">Do you want to go to the movies or go shopping this Sunday?</span><br>👩 <span class=\"e\">Hmm, I like movies better than shopping.</span><br>👨 <span class=\"e\">OK. There's a new action movie at the theater.</span><br>👩 <span class=\"e\">Great. Let's meet at the station at ten.</span><br>❓ <span class=\"e\">What will they do on Sunday?</span>"
+   ],
+   "e": "👨 <span class=\"e\">Do you want to go to the movies or go shopping this Sunday?</span><br><small>今度の日曜日、映画に行きたい？それとも買い物？</small><br>👩 <span class=\"e\">Hmm, I like movies better than shopping.</span><br><small>うーん、買い物より映画のほうが好きだな。</small><br>👨 <span class=\"e\">OK. There's a new action movie at the theater.</span><br><small>わかった。映画館で新しいアクション映画をやっているよ。</small><br>👩 <span class=\"e\">Great. Let's meet at the station at ten.</span><br><small>いいね。10時に駅で会おう。</small><br>❓ <span class=\"e\">What will they do on Sunday?</span><br><small>2人は日曜日に何をしますか。</small><br>正解：<span class=\"e\">See a movie.</span>（映画を見る。）<br>I like movies better than shopping＝「買い物より映画が好き」。そのあと映画の話になり、10時に駅で会う約束をしている。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-85",
+   "lv": 3,
+   "a": "h",
+   "k": "比較級",
+   "kind": "会話",
+   "t": "🔊 会話を聞いて、質問の答えを選ぼう。",
+   "au": "el-85",
+   "say": "Dad, can I use your computer? Mine is too slow. Sure. Mine is newer, so it's faster than yours. Thanks. I need to finish my homework tonight. OK, but please turn it off when you're done. Question: Why does the girl want to use her father's computer?",
+   "conv": [
+    [
+     "W",
+     "Dad, can I use your computer? Mine is too slow."
+    ],
+    [
+     "M",
+     "Sure. Mine is newer, so it's faster than yours."
+    ],
+    [
+     "W",
+     "Thanks. I need to finish my homework tonight."
+    ],
+    [
+     "M",
+     "OK, but please turn it off when you're done."
+    ]
+   ],
+   "ask": "Why does the girl want to use her father's computer?",
+   "c": [
+    "Her computer is slow.",
+    "Her computer is broken.",
+    "She wants to play games.",
+    "Her father asked her to."
+   ],
+   "cj": [
+    "自分のパソコンがおそいから。",
+    "自分のパソコンがこわれているから。",
+    "ゲームをしたいから。",
+    "お父さんにたのまれたから。"
+   ],
+   "ans": 0,
+   "h": [
+    "質問の意味：女の子はなぜお父さんのパソコンを使いたいのですか。",
+    "会話：<br>👩 <span class=\"e\">Dad, can I use your computer? Mine is too slow.</span><br>👨 <span class=\"e\">Sure. Mine is newer, so it's faster than yours.</span><br>👩 <span class=\"e\">Thanks. I need to finish my homework tonight.</span><br>👨 <span class=\"e\">OK, but please turn it off when you're done.</span><br>❓ <span class=\"e\">Why does the girl want to use her father's computer?</span>"
+   ],
+   "e": "👩 <span class=\"e\">Dad, can I use your computer? Mine is too slow.</span><br><small>お父さん、パソコン使ってもいい？わたしのはおそすぎるの。</small><br>👨 <span class=\"e\">Sure. Mine is newer, so it's faster than yours.</span><br><small>いいよ。お父さんのは新しいから、おまえのより速いよ。</small><br>👩 <span class=\"e\">Thanks. I need to finish my homework tonight.</span><br><small>ありがとう。今夜宿題を終わらせないといけないの。</small><br>👨 <span class=\"e\">OK, but please turn it off when you're done.</span><br><small>いいよ。でも終わったら電源を切ってね。</small><br>❓ <span class=\"e\">Why does the girl want to use her father's computer?</span><br><small>女の子はなぜお父さんのパソコンを使いたいのですか。</small><br>正解：<span class=\"e\">Her computer is slow.</span>（自分のパソコンがおそいから。）<br>Mine is too slow（わたしのはおそすぎる）と言っている。Mine＝my computer。broken（こわれた）とは言っていない。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-86",
+   "lv": 1,
+   "a": "b",
+   "k": "受け身",
+   "kind": "会話",
+   "t": "🔊 会話を聞いて、質問の答えを選ぼう。",
+   "au": "el-86",
+   "say": "This is a nice picture. Who painted it? It was painted by my grandfather. Really? He's a great artist. Thank you. He painted it fifty years ago. Question: Who painted the picture?",
+   "conv": [
+    [
+     "M",
+     "This is a nice picture. Who painted it?"
+    ],
+    [
+     "W",
+     "It was painted by my grandfather."
+    ],
+    [
+     "M",
+     "Really? He's a great artist."
+    ],
+    [
+     "W",
+     "Thank you. He painted it fifty years ago."
+    ]
+   ],
+   "ask": "Who painted the picture?",
+   "c": [
+    "The girl's grandfather.",
+    "The girl.",
+    "The boy.",
+    "The girl's father."
+   ],
+   "cj": [
+    "女の子のおじいさん。",
+    "女の子。",
+    "男の子。",
+    "女の子のお父さん。"
+   ],
+   "ans": 0,
+   "h": [
+    "質問の意味：だれがその絵をかきましたか。",
+    "会話：<br>👨 <span class=\"e\">This is a nice picture. Who painted it?</span><br>👩 <span class=\"e\">It was painted by my grandfather.</span><br>👨 <span class=\"e\">Really? He's a great artist.</span><br>👩 <span class=\"e\">Thank you. He painted it fifty years ago.</span><br>❓ <span class=\"e\">Who painted the picture?</span>"
+   ],
+   "e": "👨 <span class=\"e\">This is a nice picture. Who painted it?</span><br><small>すてきな絵だね。だれがかいたの？</small><br>👩 <span class=\"e\">It was painted by my grandfather.</span><br><small>祖父がかいたの。</small><br>👨 <span class=\"e\">Really? He's a great artist.</span><br><small>本当？すごい画家だね。</small><br>👩 <span class=\"e\">Thank you. He painted it fifty years ago.</span><br><small>ありがとう。50年前にかいたのよ。</small><br>❓ <span class=\"e\">Who painted the picture?</span><br><small>だれがその絵をかきましたか。</small><br>正解：<span class=\"e\">The girl's grandfather.</span>（女の子のおじいさん。）<br>It was painted by my grandfather＝「祖父によってかかれた」。by のあとが、かいた人。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-87",
+   "lv": 1,
+   "a": "b",
+   "k": "受け身",
+   "kind": "会話",
+   "t": "🔊 会話を聞いて、質問の答えを選ぼう。",
+   "au": "el-87",
+   "say": "What language is spoken in Canada? English and French are spoken there. Wow, two languages! Can you speak French? Only a little. I'm learning it at school. Question: What is the boy learning at school?",
+   "conv": [
+    [
+     "W",
+     "What language is spoken in Canada?"
+    ],
+    [
+     "M",
+     "English and French are spoken there."
+    ],
+    [
+     "W",
+     "Wow, two languages! Can you speak French?"
+    ],
+    [
+     "M",
+     "Only a little. I'm learning it at school."
+    ]
+   ],
+   "ask": "What is the boy learning at school?",
+   "c": [
+    "French.",
+    "English.",
+    "Japanese.",
+    "Spanish."
+   ],
+   "cj": [
+    "フランス語。",
+    "英語。",
+    "日本語。",
+    "スペイン語。"
+   ],
+   "ans": 0,
+   "h": [
+    "質問の意味：男の子は学校で何を習っていますか。",
+    "会話：<br>👩 <span class=\"e\">What language is spoken in Canada?</span><br>👨 <span class=\"e\">English and French are spoken there.</span><br>👩 <span class=\"e\">Wow, two languages! Can you speak French?</span><br>👨 <span class=\"e\">Only a little. I'm learning it at school.</span><br>❓ <span class=\"e\">What is the boy learning at school?</span>"
+   ],
+   "e": "👩 <span class=\"e\">What language is spoken in Canada?</span><br><small>カナダでは何語が話されているの？</small><br>👨 <span class=\"e\">English and French are spoken there.</span><br><small>英語とフランス語が話されているよ。</small><br>👩 <span class=\"e\">Wow, two languages! Can you speak French?</span><br><small>わあ、2つの言葉！フランス語は話せる？</small><br>👨 <span class=\"e\">Only a little. I'm learning it at school.</span><br><small>少しだけ。学校で習っているんだ。</small><br>❓ <span class=\"e\">What is the boy learning at school?</span><br><small>男の子は学校で何を習っていますか。</small><br>正解：<span class=\"e\">French.</span>（フランス語。）<br>Can you speak French? に Only a little. I'm learning it at school. と答えている。it＝French。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-88",
+   "lv": 2,
+   "a": "o",
+   "k": "過去の受け身",
+   "kind": "会話",
+   "t": "🔊 会話を聞いて、質問の答えを選ぼう。",
+   "au": "el-88",
+   "say": "This temple is beautiful. When was it built? It was built about six hundred years ago. Wow, it's very old. Can we go inside? Yes, but we have to take off our shoes. Question: What do they have to do before they go inside?",
+   "conv": [
+    [
+     "W",
+     "This temple is beautiful. When was it built?"
+    ],
+    [
+     "M",
+     "It was built about six hundred years ago."
+    ],
+    [
+     "W",
+     "Wow, it's very old. Can we go inside?"
+    ],
+    [
+     "M",
+     "Yes, but we have to take off our shoes."
+    ]
+   ],
+   "ask": "What do they have to do before they go inside?",
+   "c": [
+    "Take off their shoes.",
+    "Buy tickets.",
+    "Take pictures.",
+    "Wait outside."
+   ],
+   "cj": [
+    "くつをぬぐ。",
+    "チケットを買う。",
+    "写真をとる。",
+    "外で待つ。"
+   ],
+   "ans": 0,
+   "h": [
+    "質問の意味：2人は中に入る前に何をしなければなりませんか。",
+    "会話：<br>👩 <span class=\"e\">This temple is beautiful. When was it built?</span><br>👨 <span class=\"e\">It was built about six hundred years ago.</span><br>👩 <span class=\"e\">Wow, it's very old. Can we go inside?</span><br>👨 <span class=\"e\">Yes, but we have to take off our shoes.</span><br>❓ <span class=\"e\">What do they have to do before they go inside?</span>"
+   ],
+   "e": "👩 <span class=\"e\">This temple is beautiful. When was it built?</span><br><small>このお寺、きれいね。いつ建てられたの？</small><br>👨 <span class=\"e\">It was built about six hundred years ago.</span><br><small>600年くらい前に建てられたんだ。</small><br>👩 <span class=\"e\">Wow, it's very old. Can we go inside?</span><br><small>わあ、とても古いのね。中に入れる？</small><br>👨 <span class=\"e\">Yes, but we have to take off our shoes.</span><br><small>うん。でもくつをぬがないといけないよ。</small><br>❓ <span class=\"e\">What do they have to do before they go inside?</span><br><small>2人は中に入る前に何をしなければなりませんか。</small><br>正解：<span class=\"e\">Take off their shoes.</span>（くつをぬぐ。）<br>最後に we have to take off our shoes と言っている。質問は最後のほうの答えになることが多い。最後まで集中して聞こう。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-89",
+   "lv": 3,
+   "a": "h",
+   "k": "受け身",
+   "kind": "会話",
+   "t": "🔊 会話を聞いて、質問の答えを選ぼう。",
+   "au": "el-89",
+   "say": "Did you go to Mike's birthday party? No, I wasn't invited. Oh, really? Maybe he forgot to send you a card. Maybe. I'll ask him tomorrow. Question: What will the boy do tomorrow?",
+   "conv": [
+    [
+     "W",
+     "Did you go to Mike's birthday party?"
+    ],
+    [
+     "M",
+     "No, I wasn't invited."
+    ],
+    [
+     "W",
+     "Oh, really? Maybe he forgot to send you a card."
+    ],
+    [
+     "M",
+     "Maybe. I'll ask him tomorrow."
+    ]
+   ],
+   "ask": "What will the boy do tomorrow?",
+   "c": [
+    "Ask Mike about the party.",
+    "Go to Mike's party.",
+    "Send Mike a birthday card.",
+    "Buy a present for Mike."
+   ],
+   "cj": [
+    "マイクにパーティーのことを聞く。",
+    "マイクのパーティーに行く。",
+    "マイクに誕生日カードを送る。",
+    "マイクにプレゼントを買う。"
+   ],
+   "ans": 0,
+   "h": [
+    "質問の意味：男の子は明日何をしますか。",
+    "会話：<br>👩 <span class=\"e\">Did you go to Mike's birthday party?</span><br>👨 <span class=\"e\">No, I wasn't invited.</span><br>👩 <span class=\"e\">Oh, really? Maybe he forgot to send you a card.</span><br>👨 <span class=\"e\">Maybe. I'll ask him tomorrow.</span><br>❓ <span class=\"e\">What will the boy do tomorrow?</span>"
+   ],
+   "e": "👩 <span class=\"e\">Did you go to Mike's birthday party?</span><br><small>マイクの誕生日パーティーに行った？</small><br>👨 <span class=\"e\">No, I wasn't invited.</span><br><small>ううん。招待されなかったんだ。</small><br>👩 <span class=\"e\">Oh, really? Maybe he forgot to send you a card.</span><br><small>えっ、本当？たぶんカードを送るのをわすれたのよ。</small><br>👨 <span class=\"e\">Maybe. I'll ask him tomorrow.</span><br><small>そうかも。明日聞いてみるよ。</small><br>❓ <span class=\"e\">What will the boy do tomorrow?</span><br><small>男の子は明日何をしますか。</small><br>正解：<span class=\"e\">Ask Mike about the party.</span>（マイクにパーティーのことを聞く。）<br>I'll ask him tomorrow（明日彼に聞く）と言っている。him＝Mike。card を送るのはマイクがわすれたかもしれないこと。",
+   "unit": "e2-listen"
+  },
+  {
+   "id": "EL-90",
+   "lv": 3,
+   "a": "h",
+   "k": "不定詞（目的）",
+   "kind": "会話",
+   "t": "🔊 会話を聞いて、質問の答えを選ぼう。",
+   "au": "el-90",
+   "say": "Excuse me. Is this seat free? Yes, it is. Please sit down. Thank you. Are you going to Kyoto, too? No, I'm getting off at the next station to visit my aunt. Question: Where is the woman going?",
+   "conv": [
+    [
+     "M",
+     "Excuse me. Is this seat free?"
+    ],
+    [
+     "W",
+     "Yes, it is. Please sit down."
+    ],
+    [
+     "M",
+     "Thank you. Are you going to Kyoto, too?"
+    ],
+    [
+     "W",
+     "No, I'm getting off at the next station to visit my aunt."
+    ]
+   ],
+   "ask": "Where is the woman going?",
+   "c": [
+    "To her aunt's house.",
+    "To Kyoto.",
+    "To her school.",
+    "To her friend's house."
+   ],
+   "cj": [
+    "おばさんの家。",
+    "京都。",
+    "学校。",
+    "友だちの家。"
+   ],
+   "ans": 0,
+   "h": [
+    "質問の意味：女の人はどこへ行くところですか。",
+    "会話：<br>👨 <span class=\"e\">Excuse me. Is this seat free?</span><br>👩 <span class=\"e\">Yes, it is. Please sit down.</span><br>👨 <span class=\"e\">Thank you. Are you going to Kyoto, too?</span><br>👩 <span class=\"e\">No, I'm getting off at the next station to visit my aunt.</span><br>❓ <span class=\"e\">Where is the woman going?</span>"
+   ],
+   "e": "👨 <span class=\"e\">Excuse me. Is this seat free?</span><br><small>すみません。この席、空いていますか。</small><br>👩 <span class=\"e\">Yes, it is. Please sit down.</span><br><small>はい、空いています。どうぞ。</small><br>👨 <span class=\"e\">Thank you. Are you going to Kyoto, too?</span><br><small>ありがとう。あなたも京都へ行くのですか。</small><br>👩 <span class=\"e\">No, I'm getting off at the next station to visit my aunt.</span><br><small>いいえ。おばに会うために次の駅でおります。</small><br>❓ <span class=\"e\">Where is the woman going?</span><br><small>女の人はどこへ行くところですか。</small><br>正解：<span class=\"e\">To her aunt's house.</span>（おばさんの家。）<br>Kyoto は男の人が行く場所。女の人は No と言って、to visit my aunt（おばに会うために）次の駅でおりる。",
    "unit": "e2-listen"
   }
  ]

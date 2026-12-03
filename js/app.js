@@ -277,13 +277,14 @@
         return `<button class="unit${open ? "" : " lock"}${gold ? " gold" : ""}" data-unit="${u.id}" ${open ? "" : 'aria-disabled="true"'}>
             <div class="ring">${open ? ring(p) : ""}${open ? `<b>${Math.round(p * 100)}%</b>` : IC.lock.replace("<svg", '<svg width="22" height="22" style="color:var(--mute)"')}</div>
             <div class="grow"><div class="nm">${u.name}</div><div class="ds">${open ? `習得 ${us.mastered}/${us.total}問 ・ いま Lv${us.lv}` : "準備中 ・ アップデートで追加"}</div></div>
-            ${open && Engine.isMet(Engine.today()) && Engine.canEarn(u.id) ? '<span class="badge o">pt</span>' : ""}${u.weak ? '<span class="badge w">苦手</span>' : ""}</button>${u.id === C.BOSS.unit && open ? bossCard() : ""}`;
+            ${open && Engine.isMet(Engine.today()) && Engine.canEarn(u.id) ? '<span class="badge o">pt</span>' : ""}${u.weak ? '<span class="badge w">苦手</span>' : ""}</button>${u.id === C.BOSS.unit && open ? bossCard() : ""}${u.id === C.LISTEN_EXAM.unit && open ? examCard() : ""}`;
       }).join("")).join("")}`;
     },
     bind(r) {
       bindTabs(r, "map");
       $$("[data-lock]", r).forEach(b => b.onclick = () => { SFX.play("glitch"); toast(b.dataset.lock + "は準備中です"); });
       const bb = $("#boss", r); if (bb) bb.onclick = bossGate;
+      const xb = $("#exam", r); if (xb) xb.onclick = examGate;
       $$("[data-unit]", r).forEach(b => b.onclick = () => {
         const u = Engine.data.units.find(x => x.id === b.dataset.unit);
         if (u.status === "open") go("unit", u.id); else { SFX.play("glitch"); toast(u.name + "は次のアップデートで追加します"); }
@@ -307,6 +308,24 @@
       `英検の大問1の形で ${C.BOSS.size}問。<br>⏱ 1問 ${C.BOSS.sec}秒（時間切れはミス）<br>❤️ ミスは ${C.BOSS.miss}回まで。${C.BOSS.miss + 1}回目で負け<br>💡 ヒントはなし<br>${won ? "今日はもう勝っているので、ポイントはなし（練習になります）" : `🏆 勝つと +${C.BOSS.pts}pt（1日1回）`}`,
       "挑む", () => startLesson(C.BOSS.unit, { boss: true }));
   }
+  /* ---------- v1.14.0 リスニング本番チャレンジの入口 ---------- */
+  function examCard() {
+    const X = S.exam || {}, open = Engine.examOpen(), done = Engine.examPassedToday(), E = C.LISTEN_EXAM;
+    const ds = !open ? "リスニングのレッスンを1回終えると出てくる"
+      : `${E.size}問 ・ 1回だけ再生 ・ ヒントなし ・ ${E.pass}問で合格${X.best !== null && X.best !== undefined ? ` ・ ベスト ${X.best}/${E.size}` : ""}`;
+    return `<button class="unit exam-card${open ? "" : " lock"}${X.passes ? " gold" : ""}" id="exam">
+      <div class="ring boss-face">${open ? "🎧" : IC.lock.replace("<svg", '<svg width="22" height="22" style="color:var(--mute)"')}</div>
+      <div class="grow"><div class="nm">リスニング本番チャレンジ</div><div class="ds">${ds}</div></div>
+      ${open && !done ? `<span class="badge o">+${E.pts}pt</span>` : ""}${done ? '<span class="badge">今日は合格</span>' : ""}</button>`;
+  }
+  function examGate() {
+    const E = C.LISTEN_EXAM;
+    if (!Engine.examOpen()) { SFX.play("glitch"); toast("リスニングのレッスンを1回終えると、本番チャレンジが出てきます", 2800); return; }
+    const done = Engine.examPassedToday();
+    confirmBox("🎧 本番チャレンジに挑む？",
+      `英検と同じように、音声は<b>1回だけ</b>。<br>📝 いろいろな形から ${E.size}問<br>💡 ヒントと「文字で見る」はなし<br>✅ ${E.size}問中 ${E.pass}問 正解で合格<br>${done ? "今日はもう合格しているので、ポイントはなし（練習になります）" : `🏆 合格すると +${E.pts}pt（1日1回）`}<br><small>答えたあとは、何回でも聞き直せるよ</small>`,
+      "挑む", () => startLesson(E.unit, { exam: true }));
+  }
   SCREENS.unit = {
     html(id) {
       const u = Engine.data.units.find(x => x.id === id), us = Engine.unitStats(id), due = Engine.dueList().filter(q => q.unit === id).length;
@@ -320,6 +339,7 @@
       return `<div class="hdr"><button class="icon-btn" id="back" aria-label="もどる">${IC.back}</button><div style="font-weight:900;font-size:18px">${u.name}</div><span style="width:44px"></span></div>
         <div class="card"><div class="row between"><div><div class="k">UNIT ・ ${u.stage}</div><h2>${u.name}</h2><div class="sub" style="font-size:13px">${u.sub || ""}</div></div><div class="ring" style="width:64px;height:64px">${ring(us.mastered / us.total, 64)}<b>${us.mastered}</b></div></div>
         <p class="note" style="margin:10px 0 0">日をあけて3回正解すると「習得」。ヒント2まで見た正解は数えません。</p></div>
+        ${id === C.LISTEN_EXAM.unit ? `<div style="margin-top:12px">${examCard()}</div>` : ""}
         ${themeCard(Engine.themeStats(null, id), Engine.weakThemes(null, 3, id))}
         <div class="path">${nodes}</div>
         <div class="stack" style="margin-top:8px"><button class="btn" id="go"><span class="sheen"></span>${IC.play}この単元でレッスン</button>
@@ -328,6 +348,7 @@
     bind(r, id) {
       $("#back", r).onclick = () => go("map", null, { back: true });
       $("#go", r).onclick = () => startLesson(id);
+      const xb = $("#exam", r); if (xb) xb.onclick = examGate;
       const rv = $("#rv", r); if (rv) rv.onclick = () => startLesson(id, { reviewOnly: true });
       $$("[data-lv]", r).forEach(b => b.onclick = () => {
         const lv = +b.dataset.lv, us = Engine.unitStats(id);
@@ -353,7 +374,7 @@
     nextQ();
   }
   function nextQ() {
-    stopTimer(); auStop();
+    stopTimer(); auStop(); document.body.classList.remove("once-on");
     hideSheet();
     cur = Engine.pick(sess);
     if (!cur) return endLesson();
@@ -390,10 +411,10 @@
         : `<div class="inps">${q.inp.map((x, k) => `<div class="inp">${x.l ? `<label>${x.l}</label>` : ""}<div class="field" data-f="${k}" role="textbox" tabindex="0" aria-label="${esc(x.l || "答え")}"></div>${x.u ? `<span class="u">${x.u}</span>` : ""}</div>`).join("")}</div>${piNote}`;
       const boss = sess.boss ? `<div class="boss-bar"><span class="hearts" aria-label="のこりハート">${hearts()}</span><div class="tbar"><i id="tbar"></i></div><b class="num" id="tsec">${C.BOSS.sec}</b></div>` : "";
       return `<div class="ltop"><button class="icon-btn" id="quit" aria-label="やめる">${IC.x}</button><div class="lbar"><i style="width:${prog}%"></i></div><div class="combo num" id="combo">${sess.combo >= 2 ? "×" + sess.combo : ""}</div></div>
-        ${boss}<div class="qtags">${sess.boss ? '<span class="qtag bosst">👹 ボス戦</span>' : ""}<span class="qtag lv">Lv${q.lv}</span><span class="qtag">${ANG[q.a]}${q.kind ? "（" + q.kind + "）" : ""}</span>${q.tag ? `<span class="qtag">${q.tag}</span>` : ""}${cur.review ? '<span class="qtag rv">出し直し</span>' : ""}${sess.theme ? '<span class="qtag">特訓</span>' : ""}${sess.boost ? `<span class="qtag boost">${IC.bolt.replace("<svg", '<svg width="11" height="11" style="vertical-align:-1px"')} ×${sess.boost}</span>` : ""}</div>
+        ${boss}<div class="qtags">${sess.boss ? '<span class="qtag bosst">👹 ボス戦</span>' : ""}${sess.exam ? '<span class="qtag bosst">🎧 本番チャレンジ</span>' : ""}<span class="qtag lv">Lv${q.lv}</span><span class="qtag">${ANG[q.a]}${q.kind ? "（" + q.kind + "）" : ""}</span>${q.tag ? `<span class="qtag">${q.tag}</span>` : ""}${cur.review ? '<span class="qtag rv">出し直し</span>' : ""}${sess.theme ? '<span class="qtag">特訓</span>' : ""}${sess.boost ? `<span class="qtag boost">${IC.bolt.replace("<svg", '<svg width="11" height="11" style="vertical-align:-1px"')} ×${sess.boost}</span>` : ""}</div>
         ${cur.review ? `<div class="rv-note"><b>🔁 前にまちがえた問題${cur.ngAt ? `（${Number(cur.ngAt.slice(5, 7))}/${Number(cur.ngAt.slice(8, 10))}）` : ""}</b><span>もう一度チャレンジ！ 正解すると次は3日後、まちがえたら明日また出ます</span></div>` : ""}
-        <p class="qtext">${q.t}</p>${q.au ? `<div class="au"><button class="au-b" data-r="n">🔊 ふつう</button><button class="au-b slow" data-r="s">🐢 ゆっくり</button></div><div class="au-sub"><span id="aumsg"></span><button class="au-txt" id="autxt">音が出ないときは：文字で見る</button></div>` : ""}${FIG(q.fig)}${body}
-        <div class="hints${sess.boss ? " hide" : ""}"><button class="hint-btn" id="hint">${IC.bulb}ヒント</button><div id="hs" class="stack" style="gap:10px"></div></div>
+        <p class="qtext">${q.t}</p>${q.au ? `<div class="au"><button class="au-b" data-r="n">🔊 <span class="au-l">${isOnce() ? "1回だけ再生" : "ふつう"}</span></button><button class="au-b slow" data-r="s">🐢 ゆっくり</button></div><div class="au-sub"><span id="aumsg"></span><button class="au-txt" id="autxt">音が出ないときは：文字で見る</button></div>${sess.exam ? "" : `<label class="once-sw"><input type="checkbox" id="onceSw"${S.settings.once ? " checked" : ""}><span>🎯 1回だけモード<small>英検の本番と同じ。音声は1回だけ・🐢なし</small></span></label>`}` : ""}${q.ask ? `<div class="ask"><b>QUESTION</b><span class="ask-t">${q.ask}</span><span class="ask-h">質問は音声の最後に流れるよ（本番と同じ）</span></div>` : ""}${FIG(q.fig)}${body}
+        <div class="hints${sess.boss || sess.exam ? " hide" : ""}"><button class="hint-btn" id="hint">${IC.bulb}${q.cj ? "ヒント（日本語にする）" : "ヒント"}</button><div id="hs" class="stack" style="gap:10px"></div></div>
         <div class="lfoot"><button class="btn" id="chk" disabled>チェック</button></div>`;
     },
     bind(r) {
@@ -426,7 +447,10 @@
         setTimeout(() => { if (!ls.done && route === "lesson" && cur && cur.q === q && lessonState === ls) { ls.field = 0; showKbd(); paintFields(); } }, 380);
       }
       if (q.au) {
+        ls.plays = 0; paintOnce();
         $$(".au-b", r).forEach(b => b.onclick = () => playAu(q, b.dataset.r));
+        const os = $("#onceSw", r);
+        if (os) os.onchange = () => { S.settings.once = os.checked; Store.save(); SFX.play("pick"); paintOnce(); toast(os.checked ? "🎯 1回だけモード：音声は1回だけ。本番のつもりで！" : "1回だけモードをやめました。何回でも聞けます"); };
         $("#autxt", r).onclick = () => {
           if (ls.textShown) return; ls.textShown = true;
           const d = document.createElement("div"); d.className = "hbox";
@@ -439,13 +463,14 @@
         setTimeout(() => { if (route === "lesson" && cur && cur.q === q && lessonState === ls && !ls.done) playAu(q, "n", true); }, 450);
       }
       $("#hint", r).onclick = () => {
-        if (ls.hints >= 2 || ls.done) return;
+        if (ls.hints >= hintMax() || ls.done) return;
         const d = document.createElement("div"); d.className = "hbox";
-        d.innerHTML = `<b>HINT ${ls.hints + 1}</b>${q.h[ls.hints]}`;
+        // 会話（v1.14.0）：ヒント1は「質問の意味」と「選択肢の日本語」（画面にならんでいる順）
+        const body = ls.hints === 0 && q.cj ? `${q.h[0]}<div class="cj">${ls.order.map((k, i) => `<div><span class="ck">${"ABCD"[i]}</span><span>${q.c[k]}<small>${q.cj[k]}</small></span></div>`).join("")}</div>` : q.h[ls.hints];
+        d.innerHTML = `<b>HINT ${ls.hints + 1}</b>${body}`;
         $("#hs", r).appendChild(d); ls.hints++; SFX.play("hint");
-        const hb = $("#hint", r);
-        hb.innerHTML = IC.bulb + (ls.hints < 2 ? "ヒント2（見ると習得に数えない）" : "ヒントはここまで");
-        if (ls.hints >= 2) { hb.disabled = true; ls.textShown = true; const at = $("#autxt", r); if (at) at.disabled = true; }
+        paintHint();
+        if (ls.hints >= 2) { ls.textShown = true; const at = $("#autxt", r); if (at) at.disabled = true; }
         setTimeout(() => d.scrollIntoView({ behavior: "smooth", block: "nearest" }), 50);
       };
       $("#chk", r).onclick = check;
@@ -455,14 +480,35 @@
   const auEl = new Audio(); auEl.preload = "auto";
   let auBtn = null;
   function auStop() { try { auEl.pause(); } catch (e) {} if (auBtn) auBtn.classList.remove("on"); auBtn = null; }
-  auEl.onended = () => { if (auBtn) auBtn.classList.remove("on"); auBtn = null; };
+  auEl.onended = () => { if (auBtn) auBtn.classList.remove("on"); auBtn = null; if (route === "lesson" && lessonState) paintOnce(); };
+  /* v1.14.0 1回だけモード（設定でON、または本番チャレンジ）。答えたあとは何回でも聞ける */
+  function isOnce() { return !!(cur && cur.q.au && (S.settings.once || (sess && sess.exam)) && !(lessonState && lessonState.done)); }
+  function hintMax() { return sess && sess.exam ? 0 : isOnce() ? 1 : 2; }
+  function paintHint() {
+    const hb = $("#hint"), ls = lessonState; if (!hb || !ls) return;
+    if (ls.done) { hb.disabled = true; return; }
+    const mx = hintMax();
+    hb.disabled = ls.hints >= mx;
+    hb.innerHTML = IC.bulb + (ls.hints >= mx ? (mx < 2 && ls.hints < 2 ? "ヒントはここまで（1回だけモード）" : "ヒントはここまで") : ls.hints === 0 ? (cur.q.cj ? "ヒント（日本語にする）" : "ヒント") : "ヒント2（見ると習得に数えない）");
+  }
+  function paintOnce() {
+    const on = isOnce(), ls = lessonState;
+    document.body.classList.toggle("once-on", on);
+    const l = $(".au-b[data-r=n] .au-l"), b = $(".au-b[data-r=n]");
+    if (l) l.textContent = on ? (ls.plays ? "再生ずみ" : "1回だけ再生") : "ふつう";
+    if (b) b.disabled = on && ls.plays > 0 && auBtn !== b;
+    if (ls.done) { const at = $("#autxt"); if (at) at.disabled = true; }
+    paintHint();
+  }
   function playAu(q, rate, auto) {
+    const ls = lessonState;
+    if (isOnce() && (ls.plays > 0 || rate !== "n")) return;
     auStop();
     const b = $(`.au-b[data-r="${rate}"]`), msg = $("#aumsg");
     auEl.src = `audio/${q.au}_${rate}.mp3`;
     let p; try { auEl.currentTime = 0; p = auEl.play(); } catch (e) { p = Promise.reject(e); }
     if (b) { b.classList.add("on"); auBtn = b; }
-    Promise.resolve(p).then(() => { if (msg) msg.textContent = ""; }).catch(() => {
+    Promise.resolve(p).then(() => { if (msg) msg.textContent = ""; if (isOnce()) { ls.plays++; paintOnce(); } }).catch(() => {
       if (b) b.classList.remove("on"); auBtn = null;
       if (msg) msg.textContent = auto ? "▶ 🔊 をタップして聞こう" : "音が出ないときは、消音スイッチと音量を確かめてね";
     });
@@ -547,6 +593,7 @@
     const ready = q.ord ? ls.seq.length === ordNeed(q) : q.pk ? ls.pick.length === q.ans.length : (q.c || q.sp) ? ls.sel !== null : ls.vals.every(v => v.trim());
     if (!ready && !timeout) return;
     ls.done = true; hideKbd(); stopTimer();
+    if (q.au) paintOnce();
     const given = timeout ? (q.ord || q.pk ? [] : (q.c || q.sp) ? -1 : ls.vals) : q.ord ? ls.seq.slice() : q.pk ? ls.pick.slice() : (q.c || q.sp) ? ls.sel : ls.vals;
     const res = Engine.answer(sess, cur, given, ls.hints);
     const btn = $("#chk"), rect = btn.getBoundingClientRect();
@@ -593,7 +640,7 @@
   }
   function hideSheet() { sheet.classList.remove("show"); document.body.style.paddingBottom = ""; }
   function endLesson() {
-    stopTimer(); auStop(); hideKbd(); hideSheet();
+    stopTimer(); auStop(); hideKbd(); hideSheet(); document.body.classList.remove("once-on");
     const prevRankPower = Engine.power();
     Engine.finish(sess);
     go("result");
@@ -606,20 +653,20 @@
       const ev = sess.ev = sess.ev || Engine.drain();
       const n = sess.results.length, ok = sess.results.filter(r => r.ok).length, acc = n ? Math.round(ok / n * 100) : 0;
       const lv = Engine.ctl(sess.unit).lv, dlv = lv - sess.lvStart;
-      const msg = sess.boss ? (sess.win ? "BOSS DOWN" : "DEFEATED") : acc === 100 ? "PERFECT" : acc >= 80 ? "GREAT" : acc >= 50 ? "GOOD" : "KEEP GOING";
+      const msg = sess.exam ? (sess.pass ? "PASS" : "TRY AGAIN") : sess.boss ? (sess.win ? "BOSS DOWN" : "DEFEATED") : acc === 100 ? "PERFECT" : acc >= 80 ? "GREAT" : acc >= 50 ? "GOOD" : "KEEP GOING";
       const wrong = sess.results.filter(r => !r.ok);
       return `<div class="res-hero"><div class="ttl">RESULT</div><div class="logo glitch" data-text="${msg}" style="font-size:30px;margin-top:10px;letter-spacing:.16em">${msg}</div>
         <div class="res-score num"><span id="rs">0</span><small> / ${n}</small></div></div>
         <div class="stats"><div class="stat hl"><b class="num">+<span id="rp">0</span></b><span>ポイント</span></div><div class="stat"><b class="num">${acc}%</b><span>正解率</span></div><div class="stat"><b class="num">${sess.maxCombo}</b><span>最大コンボ</span></div></div>
         <div class="stack" style="margin-top:14px">
-        ${sess.boss ? bossResult() : ""}
-        ${!sess.award && !sess.boss ? '<div class="card flat"><p class="note" style="margin:0">この単元は今日もうやったので、この練習はポイントなしです。実力ゲージと習得はちゃんと進みます。<br>今日まだやっていない単元なら、ポイントがもらえます（マップの「pt」の印）。</p></div>' : ""}
+        ${sess.boss ? bossResult() : ""}${sess.exam ? examResult() : ""}
+        ${!sess.award && !sess.boss && !sess.exam ? '<div class="card flat"><p class="note" style="margin:0">この単元は今日もうやったので、この練習はポイントなしです。実力ゲージと習得はちゃんと進みます。<br>今日まだやっていない単元なら、ポイントがもらえます（マップの「pt」の印）。</p></div>' : ""}
         ${sess.boost ? `<div class="card flat row between"><span style="font-weight:700">${IC.bolt.replace("<svg", '<svg width="18" height="18" style="vertical-align:-3px"')} エナジーブースト</span><span class="num" style="font-weight:700;color:var(--ok)">ポイント ×${sess.boost}</span></div>` : ""}
         ${sess.theme ? `<div class="card flat row between"><span style="font-weight:700">${IC.target.replace("<svg", '<svg width="18" height="18" style="vertical-align:-3px"')} ニガテ特訓</span><span style="font-size:13px;color:var(--sub)">${sess.theme}</span></div>` : ""}
-        ${sess.bonus && !sess.boss ? `<div class="card flat row between"><span style="font-weight:700">レッスン完了ボーナス</span><span class="num" style="font-weight:700">+${sess.bonus}pt</span></div>` : ""}
-        ${sess.bonusNeed && !sess.boss ? `<div class="card flat row between"><span style="font-weight:700">レッスン完了ボーナス</span><span class="num sub" style="font-weight:700;text-align:right">${sess.size}問中${sess.bonusNeed}問 正解で +${C.POINTS.lessonBonus}pt<br><small>今回は ${sess.results.filter(x => x.ok).length}問</small></span></div>` : ""}
+        ${sess.bonus && !sess.boss && !sess.exam ? `<div class="card flat row between"><span style="font-weight:700">レッスン完了ボーナス</span><span class="num" style="font-weight:700">+${sess.bonus}pt</span></div>` : ""}
+        ${sess.bonusNeed && !sess.boss && !sess.exam ? `<div class="card flat row between"><span style="font-weight:700">レッスン完了ボーナス</span><span class="num sub" style="font-weight:700;text-align:right">${sess.size}問中${sess.bonusNeed}問 正解で +${C.POINTS.lessonBonus}pt<br><small>今回は ${sess.results.filter(x => x.ok).length}問</small></span></div>` : ""}
         ${ev.filter(e => e.type === "streak").map(e => `<div class="card flat row between"><span style="font-weight:700">${IC.flame.replace("<svg", '<svg width="18" height="18" style="vertical-align:-3px"')} ノルマ達成・連続記録</span><span class="num" style="font-weight:700">${e.n}日</span></div>`).join("")}
-        ${(() => { const qt = Engine.quota(); return !sess.reviewOnly && !sess.boss && !Engine.isMet(Engine.today()) ? `<div class="card flat row between"><span style="font-weight:700">${IC.flame.replace("<svg", '<svg width="18" height="18" style="vertical-align:-3px;color:var(--mute)"')} ノルマまで</span><span style="font-weight:700">あと ${qt.lessons - qt.done} レッスンで連続 +1日</span></div>` : ""; })()}
+        ${(() => { const qt = Engine.quota(); return !sess.reviewOnly && !sess.boss && !sess.exam && !Engine.isMet(Engine.today()) ? `<div class="card flat row between"><span style="font-weight:700">${IC.flame.replace("<svg", '<svg width="18" height="18" style="vertical-align:-3px;color:var(--mute)"')} ノルマまで</span><span style="font-weight:700">あと ${qt.lessons - qt.done} レッスンで連続 +1日</span></div>` : ""; })()}
         ${ev.filter(e => e.type === "milestone").map(e => `<div class="card flat row between"><span style="font-weight:700">${e.n}日連続ボーナス</span><span class="num" style="font-weight:700;color:var(--ok)">+${e.pts}pt</span></div>`).join("")}
         ${ev.filter(e => e.type === "quest").map(e => `<div class="card flat row between"><span style="font-weight:700">クエスト達成</span><span style="font-size:13px;color:var(--sub)">${e.name}</span></div>`).join("")}
         ${ev.filter(e => e.type === "quest-clear").map(e => `<div class="card flat row between"><span style="font-weight:700">デイリークエスト全クリア</span><span class="num" style="font-weight:700;color:var(--ok)">+${e.pts}pt</span></div>`).join("")}
@@ -635,7 +682,7 @@
       const ok = sess.results.filter(x => x.ok).length;
       setTimeout(() => { countUp($("#rs", r), ok, 700); }, 300);
       setTimeout(() => { countUp($("#rp", r), sess.pts + (sess.bonus || 0), 1100, true); }, 700);
-      if ((sess.boss ? sess.win : ok === sess.results.length) && ok) setTimeout(() => { SFX.play("fanfare"); const rc = $(".res-score", r).getBoundingClientRect(); sparks(rc.left + rc.width / 2, rc.top + 40, "var(--ink)", 30); sparks(rc.left + rc.width / 2, rc.top + 40, "var(--ok)", 20); }, 900);
+      if ((sess.boss ? sess.win : sess.exam ? sess.pass : ok === sess.results.length) && ok) setTimeout(() => { SFX.play("fanfare"); const rc = $(".res-score", r).getBoundingClientRect(); sparks(rc.left + rc.width / 2, rc.top + 40, "var(--ink)", 30); sparks(rc.left + rc.width / 2, rc.top + 40, "var(--ok)", 20); }, 900);
       else setTimeout(() => SFX.play("lvup"), 900);
       $("#home", r).onclick = () => { sess = null; go("home"); };
       const ms = (sess.ev || []).filter(e => e.type === "milestone").pop();
@@ -650,6 +697,13 @@
     }
   };
 
+  function examResult() {
+    const E = C.LISTEN_EXAM, ok = sess.results.filter(x => x.ok).length, n = sess.results.length;
+    const head = sess.pass
+      ? `<div class="row between"><span style="font-weight:900">🎧 本番チャレンジ 合格！</span><span class="num" style="font-weight:700;color:var(--ok)">${sess.bonus ? "+" + sess.bonus + "pt" : "今日は2回目"}</span></div>`
+      : `<div style="font-weight:900">🎧 ${n < sess.size ? "とちゅうでやめた" : "あと " + (E.pass - ok) + "問で合格"}…</div><p class="note" style="margin:6px 0 0">まちがえた問題は「出し直し」に入ります。下の解説で、どこを聞きのがしたか確かめよう</p>`;
+    return `<div class="card flat boss-res${sess.pass ? " win" : ""}">${head}<p class="note" style="margin:6px 0 0">${ok}/${sess.size}問 正解（合格ライン ${E.pass}問）${S.exam.best !== null ? ` ・ ベスト ${S.exam.best}問` : ""}</p></div>`;
+  }
   function bossResult() {
     const b = sess.boss, all = C.BOSS.miss + 1;
     const head = sess.win
@@ -1013,6 +1067,6 @@
     document.addEventListener("visibilitychange", () => { if (!document.hidden) { syncNow(); if (route === "home") { go("home"); decayIntro(true); } } });
     setInterval(() => { if (S.queue.length && route !== "lesson") syncNow(); }, 90 * 1000);
   }
-  window.BR = { show(id) { sess = Engine.newSession(); sess.reviews = [id]; sess.size = 1; nextQ(); }, go, get sess() { return sess; }, get cur() { return cur; }, get ls() { return lessonState; }, press, check, start: startLesson };
+  window.BR = { show(id) { sess = Engine.newSession(); sess.reviews = [id]; sess.size = 1; nextQ(); }, go, get sess() { return sess; }, get cur() { return cur; }, get ls() { return lessonState; }, press, check, start: startLesson, paintOnce };
   document.addEventListener("DOMContentLoaded", boot);
 })();

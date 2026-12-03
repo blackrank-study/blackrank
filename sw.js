@@ -1,5 +1,5 @@
 /* BLACK RANK service worker — 電波がなくても動くように保存する */
-const VERSION = "br-1.13.0";
+const VERSION = "br-1.14.0";
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "css/app.css",
   "js/config.js", "js/sfx.js", "js/figs.js", "js/gems.js", "js/store.js", "js/engine.js", "js/app.js",
@@ -42,6 +42,14 @@ const FILES = [
   "audio/el-71_n.mp3", "audio/el-71_s.mp3", "audio/el-72_n.mp3", "audio/el-72_s.mp3",
   "audio/el-73_n.mp3", "audio/el-73_s.mp3", "audio/el-74_n.mp3", "audio/el-74_s.mp3",
   "audio/el-75_n.mp3", "audio/el-75_s.mp3",
+  "audio/el-76_n.mp3", "audio/el-76_s.mp3", "audio/el-77_n.mp3", "audio/el-77_s.mp3",
+  "audio/el-78_n.mp3", "audio/el-78_s.mp3", "audio/el-79_n.mp3", "audio/el-79_s.mp3",
+  "audio/el-80_n.mp3", "audio/el-80_s.mp3", "audio/el-81_n.mp3", "audio/el-81_s.mp3",
+  "audio/el-82_n.mp3", "audio/el-82_s.mp3", "audio/el-83_n.mp3", "audio/el-83_s.mp3",
+  "audio/el-84_n.mp3", "audio/el-84_s.mp3", "audio/el-85_n.mp3", "audio/el-85_s.mp3",
+  "audio/el-86_n.mp3", "audio/el-86_s.mp3", "audio/el-87_n.mp3", "audio/el-87_s.mp3",
+  "audio/el-88_n.mp3", "audio/el-88_s.mp3", "audio/el-89_n.mp3", "audio/el-89_s.mp3",
+  "audio/el-90_n.mp3", "audio/el-90_s.mp3",
   "fonts/zkg-medium.woff2", "fonts/zkg-bold.woff2", "fonts/zkg-black.woff2",
   "fonts/chakra-medium.woff2", "fonts/chakra-semibold.woff2", "fonts/chakra-bold.woff2",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/maskable-512.png"

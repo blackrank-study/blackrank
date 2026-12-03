@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-BLACK RANK リスニング問題をつくる（v1.12.0〜／v1.13.0で 返事・1語あまる・聞き分け を追加）
+BLACK RANK リスニング問題をつくる（v1.12.0〜／v1.13.0で 返事・1語あまる・聞き分け、v1.14.0で 会話 を追加）
   python3 tools/listening.py         → data/questions.json に e2-listen の問題を書きこむ
   python3 tools/listening.py audio   → さらに audio/ に音声（ふつう・ゆっくり）を作る（ある音声はそのまま。全部作り直すなら audio redo）
-声：Kokoro（af_heart＝アメリカ・女性）。ふつう 1.0倍／ゆっくり 0.75倍
+声：Kokoro（af_heart＝アメリカ・女性。会話は男の人 am_michael・質問 af_sarah も）。ふつう 1.0倍／ゆっくり 0.75倍
 音声を作るには： pip install kokoro-onnx soundfile ＋ ffmpeg ＋ モデル2つ
   https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.int8.onnx
   https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
@@ -12,7 +12,7 @@ BLACK RANK リスニング問題をつくる（v1.12.0〜／v1.13.0で 返事・
 import json, os, sys, subprocess
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UNIT = {"id": "e2-listen", "subject": "eng", "stage": "中2いまの学年", "name": "リスニング",
-        "sub": "聞いて選ぶ・ならべる・返事・聞き分け", "weak": False, "status": "open", "focus": "2027-01-31"}
+        "sub": "聞いて選ぶ・ならべる・返事・聞き分け・会話", "weak": False, "status": "open", "focus": "2027-01-31"}
 TA = "🔊 英文を聞いて、合う意味を選ぼう。"
 TB = "🔊 聞こえた英文になるように、単語をならべよう。"
 TC = "🔊 セリフを聞いて、いちばん合う返事を選ぼう。"
@@ -112,6 +112,74 @@ E = [
  ("EL-75",3,"h","every / very","Is this room cleaned every day?",[3,4],["cleaned","every","clean","very","each"],"「この部屋は毎日そうじされる？」","Is ＋主語のあとは過去分詞 cleaned。every day＝毎日。"),
 ]
 
+# v1.14.0 会話を聞いて答える（英検準2級の「会話の内容」の形）
+#   (id, lv, 角度, テーマ, 会話[(話す人 W/M, 英語, 日本語)], (質問, 質問の日本語), [(正解, 日本語), (まちがい, 日本語)×3], 解説)
+#   声：W＝af_heart（女の人）／M＝am_michael（男の人）／質問を読む人＝af_sarah
+TF = "🔊 会話を聞いて、質問の答えを選ぼう。"
+F = [
+ ("EL-76",1,"b","不定詞",[("M","Mom, I want to go to the library after lunch.","お母さん、昼ごはんのあと図書館に行きたいんだ。"),("W","OK. What are you going to do there?","いいわよ。そこで何をするの？"),("M","I need to borrow some books for my report.","レポートのために本を何冊か借りないといけないんだ。"),("W","Good. Come home by five.","いいわね。5時までに帰ってきてね。")],
+  ("Why is the boy going to the library?","男の子はなぜ図書館へ行くのですか。"),
+  [("To borrow some books.","本を借りるため。"),("To meet his friends.","友だちに会うため。"),("To study with his mother.","お母さんと勉強するため。"),("To eat lunch.","昼ごはんを食べるため。")],
+  "男の子が I need to borrow some books と言っている。Why（なぜ）の質問には To 〜.（〜するため）で答えられる。"),
+ ("EL-77",1,"b","動名詞",[("W","Did you enjoy your summer vacation, Takeshi?","タケシ、夏休みは楽しかった？"),("M","Yes. I enjoyed swimming in the sea with my family.","うん。家族と海で泳いで楽しんだよ。"),("W","That sounds fun. Where did you go?","楽しそうね。どこへ行ったの？"),("M","We went to Okinawa.","沖縄に行ったよ。")],
+  ("What did Takeshi enjoy during his summer vacation?","タケシは夏休みに何を楽しみましたか。"),
+  [("Swimming in the sea.","海で泳ぐこと。"),("Playing tennis.","テニスをすること。"),("Visiting his friend.","友だちをたずねること。"),("Reading books.","本を読むこと。")],
+  "enjoyed swimming in the sea と言っている。enjoy 〜ing＝「〜して楽しむ」。Okinawa は行った場所で、したことではない。"),
+ ("EL-78",2,"o","不定詞（〜するための）",[("M","I'm hungry. Is there anything to eat?","おなかすいた。何か食べるものある？"),("W","There are some sandwiches in the kitchen.","台所にサンドイッチがあるわよ。"),("M","Great. Can I have one?","やった。1つ食べてもいい？"),("W","Sure. But don't eat them all. Your sister wants some, too.","いいわよ。でも全部は食べないでね。妹もほしがっているから。")],
+  ("What does the boy want?","男の子は何をほしがっていますか。"),
+  [("Something to eat.","何か食べるもの。"),("Something to drink.","何か飲むもの。"),("A new kitchen.","新しい台所。"),("His sister's bag.","妹のかばん。")],
+  "最初に I'm hungry. Is there anything to eat? と言っている。anything to eat＝「何か食べるもの」。to drink だと「飲むもの」。"),
+ ("EL-79",2,"o","不定詞（目的）",[("W","Excuse me. Is there a post office near here?","すみません。この近くに郵便局はありますか。"),("M","Yes. Go straight and turn left at the bank.","はい。まっすぐ行って、銀行のところを左に曲がってください。"),("W","Thank you. I have to send this letter to my grandmother today.","ありがとう。今日この手紙を祖母に送らないといけないんです。"),("M","Then you should hurry. It closes at five.","それなら急いだほうがいいですよ。5時に閉まります。")],
+  ("Why does the woman want to go to the post office?","女の人はなぜ郵便局へ行きたいのですか。"),
+  [("To send a letter.","手紙を送るため。"),("To meet her grandmother.","祖母に会うため。"),("To go to the bank.","銀行へ行くため。"),("To buy a map.","地図を買うため。")],
+  "I have to send this letter と言っている。grandmother は手紙を送る相手で、会いに行くのではない。bank は道順の目じるし。"),
+ ("EL-80",3,"h","動名詞",[("M","Lisa, you look tired.","リサ、つかれているみたいだね。"),("W","I stayed up late last night. I didn't finish writing my essay until two.","昨夜おそくまで起きていたの。2時まで作文を書き終わらなかったの。"),("M","Wow. Is it finished now?","わあ。もう終わったの？"),("W","Yes, but I'll go to bed early tonight.","うん。でも今夜は早く寝るわ。")],
+  ("Why is Lisa tired?","リサはなぜつかれているのですか。"),
+  [("She went to bed late.","おそく寝たから。"),("She ran in a race.","競走で走ったから。"),("She got up at five.","5時に起きたから。"),("She studied with a friend.","友だちと勉強したから。")],
+  "stayed up late（おそくまで起きていた）を、正解では went to bed late（おそく寝た）と言いかえている。英検は言いかえがよく出る。"),
+ ("EL-81",1,"b","比較級",[("W","Which bag do you like, the black one or the white one?","黒いかばんと白いかばん、どっちが好き？"),("M","The black one. It's bigger than the white one.","黒いほう。白いのより大きいから。"),("W","But it's more expensive.","でも、そっちのほうが高いわよ。"),("M","That's OK. I need a big bag for my soccer things.","いいんだ。サッカーの道具用に大きいかばんがいるんだ。")],
+  ("Why does the boy like the black bag?","男の子はなぜ黒いかばんが好きなのですか。"),
+  [("It is bigger.","大きいから。"),("It is cheaper.","安いから。"),("It is white.","白いから。"),("It is his sister's.","妹のものだから。")],
+  "It's bigger than the white one と言っている。more expensive は「もっと高い」なので、cheaper（もっと安い）は反対。"),
+ ("EL-82",1,"b","最上級",[("M","Who is the fastest runner in your class, Emi?","エミ、きみのクラスでいちばん足が速いのはだれ？"),("W","Yuki is. She runs every morning.","ユキよ。毎朝走っているの。"),("M","Really? How about you?","そうなんだ。きみは？"),("W","I'm the second fastest.","わたしは2番目に速いの。")],
+  ("Who is the fastest runner in Emi's class?","エミのクラスでいちばん足が速いのはだれですか。"),
+  [("Yuki.","ユキ。"),("Emi.","エミ。"),("Emi's brother.","エミのお兄さん。"),("Their teacher.","先生。")],
+  "Who is the fastest? に Yuki is. と答えている。エミは the second fastest（2番目に速い）。"),
+ ("EL-83",2,"o","as 〜 as",[("W","How was the math test, Kenta?","ケンタ、数学のテストはどうだった？"),("M","It wasn't as difficult as the last one.","この前のテストほど難しくなかったよ。"),("W","Good. Did you get a good score?","よかったね。いい点だった？"),("M","I think so. I studied for three hours yesterday.","たぶんね。きのう3時間勉強したんだ。")],
+  ("What does Kenta say about the math test?","ケンタは数学のテストについて何と言っていますか。"),
+  [("It was easier than the last one.","この前のテストより簡単だった。"),("It was harder than the last one.","この前のテストより難しかった。"),("He didn't study for it.","そのための勉強をしなかった。"),("It will be tomorrow.","テストは明日だ。")],
+  "not as difficult as the last one＝「この前ほど難しくない」→ easier than the last one（この前より簡単）と同じ意味。"),
+ ("EL-84",2,"o","like 〜 better",[("M","Do you want to go to the movies or go shopping this Sunday?","今度の日曜日、映画に行きたい？それとも買い物？"),("W","Hmm, I like movies better than shopping.","うーん、買い物より映画のほうが好きだな。"),("M","OK. There's a new action movie at the theater.","わかった。映画館で新しいアクション映画をやっているよ。"),("W","Great. Let's meet at the station at ten.","いいね。10時に駅で会おう。")],
+  ("What will they do on Sunday?","2人は日曜日に何をしますか。"),
+  [("See a movie.","映画を見る。"),("Go shopping.","買い物に行く。"),("Play sports.","スポーツをする。"),("Stay home.","家にいる。")],
+  "I like movies better than shopping＝「買い物より映画が好き」。そのあと映画の話になり、10時に駅で会う約束をしている。"),
+ ("EL-85",3,"h","比較級",[("W","Dad, can I use your computer? Mine is too slow.","お父さん、パソコン使ってもいい？わたしのはおそすぎるの。"),("M","Sure. Mine is newer, so it's faster than yours.","いいよ。お父さんのは新しいから、おまえのより速いよ。"),("W","Thanks. I need to finish my homework tonight.","ありがとう。今夜宿題を終わらせないといけないの。"),("M","OK, but please turn it off when you're done.","いいよ。でも終わったら電源を切ってね。")],
+  ("Why does the girl want to use her father's computer?","女の子はなぜお父さんのパソコンを使いたいのですか。"),
+  [("Her computer is slow.","自分のパソコンがおそいから。"),("Her computer is broken.","自分のパソコンがこわれているから。"),("She wants to play games.","ゲームをしたいから。"),("Her father asked her to.","お父さんにたのまれたから。")],
+  "Mine is too slow（わたしのはおそすぎる）と言っている。Mine＝my computer。broken（こわれた）とは言っていない。"),
+ ("EL-86",1,"b","受け身",[("M","This is a nice picture. Who painted it?","すてきな絵だね。だれがかいたの？"),("W","It was painted by my grandfather.","祖父がかいたの。"),("M","Really? He's a great artist.","本当？すごい画家だね。"),("W","Thank you. He painted it fifty years ago.","ありがとう。50年前にかいたのよ。")],
+  ("Who painted the picture?","だれがその絵をかきましたか。"),
+  [("The girl's grandfather.","女の子のおじいさん。"),("The girl.","女の子。"),("The boy.","男の子。"),("The girl's father.","女の子のお父さん。")],
+  "It was painted by my grandfather＝「祖父によってかかれた」。by のあとが、かいた人。"),
+ ("EL-87",1,"b","受け身",[("W","What language is spoken in Canada?","カナダでは何語が話されているの？"),("M","English and French are spoken there.","英語とフランス語が話されているよ。"),("W","Wow, two languages! Can you speak French?","わあ、2つの言葉！フランス語は話せる？"),("M","Only a little. I'm learning it at school.","少しだけ。学校で習っているんだ。")],
+  ("What is the boy learning at school?","男の子は学校で何を習っていますか。"),
+  [("French.","フランス語。"),("English.","英語。"),("Japanese.","日本語。"),("Spanish.","スペイン語。")],
+  "Can you speak French? に Only a little. I'm learning it at school. と答えている。it＝French。"),
+ ("EL-88",2,"o","過去の受け身",[("W","This temple is beautiful. When was it built?","このお寺、きれいね。いつ建てられたの？"),("M","It was built about six hundred years ago.","600年くらい前に建てられたんだ。"),("W","Wow, it's very old. Can we go inside?","わあ、とても古いのね。中に入れる？"),("M","Yes, but we have to take off our shoes.","うん。でもくつをぬがないといけないよ。")],
+  ("What do they have to do before they go inside?","2人は中に入る前に何をしなければなりませんか。"),
+  [("Take off their shoes.","くつをぬぐ。"),("Buy tickets.","チケットを買う。"),("Take pictures.","写真をとる。"),("Wait outside.","外で待つ。")],
+  "最後に we have to take off our shoes と言っている。質問は最後のほうの答えになることが多い。最後まで集中して聞こう。"),
+ ("EL-89",3,"h","受け身",[("W","Did you go to Mike's birthday party?","マイクの誕生日パーティーに行った？"),("M","No, I wasn't invited.","ううん。招待されなかったんだ。"),("W","Oh, really? Maybe he forgot to send you a card.","えっ、本当？たぶんカードを送るのをわすれたのよ。"),("M","Maybe. I'll ask him tomorrow.","そうかも。明日聞いてみるよ。")],
+  ("What will the boy do tomorrow?","男の子は明日何をしますか。"),
+  [("Ask Mike about the party.","マイクにパーティーのことを聞く。"),("Go to Mike's party.","マイクのパーティーに行く。"),("Send Mike a birthday card.","マイクに誕生日カードを送る。"),("Buy a present for Mike.","マイクにプレゼントを買う。")],
+  "I'll ask him tomorrow（明日彼に聞く）と言っている。him＝Mike。card を送るのはマイクがわすれたかもしれないこと。"),
+ ("EL-90",3,"h","不定詞（目的）",[("M","Excuse me. Is this seat free?","すみません。この席、空いていますか。"),("W","Yes, it is. Please sit down.","はい、空いています。どうぞ。"),("M","Thank you. Are you going to Kyoto, too?","ありがとう。あなたも京都へ行くのですか。"),("W","No, I'm getting off at the next station to visit my aunt.","いいえ。おばに会うために次の駅でおります。")],
+  ("Where is the woman going?","女の人はどこへ行くところですか。"),
+  [("To her aunt's house.","おばさんの家。"),("To Kyoto.","京都。"),("To her school.","学校。"),("To her friend's house.","友だちの家。")],
+  "Kyoto は男の人が行く場所。女の人は No と言って、to visit my aunt（おばに会うために）次の駅でおりる。"),
+]
+SPK = {"W": "👩", "M": "👨"}
+
 def build():
     qs = []
     for i, lv, a, k, s, c, h1, e in A:
@@ -138,8 +206,38 @@ def build():
         gs = " ".join("（　　）" + (w[-1] if w[-1] in ".?," else "") if n in gap else w for n, w in enumerate(words))
         qs.append({"id": i, "lv": lv, "a": a, "k": k, "kind": "聞き分け", "t": TE, "au": i.lower(), "say": s,
                    "gap": gs, "pk": pk, "ans": [0, 1], "h": [h1, TXT(s)], "e": f"{TXT(s)}<br>{e}", "unit": UNIT["id"]})
+    for i, lv, a, k, conv, (ask, askj), ch, e in F:
+        en = lambda s: f'<span class="e">{s}</span>'
+        lines = "<br>".join(f"{SPK[p]} {en(s)}" for p, s, _ in conv)
+        lines_ja = "<br>".join(f"{SPK[p]} {en(s)}<br><small>{j}</small>" for p, s, j in conv)
+        qs.append({"id": i, "lv": lv, "a": a, "k": k, "kind": "会話", "t": TF, "au": i.lower(),
+                   "say": " ".join(s for _, s, _ in conv) + " Question: " + ask,
+                   "conv": [[p, s] for p, s, _ in conv], "ask": ask,
+                   "c": [c for c, _ in ch], "cj": [j for _, j in ch], "ans": 0,
+                   "h": [f"質問の意味：{askj}", f"会話：<br>{lines}<br>❓ {en(ask)}"],
+                   "e": f"{lines_ja}<br>❓ {en(ask)}<br><small>{askj}</small><br>正解：{en(ch[0][0])}（{ch[0][1]}）<br>{e}",
+                   "unit": UNIT["id"]})
     # c は正解を先頭に書いたので、そのままでよい（画面で毎回シャッフルされる）
     return qs
+
+VOICE = {"W": "af_heart", "M": "am_michael", "Q": "af_sarah"}
+def speech(k, q, sp):
+    """1問ぶんの音声（numpy）を返す。会話は話す人ごとに声を変えて、間をあけてつなぐ"""
+    import numpy as np
+    if not q.get("conv"):
+        a, sr = k.create(q["say"], voice="af_heart", speed=sp, lang="en-us")
+        return np.concatenate([np.zeros(int(.15 * sr), dtype=a.dtype), a]), sr
+    parts, sr = [], 24000
+    gap = lambda s: np.zeros(int(s * sr), dtype=np.float32)
+    parts.append(gap(.15))
+    for p, s in q["conv"]:
+        a, sr = k.create(s, voice=VOICE[p], speed=sp, lang="en-us")
+        parts += [a.astype(np.float32), gap(.45 / sp)]
+    parts.append(gap(.6))
+    for s in ("Question.", q["ask"]):
+        a, sr = k.create(s, voice=VOICE["Q"], speed=sp, lang="en-us")
+        parts += [a.astype(np.float32), gap(.35)]
+    return np.concatenate(parts), sr
 
 def write_json():
     p = os.path.join(ROOT, "data/questions.json")
@@ -161,9 +259,8 @@ def audio():
     for q in build():
         for tag, sp in (("n", 1.0), ("s", 0.75)):
             if os.path.exists(os.path.join(out, f"{q['au']}_{tag}.mp3")) and "redo" not in sys.argv: continue  # v1.13.0 あるものは作り直さない
-            a, sr = k.create(q["say"], voice="af_heart", speed=sp, lang="en-us")
-            pad = np.zeros(int(.15 * sr), dtype=a.dtype)
-            sf.write("/tmp/_br.wav", np.concatenate([pad, a]), sr)
+            a, sr = speech(k, q, sp)
+            sf.write("/tmp/_br.wav", a, sr)
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", "/tmp/_br.wav", "-ac", "1", "-b:a", "48k",
                             os.path.join(out, f"{q['au']}_{tag}.mp3")], check=True)
     print("audio:", len(os.listdir(out)))
