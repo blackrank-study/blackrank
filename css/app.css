@@ -469,3 +469,9 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:4px 0}
 .qtag.bosst{color:#ff8a98;border-color:#7a2a38}
 .boss-res{border-color:#5a2230}
 .boss-res.win{border-color:#d8b35a}
+
+/* v1.10.0 出し直しのお知らせ */
+.rv-note{display:flex;flex-direction:column;gap:2px;border:1px solid #4b4b58;border-left:4px solid #ffd36e;border-radius:10px;padding:8px 12px;margin:0 0 12px;font-size:13px;background:rgba(255,211,110,.06)}
+.rv-note b{color:#ffd36e;font-size:14px}
+.rv-note span{color:var(--silver)}
+.rv-res{font-size:13px;font-weight:700;margin:0 0 8px}
