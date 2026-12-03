@@ -1,6 +1,6 @@
 /* 効果音（ファイルなし・その場で合成）と振動 */
 (function () {
-  let ctx = null, master = null;
+  let ctx = null, master = null, fx = null;
   const S = { on: true, haptic: true };
   function ac() {
     if (!ctx) {
@@ -10,11 +10,16 @@
       master = ctx.createGain();
       master.gain.value = 0.32;
       master.connect(ctx.destination);
+      // 響き：短いやまびこ（木琴の余韻・和音に使う）
+      fx = ctx.createGain(); const d = ctx.createDelay(); d.delayTime.value = 0.11;
+      const fb = ctx.createGain(); fb.gain.value = 0.25; const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 3500;
+      const wet = ctx.createGain(); wet.gain.value = 0.2;
+      fx.connect(d); d.connect(lp); lp.connect(fb); fb.connect(d); lp.connect(wet); wet.connect(master);
     }
     if (ctx.state === "suspended") ctx.resume();
     return ctx;
   }
-  function tone(freq, t0, dur, type, vol, slide) {
+  function tone(freq, t0, dur, type, vol, slide, wet) {
     const c = ac(); if (!c) return;
     const o = c.createOscillator(), g = c.createGain();
     o.type = type || "sine";
@@ -23,9 +28,20 @@
     g.gain.setValueAtTime(0.0001, c.currentTime + t0);
     g.gain.exponentialRampToValueAtTime(vol || 0.5, c.currentTime + t0 + 0.012);
     g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + t0 + dur);
-    o.connect(g); g.connect(master);
+    o.connect(g); g.connect(master); if (wet) g.connect(fx);
     o.start(c.currentTime + t0); o.stop(c.currentTime + t0 + dur + 0.05);
   }
+  // 木琴：基音＋4倍音（すぐ消える）
+  function mar(f, t0, vol, dur, wet) {
+    tone(f, t0, dur || 0.35, "sine", vol, 0, wet);
+    const c = ac(); if (!c) return;
+    const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + t0;
+    o.frequency.value = f * 4;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol * 0.35, t + 0.003); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.1);
+  }
+  const st = n => Math.pow(2, n / 12);
+  const ORD = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24];
   function noise(t0, dur, vol, hp) {
     const c = ac(); if (!c) return;
     const len = Math.floor(c.sampleRate * dur), buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
@@ -36,24 +52,31 @@
     s.connect(f); f.connect(g); g.connect(master); s.start(c.currentTime + t0);
   }
   const lib = {
-    tap()   { tone(1250, 0, 0.045, "square", 0.08); },
-    pick()  { tone(880, 0, 0.06, "triangle", 0.25); },
+    tap()   { tone(500 * (0.95 + Math.random() * 0.1), 0, 0.045, "sine", 0.24, 1700); },  // ぷちっ（水滴）
+    pick()  { mar(784, 0, 0.35, 0.18); },                                                  // コン（木琴）
     key()   { tone(1500, 0, 0.03, "square", 0.05); },
-    ok()    { tone(784, 0, 0.11, "triangle", 0.45); tone(1175, 0.08, 0.22, "triangle", 0.45); tone(1568, 0.16, 0.25, "sine", 0.18); },
-    ng()    { tone(220, 0, 0.16, "sawtooth", 0.18, 160); tone(185, 0.12, 0.24, "sawtooth", 0.16, 110); },
+    ok(k)   { const r = st(k || 0); mar(1047 * r, 0, 0.45, 0.3); mar(1568 * r, 0.09, 0.45, 0.45, true); },  // コロン（木琴の2音）
+    ng()    { tone(600, 0, 0.35, "sine", 0.25, 200); },                                     // しゅん（しぼむ音）
     hint()  { tone(660, 0, 0.08, "sine", 0.25); tone(990, 0.06, 0.12, "sine", 0.18); },
-    combo() { [988, 1319, 1760].forEach((f, i) => tone(f, i * 0.05, 0.12, "triangle", 0.25)); },
+    // 連続正解：続くほど「コロン」が重なる（1問目1つ・2問2つ・3問以上3つ）
+    combo(n) { const L = Math.max(1, Math.min(n || 1, 3)); for (let j = 0; j < L; j++) { const r = st(j * 4), t = j * 0.07; mar(1047 * r, t, 0.45 / (1 + j * 0.3), 0.3); mar(1568 * r, t + 0.09, 0.45 / (1 + j * 0.3), 0.45, true); } },
+    // ならべかえ：置くたびに木琴が1段ずつ上がる
+    ord(i)  { mar(784 * st(ORD[Math.min(i || 0, ORD.length - 1)]), 0, 0.32, 0.25); },
+    ordDone(){ [0, 4, 7, 12].forEach((s2, i) => mar(784 * st(s2), 0.12 + i * 0.04, 0.22, 0.6, true)); },
     lvup()  { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.07, 0.18, "triangle", 0.35)); },
     coin()  { tone(1319, 0, 0.06, "square", 0.08); tone(1976, 0.05, 0.12, "square", 0.08); },
+    // ポイントが増える：回数ごとに「チャリ」が上がる
+    coinUp(n) { const r = st(n || 0); tone(1047 * r, 0, 0.05, "square", 0.05); tone(2093 * r, 0.01, 0.09, "sine", 0.12); },
+    chord() { [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * 0.03, 0.7, "sine", 0.14, 0, true)); },
     fanfare(){ [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone(f, i * 0.09, 0.24, "triangle", 0.35)); noise(0.6, 0.6, 0.06, 4000); },
     glitch(){ noise(0, 0.18, 0.12, 900); tone(90, 0, 0.2, "square", 0.08, 40); },
     whoosh(){ noise(0, 0.25, 0.08, 1200); }
   };
-  const vib = { tap: 8, pick: 10, key: 6, ok: [14, 40, 22], ng: [40, 50, 40], lvup: [20, 30, 20, 30, 40], fanfare: [30, 40, 30, 40, 80], combo: [10, 20, 10], glitch: [15, 15, 15] };
+  const vib = { tap: 8, pick: 10, key: 6, ok: [14, 40, 22], ng: [40, 50, 40], lvup: [20, 30, 20, 30, 40], fanfare: [30, 40, 30, 40, 80], combo: [10, 20, 10], ord: 8, glitch: [15, 15, 15] };
   window.SFX = {
     set(o) { Object.assign(S, o); },
-    play(name) {
-      try { if (S.on && lib[name]) lib[name](); } catch (e) {}
+    play(name, arg) {
+      try { if (S.on && lib[name]) lib[name](arg); } catch (e) {}
       try { if (S.haptic && vib[name] && navigator.vibrate) navigator.vibrate(vib[name]); } catch (e) {}
     },
     unlock() { ac(); }
