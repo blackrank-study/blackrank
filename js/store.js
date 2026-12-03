@@ -17,7 +17,7 @@
       points: { earned: 0 },
       redeems: [],
       pin: null,
-      settings: { sound: true, haptic: true, testMode: false, subj: "math" },
+      settings: { sound: true, haptic: true, testMode: false, subj: "math", once: false },
       sync: { url: C.SYNC_URL || "", key: C.SYNC_KEY || "", last: 0, lastOk: 0, err: "" },
       queue: [],
       acks: [],
@@ -37,7 +37,9 @@
       // v1.4.1
       energy: { n: 0, boosts: 0 },
       // v1.7.0 英検ボス戦
-      boss: { tries: 0, wins: 0, best: null, lastWin: null }
+      boss: { tries: 0, wins: 0, best: null, lastWin: null },
+      // v1.14.0 リスニング本番チャレンジ
+      exam: { tries: 0, passes: 0, best: null, lastPass: null }
     };
   }
   let S = null, saveT = 0;

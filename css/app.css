@@ -495,3 +495,25 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:4px 0}
 .pk-w{border-color:var(--line2);box-shadow:0 3px 0 var(--line2)}
 .pk-w.on{border-color:var(--ink);background:var(--ink);color:#0a0a0c;box-shadow:0 3px 0 var(--steel)}
 .pk-w.good{box-shadow:none}.pk-w.bad{box-shadow:none}
+
+/* v1.14.0 1回だけモード・会話・本番チャレンジ */
+.once-sw{display:flex;align-items:center;gap:10px;margin:2px 0 8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--s1);cursor:pointer}
+.once-sw input{width:22px;height:22px;accent-color:var(--ok);flex:none}
+.once-sw span{font-weight:700;font-size:14px;line-height:1.4}
+.once-sw small{display:block;color:var(--sub);font-weight:400;font-size:12px}
+body.once-on .au{grid-template-columns:1fr}
+body.once-on .au-b.slow,body.once-on .au-txt{display:none}
+body.once-on .once-sw{border-color:var(--ok)}
+.au-b:disabled{opacity:.45;box-shadow:none}
+.ask{margin:10px 0 2px;padding:12px 14px;border-radius:14px;border:1px solid var(--line2);background:var(--s1)}
+.ask b{display:block;font:700 11px var(--en);letter-spacing:.16em;color:var(--sub);margin-bottom:2px}
+.ask-t{font:700 17px/1.5 var(--jp)}
+.ask-h{display:none;color:var(--sub);font-size:13px}
+body.once-on .ask-t{display:none}
+body.once-on .ask-h{display:inline}
+.cj{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.cj>div{display:flex;gap:8px;align-items:flex-start}
+.cj .ck{flex:none;font:700 12px var(--en);border:1px solid var(--line2);border-radius:6px;padding:1px 6px;margin-top:3px}
+.cj small{display:block;color:var(--ok);font-size:13px}
+.hbox small{color:var(--silver)}
+.exam-card{border-color:#1f4a3e;background:linear-gradient(135deg,#0b1a16,var(--s1))}
