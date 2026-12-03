@@ -1,0 +1,240 @@
+#!/usr/bin/env python3
+"""
+BLACK RANK 公開前チェック（v1.10.0〜）
+------------------------------------------------
+使い方：  python3 tests/check.py
+  ・ぜんぶ合格 → 最後に「ALL PASS」。終了コード 0
+  ・1つでも不合格 → 「FAIL」と理由。終了コード 1（このときはアップロードしない）
+必要なもの： python3 と playwright（pip install playwright && playwright install chromium）
+
+チェックの中身
+  1. 版番号     js/config.js の APP_VERSION と sw.js の VERSION がそろっているか／sw.js のファイルが全部あるか
+  2. 問題データ  問題IDの重複なし／単元・教科がそろっている／全問「正解を入れたら正解」「まちがいを入れたらまちがい」
+  3. 出題ルール  娘さんの使い方を30日分まねして自動で解く（教科×正解率×使い方）
+               ・教科まざり 0 ・単元まざり 0 ・同じレッスン内の重複 0
+               ・出し直しは1レッスン最大40%（5問なら2問）・出し直しには「前にまちがえた」印
+               ・出し直し待ちの問題が「新しい問題」として出ない
+               ・同じ日に同じ問題が新しい問題として2回出ない（その単元の問題が足りないときを除く）
+  4. ポイント    まちがいは0pt／完了ボーナスは正解率60%以上のときだけ
+  5. 画面        ホーム・マップ・ニガテ・ショップ・ランク・レッスン を開いてエラーが出ないか／出し直しのお知らせが出るか
+"""
+import json, os, re, sys, threading, http.server, socketserver, functools
+from playwright.sync_api import sync_playwright
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PORT = 8799
+results = []  # (分類, 項目, ok, 詳細)
+
+
+def rec(cat, name, ok, detail=""):
+    results.append((cat, name, bool(ok), detail))
+
+
+# ---------- 1. 版番号 ----------
+cfg = open(os.path.join(ROOT, "js/config.js"), encoding="utf-8").read()
+sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
+av = re.search(r'APP_VERSION:\s*"([^"]+)"', cfg).group(1)
+sv = re.search(r'VERSION\s*=\s*"br-([^"]+)"', sw).group(1)
+rec("版番号", "APP_VERSION と sw.js がそろっている", av == sv, f"config {av} / sw {sv}")
+files = re.findall(r'"([^"]+\.(?:html|css|js|json|woff2|png|webmanifest))"', sw.split("];")[0])
+missing = [f for f in files if not os.path.exists(os.path.join(ROOT, f))]
+rec("版番号", "sw.js に書いたファイルが全部ある", not missing, ", ".join(missing))
+
+# ---------- 2. 問題データ（ファイルだけで見る分） ----------
+D = json.load(open(os.path.join(ROOT, "data/questions.json"), encoding="utf-8"))
+ids = [q["id"] for q in D["questions"]]
+dup = sorted({i for i in ids if ids.count(i) > 1})
+rec("問題データ", "問題IDの重複なし", not dup, ", ".join(dup[:10]))
+unit_ids = {u["id"] for u in D["units"]}
+bad_unit = [q["id"] for q in D["questions"] if q["unit"] not in unit_ids]
+rec("問題データ", "全問の単元が存在する", not bad_unit, ", ".join(bad_unit[:10]))
+no_subj = [u["id"] for u in D["units"] if u.get("subject") not in ("math", "eng", "sci", "jpn", "soc")]
+rec("問題データ", "全単元に教科がついている", not no_subj, ", ".join(no_subj))
+
+
+# ---------- サーバー ----------
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+
+
+socketserver.TCPServer.allow_reuse_address = True
+httpd = socketserver.TCPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=ROOT))
+threading.Thread(target=httpd.serve_forever, daemon=True).start()
+URL = f"http://127.0.0.1:{httpd.server_address[1]}/index.html"
+
+# ブラウザの中で使う関数（正解・まちがいの答えを作る）
+HELPERS = r"""
+window.__right = q => q.sp ? [].concat(q.ans)[0] : q.c ? q.ans : q.ord ? q.ord.map((_, i) => i)
+  : q.inp.map((_, k) => String(q.ans[k]).split("|")[0]);
+window.__wrong = q => {
+  if (q.sp) { for (let i = 0; i < q.sp.length; i++) if (![].concat(q.ans).includes(i)) return i; return -1; }
+  if (q.c) return (q.ans + 1) % q.c.length;
+  if (q.ord) return q.ord.map((_, i) => i).reverse();
+  return q.inp.map(() => "__x__");
+};
+"""
+
+SIM = r"""
+async ({ subj, acc, days, seed }) => {
+  // くり返しても同じ結果になる乱数
+  let h = seed; const rnd = () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
+  const S = Store.s, D = Engine.data;
+  const SUBS = [...new Set(D.units.filter(u => u.status === "open").map(u => u.subject || "math"))];
+  S.startDate = Engine.today(); Store.save(true);
+  const unitOf = id => D.questions.find(q => q.id === id).unit;
+  const subjOfUnit = u => (D.units.find(x => x.id === u) || {}).subject || "math";
+  const st = { lessons: 0, qs: 0, subjMix: [], unitMix: [], dupInLesson: [], reviewOver: [], reviewNoMark: [], dueAsNew: [], sameDayNew: [], sameDayNewExhausted: 0,
+               wrongPts: [], bonusBad: [], shortLesson: [], reviewsShown: 0, err: [] };
+  for (let day = 0; day < days; day++) {
+    const t = Engine.today(); const newToday = {};
+    const kinds = ["auto", "auto", rnd() < 0.5 ? "unit" : "auto", rnd() < 0.3 ? "review" : null, rnd() < 0.25 ? "theme" : null].filter(Boolean);
+    for (const kind of kinds) {
+      // subj が "all" のときは、レッスンごとに教科を切りかえる（実際の使い方に近い）
+      const cs = subj === "all" ? SUBS[Math.floor(rnd() * SUBS.length)] : subj;
+      S.settings.subj = cs;
+      const openIn = D.units.filter(u => u.status === "open" && (u.subject || "math") === cs).map(u => u.id);
+      try {
+        let sess;
+        if (kind === "auto") sess = Engine.newSession();
+        else if (kind === "unit") sess = Engine.newSession(openIn[Math.floor(rnd() * openIn.length)]);
+        else if (kind === "review") { sess = Engine.newSession(null, { reviewOnly: true }); if (!sess.reviews.length) continue; }
+        else { const u = openIn[Math.floor(rnd() * openIn.length)]; const ks = [...new Set(Engine.unitQs(u).map(q => q.k))]; sess = Engine.newSession(u, { theme: ks[Math.floor(rnd() * ks.length)] }); }
+        const cap = sess.reviewOnly ? 10 : Math.floor(sess.size * BR_CONFIG.REVIEW_RATE);
+        if (sess.reviews.length > cap) st.reviewOver.push(`${t} ${sess.unit} ${sess.reviews.length}/${sess.size}`);
+        const seen = new Set(); let it, nRev = 0;
+        while ((it = Engine.pick(sess))) {
+          const q = it.q, s0 = JSON.parse(JSON.stringify(S.qs[q.id] || {}));
+          if (subjOfUnit(q.unit) !== cs) st.subjMix.push(`${t} ${kind} ${sess.unit}: ${q.id}`);
+          if (subjOfUnit(sess.unit) !== cs) st.subjMix.push(`${t} ${kind} 教科${cs}なのに単元${sess.unit}`);
+          if (q.unit !== sess.unit) st.unitMix.push(`${t} ${kind} ${sess.unit}: ${q.id}`);
+          if (seen.has(q.id)) st.dupInLesson.push(`${t} ${sess.unit}: ${q.id}`);
+          seen.add(q.id);
+          const wasDue = !!(s0.due && !s0.mastered && s0.due <= t);
+          if (it.review) { nRev++; st.reviewsShown++; if (!wasDue) st.reviewNoMark.push(`${t} ${q.id}（出し直しの日でないのに出し直し）`); }
+          else {
+            const pool = Engine.unitQs(sess.unit).filter(x => (!sess.theme || x.k === sess.theme));
+            const freshLeft = pool.filter(x => !seen.has(x.id) && x.id !== q.id).concat([q]).filter(x => { const s = S.qs[x.id]; return !(s && !s.mastered && s.due && s.due <= t) && (!s || s.last !== t); });
+            const exhausted = !freshLeft.some(x => x.id === q.id);
+            if (wasDue && !exhausted) st.dueAsNew.push(`${t} ${q.id}`);
+            if (newToday[q.id]) { if (exhausted) st.sameDayNewExhausted++; else st.sameDayNew.push(`${t} ${q.id}`); }
+            newToday[q.id] = 1;
+          }
+          const ok = rnd() < acc;
+          const r = Engine.answer(sess, it, ok ? __right(q) : __wrong(q), 0);
+          const last = sess.results[sess.results.length - 1];
+          if (!last.ok && last.pts !== 0) st.wrongPts.push(`${q.id} ${last.pts}pt`);
+          st.qs++;
+        }
+        Engine.finish(sess);
+        st.lessons++;
+        if (!sess.reviewOnly && !sess.theme && sess.results.length < sess.size) st.shortLesson.push(`${t} ${sess.unit} ${sess.results.length}/${sess.size}`);
+        if (!sess.reviewOnly && sess.award && sess.results.length >= sess.size) {
+          const okN = sess.results.filter(r => r.ok).length, need = Math.ceil(sess.size * BR_CONFIG.POINTS.bonusPass);
+          const shouldBonus = okN >= need;
+          if (shouldBonus !== (sess.bonus > 0)) st.bonusBad.push(`${t} ok${okN}/${sess.size} bonus${sess.bonus}`);
+        }
+      } catch (e) { st.err.push(String(e && e.stack || e).slice(0, 300)); }
+    }
+    Engine._shift(1);
+  }
+  return st;
+}
+"""
+
+
+def main():
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+
+        def page():
+            ctx = b.new_context(service_workers="block")
+            pg = ctx.new_page()
+            errs = []
+            pg.on("pageerror", lambda e: errs.append(str(e)))
+            pg.on("console", lambda m: m.type == "error" and errs.append(m.text))
+            pg.goto(URL)
+            pg.wait_for_function("window.Engine && Engine.data && Engine.data.questions")
+            pg.evaluate("() => {" + HELPERS + "}")
+            return ctx, pg, errs
+
+        # ---------- 2. 問題データ（採点） ----------
+        ctx, pg, errs = page()
+        g = pg.evaluate("""() => { const bad = [], bad2 = [];
+          for (const q of Engine.data.questions) {
+            if (!Engine.grade(q, __right(q)).ok) bad.push(q.id);
+            const w = __wrong(q); if (!(q.ord && q.ord.every(x => x[1] === q.ord[0][1])) && Engine.grade(q, w).ok) bad2.push(q.id);
+          } return { bad, bad2, n: Engine.data.questions.length }; }""")
+        rec("問題データ", f"全{g['n']}問：正解を入れたら正解になる", not g["bad"], ", ".join(g["bad"][:15]))
+        rec("問題データ", f"全{g['n']}問：まちがいを入れたらまちがいになる", not g["bad2"], ", ".join(g["bad2"][:15]))
+        ctx.close()
+
+        # ---------- 3・4. 出題ルールとポイント（30日シミュレーション） ----------
+        subs = sorted({u.get("subject", "math") for u in D["units"] if u["status"] == "open"}) + ["all"]
+        tot = {}
+        for subj in subs:
+            for acc in (0.3, 0.6, 0.9):
+                ctx, pg, errs = page()
+                st = pg.evaluate(SIM, {"subj": subj, "acc": acc, "days": 30, "seed": hash((subj, acc)) & 0x7fffffff or 1})
+                ctx.close()
+                st["pageErr"] = errs
+                tot[(subj, acc)] = st
+        def agg(key):
+            out = []
+            for (s, a), st in tot.items():
+                out += [f"[{s} 正解率{int(a*100)}%] {x}" for x in st[key]]
+            return out
+        L = sum(st["lessons"] for st in tot.values()); Q = sum(st["qs"] for st in tot.values())
+        R = sum(st["reviewsShown"] for st in tot.values())
+        rec("出題ルール", f"シミュレーション（{len(tot)}パターン×30日：{L}レッスン・{Q}問）がエラーなく動く", not agg("err") and not any(st["pageErr"] for st in tot.values()), " / ".join(agg("err")[:3]))
+        rec("出題ルール", "教科まざり 0件", not agg("subjMix"), " / ".join(agg("subjMix")[:5]))
+        rec("出題ルール", "単元まざり 0件", not agg("unitMix"), " / ".join(agg("unitMix")[:5]))
+        rec("出題ルール", "同じレッスン内で同じ問題 0件", not agg("dupInLesson"), " / ".join(agg("dupInLesson")[:5]))
+        rec("出題ルール", "出し直しは1レッスン最大40%（5問なら2問）", not agg("reviewOver"), " / ".join(agg("reviewOver")[:5]))
+        rec("出題ルール", f"出し直し{R}問はすべて「出し直しの日」の問題", not agg("reviewNoMark"), " / ".join(agg("reviewNoMark")[:5]))
+        rec("出題ルール", "出し直し待ちの問題が「新しい問題」として出ない", not agg("dueAsNew"), " / ".join(agg("dueAsNew")[:5]))
+        ex = sum(st["sameDayNewExhausted"] for st in tot.values())
+        rec("出題ルール", f"同じ日に同じ問題が新しい問題として2回出ない（問題が足りないときの{ex}回を除く）", not agg("sameDayNew"), " / ".join(agg("sameDayNew")[:5]))
+        rec("出題ルール", "ふつうのレッスンが途中で問題切れにならない", not agg("shortLesson"), " / ".join(agg("shortLesson")[:5]))
+        rec("ポイント", "まちがえた問題は 0pt", not agg("wrongPts"), " / ".join(agg("wrongPts")[:5]))
+        rec("ポイント", "完了ボーナスは正解率60%以上のときだけ", not agg("bonusBad"), " / ".join(agg("bonusBad")[:5]))
+
+        # ---------- 5. 画面 ----------
+        ctx, pg, errs = page()
+        ui = pg.evaluate("""async () => {
+          const out = {}; const S = Store.s, t = Engine.today();
+          S.startDate = t; S.role = "student"; S.name = S.name || "テスト"; S.settings.subj = "math";
+          // 数学・英語に出し直しを1問ずつ作る
+          const qm = Engine.data.questions.find(q => q.unit === "m2-linear"), qe = Engine.data.questions.find(q => q.unit === "e2-compare");
+          for (const q of [qm, qe]) S.qs[q.id] = { box: 0, seen: 1, ok: 0, ng: 1, due: t, last: Engine.addDays(t, -1), ngAt: Engine.addDays(t, -1), mastered: false };
+          Store.save(true);
+          const wait = ms => new Promise(r => setTimeout(r, ms));
+          for (const scr of ["home", "map", "weak", "shop", "rank"]) { try { BR.go(scr); await wait(150); out[scr] = document.body.innerText.length > 20; } catch (e) { out[scr] = String(e); } }
+          BR.go("home"); await wait(150);
+          out.version = document.body.innerText.includes("v" + BR_CONFIG.APP_VERSION);
+          document.querySelector("#review").click(); await wait(250);
+          out.reviewNote = !!document.querySelector(".rv-note");
+          out.reviewUnit = BR.cur && BR.cur.q.unit;
+          return out; }""")
+        for scr in ["home", "map", "weak", "shop", "rank"]:
+            rec("画面", f"「{scr}」画面が開く", ui.get(scr) is True, str(ui.get(scr)))
+        rec("画面", "ホームに版番号が出る", ui["version"])
+        rec("画面", "出し直しの問題に「前にまちがえた問題」のお知らせが出る", ui["reviewNote"])
+        rec("画面", "数学のホームの出し直しで英語が出ない", ui["reviewUnit"] == "m2-linear", str(ui["reviewUnit"]))
+        rec("画面", "画面でエラーが出ていない", not errs, " / ".join(errs[:3]))
+        ctx.close()
+        b.close()
+
+    # ---------- 結果 ----------
+    w = max(len(r[1]) for r in results)
+    cat = None
+    for c, n, ok, d in results:
+        if c != cat: print(f"\n■ {c}"); cat = c
+        print(f"  {'✅' if ok else '❌'} {n}" + (f"\n       → {d}" if (d and not ok) else ""))
+    bad = [r for r in results if not r[2]]
+    print("\n" + ("ALL PASS（" + str(len(results)) + "項目）" if not bad else f"FAIL：{len(bad)}項目が不合格（アップロードしない）"))
+    httpd.shutdown()
+    sys.exit(1 if bad else 0)
+
+
+if __name__ == "__main__":
+    main()
