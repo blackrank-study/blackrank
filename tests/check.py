@@ -104,6 +104,18 @@ def dur(f):
     except Exception: return -1
 cv_short = [f"{q['id']}_{r}" for q in CV for r in ("n", "s") if 0 <= dur(os.path.join(ROOT, f"audio/{q['au']}_{r}.mp3")) < 8]
 rec("v1.14.0", "会話の音声は会話＋質問の長さがある（8秒以上）", not cv_short, ", ".join(cv_short[:10]))
+# v1.17.0 社会：江戸時代40問と思い出しカード
+SOC = [q for q in D["questions"] if (next((u for u in D["units"] if u["id"] == q["unit"]), {}) or {}).get("subject") == "soc"]
+def socok(q):
+    if q.get("ord"): return len(q["ord"]) >= 3 and [r for _, r in q["ord"]] == sorted(r for _, r in q["ord"])
+    return len(q.get("c", [])) == 4 and len(set(q["c"])) == 4 and q["ans"] in range(4)
+soc_bad = [q["id"] for q in SOC if not (socok(q) and len(q.get("h", [])) == 2 and "いまでいうと" in q["e"])]
+rec("v1.17.0", f"社会{len(SOC)}問：選択肢4つ（ならべかえは3つ以上）・ヒント2つ・解説に「いまでいうと」", len(SOC) >= 40 and not soc_bad, ", ".join(soc_bad[:10]))
+soc_lv = {lv: sum(1 for q in SOC if q["unit"] == "h2-edo" and q["lv"] == lv) for lv in (1, 2, 3, 4)}
+rec("v1.17.0", "江戸時代：Lv1〜4がそれぞれ10問", all(v == 10 for v in soc_lv.values()), str(soc_lv))
+CD = D.get("cards", []); uids = {u["id"] for u in D["units"]}
+cd_bad = [c.get("id") for c in CD if not (c.get("f") and c.get("b") and c.get("k") and c.get("unit") in uids)]
+rec("v1.17.0", f"思い出しカード{len(CD)}枚：表・裏・テーマ・単元がそろっていて、IDが重ならない", len(CD) >= 40 and not cd_bad and len({c["id"] for c in CD}) == len(CD), ", ".join(map(str, cd_bad[:10])))
 no_subj = [u["id"] for u in D["units"] if u.get("subject") not in ("math", "eng", "sci", "jpn", "soc")]
 rec("問題データ", "全単元に教科がついている", not no_subj, ", ".join(no_subj))
 
@@ -398,6 +410,24 @@ def main():
         rec("v1.14.0", "本番チャレンジ：リスニングだけ10問・同じ問題なし・3つ以上の形", ex.get("size") and ex.get("unitOnly") and (ex.get("kinds") or 0) >= 3, str(ex))
         rec("v1.14.0", "本番チャレンジ：ヒントなし・1回だけ再生", ex.get("noHint"), str(ex))
         rec("v1.14.0", "本番チャレンジ：6問で合格して+pt（1日1回）、5問は不合格、Lvは動かない", ex.get("pass") and ex.get("once") and ex.get("fail") and ex.get("lv"), str(ex))
+        # v1.17.0 思い出しカード：単元の画面から開ける・めくる・10枚で終わる・ptは1日10枚まで・わすれた→明日、おぼえてた→1週間後
+        cd = pg.evaluate("""async () => { const wait = ms => new Promise(r => setTimeout(r, ms)), out = {}, S = Store.s, U = "h2-edo";
+          S.settings.subj = "soc"; BR.go("unit", U); await wait(100);
+          out.entry = !!document.querySelector("#cards"); document.querySelector("#cards").click(); await wait(100);
+          out.front = !!document.querySelector("#flip:not(.open)") && !document.querySelector(".cd-rate.on");
+          const p0 = S.points.earned, t = Engine.today(); let k = 0;
+          while (document.querySelector("#flip")) { document.querySelector("#flip").click(); await wait(30);
+            document.querySelector('[data-r="' + (k === 0 ? 0 : 2) + '"]').click(); await wait(30); k++; if (k > 20) break; }
+          out.n = k; out.done = !!document.querySelector(".cd-tiles"); out.pts = S.points.earned - p0;
+          const ids = Object.keys(S.cards); out.ng = S.cards[ids[0]].next === Engine.addDays(t, 1); out.ok = S.cards[ids[1]].next === Engine.addDays(t, 7);
+          document.querySelector('[data-cd="again"]').click(); await wait(100);
+          const p1 = S.points.earned; let j = 0;
+          while (document.querySelector("#flip")) { document.querySelector("#flip").click(); await wait(30); document.querySelector('[data-r="1"]').click(); await wait(30); if (++j > 20) break; }
+          out.pts2 = S.points.earned - p1; out.newCards = new Set(Object.keys(S.cards)).size;
+          BR.go("home"); await wait(100); return out; }""")
+        rec("v1.17.0", "思い出しカード：単元の画面から開けて、めくると答えと3つのボタンが出る", cd.get("entry") and cd.get("front") and cd.get("done") and cd.get("n") == 10, str(cd))
+        rec("v1.17.0", "思い出しカード：わすれた→明日、おぼえてた→1週間後にまた出る", cd.get("ng") and cd.get("ok"), str(cd))
+        rec("v1.17.0", "思い出しカード：ptは1日10枚まで（つづけても増えない）・2回目は新しいカード", cd.get("pts") == 10 and cd.get("pts2") == 0 and cd.get("newCards") == 20, str(cd))
         rec("画面", "画面でエラーが出ていない", not errs, " / ".join(errs[:3]))
         ctx.close()
         b.close()
