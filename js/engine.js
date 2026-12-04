@@ -581,6 +581,39 @@
     return n;
   }
 
+
+  /* ---------- v1.17.0 思い出しカード ---------- */
+  // 頭の中で答えてからめくり、自分で「わすれた／あやしい／おぼえてた」をつける
+  // わすれた → 明日、あやしい → 3日後、おぼえてた → 1週間後（続けて覚えていたら 2週間後 → 1か月後）
+  const cardsOf = u => (D.cards || []).filter(c => c.unit === u);
+  const cardRec = () => (S().cards = S().cards || {});
+  function cardsDue(u) { const t = today(), cs = cardRec(); return cardsOf(u).filter(c => !cs[c.id] || cs[c.id].next <= t); }
+  function cardDeck(u) {
+    const t = today(), cs = cardRec(), all = cardsOf(u);
+    const due = all.filter(c => cs[c.id] && cs[c.id].next <= t).sort((a, b) => cs[a.id].next < cs[b.id].next ? -1 : cs[a.id].next > cs[b.id].next ? 1 : 0);
+    const fresh = all.filter(c => !cs[c.id]);
+    return due.concat(fresh).slice(0, C.CARDS.size);
+  }
+  function cardsLearned(u) { const cs = cardRec(); return cardsOf(u).filter(c => cs[c.id] && (cs[c.id].streak || 0) >= 2).length; }
+  function cardRate(c, r) {
+    const t = today(), cs = cardRec(), x = cs[c.id] || { n: 0, ok: 0, streak: 0 };
+    x.n++;
+    if (r === 2) { x.ok++; x.streak = (x.streak || 0) + 1; } else x.streak = 0;
+    const gap = r === 0 ? 1 : r === 1 ? 3 : [7, 14, 30][Math.min(x.streak, 3) - 1];
+    x.next = addDays(t, gap); x.last = t; x.r = r; cs[c.id] = x;
+    const d = dayRec(t); d.cardIds = d.cardIds || [];
+    let pt = 0;
+    if (!d.cardIds.includes(c.id)) { if (d.cardIds.length < C.CARDS.ptMax) { pt = C.CARDS.pt; earn(pt); } d.cardIds.push(c.id); }
+    Store.save();
+    return { pt, gap };
+  }
+  function cardsFinish(u, rs) {
+    const d = dayRec(today());
+    d.cards = (d.cards || 0) + rs.length;
+    Store.log("cards", { unit: u, n: rs.length, ok: rs.filter(x => x.r === 2).length, maybe: rs.filter(x => x.r === 1).length, ng: rs.filter(x => x.r === 0).length, pts: rs.reduce((a, x) => a + x.pt, 0) });
+    Store.save(true);
+  }
+
   window.Engine = {
     setData(d) { D = d; }, get data() { return D; },
     today, addDays, diffDays, norm, grade, checkOne,
@@ -588,6 +621,7 @@
     newSession, pick, answer, finish, bossOpen, bossWonToday, examOpen, examPassedToday,
     streak, idleDays, decayState, applyDecay, rollover, isMet, isFrozen, buyTicket, ensureQuests, drain,
     unitStats, power, canEarn, startBoost, unitDoneToday, wallet, autoUnit, reviewUnit, themeStats, weakThemes, request, requestGift, decide, applyCommands,
+    cardsOf, cardsDue, cardDeck, cardsLearned, cardRate, cardsFinish,
     _shift(days) { clockOffset += days * 864e5; }
   };
 })();
