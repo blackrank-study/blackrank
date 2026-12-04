@@ -27,6 +27,8 @@ BLACK RANK 公開前チェック（v1.10.0〜）
                会話：男女の会話＋質問／英語の選択肢4つと日本語訳／ヒント1で日本語が画面の順に出る
                1回だけモード：🐢と「文字で見る」が消える／1回再生したらもう押せない／ヒントは1まで／答えたら聞き直せる
                本番チャレンジ：リスニングだけ10問・いろいろな形・同じ問題なし・ヒントなし／6問で合格・ポイントは1日1回
+  8. v1.17.0 社会「江戸時代」40問・思い出しカード
+  9. v1.18.0 地理「日本のすがた」40問（Lv1〜4が10問ずつ・6テーマ・雨温図）・カード40枚・島からカードが開ける
 """
 import json, os, re, sys, threading, http.server, socketserver, functools
 from playwright.sync_api import sync_playwright
@@ -113,6 +115,15 @@ soc_bad = [q["id"] for q in SOC if not (socok(q) and len(q.get("h", [])) == 2 an
 rec("v1.17.0", f"社会{len(SOC)}問：選択肢4つ（ならべかえは3つ以上）・ヒント2つ・解説に「いまでいうと」", len(SOC) >= 40 and not soc_bad, ", ".join(soc_bad[:10]))
 soc_lv = {lv: sum(1 for q in SOC if q["unit"] == "h2-edo" and q["lv"] == lv) for lv in (1, 2, 3, 4)}
 rec("v1.17.0", "江戸時代：Lv1〜4がそれぞれ10問", all(v == 10 for v in soc_lv.values()), str(soc_lv))
+# v1.18.0 地理「日本のすがた」40問
+geo_lv = {lv: sum(1 for q in SOC if q["unit"] == "g2-japan" and q["lv"] == lv) for lv in (1, 2, 3, 4)}
+rec("v1.18.0", "日本のすがた：Lv1〜4がそれぞれ10問", all(v == 10 for v in geo_lv.values()), str(geo_lv))
+geo_q = [q for q in SOC if q["unit"] == "g2-japan"]
+geo_th = {q["k"] for q in geo_q}
+geo_fig = [q["id"] for q in geo_q if q.get("kind") == "雨温図" and not (q.get("fig", {}).get("svg", "").startswith("<svg") and "polyline" in q["fig"]["svg"])]
+rec("v1.18.0", f"日本のすがた：6テーマ（{len(geo_th)}）・雨温図{sum(1 for q in geo_q if q.get('kind') == '雨温図')}問に気温の線と降水量の棒がある", len(geo_th) == 6 and not geo_fig and sum(1 for q in geo_q if q.get("kind") == "雨温図") >= 4, ", ".join(geo_fig))
+geo_cd = [c for c in D.get("cards", []) if c.get("unit") == "g2-japan"]
+rec("v1.18.0", f"日本のすがたのカード{len(geo_cd)}枚：テーマが問題と同じ", len(geo_cd) >= 40 and all(c["k"] in geo_th for c in geo_cd), "")
 CD = D.get("cards", []); uids = {u["id"] for u in D["units"]}
 cd_bad = [c.get("id") for c in CD if not (c.get("f") and c.get("b") and c.get("k") and c.get("unit") in uids)]
 rec("v1.17.0", f"思い出しカード{len(CD)}枚：表・裏・テーマ・単元がそろっていて、IDが重ならない", len(CD) >= 40 and not cd_bad and len({c["id"] for c in CD}) == len(CD), ", ".join(map(str, cd_bad[:10])))
@@ -428,6 +439,15 @@ def main():
         rec("v1.17.0", "思い出しカード：単元の画面から開けて、めくると答えと3つのボタンが出る", cd.get("entry") and cd.get("front") and cd.get("done") and cd.get("n") == 10, str(cd))
         rec("v1.17.0", "思い出しカード：わすれた→明日、おぼえてた→1週間後にまた出る", cd.get("ng") and cd.get("ok"), str(cd))
         rec("v1.17.0", "思い出しカード：ptは1日10枚まで（つづけても増えない）・2回目は新しいカード", cd.get("pts") == 10 and cd.get("pts2") == 0 and cd.get("newCards") == 20, str(cd))
+        # v1.18.0 地理の島：開ける・カードの入口がある・カードは地理だけ
+        gj = pg.evaluate("""async () => { const wait = ms => new Promise(r => setTimeout(r, ms)), out = {}, U = "g2-japan";
+          Store.s.settings.subj = "soc"; BR.go("unit", U); await wait(100);
+          out.entry = !!document.querySelector("#cards"); document.querySelector("#cards").click(); await wait(100);
+          out.flip = !!document.querySelector("#flip");
+          out.only = Engine.cardDeck(U).every(c => c.unit === U) && Engine.cardsOf(U).length === 40;
+          out.inMap = Engine.openUnits().some(u => u.id === U);
+          BR.go("home"); await wait(100); return out; }""")
+        rec("v1.18.0", "日本のすがた：社会のマップに出て、島からカードを開ける（カードは地理の40枚だけ）", gj.get("entry") and gj.get("flip") and gj.get("only") and gj.get("inMap"), str(gj))
         rec("画面", "画面でエラーが出ていない", not errs, " / ".join(errs[:3]))
         ctx.close()
         b.close()
