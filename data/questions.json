@@ -1,5 +1,5 @@
 {
- "version": "2026.12.04-1",
+ "version": "2026.12.04-2",
  "units": [
   {
    "id": "m1-plane",
@@ -154,6 +154,16 @@
    "stage": "中2いまの学年",
    "name": "江戸時代",
    "sub": "幕府のしくみ・鎖国・三大改革",
+   "weak": false,
+   "status": "open",
+   "focus": "2027-01-31"
+  },
+  {
+   "id": "g2-japan",
+   "subject": "soc",
+   "stage": "中2いまの学年",
+   "name": "日本のすがた",
+   "sub": "地形・気候・人口・産業",
    "weak": false,
    "status": "open",
    "focus": "2027-01-31"
@@ -16924,6 +16934,1045 @@
    "steps": 4,
    "novel": 1,
    "unit": "h2-edo"
+  },
+  {
+   "id": "G1-01",
+   "lv": 1,
+   "a": "b",
+   "k": "地形と海流",
+   "t": "日本の国土のうち、山地と丘陵地がしめる割合に一番近いのは？",
+   "c": [
+    "約4分の3",
+    "約2分の1",
+    "約4分の1",
+    "約10分の1"
+   ],
+   "ans": 0,
+   "h": [
+    "日本は「山がちな国」といわれる。",
+    "平地は国土の4分の1ほどしかない。"
+   ],
+   "e": "約4分の3。平地が少ないので、人口や都市は海ぞいの平野や盆地に集まっている。<br><b>いまでいうと</b>：日本という家は、ほとんどが「階段と屋根裏」で、ふつうに住める平らな部屋は4分の1くらいしかないイメージ。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "g2-japan"
+  },
+  {
+   "id": "G1-02",
+   "lv": 1,
+   "a": "b",
+   "k": "地形と海流",
+   "t": "日本列島を東日本と西日本に分ける、大きなみぞのような地形を何という？",
+   "c": [
+    "フォッサマグナ",
+    "中央構造線",
+    "日本アルプス",
+    "大陸だな"
+   ],
+   "ans": 0,
+   "h": [
+    "ラテン語で「大きなみぞ」という意味。",
+    "新潟県の糸魚川と静岡県を結ぶ線が西のふち。"
+   ],
+   "e": "フォッサマグナ。この西側に日本アルプスがそびえ、東と西で山地の向きが変わる。中央構造線は、西日本を南北に分ける別の断層。<br><b>いまでいうと</b>：日本列島の「折り目」。ここを境に、地形も電気の周波数（東50Hz・西60Hz）もちがってくる。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "g2-japan"
+  },
+  {
+   "id": "G1-03",
+   "lv": 1,
+   "a": "b",
+   "k": "地形と海流",
+   "t": "日本の太平洋側を、南から北へ流れるあたたかい海流は？",
+   "c": [
+    "黒潮（日本海流）",
+    "親潮（千島海流）",
+    "対馬海流",
+    "リマン海流"
+   ],
+   "ans": 0,
+   "h": [
+    "太平洋側を流れる海流は2つ。あたたかいのはどっち？",
+    "名前に「黒」がつく。"
+   ],
+   "e": "黒潮（日本海流）。親潮は北から来る冷たい海流。日本海側には、あたたかい対馬海流と冷たいリマン海流が流れる。<br><b>いまでいうと</b>：海の中の「暖房の風」。黒潮が近い高知や和歌山の海ぞいは、冬でもわりとあたたかい。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "g2-japan"
+  },
+  {
+   "id": "G1-04",
+   "lv": 2,
+   "a": "b",
+   "k": "地形と海流",
+   "t": "川が海や湖に流れこむところに、運ばれた細かい土や砂がたまってできた平らな土地を何という？",
+   "c": [
+    "三角州",
+    "扇状地",
+    "台地",
+    "盆地"
+   ],
+   "ans": 0,
+   "h": [
+    "川の「出口」にできる。",
+    "形が、ギリシャ文字のΔ（デルタ）ににている。"
+   ],
+   "e": "三角州。水が得やすく平らなので、水田や都市に使われる。広島市の中心部は三角州の上にある。扇状地は、川が山から平地に出るところにできる。<br><b>いまでいうと</b>：川が「最後に荷物をおろしていく場所」。大阪の中心部も、淀川などが運んだ土砂でできた低い土地にある。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "g2-japan"
+  },
+  {
+   "id": "G1-05",
+   "lv": 2,
+   "a": "b",
+   "k": "地形と海流",
+   "t": "「日本アルプス」とよばれる3つの山脈の組み合わせは？",
+   "c": [
+    "飛騨山脈・木曽山脈・赤石山脈",
+    "奥羽山脈・越後山脈・飛騨山脈",
+    "日高山脈・奥羽山脈・木曽山脈",
+    "赤石山脈・紀伊山地・四国山地"
+   ],
+   "ans": 0,
+   "h": [
+    "中部地方にある、3000m級の山脈。",
+    "北アルプス＝飛騨、中央アルプス＝木曽、南アルプス＝○○。"
+   ],
+   "e": "飛騨山脈（北アルプス）・木曽山脈（中央アルプス）・赤石山脈（南アルプス）。フォッサマグナのすぐ西にならぶ。<br><b>いまでいうと</b>：日本の「屋根」。ヨーロッパのアルプス山脈ににているので、明治時代に外国人がこう名づけた。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "g2-japan"
+  },
+  {
+   "id": "G1-06",
+   "lv": 2,
+   "a": "k",
+   "k": "地形と海流",
+   "kind": "表",
+   "t": "下の表の イ・ウ にあてはまることばの組み合わせは？",
+   "fig": {
+    "table": [
+     [
+      "海流",
+      "流れる海",
+      "暖流か寒流か"
+     ],
+     [
+      "黒潮（日本海流）",
+      "太平洋",
+      "暖流"
+     ],
+     [
+      "親潮（千島海流）",
+      "太平洋",
+      "イ"
+     ],
+     [
+      "対馬海流",
+      "日本海",
+      "ウ"
+     ],
+     [
+      "リマン海流",
+      "日本海",
+      "寒流"
+     ]
+    ]
+   },
+   "c": [
+    "イ 寒流　ウ 暖流",
+    "イ 暖流　ウ 寒流",
+    "イ 暖流　ウ 暖流",
+    "イ 寒流　ウ 寒流"
+   ],
+   "ans": 0,
+   "h": [
+    "親潮は北の千島列島の方から流れてくる。",
+    "対馬海流は、黒潮から分かれて日本海に入る。"
+   ],
+   "e": "親潮（千島海流）は寒流、対馬海流は黒潮から分かれた暖流。暖流と寒流がぶつかる「潮目」は、プランクトンが多く、よい漁場になる。<br><b>いまでいうと</b>：あたたかい水と冷たい水が出会う場所は、魚の「フードコート」。三陸沖が世界有数の漁場なのはこのため。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "g2-japan"
+  },
+  {
+   "id": "G1-07",
+   "lv": 3,
+   "a": "h",
+   "k": "地形と海流",
+   "kind": "理由",
+   "t": "扇状地は、水田よりも果樹園に使われることが多い。その理由として一番よいものは？",
+   "c": [
+    "つぶの大きい砂や石が積もっていて水はけがよく、水がしみこみやすいから",
+    "海に近く、しおをふくんだ風がふくから",
+    "土地が低く、大雨のたびに水につかるから",
+    "気温が高く、一年中雨が多いから"
+   ],
+   "ans": 0,
+   "h": [
+    "扇状地は、川が山から平地に出たところで、重い砂や石が先に積もってできる。",
+    "水田には水をためておく必要がある。"
+   ],
+   "e": "扇状地は砂や石が多く水はけがよいので、水をためる水田には向かず、ぶどうやももなどの果樹園に使われる。山梨県の甲府盆地が有名。<br><b>いまでいうと</b>：ざるに水を入れてもたまらないのと同じ。水はけのよさは、根ぐされしにくい果物には「長所」になる。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "g2-japan"
+  },
+  {
+   "id": "G1-08",
+   "lv": 3,
+   "a": "h",
+   "k": "地形と海流",
+   "kind": "ミス探し",
+   "t": "日本の川について、まちがっている文を1つ選ぼう。",
+   "c": [
+    "世界の大きな川とくらべて、流れがゆるやかで長い",
+    "日本でいちばん長い川は信濃川である",
+    "流域面積がいちばん広い川は利根川である",
+    "山地から海までのきょりが短いので、大雨のあと水位が急に上がりやすい"
+   ],
+   "ans": 0,
+   "h": [
+    "日本列島は細長く、まん中に山地がある。",
+    "山から海まで近いと、川の長さとかたむきはどうなる？"
+   ],
+   "e": "まちがいは「流れがゆるやかで長い」。日本の川は、世界の大河とくらべて短く、流れが急。そのため洪水がおきやすく、ダムや堤防がたくさんつくられてきた。<br><b>いまでいうと</b>：日本の川は「急な すべり台」、大陸の川は「長い ゆるやかな坂」。雨水があっという間に下流まで来る。",
+   "steps": 2,
+   "novel": 1,
+   "unit": "g2-japan"
+  },
+  {
+   "id": "G1-09",
+   "lv": 1,
+   "a": "b",
+   "k": "気候",
+   "t": "日本の大部分は、世界の気候帯のうちどれにふくまれる？",
+   "c": [
+    "温帯",
+    "冷帯（亜寒帯）",
+    "熱帯",
+    "乾燥帯"
+   ],
+   "ans": 0,
+   "h": [
+    "四季がはっきりしている。",
+    "北海道は、ひとつ北の気候帯になる。"
+   ],
+   "e": "温帯。北海道は冷帯（亜寒帯）、南西諸島は温帯の中でも亜熱帯に近い気候。南北に長いので、同じ日でも北と南で気温が大きくちがう。<br><b>いまでいうと</b>：同じ2月でも、北海道は雪まつり、沖縄は桜（ヒカンザクラ）の季節。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "g2-japan"
+  },
+  {
+   "id": "G1-10",
+   "lv": 1,
+   "a": "b",
+   "k": "気候",
+   "t": "夏は太平洋から、冬はユーラシア大陸からふいてくる、季節によって向きが変わる風を何という？",
+   "c": [
+    "季節風（モンスーン）",
+    "偏西風",
+    "やませ",
+    "貿易風"
+   ],
+   "ans": 0,
+   "h": [
+    "「季節」によって向きが変わる。",
+    "カタカナでは「モンスーン」。"
+   ],
+   "e": "季節風（モンスーン）。冬は北西から、夏は南東からふく。この風が山にぶつかるかどうかで、日本海側と太平洋側の天気が大きく変わる。<br><b>いまでいうと</b>：季節ごとに向きが変わる「巨大な扇風機」。冬は大陸から冷たい風、夏は海から湿った風を送ってくる。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "g2-japan"
+  },
+  {
+   "id": "G1-11",
+   "lv": 2,
+   "a": "k",
+   "k": "気候",
+   "kind": "雨温図",
+   "t": "下の雨温図は高松市（香川県）。この都市が属する気候は？",
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 320 232\" role=\"img\" aria-label=\"図\" style=\"max-width:320px;margin:0 auto\"><text x=\"160\" y=\"14\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"middle\">高松市の雨温図</text><line x1=\"34\" y1=\"190.0\" x2=\"286\" y2=\"190.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"31\" y=\"193.0\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\" text-anchor=\"end\">-10</text><text x=\"289\" y=\"193.0\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\">0</text><line x1=\"34\" y1=\"151.5\" x2=\"286\" y2=\"151.5\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"31\" y=\"154.5\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\" text-anchor=\"end\">0</text><text x=\"289\" y=\"154.5\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\">100</text><line x1=\"34\" y1=\"113.0\" x2=\"286\" y2=\"113.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"31\" y=\"116.0\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\" text-anchor=\"end\">10</text><text x=\"289\" y=\"116.0\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\">200</text><line x1=\"34\" y1=\"74.5\" x2=\"286\" y2=\"74.5\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"31\" y=\"77.5\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\" text-anchor=\"end\">20</text><text x=\"289\" y=\"77.5\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\">300</text><line x1=\"34\" y1=\"36.0\" x2=\"286\" y2=\"36.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"31\" y=\"39.0\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\" text-anchor=\"end\">30</text><text x=\"289\" y=\"39.0\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\">400</text><rect x=\"37.1\" y=\"174.8\" width=\"14.7\" height=\"15.2\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"58.1\" y=\"172.4\" width=\"14.7\" height=\"17.6\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"79.2\" y=\"158.7\" width=\"14.7\" height=\"31.3\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"100.2\" y=\"161.3\" width=\"14.7\" height=\"28.7\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"121.2\" y=\"151.2\" width=\"14.7\" height=\"38.8\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"142.2\" y=\"131.1\" width=\"14.7\" height=\"58.9\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"163.2\" y=\"128.5\" width=\"14.7\" height=\"61.5\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"184.2\" y=\"149.2\" width=\"14.7\" height=\"40.8\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"205.2\" y=\"125.6\" width=\"14.7\" height=\"64.4\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"226.2\" y=\"143.8\" width=\"14.7\" height=\"46.2\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"247.2\" y=\"168.8\" width=\"14.7\" height=\"21.2\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"268.1\" y=\"172.0\" width=\"14.7\" height=\"18.0\" fill=\"#8f909c\" fill-opacity=\".8\"/><polyline points=\"44.5,128.8 65.5,127.2 86.5,115.3 107.5,94.9 128.5,75.3 149.5,61.8 170.5,45.6 191.5,41.4 212.5,56.4 233.5,78.3 254.5,100.7 275.5,120.3\" fill=\"none\" stroke=\"#f3f3f6\" stroke-width=\"2\"/><circle cx=\"44.5\" cy=\"128.8\" r=\"2.2\" fill=\"#f3f3f6\"/><circle cx=\"65.5\" cy=\"127.2\" r=\"2.2\" fill=\"#f3f3f6\"/><circle cx=\"86.5\" cy=\"115.3\" r=\"2.2\" fill=\"#f3f3f6\"/><circle cx=\"107.5\" cy=\"94.9\" r=\"2.2\" fill=\"#f3f3f6\"/><circle cx=\"128.5\" cy=\"75.3\" r=\"2.2\" fill=\"#f3f3f6\"/><circle cx=\"149.5\" cy=\"61.8\" r=\"2.2\" fill=\"#f3f3f6\"/><circle cx=\"170.5\" cy=\"45.6\" r=\"2.2\" fill=\"#f3f3f6\"/><circle cx=\"191.5\" cy=\"41.4\" r=\"2.2\" fill=\"#f3f3f6\"/><circle cx=\"212.5\" cy=\"56.4\" r=\"2.2\" fill=\"#f3f3f6\"/><circle cx=\"233.5\" cy=\"78.3\" r=\"2.2\" fill=\"#f3f3f6\"/><circle cx=\"254.5\" cy=\"100.7\" r=\"2.2\" fill=\"#f3f3f6\"/><circle cx=\"275.5\" cy=\"120.3\" r=\"2.2\" fill=\"#f3f3f6\"/><text x=\"44.5\" y=\"203\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\" text-anchor=\"middle\">1月</text><text x=\"170.5\" y=\"203\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\" text-anchor=\"middle\">7月</text><text x=\"275.5\" y=\"203\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\" text-anchor=\"middle\">12月</text><text x=\"31\" y=\"28\" font-family=\"ZKG,sans-serif\" font-size=\"10\" fill=\"#a0a0ad\" text-anchor=\"end\">（℃）</text><text x=\"289\" y=\"28\" font-family=\"ZKG,sans-serif\" font-size=\"10\" fill=\"#a0a0ad\">（mm）</text><text x=\"160\" y=\"226\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\" text-anchor=\"middle\">年平均気温 16.7℃　年降水量 1,150mm</text></svg>"
+   },
+   "c": [
+    "瀬戸内の気候",
+    "太平洋側の気候",
+    "日本海側の気候",
+    "内陸（中央高地）の気候"
+   ],
+   "ans": 0,
+   "h": [
+    "一年中、降水量が少なめ（年1150mmほど）。冬もそれほど寒くない。",
+    "北の中国山地と南の四国山地にはさまれている。"
+   ],
+   "e": "瀬戸内の気候。夏の季節風は四国山地に、冬の季節風は中国山地にさえぎられるので、一年を通して雨が少なく、温暖。水不足に備えて、ため池が多くつくられてきた。<br><b>いまでいうと</b>：山の「傘」が南北両方にあるので、雨がなかなか来ない。香川県のうどんづくりは、雨が少なく小麦が育てやすかったことにもつながっている。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "g2-japan"
+  },
+  {
+   "id": "G1-12",
+   "lv": 2,
+   "a": "o",
+   "k": "気候",
+   "kind": "雨温図",
+   "t": "下の雨温図の都市は、どこの気候？",
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 320 232\" role=\"img\" aria-label=\"図\" style=\"max-width:320px;margin:0 auto\"><text x=\"160\" y=\"14\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"middle\">ある都市の雨温図</text><line x1=\"34\" y1=\"190.0\" x2=\"286\" y2=\"190.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"31\" y=\"193.0\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\" text-anchor=\"end\">-10</text><text x=\"289\" y=\"193.0\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\">0</text><line x1=\"34\" y1=\"151.5\" x2=\"286\" y2=\"151.5\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"31\" y=\"154.5\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\" text-anchor=\"end\">0</text><text x=\"289\" y=\"154.5\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\">100</text><line x1=\"34\" y1=\"113.0\" x2=\"286\" y2=\"113.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"31\" y=\"116.0\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\" text-anchor=\"end\">10</text><text x=\"289\" y=\"116.0\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\">200</text><line x1=\"34\" y1=\"74.5\" x2=\"286\" y2=\"74.5\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"31\" y=\"77.5\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\" text-anchor=\"end\">20</text><text x=\"289\" y=\"77.5\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\">300</text><line x1=\"34\" y1=\"36.0\" x2=\"286\" y2=\"36.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"31\" y=\"39.0\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\" text-anchor=\"end\">30</text><text x=\"289\" y=\"39.0\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\">400</text><rect x=\"37.1\" y=\"91.4\" width=\"14.7\" height=\"98.6\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"58.1\" y=\"127.4\" width=\"14.7\" height=\"62.6\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"79.2\" y=\"129.5\" width=\"14.7\" height=\"60.5\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"100.2\" y=\"134.6\" width=\"14.7\" height=\"55.4\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"121.2\" y=\"136.9\" width=\"14.7\" height=\"53.1\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"142.2\" y=\"124.4\" width=\"14.7\" height=\"65.6\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"163.2\" y=\"100.1\" width=\"14.7\" height=\"89.9\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"184.2\" y=\"121.0\" width=\"14.7\" height=\"69.0\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"205.2\" y=\"100.7\" width=\"14.7\" height=\"89.3\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"226.2\" y=\"121.8\" width=\"14.7\" height=\"68.2\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"247.2\" y=\"93.4\" width=\"14.7\" height=\"96.6\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"268.1\" y=\"74.1\" width=\"14.7\" height=\"115.9\" fill=\"#8f909c\" fill-opacity=\".8\"/><polyline points=\"44.5,136.1 65.5,135.3 86.5,123.4 107.5,103.0 128.5,83.4 149.5,68.3 170.5,52.2 191.5,46.4 212.5,62.2 233.5,83.7 254.5,105.7 275.5,125.3\" fill=\"none\" stroke=\"#f3f3f6\" stroke-width=\"2\"/><circle cx=\"44.5\" cy=\"136.1\" r=\"2.2\" fill=\"#f3f3f6\"/><circle cx=\"65.5\" cy=\"135.3\" r=\"2.2\" fill=\"#f3f3f6\"/><circle cx=\"86.5\" cy=\"123.4\" r=\"2.2\" fill=\"#f3f3f6\"/><circle cx=\"107.5\" cy=\"103.0\" r=\"2.2\" fill=\"#f3f3f6\"/><circle cx=\"128.5\" cy=\"83.4\" r=\"2.2\" fill=\"#f3f3f6\"/><circle cx=\"149.5\" cy=\"68.3\" r=\"2.2\" fill=\"#f3f3f6\"/><circle cx=\"170.5\" cy=\"52.2\" r=\"2.2\" fill=\"#f3f3f6\"/><circle cx=\"191.5\" cy=\"46.4\" r=\"2.2\" fill=\"#f3f3f6\"/><circle cx=\"212.5\" cy=\"62.2\" r=\"2.2\" fill=\"#f3f3f6\"/><circle cx=\"233.5\" cy=\"83.7\" r=\"2.2\" fill=\"#f3f3f6\"/><circle cx=\"254.5\" cy=\"105.7\" r=\"2.2\" fill=\"#f3f3f6\"/><circle cx=\"275.5\" cy=\"125.3\" r=\"2.2\" fill=\"#f3f3f6\"/><text x=\"44.5\" y=\"203\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\" text-anchor=\"middle\">1月</text><text x=\"170.5\" y=\"203\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\" text-anchor=\"middle\">7月</text><text x=\"275.5\" y=\"203\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\" text-anchor=\"middle\">12月</text><text x=\"31\" y=\"28\" font-family=\"ZKG,sans-serif\" font-size=\"10\" fill=\"#a0a0ad\" text-anchor=\"end\">（℃）</text><text x=\"289\" y=\"28\" font-family=\"ZKG,sans-serif\" font-size=\"10\" fill=\"#a0a0ad\">（mm）</text><text x=\"160\" y=\"226\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\" text-anchor=\"middle\">年平均気温 15.0℃　年降水量 2,402mm</text></svg>"
+   },
+   "c": [
+    "日本海側の気候（金沢市）",
+    "太平洋側の気候（高知市）",
+    "瀬戸内の気候（高松市）",
+    "南西諸島の気候（那覇市）"
+   ],
+   "ans": 0,
+   "h": [
+    "12月と1月の降水量に注目。",
+    "冬に降水量が多いのは、雪が多いから。"
+   ],
+   "e": "日本海側の気候（金沢市）。冬の北西の季節風が日本海で水分をふくみ、山地にぶつかって雪をたくさん降らせる。冬の降水量が多いのが目じるし。<br><b>いまでいうと</b>：冬の雨温図で「棒が高い」なら、雪国のサイン。雪どけ水は春に田んぼをうるおすので、日本海側は米づくりがさかん。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "g2-japan"
+  },
+  {
+   "id": "G1-13",
+   "lv": 3,
+   "a": "k",
+   "k": "気候",
+   "kind": "雨温図",
+   "t": "下の ア〜エ は、札幌・那覇・長野・高知のどれかの雨温図。南西諸島の気候の那覇市はどれ？",
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 320 278\" role=\"img\" aria-label=\"図\" style=\"max-width:320px;margin:0 auto\"><line x1=\"22\" y1=\"108.0\" x2=\"134\" y2=\"108.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"19\" y=\"111.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"end\">-10</text><text x=\"137\" y=\"111.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\">0</text><line x1=\"22\" y1=\"85.0\" x2=\"134\" y2=\"85.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><line x1=\"22\" y1=\"62.0\" x2=\"134\" y2=\"62.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"19\" y=\"65.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"end\">10</text><text x=\"137\" y=\"65.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\">200</text><line x1=\"22\" y1=\"39.0\" x2=\"134\" y2=\"39.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><line x1=\"22\" y1=\"16.0\" x2=\"134\" y2=\"16.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"19\" y=\"19.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"end\">30</text><text x=\"137\" y=\"19.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\">400</text><rect x=\"23.4\" y=\"83.1\" width=\"6.5\" height=\"24.9\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"32.7\" y=\"86.9\" width=\"6.5\" height=\"21.1\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"42.1\" y=\"90.2\" width=\"6.5\" height=\"17.8\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"51.4\" y=\"95.4\" width=\"6.5\" height=\"12.6\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"60.7\" y=\"95.2\" width=\"6.5\" height=\"12.8\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"70.1\" y=\"94.1\" width=\"6.5\" height=\"13.9\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"79.4\" y=\"87.1\" width=\"6.5\" height=\"20.9\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"88.7\" y=\"78.8\" width=\"6.5\" height=\"29.2\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"98.1\" y=\"75.3\" width=\"6.5\" height=\"32.7\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"107.4\" y=\"82.7\" width=\"6.5\" height=\"25.3\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"116.7\" y=\"81.8\" width=\"6.5\" height=\"26.2\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"126.1\" y=\"81.7\" width=\"6.5\" height=\"26.3\" fill=\"#8f909c\" fill-opacity=\".8\"/><polyline points=\"26.7,92.4 36.0,91.2 45.3,82.5 54.7,68.2 64.0,55.1 73.3,45.9 82.7,36.5 92.0,33.7 101.3,42.2 110.7,57.2 120.0,73.0 129.3,87.1\" fill=\"none\" stroke=\"#f3f3f6\" stroke-width=\"1.6\"/><circle cx=\"26.7\" cy=\"92.4\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"36.0\" cy=\"91.2\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"45.3\" cy=\"82.5\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"54.7\" cy=\"68.2\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"64.0\" cy=\"55.1\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"73.3\" cy=\"45.9\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"82.7\" cy=\"36.5\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"92.0\" cy=\"33.7\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"101.3\" cy=\"42.2\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"110.7\" cy=\"57.2\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"120.0\" cy=\"73.0\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"129.3\" cy=\"87.1\" r=\"1.6\" fill=\"#f3f3f6\"/><text x=\"26.7\" y=\"119\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"middle\">1月</text><text x=\"82.7\" y=\"119\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"middle\">7月</text><text x=\"129.3\" y=\"119\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"middle\">12月</text><text x=\"78.0\" y=\"10\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#f3f3f6\" text-anchor=\"middle\">ア</text><line x1=\"186\" y1=\"108.0\" x2=\"298\" y2=\"108.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"183\" y=\"111.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"end\">-10</text><text x=\"301\" y=\"111.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\">0</text><line x1=\"186\" y1=\"85.0\" x2=\"298\" y2=\"85.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><line x1=\"186\" y1=\"62.0\" x2=\"298\" y2=\"62.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"183\" y=\"65.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"end\">10</text><text x=\"301\" y=\"65.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\">200</text><line x1=\"186\" y1=\"39.0\" x2=\"298\" y2=\"39.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><line x1=\"186\" y1=\"16.0\" x2=\"298\" y2=\"16.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"183\" y=\"19.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"end\">30</text><text x=\"301\" y=\"19.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\">400</text><rect x=\"187.4\" y=\"84.6\" width=\"6.5\" height=\"23.4\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"196.7\" y=\"81.7\" width=\"6.5\" height=\"26.3\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"206.1\" y=\"75.2\" width=\"6.5\" height=\"32.8\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"215.4\" y=\"71.0\" width=\"6.5\" height=\"37.0\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"224.7\" y=\"51.6\" width=\"6.5\" height=\"56.4\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"234.1\" y=\"42.6\" width=\"6.5\" height=\"65.4\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"243.4\" y=\"64.7\" width=\"6.5\" height=\"43.3\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"252.7\" y=\"52.8\" width=\"6.5\" height=\"55.2\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"262.1\" y=\"44.7\" width=\"6.5\" height=\"63.3\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"271.4\" y=\"66.8\" width=\"6.5\" height=\"41.2\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"280.7\" y=\"80.6\" width=\"6.5\" height=\"27.4\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"290.1\" y=\"82.7\" width=\"6.5\" height=\"25.3\" fill=\"#8f909c\" fill-opacity=\".8\"/><polyline points=\"190.7,45.2 200.0,44.8 209.3,41.1 218.7,35.5 228.0,29.3 237.3,22.4 246.7,18.1 256.0,18.3 265.3,20.8 274.7,26.3 284.0,33.2 293.3,41.3\" fill=\"none\" stroke=\"#f3f3f6\" stroke-width=\"1.6\"/><circle cx=\"190.7\" cy=\"45.2\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"200.0\" cy=\"44.8\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"209.3\" cy=\"41.1\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"218.7\" cy=\"35.5\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"228.0\" cy=\"29.3\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"237.3\" cy=\"22.4\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"246.7\" cy=\"18.1\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"256.0\" cy=\"18.3\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"265.3\" cy=\"20.8\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"274.7\" cy=\"26.3\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"284.0\" cy=\"33.2\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"293.3\" cy=\"41.3\" r=\"1.6\" fill=\"#f3f3f6\"/><text x=\"190.7\" y=\"119\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"middle\">1月</text><text x=\"246.7\" y=\"119\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"middle\">7月</text><text x=\"293.3\" y=\"119\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"middle\">12月</text><text x=\"242.0\" y=\"10\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#f3f3f6\" text-anchor=\"middle\">イ</text><line x1=\"22\" y1=\"238.0\" x2=\"134\" y2=\"238.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"19\" y=\"241.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"end\">-10</text><text x=\"137\" y=\"241.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\">0</text><line x1=\"22\" y1=\"215.0\" x2=\"134\" y2=\"215.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><line x1=\"22\" y1=\"192.0\" x2=\"134\" y2=\"192.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"19\" y=\"195.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"end\">10</text><text x=\"137\" y=\"195.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\">200</text><line x1=\"22\" y1=\"169.0\" x2=\"134\" y2=\"169.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><line x1=\"22\" y1=\"146.0\" x2=\"134\" y2=\"146.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"19\" y=\"149.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"end\">30</text><text x=\"137\" y=\"149.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\">400</text><rect x=\"23.4\" y=\"225.4\" width=\"6.5\" height=\"12.6\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"32.7\" y=\"226.7\" width=\"6.5\" height=\"11.3\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"42.1\" y=\"224.2\" width=\"6.5\" height=\"13.8\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"51.4\" y=\"224.9\" width=\"6.5\" height=\"13.1\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"60.7\" y=\"222.1\" width=\"6.5\" height=\"15.9\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"70.1\" y=\"213.6\" width=\"6.5\" height=\"24.4\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"79.4\" y=\"206.3\" width=\"6.5\" height=\"31.7\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"88.7\" y=\"212.3\" width=\"6.5\" height=\"25.7\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"98.1\" y=\"209.1\" width=\"6.5\" height=\"28.9\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"107.4\" y=\"214.9\" width=\"6.5\" height=\"23.1\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"116.7\" y=\"227.8\" width=\"6.5\" height=\"10.2\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"126.1\" y=\"226.6\" width=\"6.5\" height=\"11.4\" fill=\"#8f909c\" fill-opacity=\".8\"/><polyline points=\"26.7,215.9 36.0,214.1 45.3,205.1 54.7,190.6 64.0,177.3 73.3,168.1 82.7,159.1 92.0,156.6 101.3,166.7 110.7,181.9 120.0,196.8 129.3,209.7\" fill=\"none\" stroke=\"#f3f3f6\" stroke-width=\"1.6\"/><circle cx=\"26.7\" cy=\"215.9\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"36.0\" cy=\"214.1\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"45.3\" cy=\"205.1\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"54.7\" cy=\"190.6\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"64.0\" cy=\"177.3\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"73.3\" cy=\"168.1\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"82.7\" cy=\"159.1\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"92.0\" cy=\"156.6\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"101.3\" cy=\"166.7\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"110.7\" cy=\"181.9\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"120.0\" cy=\"196.8\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"129.3\" cy=\"209.7\" r=\"1.6\" fill=\"#f3f3f6\"/><text x=\"26.7\" y=\"249\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"middle\">1月</text><text x=\"82.7\" y=\"249\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"middle\">7月</text><text x=\"129.3\" y=\"249\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"middle\">12月</text><text x=\"78.0\" y=\"140\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#f3f3f6\" text-anchor=\"middle\">ウ</text><line x1=\"186\" y1=\"238.0\" x2=\"298\" y2=\"238.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"183\" y=\"241.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"end\">-10</text><text x=\"301\" y=\"241.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\">0</text><line x1=\"186\" y1=\"215.0\" x2=\"298\" y2=\"215.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><line x1=\"186\" y1=\"192.0\" x2=\"298\" y2=\"192.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"183\" y=\"195.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"end\">10</text><text x=\"301\" y=\"195.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\">200</text><line x1=\"186\" y1=\"169.0\" x2=\"298\" y2=\"169.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><line x1=\"186\" y1=\"146.0\" x2=\"298\" y2=\"146.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"183\" y=\"149.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"end\">30</text><text x=\"301\" y=\"149.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\">400</text><rect x=\"187.4\" y=\"224.4\" width=\"6.5\" height=\"13.6\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"196.7\" y=\"213.2\" width=\"6.5\" height=\"24.8\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"206.1\" y=\"197.8\" width=\"6.5\" height=\"40.2\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"215.4\" y=\"186.2\" width=\"6.5\" height=\"51.8\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"224.7\" y=\"173.5\" width=\"6.5\" height=\"64.5\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"234.1\" y=\"155.3\" width=\"6.5\" height=\"82.7\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"243.4\" y=\"155.8\" width=\"6.5\" height=\"82.2\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"252.7\" y=\"172.7\" width=\"6.5\" height=\"65.3\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"262.1\" y=\"146.4\" width=\"6.5\" height=\"91.6\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"271.4\" y=\"190.3\" width=\"6.5\" height=\"47.7\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"280.7\" y=\"208.2\" width=\"6.5\" height=\"29.8\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"290.1\" y=\"218.9\" width=\"6.5\" height=\"19.1\" fill=\"#8f909c\" fill-opacity=\".8\"/><polyline points=\"190.7,199.6 200.0,197.1 209.3,189.2 218.7,178.7 228.0,169.0 237.3,161.9 246.7,152.9 256.0,150.8 265.3,157.5 274.7,169.2 284.0,182.3 293.3,194.8\" fill=\"none\" stroke=\"#f3f3f6\" stroke-width=\"1.6\"/><circle cx=\"190.7\" cy=\"199.6\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"200.0\" cy=\"197.1\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"209.3\" cy=\"189.2\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"218.7\" cy=\"178.7\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"228.0\" cy=\"169.0\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"237.3\" cy=\"161.9\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"246.7\" cy=\"152.9\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"256.0\" cy=\"150.8\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"265.3\" cy=\"157.5\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"274.7\" cy=\"169.2\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"284.0\" cy=\"182.3\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"293.3\" cy=\"194.8\" r=\"1.6\" fill=\"#f3f3f6\"/><text x=\"190.7\" y=\"249\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"middle\">1月</text><text x=\"246.7\" y=\"249\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"middle\">7月</text><text x=\"293.3\" y=\"249\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"middle\">12月</text><text x=\"242.0\" y=\"140\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#f3f3f6\" text-anchor=\"middle\">エ</text><text x=\"160\" y=\"272\" font-family=\"ZKG,sans-serif\" font-size=\"10\" fill=\"#a0a0ad\" text-anchor=\"middle\">棒＝降水量（右・mm）　線＝気温（左・℃）</text></svg>"
+   },
+   "c": [
+    "ア",
+    "イ",
+    "ウ",
+    "エ"
+   ],
+   "ans": 1,
+   "h": [
+    "那覇は、日本でいちばん南にある県庁所在地。",
+    "冬（1月）でも気温が高いグラフをさがそう。"
+   ],
+   "e": "イ が那覇。1月でも平均気温が17℃ほどあり、一年中あたたかい。ア は冬に0℃を下回る札幌、ウ は雨が少なく冬の寒い長野、エ は夏の雨がとても多い高知。<br><b>いまでいうと</b>：1月の気温は「天然の温度計」。0℃より下なら北海道、15℃をこえていたら沖縄、と見分けられる。",
+   "steps": 3,
+   "novel": 1,
+   "unit": "g2-japan"
+  },
+  {
+   "id": "G1-14",
+   "lv": 3,
+   "a": "h",
+   "k": "気候",
+   "kind": "つながり",
+   "t": "冬の日本海側に雪が多く、太平洋側は晴れる日が多くなる流れになるように、原因から結果の順にならべよう。",
+   "ord": [
+    [
+     "ユーラシア大陸から冷たい北西の季節風がふく",
+     0
+    ],
+    [
+     "風が日本海の上で水蒸気をふくむ",
+     1
+    ],
+    [
+     "風が山地にぶつかり、日本海側に雪を降らせる",
+     2
+    ],
+    [
+     "山をこえた乾いた風がふき、太平洋側は晴れる日が多くなる",
+     3
+    ]
+   ],
+   "ans": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "h": [
+    "スタートは大陸からふく冷たい風。",
+    "風が水分をふくむのは海の上。雪を降らせたあとの風は、どうなっている？"
+   ],
+   "e": "北西の季節風がふく → 日本海の上で水蒸気をふくむ → 山地にぶつかって日本海側に雪を降らせる → 山をこえた乾いた風が太平洋側にふき、晴れる日が多くなる。<br><b>いまでいうと</b>：水をふくんだスポンジ（風）が山でしぼられて、日本海側に水（雪）を落とす。しぼったあとのスポンジは、乾いたまま太平洋側へ。",
+   "steps": 4,
+   "novel": 0,
+   "unit": "g2-japan"
+  },
+  {
+   "id": "G1-15",
+   "lv": 4,
+   "a": "k",
+   "k": "気候",
+   "kind": "雨温図",
+   "t": "下の ア〜エ は、札幌・金沢・高知・長野の雨温図。正しい組み合わせは？",
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 320 278\" role=\"img\" aria-label=\"図\" style=\"max-width:320px;margin:0 auto\"><line x1=\"22\" y1=\"108.0\" x2=\"134\" y2=\"108.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"19\" y=\"111.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"end\">-10</text><text x=\"137\" y=\"111.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\">0</text><line x1=\"22\" y1=\"85.0\" x2=\"134\" y2=\"85.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><line x1=\"22\" y1=\"62.0\" x2=\"134\" y2=\"62.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"19\" y=\"65.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"end\">10</text><text x=\"137\" y=\"65.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\">200</text><line x1=\"22\" y1=\"39.0\" x2=\"134\" y2=\"39.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><line x1=\"22\" y1=\"16.0\" x2=\"134\" y2=\"16.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"19\" y=\"19.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"end\">30</text><text x=\"137\" y=\"19.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\">400</text><rect x=\"23.4\" y=\"95.4\" width=\"6.5\" height=\"12.6\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"32.7\" y=\"96.7\" width=\"6.5\" height=\"11.3\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"42.1\" y=\"94.2\" width=\"6.5\" height=\"13.8\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"51.4\" y=\"94.9\" width=\"6.5\" height=\"13.1\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"60.7\" y=\"92.1\" width=\"6.5\" height=\"15.9\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"70.1\" y=\"83.6\" width=\"6.5\" height=\"24.4\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"79.4\" y=\"76.3\" width=\"6.5\" height=\"31.7\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"88.7\" y=\"82.3\" width=\"6.5\" height=\"25.7\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"98.1\" y=\"79.1\" width=\"6.5\" height=\"28.9\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"107.4\" y=\"84.9\" width=\"6.5\" height=\"23.1\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"116.7\" y=\"97.8\" width=\"6.5\" height=\"10.2\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"126.1\" y=\"96.6\" width=\"6.5\" height=\"11.4\" fill=\"#8f909c\" fill-opacity=\".8\"/><polyline points=\"26.7,85.9 36.0,84.1 45.3,75.1 54.7,60.6 64.0,47.3 73.3,38.1 82.7,29.1 92.0,26.6 101.3,36.7 110.7,51.9 120.0,66.8 129.3,79.7\" fill=\"none\" stroke=\"#f3f3f6\" stroke-width=\"1.6\"/><circle cx=\"26.7\" cy=\"85.9\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"36.0\" cy=\"84.1\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"45.3\" cy=\"75.1\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"54.7\" cy=\"60.6\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"64.0\" cy=\"47.3\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"73.3\" cy=\"38.1\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"82.7\" cy=\"29.1\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"92.0\" cy=\"26.6\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"101.3\" cy=\"36.7\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"110.7\" cy=\"51.9\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"120.0\" cy=\"66.8\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"129.3\" cy=\"79.7\" r=\"1.6\" fill=\"#f3f3f6\"/><text x=\"26.7\" y=\"119\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"middle\">1月</text><text x=\"82.7\" y=\"119\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"middle\">7月</text><text x=\"129.3\" y=\"119\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"middle\">12月</text><text x=\"78.0\" y=\"10\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#f3f3f6\" text-anchor=\"middle\">ア</text><line x1=\"186\" y1=\"108.0\" x2=\"298\" y2=\"108.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"183\" y=\"111.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"end\">-10</text><text x=\"301\" y=\"111.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\">0</text><line x1=\"186\" y1=\"85.0\" x2=\"298\" y2=\"85.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><line x1=\"186\" y1=\"62.0\" x2=\"298\" y2=\"62.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"183\" y=\"65.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"end\">10</text><text x=\"301\" y=\"65.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\">200</text><line x1=\"186\" y1=\"39.0\" x2=\"298\" y2=\"39.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><line x1=\"186\" y1=\"16.0\" x2=\"298\" y2=\"16.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"183\" y=\"19.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"end\">30</text><text x=\"301\" y=\"19.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\">400</text><rect x=\"187.4\" y=\"94.4\" width=\"6.5\" height=\"13.6\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"196.7\" y=\"83.2\" width=\"6.5\" height=\"24.8\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"206.1\" y=\"67.8\" width=\"6.5\" height=\"40.2\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"215.4\" y=\"56.2\" width=\"6.5\" height=\"51.8\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"224.7\" y=\"43.5\" width=\"6.5\" height=\"64.5\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"234.1\" y=\"25.3\" width=\"6.5\" height=\"82.7\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"243.4\" y=\"25.8\" width=\"6.5\" height=\"82.2\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"252.7\" y=\"42.7\" width=\"6.5\" height=\"65.3\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"262.1\" y=\"16.4\" width=\"6.5\" height=\"91.6\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"271.4\" y=\"60.3\" width=\"6.5\" height=\"47.7\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"280.7\" y=\"78.2\" width=\"6.5\" height=\"29.8\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"290.1\" y=\"88.9\" width=\"6.5\" height=\"19.1\" fill=\"#8f909c\" fill-opacity=\".8\"/><polyline points=\"190.7,69.6 200.0,67.1 209.3,59.2 218.7,48.7 228.0,39.0 237.3,31.9 246.7,22.9 256.0,20.8 265.3,27.5 274.7,39.2 284.0,52.3 293.3,64.8\" fill=\"none\" stroke=\"#f3f3f6\" stroke-width=\"1.6\"/><circle cx=\"190.7\" cy=\"69.6\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"200.0\" cy=\"67.1\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"209.3\" cy=\"59.2\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"218.7\" cy=\"48.7\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"228.0\" cy=\"39.0\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"237.3\" cy=\"31.9\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"246.7\" cy=\"22.9\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"256.0\" cy=\"20.8\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"265.3\" cy=\"27.5\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"274.7\" cy=\"39.2\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"284.0\" cy=\"52.3\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"293.3\" cy=\"64.8\" r=\"1.6\" fill=\"#f3f3f6\"/><text x=\"190.7\" y=\"119\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"middle\">1月</text><text x=\"246.7\" y=\"119\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"middle\">7月</text><text x=\"293.3\" y=\"119\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"middle\">12月</text><text x=\"242.0\" y=\"10\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#f3f3f6\" text-anchor=\"middle\">イ</text><line x1=\"22\" y1=\"238.0\" x2=\"134\" y2=\"238.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"19\" y=\"241.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"end\">-10</text><text x=\"137\" y=\"241.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\">0</text><line x1=\"22\" y1=\"215.0\" x2=\"134\" y2=\"215.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><line x1=\"22\" y1=\"192.0\" x2=\"134\" y2=\"192.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"19\" y=\"195.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"end\">10</text><text x=\"137\" y=\"195.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\">200</text><line x1=\"22\" y1=\"169.0\" x2=\"134\" y2=\"169.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><line x1=\"22\" y1=\"146.0\" x2=\"134\" y2=\"146.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"19\" y=\"149.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"end\">30</text><text x=\"137\" y=\"149.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\">400</text><rect x=\"23.4\" y=\"213.1\" width=\"6.5\" height=\"24.9\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"32.7\" y=\"216.9\" width=\"6.5\" height=\"21.1\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"42.1\" y=\"220.2\" width=\"6.5\" height=\"17.8\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"51.4\" y=\"225.4\" width=\"6.5\" height=\"12.6\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"60.7\" y=\"225.2\" width=\"6.5\" height=\"12.8\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"70.1\" y=\"224.1\" width=\"6.5\" height=\"13.9\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"79.4\" y=\"217.1\" width=\"6.5\" height=\"20.9\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"88.7\" y=\"208.8\" width=\"6.5\" height=\"29.2\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"98.1\" y=\"205.3\" width=\"6.5\" height=\"32.7\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"107.4\" y=\"212.7\" width=\"6.5\" height=\"25.3\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"116.7\" y=\"211.8\" width=\"6.5\" height=\"26.2\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"126.1\" y=\"211.7\" width=\"6.5\" height=\"26.3\" fill=\"#8f909c\" fill-opacity=\".8\"/><polyline points=\"26.7,222.4 36.0,221.2 45.3,212.5 54.7,198.2 64.0,185.1 73.3,175.9 82.7,166.5 92.0,163.7 101.3,172.2 110.7,187.2 120.0,203.0 129.3,217.1\" fill=\"none\" stroke=\"#f3f3f6\" stroke-width=\"1.6\"/><circle cx=\"26.7\" cy=\"222.4\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"36.0\" cy=\"221.2\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"45.3\" cy=\"212.5\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"54.7\" cy=\"198.2\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"64.0\" cy=\"185.1\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"73.3\" cy=\"175.9\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"82.7\" cy=\"166.5\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"92.0\" cy=\"163.7\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"101.3\" cy=\"172.2\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"110.7\" cy=\"187.2\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"120.0\" cy=\"203.0\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"129.3\" cy=\"217.1\" r=\"1.6\" fill=\"#f3f3f6\"/><text x=\"26.7\" y=\"249\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"middle\">1月</text><text x=\"82.7\" y=\"249\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"middle\">7月</text><text x=\"129.3\" y=\"249\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"middle\">12月</text><text x=\"78.0\" y=\"140\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#f3f3f6\" text-anchor=\"middle\">ウ</text><line x1=\"186\" y1=\"238.0\" x2=\"298\" y2=\"238.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"183\" y=\"241.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"end\">-10</text><text x=\"301\" y=\"241.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\">0</text><line x1=\"186\" y1=\"215.0\" x2=\"298\" y2=\"215.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><line x1=\"186\" y1=\"192.0\" x2=\"298\" y2=\"192.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"183\" y=\"195.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"end\">10</text><text x=\"301\" y=\"195.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\">200</text><line x1=\"186\" y1=\"169.0\" x2=\"298\" y2=\"169.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><line x1=\"186\" y1=\"146.0\" x2=\"298\" y2=\"146.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"183\" y=\"149.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"end\">30</text><text x=\"301\" y=\"149.0\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\">400</text><rect x=\"187.4\" y=\"179.1\" width=\"6.5\" height=\"58.9\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"196.7\" y=\"200.6\" width=\"6.5\" height=\"37.4\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"206.1\" y=\"201.8\" width=\"6.5\" height=\"36.2\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"215.4\" y=\"204.9\" width=\"6.5\" height=\"33.1\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"224.7\" y=\"206.3\" width=\"6.5\" height=\"31.7\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"234.1\" y=\"198.8\" width=\"6.5\" height=\"39.2\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"243.4\" y=\"184.3\" width=\"6.5\" height=\"53.7\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"252.7\" y=\"196.8\" width=\"6.5\" height=\"41.2\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"262.1\" y=\"184.7\" width=\"6.5\" height=\"53.3\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"271.4\" y=\"197.3\" width=\"6.5\" height=\"40.7\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"280.7\" y=\"180.3\" width=\"6.5\" height=\"57.7\" fill=\"#8f909c\" fill-opacity=\".8\"/><rect x=\"290.1\" y=\"168.7\" width=\"6.5\" height=\"69.3\" fill=\"#8f909c\" fill-opacity=\".8\"/><polyline points=\"190.7,205.8 200.0,205.3 209.3,198.2 218.7,186.0 228.0,174.3 237.3,165.3 246.7,155.7 256.0,152.2 265.3,161.6 274.7,174.5 284.0,187.6 293.3,199.4\" fill=\"none\" stroke=\"#f3f3f6\" stroke-width=\"1.6\"/><circle cx=\"190.7\" cy=\"205.8\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"200.0\" cy=\"205.3\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"209.3\" cy=\"198.2\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"218.7\" cy=\"186.0\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"228.0\" cy=\"174.3\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"237.3\" cy=\"165.3\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"246.7\" cy=\"155.7\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"256.0\" cy=\"152.2\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"265.3\" cy=\"161.6\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"274.7\" cy=\"174.5\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"284.0\" cy=\"187.6\" r=\"1.6\" fill=\"#f3f3f6\"/><circle cx=\"293.3\" cy=\"199.4\" r=\"1.6\" fill=\"#f3f3f6\"/><text x=\"190.7\" y=\"249\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"middle\">1月</text><text x=\"246.7\" y=\"249\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"middle\">7月</text><text x=\"293.3\" y=\"249\" font-family=\"ZKG,sans-serif\" font-size=\"9\" fill=\"#a0a0ad\" text-anchor=\"middle\">12月</text><text x=\"242.0\" y=\"140\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#f3f3f6\" text-anchor=\"middle\">エ</text><text x=\"160\" y=\"272\" font-family=\"ZKG,sans-serif\" font-size=\"10\" fill=\"#a0a0ad\" text-anchor=\"middle\">棒＝降水量（右・mm）　線＝気温（左・℃）</text></svg>"
+   },
+   "c": [
+    "ア 長野　イ 高知　ウ 札幌　エ 金沢",
+    "ア 札幌　イ 高知　ウ 長野　エ 金沢",
+    "ア 長野　イ 金沢　ウ 札幌　エ 高知",
+    "ア 札幌　イ 金沢　ウ 長野　エ 高知"
+   ],
+   "ans": 0,
+   "h": [
+    "冬に0℃を下回るのは2つ。そのうち、雨が少ないほうが内陸の長野。",
+    "夏の雨がとても多いのは太平洋側、冬の雨（雪）が多いのは日本海側。"
+   ],
+   "e": "ア 長野（雨が少なく、冬の寒さがきびしい内陸の気候）、イ 高知（夏に雨がとても多い太平洋側）、ウ 札幌（冬の気温が0℃より低い北海道の気候）、エ 金沢（冬の降水量が多い日本海側）。<br><b>いまでいうと</b>：雨温図は「気候の指紋」。①冬の気温 ②冬の雨 ③夏の雨 の3つを見れば、たいていの都市は見分けられる。",
+   "steps": 4,
+   "novel": 1,
+   "unit": "g2-japan"
+  },
+  {
+   "id": "G1-16",
+   "lv": 4,
+   "a": "k",
+   "k": "気候",
+   "kind": "ひとことで説明",
+   "t": "「やませ」の説明として、一番よいものは？",
+   "c": [
+    "夏に東北地方の太平洋側にふく、冷たくしめった北東の風。日照不足や低温で、冷害の原因になる",
+    "冬に日本海側にふく、冷たい北西の風。大雪の原因になる",
+    "春に大陸から運ばれてくる砂。空が黄色くかすむ原因になる",
+    "夏から秋に南の海で発生する、強い風と大雨をともなう低気圧"
+   ],
+   "ans": 0,
+   "h": [
+    "「やませ」がふくのは夏。",
+    "親潮（寒流）の上を通ってくる風。米が育たなくなることがある。"
+   ],
+   "e": "やませは、夏に親潮の上を通って東北地方の太平洋側にふく、冷たくしめった風。日照不足と低温で稲が育たない「冷害」をおこす。2番目は冬の季節風、3番目は黄砂、4番目は台風。<br><b>いまでいうと</b>：夏なのに「天然の冷房」が止まらない状態。米の値段が上がるニュースの原因になることもある。",
+   "steps": 2,
+   "novel": 1,
+   "unit": "g2-japan"
+  },
+  {
+   "id": "G1-17",
+   "lv": 1,
+   "a": "b",
+   "k": "自然災害と防災",
+   "t": "地震で海底が大きく動いたときなどに発生し、沿岸に高い波がおしよせる災害は？",
+   "c": [
+    "津波",
+    "高潮",
+    "洪水",
+    "土石流"
+   ],
+   "ans": 0,
+   "h": [
+    "地震のあと、海岸にいたらすぐに高いところへにげる。",
+    "英語でもそのまま「TSUNAMI」という。"
+   ],
+   "e": "津波。2011年の東日本大震災では、大きな津波が東北地方の太平洋側をおそった。高潮は、台風などの強い風や低い気圧で海面が上がる災害。<br><b>いまでいうと</b>：地震の「ゆれ」が止まっても、本当の危険はそのあとに来ることがある。だから海の近くでは「ゆれたら高台」が合言葉。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "g2-japan"
+  },
+  {
+   "id": "G1-18",
+   "lv": 2,
+   "a": "b",
+   "k": "自然災害と防災",
+   "t": "洪水・津波・土砂災害などで被害が出そうな場所や、避難場所をのせた地図を何という？",
+   "c": [
+    "ハザードマップ",
+    "地形図",
+    "白地図",
+    "路線図"
+   ],
+   "ans": 0,
+   "h": [
+    "「ハザード」は英語で「危険」。",
+    "市役所や区役所のホームページで見られる。"
+   ],
+   "e": "ハザードマップ（防災マップ）。自分の家や学校のまわりで、どんな災害の危険があるか、どこへにげればよいかを、ふだんから確かめておくことが大切。<br><b>いまでいうと</b>：災害の「攻略マップ」。にげ道とセーブポイント（避難所）を、ゲームを始める前に確認しておくイメージ。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "g2-japan"
+  },
+  {
+   "id": "G1-19",
+   "lv": 2,
+   "a": "k",
+   "k": "自然災害と防災",
+   "kind": "身近な地域",
+   "t": "大阪市の淀川区などを流れる淀川。この川は、どこの湖から流れ出している？",
+   "c": [
+    "琵琶湖",
+    "霞ケ浦",
+    "浜名湖",
+    "宍道湖"
+   ],
+   "ans": 0,
+   "h": [
+    "日本でいちばん大きい湖。",
+    "滋賀県にある。"
+   ],
+   "e": "琵琶湖。琵琶湖から出た川は、京都府を通って淀川となり、大阪湾に注ぐ。昔から洪水が多く、大きな堤防や放水路がつくられてきた。琵琶湖の水は、大阪の水道にも使われている。<br><b>いまでいうと</b>：琵琶湖は「近畿の水がめ」。大阪の家の蛇口から出る水は、滋賀県からはるばる流れてきている。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "g2-japan"
+  },
+  {
+   "id": "G1-20",
+   "lv": 3,
+   "a": "h",
+   "k": "自然災害と防災",
+   "kind": "つながり",
+   "t": "日本で地震や火山が多い理由と、その影響の流れになるように、原因から結果の順にならべよう。",
+   "ord": [
+    [
+     "日本列島は、4つのプレートの境目にある",
+     0
+    ],
+    [
+     "プレートが動き、地下にひずみがたまる",
+     1
+    ],
+    [
+     "地震や火山の噴火が多くおきる",
+     2
+    ],
+    [
+     "災害がおきる一方で、温泉や地熱発電などのめぐみもある",
+     3
+    ]
+   ],
+   "ans": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "h": [
+    "スタートは、地球の表面をおおう岩の板（プレート）。",
+    "災害だけでなく「めぐみ」もある。"
+   ],
+   "e": "日本列島は4つのプレートの境目にある → プレートが動いて地下にひずみがたまる → 地震や火山の噴火が多くおきる → 災害がおきる一方で、温泉や地熱発電などのめぐみも受けている。<br><b>いまでいうと</b>：4枚のプレートが押し合う「おしくらまんじゅう」の上に、日本列島がのっているイメージ。",
+   "steps": 4,
+   "novel": 0,
+   "unit": "g2-japan"
+  },
+  {
+   "id": "G1-21",
+   "lv": 4,
+   "a": "h",
+   "k": "自然災害と防災",
+   "kind": "ミス探し",
+   "t": "災害への備えについて、まちがっている文を1つ選ぼう。",
+   "c": [
+    "ハザードマップは、災害がおきてから初めて見ればよい",
+    "自分や家族の身を自分で守ることを「自助」という",
+    "地域の人どうしで助け合うことを「共助」という",
+    "国や都道府県・市町村が救助や支援をすることを「公助」という"
+   ],
+   "ans": 0,
+   "h": [
+    "自助・共助・公助の3つは、どれも大事な備え。",
+    "災害がおきてから地図を見る時間はあるだろうか。"
+   ],
+   "e": "まちがいは1つ目。ハザードマップは、ふだんから見て、危ない場所やにげ道を確かめておくためのもの。大きな災害では公助がすぐに届かないこともあるので、自助・共助が大切になる。<br><b>いまでいうと</b>：スマホの充電と同じで、「使う前」に準備しておかないと、いざというときに役に立たない。",
+   "steps": 2,
+   "novel": 1,
+   "unit": "g2-japan"
+  },
+  {
+   "id": "G1-22",
+   "lv": 1,
+   "a": "b",
+   "k": "人口",
+   "t": "生まれる子どもの数がへり、高齢者の割合がふえていくことを何という？",
+   "c": [
+    "少子高齢化",
+    "過密",
+    "都市化",
+    "人口爆発"
+   ],
+   "ans": 0,
+   "h": [
+    "「少ない子ども」と「高い年齢」をあわせたことば。",
+    "日本は世界でもっとも進んでいる国の1つ。"
+   ],
+   "e": "少子高齢化。日本の65歳以上の人の割合は約3割で、世界でもっとも高い。働く世代がへり、年金や医療を支えるしくみが課題になっている。<br><b>いまでいうと</b>：クラスの人数がへっていくのに、応援する人（お年寄り）はふえていくチーム。少ない人数でたくさんの人を支えることになる。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "g2-japan"
+  },
+  {
+   "id": "G1-23",
+   "lv": 2,
+   "a": "k",
+   "k": "人口",
+   "kind": "グラフ",
+   "t": "下のグラフは日本の年齢別の人口の割合（2024年）。ウ にあてはまるのは？",
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 320 134\" role=\"img\" aria-label=\"図\" style=\"max-width:320px;margin:0 auto\"><text x=\"160\" y=\"16\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"middle\">日本の年齢別人口の割合（2024年）</text><rect x=\"14.0\" y=\"28\" width=\"32.7\" height=\"44\" fill=\"#cfd0d8\"/><text x=\"30.4\" y=\"55\" font-family=\"ZKG,sans-serif\" font-size=\"14\" fill=\"#0b0b10\" text-anchor=\"middle\">ア</text><rect x=\"46.7\" y=\"28\" width=\"174.0\" height=\"44\" fill=\"#8f909c\"/><text x=\"133.7\" y=\"55\" font-family=\"ZKG,sans-serif\" font-size=\"14\" fill=\"#0b0b10\" text-anchor=\"middle\">イ</text><rect x=\"220.7\" y=\"28\" width=\"85.6\" height=\"44\" fill=\"#5d5e69\"/><text x=\"263.5\" y=\"55\" font-family=\"ZKG,sans-serif\" font-size=\"14\" fill=\"#f3f3f6\" text-anchor=\"middle\">ウ</text><text x=\"14\" y=\"94\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\">ア 11.2%</text><text x=\"164\" y=\"94\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\">イ 59.6%</text><text x=\"14\" y=\"110\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\">ウ 29.3%</text><text x=\"306\" y=\"126\" font-family=\"ZKG,sans-serif\" font-size=\"10\" fill=\"#a0a0ad\" text-anchor=\"end\">総務省「人口推計」</text></svg>"
+   },
+   "c": [
+    "65歳以上",
+    "15歳未満",
+    "15〜64歳",
+    "75歳以上だけ"
+   ],
+   "ans": 0,
+   "h": [
+    "3つのうちいちばん多い イ は、働く世代の15〜64歳。",
+    "ア は約1割、ウ は約3割。どちらが多い？"
+   ],
+   "e": "ア 15歳未満（11.2%）、イ 15〜64歳（59.6%）、ウ 65歳以上（29.3%）。15歳未満は過去最低、65歳以上は過去最高の割合になっている（総務省「人口推計」2024年10月1日）。<br><b>いまでいうと</b>：10人いたら、子どもは1人、お年寄りは3人。子どもの2倍以上、お年寄りがいる計算。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "g2-japan"
+  },
+  {
+   "id": "G1-24",
+   "lv": 3,
+   "a": "o",
+   "k": "人口",
+   "kind": "年代ならべかえ",
+   "t": "日本の人口ピラミッドの形の変化を、古い順にならべよう。",
+   "ord": [
+    [
+     "富士山型（子どもの数がとても多い）",
+     0
+    ],
+    [
+     "つりがね型（子どもと大人の数がほぼ同じ）",
+     1
+    ],
+    [
+     "つぼ型（子どもの数が少ない）",
+     2
+    ]
+   ],
+   "ans": [
+    0,
+    1,
+    2
+   ],
+   "h": [
+    "子どもが多いと、ピラミッドの下（土台）が広くなる。",
+    "いまの日本は、子どもが少なく、下がすぼまった形。"
+   ],
+   "e": "富士山型（子どもが多い・1930年代ごろ）→ つりがね型（子どもと大人がほぼ同じ・1960〜70年代ごろ）→ つぼ型（子どもが少ない・いま）。少子高齢化が進むと、下がせまく上が広い形になる。<br><b>いまでいうと</b>：ピラミッドの土台がだんだん細くなる「逆さまの積み木」。土台（子ども）が細いと、将来の上の段（働く世代）も細くなる。",
+   "steps": 3,
+   "novel": 0,
+   "unit": "g2-japan"
+  },
+  {
+   "id": "G1-25",
+   "lv": 2,
+   "a": "b",
+   "k": "人口",
+   "t": "山間部や離島などで、人口が大きくへって、学校や病院、バスなどを続けるのが難しくなることを何という？",
+   "c": [
+    "過疎",
+    "過密",
+    "ドーナツ化現象",
+    "ヒートアイランド現象"
+   ],
+   "ans": 0,
+   "h": [
+    "人が「すぎるほど少ない（疎）」状態。",
+    "反対のことばは「過密」。"
+   ],
+   "e": "過疎。若い人が仕事を求めて都市へ出ていき、高齢者の多い地域が残る。反対に、東京などで人が集まりすぎることを過密という。<br><b>いまでいうと</b>：お客さんがへって、お店もバスの便も少なくなり、さらに人が出ていく……という悪い循環。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "g2-japan"
+  },
+  {
+   "id": "G1-26",
+   "lv": 3,
+   "a": "k",
+   "k": "人口",
+   "kind": "いまでいうと",
+   "t": "札幌・仙台・広島・福岡のように、国の出先機関や大きな会社の支社が集まり、地方の政治や経済の中心になっている都市を何という？",
+   "c": [
+    "地方中枢都市",
+    "城下町",
+    "門前町",
+    "ニュータウン"
+   ],
+   "ans": 0,
+   "h": [
+    "「地方」の「中心（中枢）」になる都市。",
+    "北海道・東北・中国・九州地方のそれぞれの中心。"
+   ],
+   "e": "地方中枢都市。札幌（北海道）・仙台（東北）・広島（中国・四国）・福岡（九州）など。まわりの県からも人や会社が集まる。<br><b>いまでいうと</b>：会社でいうと「地方の本部」。東京の本社と、各県の営業所のあいだをつなぐ役目。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "g2-japan"
+  },
+  {
+   "id": "G1-27",
+   "lv": 4,
+   "a": "h",
+   "k": "人口",
+   "kind": "ひとことで説明",
+   "t": "東京などの大都市で人口が集中しすぎる「過密」によっておこる問題として、一番よいものは？",
+   "c": [
+    "通勤ラッシュや交通渋滞、住宅不足、ごみの増加",
+    "バスや鉄道の路線が廃止され、移動が不便になる",
+    "学校が統合され、通学のきょりが遠くなる",
+    "空き家や耕作放棄地がふえる"
+   ],
+   "ans": 0,
+   "h": [
+    "「過密」は人が多すぎること。",
+    "2〜4番目は、人が少ない地域でおきる問題。"
+   ],
+   "e": "過密の問題は、通勤ラッシュ・交通渋滞・住宅不足・ごみ問題・大気汚染など。2〜4番目は、人口がへる過疎の地域でおきる問題。<br><b>いまでいうと</b>：満員電車は「過密」の、1日数本しか来ないバスは「過疎」の、身近なサイン。",
+   "steps": 2,
+   "novel": 1,
+   "unit": "g2-japan"
+  },
+  {
+   "id": "G1-28",
+   "lv": 1,
+   "a": "b",
+   "k": "資源・エネルギーと産業",
+   "t": "日本で、つくられる電気の量がいちばん多い発電方法は？",
+   "c": [
+    "火力発電",
+    "水力発電",
+    "原子力発電",
+    "太陽光発電"
+   ],
+   "ans": 0,
+   "h": [
+    "石炭・天然ガス・石油を燃やす発電。",
+    "全体の約7割をしめる。"
+   ],
+   "e": "火力発電（2023年度は約7割）。燃料のほとんどを輸入にたよっていて、二酸化炭素も多く出すので、再生可能エネルギーをふやすことが課題。<br><b>いまでいうと</b>：日本の電気は、ほとんど「輸入した燃料を燃やして」つくっている。世界の燃料の値段が上がると、家の電気代も上がる。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "g2-japan"
+  },
+  {
+   "id": "G1-29",
+   "lv": 3,
+   "a": "k",
+   "k": "資源・エネルギーと産業",
+   "kind": "グラフ",
+   "t": "下のグラフは、日本の発電量の割合（2023年度）。ア〜ウ の組み合わせとして正しいものは？",
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 320 134\" role=\"img\" aria-label=\"図\" style=\"max-width:320px;margin:0 auto\"><text x=\"160\" y=\"16\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"middle\">日本の発電量の割合（2023年度）</text><rect x=\"14.0\" y=\"28\" width=\"201.5\" height=\"44\" fill=\"#cfd0d8\"/><text x=\"114.7\" y=\"55\" font-family=\"ZKG,sans-serif\" font-size=\"14\" fill=\"#0b0b10\" text-anchor=\"middle\">ア</text><rect x=\"215.5\" y=\"28\" width=\"67.2\" height=\"44\" fill=\"#8f909c\"/><text x=\"249.1\" y=\"55\" font-family=\"ZKG,sans-serif\" font-size=\"14\" fill=\"#0b0b10\" text-anchor=\"middle\">イ</text><rect x=\"282.6\" y=\"28\" width=\"26.3\" height=\"44\" fill=\"#5d5e69\"/><text x=\"295.8\" y=\"55\" font-family=\"ZKG,sans-serif\" font-size=\"14\" fill=\"#f3f3f6\" text-anchor=\"middle\">ウ</text><text x=\"14\" y=\"94\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\">ア 69%</text><text x=\"164\" y=\"94\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\">イ 23%</text><text x=\"14\" y=\"110\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\">ウ 9%</text><text x=\"306\" y=\"126\" font-family=\"ZKG,sans-serif\" font-size=\"10\" fill=\"#a0a0ad\" text-anchor=\"end\">資源エネルギー庁「総合エネルギー統計」</text></svg>"
+   },
+   "c": [
+    "ア 火力　イ 再生可能エネルギー　ウ 原子力",
+    "ア 火力　イ 原子力　ウ 再生可能エネルギー",
+    "ア 原子力　イ 火力　ウ 再生可能エネルギー",
+    "ア 再生可能エネルギー　イ 火力　ウ 原子力"
+   ],
+   "ans": 0,
+   "h": [
+    "いちばん多い ア は、燃料を燃やす発電。",
+    "東日本大震災のあと、多くが止まったのはどの発電？"
+   ],
+   "e": "ア 火力（約69%）、イ 再生可能エネルギー（約23%、水力・太陽光など）、ウ 原子力（約9%）。2011年の東日本大震災のあと原子力発電所の多くが止まり、火力の割合が大きくなった。<br><b>いまでいうと</b>：スマホの充電でいえば、10回のうち7回は「燃料を燃やした電気」、2回は「太陽や水の電気」で充電しているイメージ。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "g2-japan"
+  },
+  {
+   "id": "G1-30",
+   "lv": 1,
+   "a": "b",
+   "k": "資源・エネルギーと産業",
+   "t": "関東地方から九州地方の北部まで、海ぞいに帯のように工業地域がつながっている地域を何という？",
+   "c": [
+    "太平洋ベルト",
+    "環太平洋造山帯",
+    "シリコンロード",
+    "北陸工業地域"
+   ],
+   "ans": 0,
+   "h": [
+    "太平洋側にのびる「帯」。",
+    "京浜・中京・阪神などの工業地帯がふくまれる。"
+   ],
+   "e": "太平洋ベルト。原料の輸入や製品の輸出に便利な港があり、平野が広く人口も多いので、工業が集まった。<br><b>いまでいうと</b>：日本の工場の「メインストリート」。日本の工業生産の多くが、この帯の中でつくられている。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "g2-japan"
+  },
+  {
+   "id": "G1-31",
+   "lv": 2,
+   "a": "k",
+   "k": "資源・エネルギーと産業",
+   "kind": "身近な地域",
+   "t": "大阪府や兵庫県を中心に広がり、中小企業の工場が多いことで知られる工業地帯は？",
+   "c": [
+    "阪神工業地帯",
+    "中京工業地帯",
+    "京浜工業地帯",
+    "北九州工業地帯（地域）"
+   ],
+   "ans": 0,
+   "h": [
+    "「阪」は大阪、「神」は神戸。",
+    "中京は名古屋、京浜は東京・横浜が中心。"
+   ],
+   "e": "阪神工業地帯。金属や機械の工業がさかんで、東大阪市などには高い技術をもつ中小企業の町工場が多い。中京工業地帯は自動車工業が中心で、工業出荷額が日本一。<br><b>いまでいうと</b>：大企業の製品の「部品」をつくる小さな町工場が、日本のものづくりを下から支えている。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "g2-japan"
+  },
+  {
+   "id": "G1-32",
+   "lv": 4,
+   "a": "k",
+   "k": "資源・エネルギーと産業",
+   "kind": "時事",
+   "t": "下のグラフは、日本の食料自給率（カロリーベース）の変化。グラフからわかることとして正しいものは？",
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 320 208\" role=\"img\" aria-label=\"図\" style=\"max-width:320px;margin:0 auto\"><text x=\"160\" y=\"14\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"middle\">日本の食料自給率（カロリーベース）</text><line x1=\"46\" y1=\"168.0\" x2=\"298\" y2=\"168.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"40\" y=\"172.0\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\" text-anchor=\"end\">0</text><line x1=\"46\" y1=\"133.0\" x2=\"298\" y2=\"133.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"40\" y=\"137.0\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\" text-anchor=\"end\">25</text><line x1=\"46\" y1=\"98.0\" x2=\"298\" y2=\"98.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"40\" y=\"102.0\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\" text-anchor=\"end\">50</text><line x1=\"46\" y1=\"63.0\" x2=\"298\" y2=\"63.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"40\" y=\"67.0\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\" text-anchor=\"end\">75</text><line x1=\"46\" y1=\"28.0\" x2=\"298\" y2=\"28.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"40\" y=\"32.0\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\" text-anchor=\"end\">100</text><polyline points=\"77.5,65.8 140.5,100.8 203.5,112.0 266.5,116.2\" fill=\"none\" stroke=\"#f3f3f6\" stroke-width=\"2\"/><circle cx=\"77.5\" cy=\"65.8\" r=\"3\" fill=\"#f3f3f6\"/><text x=\"77.5\" y=\"57.8\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#f3f3f6\" text-anchor=\"middle\">73%</text><text x=\"77.5\" y=\"184\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\" text-anchor=\"middle\">1965</text><circle cx=\"140.5\" cy=\"100.8\" r=\"3\" fill=\"#f3f3f6\"/><text x=\"140.5\" y=\"92.8\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#f3f3f6\" text-anchor=\"middle\">48%</text><text x=\"140.5\" y=\"184\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\" text-anchor=\"middle\">1990</text><circle cx=\"203.5\" cy=\"112.0\" r=\"3\" fill=\"#f3f3f6\"/><text x=\"203.5\" y=\"104.0\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#f3f3f6\" text-anchor=\"middle\">40%</text><text x=\"203.5\" y=\"184\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\" text-anchor=\"middle\">2000</text><circle cx=\"266.5\" cy=\"116.2\" r=\"3\" fill=\"#f3f3f6\"/><text x=\"266.5\" y=\"108.2\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#f3f3f6\" text-anchor=\"middle\">37%</text><text x=\"266.5\" y=\"184\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\" text-anchor=\"middle\">2025</text><text x=\"4\" y=\"20\" font-family=\"ZKG,sans-serif\" font-size=\"10\" fill=\"#a0a0ad\">（%）</text><text x=\"306\" y=\"202\" font-family=\"ZKG,sans-serif\" font-size=\"10\" fill=\"#a0a0ad\" text-anchor=\"end\">年度　農林水産省</text></svg>"
+   },
+   "c": [
+    "1965年度からの約60年で、半分ほどに下がった",
+    "2000年度から2025年度にかけて、大きく上がった",
+    "1990年度には、食料の半分以上を国内でつくっていた",
+    "どの年も、食料の7割以上を輸入にたよっている"
+   ],
+   "ans": 0,
+   "h": [
+    "73%と37%をくらべてみよう。",
+    "「輸入にたよる割合」は、100%から自給率を引いた数。"
+   ],
+   "e": "73%（1965年度）→ 37%（2025年度）で、約半分に下がった。食生活が米中心からパンや肉中心に変わり、小麦や家畜のえさの輸入がふえたため。1990年度は48%で半分以下、輸入の割合はどの年も7割未満。2026年に発表された2025年度の値は37%で、前の年より1ポイント下がった。<br><b>いまでいうと</b>：家族の食事10回のうち、国内の食べものでまかなえるのは4回ほど。残りの6回分は外国からの「おすそわけ」にたよっている。",
+   "steps": 3,
+   "novel": 1,
+   "unit": "g2-japan"
+  },
+  {
+   "id": "G1-33",
+   "lv": 4,
+   "a": "h",
+   "k": "資源・エネルギーと産業",
+   "kind": "つながり",
+   "t": "「産業の空洞化」がおきる流れになるように、原因から結果の順にならべよう。",
+   "ord": [
+    [
+     "日本は人件費などのコストが高い",
+     0
+    ],
+    [
+     "会社が、人件費の安いアジアなどの外国に工場を移す",
+     1
+    ],
+    [
+     "日本国内の工場がへる",
+     2
+    ],
+    [
+     "国内で働く場所や技術が失われる（産業の空洞化）",
+     3
+    ]
+   ],
+   "ans": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "h": [
+    "スタートは「日本でつくるとお金がかかる」こと。",
+    "工場が移った先はどこ？　そのあと日本国内では何がへる？"
+   ],
+   "e": "日本は人件費などが高い → 会社が、人件費の安いアジアなどに工場を移す → 国内の工場がへる → 国内の働く場所や技術が失われる（産業の空洞化）。<br><b>いまでいうと</b>：お店が「家賃の安い町」へ次々に引っこして、もとの商店街がシャッター通りになるイメージ。",
+   "steps": 4,
+   "novel": 1,
+   "unit": "g2-japan"
+  },
+  {
+   "id": "G1-34",
+   "lv": 3,
+   "a": "k",
+   "k": "資源・エネルギーと産業",
+   "kind": "いまでいうと",
+   "t": "コンビニ・病院・ゲーム会社・銀行・運送の仕事は、すべて第何次産業？",
+   "c": [
+    "第3次産業",
+    "第2次産業",
+    "第1次産業",
+    "第1次産業と第2次産業の両方"
+   ],
+   "ans": 0,
+   "h": [
+    "第1次は自然からとる（農業・漁業）、第2次はものをつくる（工業）。",
+    "「ものを売る・運ぶ・サービスをする」仕事は？"
+   ],
+   "e": "第3次産業（商業・サービス業など）。日本で働く人の約7割が第3次産業で働いている。<br><b>いまでいうと</b>：いまの人気の仕事の多く（ユーチューバー、プログラマー、カフェの店員…）も第3次産業。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "g2-japan"
+  },
+  {
+   "id": "G1-35",
+   "lv": 4,
+   "a": "h",
+   "k": "資源・エネルギーと産業",
+   "kind": "ミス探し",
+   "t": "日本の資源と貿易について、まちがっている文を1つ選ぼう。",
+   "c": [
+    "日本はエネルギー資源が豊富で、ほとんどを国内でまかなえる",
+    "原油（石油）の多くを、サウジアラビアなど西アジアの国から輸入している",
+    "石炭や鉄鉱石の多くを、オーストラリアから輸入している",
+    "原料を輸入して製品をつくり、輸出する加工貿易で工業が発展した"
+   ],
+   "ans": 0,
+   "h": [
+    "日本で石油はどのくらいとれる？",
+    "日本のエネルギー自給率は、1割ちょっとしかない。"
+   ],
+   "e": "まちがいは1つ目。日本はエネルギー資源がとぼしく、石油・石炭・天然ガスのほとんどを輸入している。エネルギー自給率は約15%。<br><b>いまでいうと</b>：冷蔵庫の中身のほとんどを、外のお店（外国）で買ってきている家。お店が品切れや値上げになると、すぐに困る。",
+   "steps": 2,
+   "novel": 1,
+   "unit": "g2-japan"
+  },
+  {
+   "id": "G1-36",
+   "lv": 1,
+   "a": "b",
+   "k": "交通・通信",
+   "t": "原油や鉄鉱石のように、重くてかさばるものを外国から大量に運ぶのに、おもに使われる交通は？",
+   "c": [
+    "船（海上輸送）",
+    "航空機",
+    "トラック",
+    "鉄道"
+   ],
+   "ans": 0,
+   "h": [
+    "日本は海にかこまれた島国。",
+    "一度にいちばん多くの量を、安く運べるのは？"
+   ],
+   "e": "船（海上輸送）。時間はかかるが、大量のものを安く運べる。日本の貿易は、重さでくらべるとほとんどが船で運ばれている。<br><b>いまでいうと</b>：ネットで重い水のケースを頼むと送料が高いのと同じ。重いものは「ゆっくり・まとめて・安く」運ぶのが得。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "g2-japan"
+  },
+  {
+   "id": "G1-37",
+   "lv": 4,
+   "a": "k",
+   "k": "交通・通信",
+   "kind": "表",
+   "t": "下の表は、輸送のしかたの特徴。ア・イ にあてはまる組み合わせは？",
+   "fig": {
+    "table": [
+     [
+      "輸送",
+      "特徴"
+     ],
+     [
+      "船",
+      "重いものを大量に安く運ぶ。時間がかかる"
+     ],
+     [
+      "航空機",
+      "ア"
+     ],
+     [
+      "トラック",
+      "イ"
+     ]
+    ]
+   },
+   "c": [
+    "ア 軽くて高価な電子部品や、新鮮な花などを速く運ぶ　イ 家や店の前まで直接運べる",
+    "ア 家や店の前まで直接運べる　イ 軽くて高価な電子部品や、新鮮な花などを速く運ぶ",
+    "ア 重いものを大量に安く運ぶ　イ 家や店の前まで直接運べる",
+    "ア 軽くて高価な電子部品や、新鮮な花などを速く運ぶ　イ 重いものを大量に安く運ぶ"
+   ],
+   "ans": 0,
+   "h": [
+    "航空機は、運ぶ料金が高いが、とても速い。",
+    "トラックは、道があればどこへでも行ける。"
+   ],
+   "e": "ア 航空機は、IC（集積回路）などの軽くて高価なものや、新鮮さが大事な花・魚などを運ぶのに向いている。イ トラック（自動車）は、出発地から目的地まで直接運べる（戸口から戸口へ）。<br><b>いまでいうと</b>：急ぎで高いもの＝特急便（航空機）、玄関まで届けてほしいもの＝宅配便（トラック）、重くて急がないもの＝船便。",
+   "steps": 3,
+   "novel": 1,
+   "unit": "g2-japan"
+  },
+  {
+   "id": "G1-38",
+   "lv": 3,
+   "a": "k",
+   "k": "交通・通信",
+   "kind": "歴史とつなぐ",
+   "t": "江戸時代の五街道のうち、江戸と京都を海ぞいに結び、いまの東海道新幹線や国道1号とほぼ同じルートを通っていた道は？",
+   "c": [
+    "東海道",
+    "中山道",
+    "甲州街道",
+    "奥州街道"
+   ],
+   "ans": 0,
+   "h": [
+    "いまの新幹線と同じ名前。",
+    "中山道は山の中（内陸）を通る道。"
+   ],
+   "e": "東海道。江戸の日本橋から京都の三条大橋まで、海ぞいに53の宿場（東海道五十三次）があった。昔からの大事なルートが、いまも新幹線・高速道路として使われている。<br><b>いまでいうと</b>：江戸時代の「大名行列のメインルート」が、いまは「1日に何十万人も乗る新幹線のルート」になっている。",
+   "steps": 2,
+   "novel": 1,
+   "unit": "g2-japan"
+  },
+  {
+   "id": "G1-39",
+   "lv": 4,
+   "a": "o",
+   "k": "交通・通信",
+   "kind": "時事",
+   "t": "2024年3月、北陸新幹線が金沢駅から延びた。新しく終点になった、福井県の駅は？",
+   "c": [
+    "敦賀駅",
+    "新大阪駅",
+    "富山駅",
+    "長野駅"
+   ],
+   "ans": 0,
+   "h": [
+    "福井県の南の方、日本海に面した港町。",
+    "富山駅と長野駅は、もっと前から北陸新幹線の駅。"
+   ],
+   "e": "敦賀駅（福井県）。北陸新幹線は東京から長野・富山・金沢・福井を通って敦賀まで。将来は京都・新大阪まで延ばす計画がある。新幹線がつながると、観光客がふえる一方で、大都市に人が吸い寄せられる「ストロー現象」の心配もある。<br><b>いまでいうと</b>：大阪から北陸へは、いまは敦賀で特急から新幹線に乗りかえる。乗りかえがなくなる日が来るかも。",
+   "steps": 1,
+   "novel": 1,
+   "unit": "g2-japan"
+  },
+  {
+   "id": "G1-40",
+   "lv": 4,
+   "a": "h",
+   "k": "交通・通信",
+   "kind": "理由",
+   "t": "大阪湾の人工島につくられた関西国際空港。海の上につくられた理由として、一番よいものは？",
+   "c": [
+    "まわりに住宅がなく、騒音の心配が少ないので、24時間飛行機が発着できるから",
+    "海の上のほうが、陸よりも工事の費用が安いから",
+    "船から飛行機に、直接荷物を積みかえるため",
+    "台風や高潮の被害を受けにくいから"
+   ],
+   "ans": 0,
+   "h": [
+    "飛行機が困らせる「音」の問題に注目。",
+    "夜中に飛行機を飛ばせる空港は、日本ではまだ少ない。"
+   ],
+   "e": "陸の空港は、まわりの住宅への騒音のため夜間の発着が制限されやすい。関西国際空港は海の上にあるので、24時間使える。ただし海の上は台風や高潮には弱く、2018年の台風では浸水の被害を受けた。<br><b>いまでいうと</b>：夜中も開いているコンビニのような空港。まわりに家がないから、夜でも「うるさい」と言われにくい。",
+   "steps": 2,
+   "novel": 1,
+   "unit": "g2-japan"
   }
  ],
  "cards": [
@@ -17206,6 +18255,286 @@
    "k": "ゆらぐ幕府",
    "f": "1825年、外国船を追い払うよう命じた法令は？",
    "b": "異国船打払令"
+  },
+  {
+   "id": "GC-01",
+   "unit": "g2-japan",
+   "k": "地形と海流",
+   "f": "日本の国土のうち、山地と丘陵地の割合は？",
+   "b": "約4分の3"
+  },
+  {
+   "id": "GC-02",
+   "unit": "g2-japan",
+   "k": "地形と海流",
+   "f": "日本列島を東日本と西日本に分ける大きなみぞ",
+   "b": "フォッサマグナ"
+  },
+  {
+   "id": "GC-03",
+   "unit": "g2-japan",
+   "k": "地形と海流",
+   "f": "日本アルプスの3つの山脈は？",
+   "b": "飛騨山脈・木曽山脈・赤石山脈"
+  },
+  {
+   "id": "GC-04",
+   "unit": "g2-japan",
+   "k": "地形と海流",
+   "f": "日本でいちばん長い川は？",
+   "b": "信濃川"
+  },
+  {
+   "id": "GC-05",
+   "unit": "g2-japan",
+   "k": "地形と海流",
+   "f": "流域面積が日本でいちばん広い川は？",
+   "b": "利根川"
+  },
+  {
+   "id": "GC-06",
+   "unit": "g2-japan",
+   "k": "地形と海流",
+   "f": "川が山から平地に出るところにできる、水はけのよい扇形の土地",
+   "b": "扇状地（果樹園に使われる）"
+  },
+  {
+   "id": "GC-07",
+   "unit": "g2-japan",
+   "k": "地形と海流",
+   "f": "川が海や湖に出るところにできる、平らな土地",
+   "b": "三角州"
+  },
+  {
+   "id": "GC-08",
+   "unit": "g2-japan",
+   "k": "地形と海流",
+   "f": "太平洋側を北へ流れる暖流",
+   "b": "黒潮（日本海流）"
+  },
+  {
+   "id": "GC-09",
+   "unit": "g2-japan",
+   "k": "地形と海流",
+   "f": "太平洋側を南へ流れる寒流",
+   "b": "親潮（千島海流）"
+  },
+  {
+   "id": "GC-10",
+   "unit": "g2-japan",
+   "k": "地形と海流",
+   "f": "暖流と寒流がぶつかる、よい漁場になるところ",
+   "b": "潮目（潮境）"
+  },
+  {
+   "id": "GC-11",
+   "unit": "g2-japan",
+   "k": "地形と海流",
+   "f": "海岸から約200mの深さまで続く、平らな海底",
+   "b": "大陸だな"
+  },
+  {
+   "id": "GC-12",
+   "unit": "g2-japan",
+   "k": "気候",
+   "f": "季節によって向きが変わる風",
+   "b": "季節風（モンスーン）"
+  },
+  {
+   "id": "GC-13",
+   "unit": "g2-japan",
+   "k": "気候",
+   "f": "冬に降水量（雪）が多い気候",
+   "b": "日本海側の気候"
+  },
+  {
+   "id": "GC-14",
+   "unit": "g2-japan",
+   "k": "気候",
+   "f": "夏に降水量が多く、冬は乾燥する気候",
+   "b": "太平洋側の気候"
+  },
+  {
+   "id": "GC-15",
+   "unit": "g2-japan",
+   "k": "気候",
+   "f": "一年中雨が少なく温暖な、香川や岡山の気候",
+   "b": "瀬戸内の気候"
+  },
+  {
+   "id": "GC-16",
+   "unit": "g2-japan",
+   "k": "気候",
+   "f": "雨が少なく、夏と冬の気温差が大きい長野などの気候",
+   "b": "内陸（中央高地）の気候"
+  },
+  {
+   "id": "GC-17",
+   "unit": "g2-japan",
+   "k": "気候",
+   "f": "夏に東北の太平洋側にふく、冷たくしめった北東の風",
+   "b": "やませ（冷害の原因）"
+  },
+  {
+   "id": "GC-18",
+   "unit": "g2-japan",
+   "k": "気候",
+   "f": "北海道が属する気候帯",
+   "b": "冷帯（亜寒帯）"
+  },
+  {
+   "id": "GC-19",
+   "unit": "g2-japan",
+   "k": "自然災害と防災",
+   "f": "日本列島の下にあるプレートの数",
+   "b": "4つ"
+  },
+  {
+   "id": "GC-20",
+   "unit": "g2-japan",
+   "k": "自然災害と防災",
+   "f": "日本列島がふくまれる、地震や火山の多い造山帯",
+   "b": "環太平洋造山帯"
+  },
+  {
+   "id": "GC-21",
+   "unit": "g2-japan",
+   "k": "自然災害と防災",
+   "f": "地震で海底が動いておきる、大きな波",
+   "b": "津波"
+  },
+  {
+   "id": "GC-22",
+   "unit": "g2-japan",
+   "k": "自然災害と防災",
+   "f": "災害の危険な場所や避難場所をのせた地図",
+   "b": "ハザードマップ（防災マップ）"
+  },
+  {
+   "id": "GC-23",
+   "unit": "g2-japan",
+   "k": "自然災害と防災",
+   "f": "自分や家族の身を自分で守ること／地域で助け合うこと",
+   "b": "自助／共助"
+  },
+  {
+   "id": "GC-24",
+   "unit": "g2-japan",
+   "k": "自然災害と防災",
+   "f": "淀川が流れ出している湖",
+   "b": "琵琶湖"
+  },
+  {
+   "id": "GC-25",
+   "unit": "g2-japan",
+   "k": "人口",
+   "f": "子どもがへり、高齢者の割合がふえること",
+   "b": "少子高齢化"
+  },
+  {
+   "id": "GC-26",
+   "unit": "g2-japan",
+   "k": "人口",
+   "f": "日本の65歳以上の人口の割合（2024年）",
+   "b": "約3割（29.3%）"
+  },
+  {
+   "id": "GC-27",
+   "unit": "g2-japan",
+   "k": "人口",
+   "f": "いまの日本の人口ピラミッドの形",
+   "b": "つぼ型"
+  },
+  {
+   "id": "GC-28",
+   "unit": "g2-japan",
+   "k": "人口",
+   "f": "人口が大きくへり、生活が不便になること",
+   "b": "過疎"
+  },
+  {
+   "id": "GC-29",
+   "unit": "g2-japan",
+   "k": "人口",
+   "f": "人口が集まりすぎること",
+   "b": "過密"
+  },
+  {
+   "id": "GC-30",
+   "unit": "g2-japan",
+   "k": "人口",
+   "f": "札幌・仙台・広島・福岡のような、地方の中心都市",
+   "b": "地方中枢都市"
+  },
+  {
+   "id": "GC-31",
+   "unit": "g2-japan",
+   "k": "資源・エネルギーと産業",
+   "f": "日本の発電でいちばん多い方法（2023年度・約7割）",
+   "b": "火力発電"
+  },
+  {
+   "id": "GC-32",
+   "unit": "g2-japan",
+   "k": "資源・エネルギーと産業",
+   "f": "関東から九州北部まで帯状に続く工業地域",
+   "b": "太平洋ベルト"
+  },
+  {
+   "id": "GC-33",
+   "unit": "g2-japan",
+   "k": "資源・エネルギーと産業",
+   "f": "大阪・兵庫が中心の、中小企業が多い工業地帯",
+   "b": "阪神工業地帯"
+  },
+  {
+   "id": "GC-34",
+   "unit": "g2-japan",
+   "k": "資源・エネルギーと産業",
+   "f": "工業出荷額が日本一の、自動車工業が中心の工業地帯",
+   "b": "中京工業地帯"
+  },
+  {
+   "id": "GC-35",
+   "unit": "g2-japan",
+   "k": "資源・エネルギーと産業",
+   "f": "原料を輸入し、製品をつくって輸出する貿易",
+   "b": "加工貿易"
+  },
+  {
+   "id": "GC-36",
+   "unit": "g2-japan",
+   "k": "資源・エネルギーと産業",
+   "f": "工場が海外に移り、国内の産業がおとろえること",
+   "b": "産業の空洞化"
+  },
+  {
+   "id": "GC-37",
+   "unit": "g2-japan",
+   "k": "資源・エネルギーと産業",
+   "f": "日本の食料自給率（カロリーベース・2025年度）",
+   "b": "37%"
+  },
+  {
+   "id": "GC-38",
+   "unit": "g2-japan",
+   "k": "交通・通信",
+   "f": "重いものを大量に安く運ぶ交通",
+   "b": "船（海上輸送）"
+  },
+  {
+   "id": "GC-39",
+   "unit": "g2-japan",
+   "k": "交通・通信",
+   "f": "軽くて高価な電子部品を運ぶのに向いた交通",
+   "b": "航空機"
+  },
+  {
+   "id": "GC-40",
+   "unit": "g2-japan",
+   "k": "交通・通信",
+   "f": "2024年3月に北陸新幹線の終点になった駅",
+   "b": "敦賀駅（福井県）"
   }
  ]
 }
