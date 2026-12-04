@@ -39,7 +39,9 @@
       // v1.7.0 英検ボス戦
       boss: { tries: 0, wins: 0, best: null, lastWin: null },
       // v1.14.0 リスニング本番チャレンジ
-      exam: { tries: 0, passes: 0, best: null, lastPass: null }
+      exam: { tries: 0, passes: 0, best: null, lastPass: null },
+      // v1.17.0 思い出しカード
+      cards: {}
     };
   }
   let S = null, saveT = 0;

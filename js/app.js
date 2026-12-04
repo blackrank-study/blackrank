@@ -9,14 +9,15 @@
   const RANKS = C.RANKS;
   const ANG = { b: "① 基本", o: "② 応用", h: "③ ひとひねり", k: "④ 形を変える" };
   const LVN = { 1: "基本", 2: "標準", 3: "応用", 4: "C問題形式" };
-  // 理科は C問題がないので Lv4 は「入試形式」
-  const lvn = (lv, unit) => lv === 4 && ((Engine.data.units.find(u => u.id === unit) || {}).subject === "sci") ? "入試形式" : LVN[lv];
+  // 理科・社会は C問題がないので Lv4 は「入試形式」
+  const lvn = (lv, unit) => lv === 4 && ["sci", "soc"].includes((Engine.data.units.find(u => u.id === unit) || {}).subject) ? "入試形式" : LVN[lv];
   // 教科（open: 使える教科）
   const SUBJ = [
     { id: "math", name: "数学", en: "MATH ・ 東京書籍", open: true },
     { id: "eng", name: "英語", en: "ENGLISH ・ 中2＋英検準2級", open: true },
     { id: "sci", name: "理科", en: "SCIENCE ・ 啓林館", open: true },
-    { id: "jpn", name: "国語" }, { id: "soc", name: "社会" }
+    { id: "soc", name: "社会", en: "SOCIAL ・ 帝国書院", open: true },
+    { id: "jpn", name: "国語" }
   ];
   const curSubj = () => SUBJ.find(x => x.id === (S.settings.subj || "math")) || SUBJ[0];
   const subjTabs = () => `<div class="tabs" role="tablist">${SUBJ.map(x => x.open
@@ -146,7 +147,7 @@
     if (r === "home" || r === "shop" || r === "rank") Engine.rollover();
     const back = opt.back;
     route = r; routeArg = arg;
-    const full = ["lesson", "result", "parent", "welcome"].includes(r);
+    const full = ["lesson", "result", "parent", "welcome", "cards"].includes(r);
     nav.classList.toggle("off", full);
     app.classList.toggle("full", full);
     const fn = SCREENS[r] || SCREENS.home;
@@ -448,6 +449,7 @@
         <div class="card"><div class="row between"><div><div class="k">UNIT ・ ${u.stage}</div><h2>${u.name}</h2><div class="sub" style="font-size:13px">${u.sub || ""}</div></div><div class="ring" style="width:64px;height:64px">${ring(us.mastered / us.total, 64)}<b>${us.mastered}</b></div></div>
         <p class="note" style="margin:10px 0 0">日をあけて3回正解すると「習得」。ヒント2まで見た正解は数えません。</p></div>
         ${id === C.LISTEN_EXAM.unit ? `<div style="margin-top:12px">${examCard()}</div>` : ""}
+        ${cardEntry(id)}
         ${themeCard(Engine.themeStats(null, id), Engine.weakThemes(null, 3, id))}
         <div class="path">${nodes}</div>
         <div class="stack" style="margin-top:8px"><button class="btn" id="go"><span class="sheen"></span>${IC.play}この単元でレッスン</button>
@@ -458,6 +460,7 @@
       $("#go", r).onclick = () => startLesson(id);
       const xb = $("#exam", r); if (xb) xb.onclick = examGate;
       const rv = $("#rv", r); if (rv) rv.onclick = () => startLesson(id, { reviewOnly: true });
+      const cb = $("#cards", r); if (cb) cb.onclick = () => { SFX.play("pick"); go("cards", id); };
       $$("[data-lv]", r).forEach(b => b.onclick = () => {
         const lv = +b.dataset.lv, us = Engine.unitStats(id);
         if (b.classList.contains("lock")) { SFX.play("glitch"); toast(`Lv${us.lv}で3問連続正解すると Lv${lv} に進めます`, 2600); return; }
@@ -465,6 +468,73 @@
       });
     }
   };
+
+  /* ---------- v1.17.0 思い出しカード ---------- */
+  function cardEntry(id) {
+    const all = Engine.cardsOf(id); if (!all.length) return "";
+    const due = Engine.cardsDue(id).length, got = Engine.cardsLearned(id);
+    const d = S.days[Engine.today()] || {}, left = Math.max(0, C.CARDS.ptMax - (d.cardIds || []).length);
+    const n = Math.min(due, C.CARDS.size);
+    return `<button class="unit card-entry" id="cards"><div class="ring">${ring(got / all.length)}<b>${got}</b></div>
+      <div class="grow"><div class="nm">思い出しカード</div><div class="ds">${due ? `今日のカード ${n}枚` : "今日の分はおわり"} ・ 頭で答えてからめくる</div></div>
+      ${due && left ? `<span class="badge o">+${Math.min(left, n) * C.CARDS.pt}pt</span>` : ""}</button>`;
+  }
+  let cardSess = null;
+  const newCardSess = id => ({ unit: id, deck: Engine.cardDeck(id), i: 0, open: false, rs: [] });
+  SCREENS.cards = {
+    html(id) {
+      const u = Engine.data.units.find(x => x.id === id);
+      if (!cardSess || cardSess.unit !== id) cardSess = newCardSess(id);
+      const cs = cardSess;
+      if (cs.i >= cs.deck.length) return cardsDone(u);
+      const c = cs.deck[cs.i];
+      return `<div class="hdr"><button class="icon-btn" id="back" aria-label="もどる">${IC.x}</button><div style="font-weight:900;font-size:16px">思い出しカード</div><span class="num sub" style="width:44px;text-align:right">${cs.i + 1}/${cs.deck.length}</span></div>
+        <div class="cd-bar"><i style="width:${cs.i / cs.deck.length * 100}%"></i></div>
+        <div class="cd-wrap"><button class="cd${cs.open ? " open" : ""}" id="flip" aria-label="カードをめくる">
+          <div class="cd-face cd-front"><div class="k">${u.name} ・ ${c.k}</div><div class="cd-q">${c.f}</div><div class="cd-tip">${I("bulb", "gold")} 頭の中で答えてから<br><b>タップしてめくる</b></div></div>
+          <div class="cd-face cd-back"><div class="k">こたえ</div><div class="cd-q small">${c.f}</div><div class="cd-a">${c.b}</div></div>
+        </button></div>
+        <div class="cd-rate${cs.open ? " on" : ""}">
+          <div class="k" style="text-align:center;margin-bottom:8px">思い出せた？</div>
+          <div class="cd-btns"><button class="cd-r ng" data-r="0"><b>わすれた</b><small>明日また</small></button><button class="cd-r mb" data-r="1"><b>あやしい</b><small>3日後</small></button><button class="cd-r ok" data-r="2"><b>おぼえてた</b><small>1週間後〜</small></button></div>
+        </div>`;
+    },
+    bind(r, id) {
+      const cs = cardSess, done = cs.i >= cs.deck.length;
+      $("#back", r).onclick = () => { if (!done && cs.rs.length) Engine.cardsFinish(id, cs.rs); cardSess = null; go("unit", id, { back: true }); };
+      const fl = $("#flip", r);
+      if (fl) fl.onclick = () => { if (cs.open) return; cs.open = true; fl.classList.add("open"); $(".cd-rate", r).classList.add("on"); SFX.play("whoosh"); };
+      $$("[data-r]", r).forEach(b => b.onclick = () => {
+        if (!cs.open) return;
+        const rr = +b.dataset.r, c = cs.deck[cs.i], res = Engine.cardRate(c, rr);
+        cs.rs.push({ id: c.id, r: rr, pt: res.pt });
+        SFX.play(rr === 2 ? "ok" : rr === 1 ? "tap" : "key");
+        cs.i++; cs.open = false;
+        if (cs.i >= cs.deck.length) { if (cs.rs.length) Engine.cardsFinish(id, cs.rs); SFX.play("fanfare"); }
+        go("cards", id);
+      });
+      $$("[data-cd]", r).forEach(b => b.onclick = () => {
+        const a = b.dataset.cd; cardSess = null;
+        if (a === "again") go("cards", id);
+        else if (a === "lesson") startLesson(id);
+        else go("unit", id, { back: true });
+      });
+    }
+  };
+  function cardsDone(u) {
+    const cs = cardSess, n = cs.rs.length, ok = cs.rs.filter(x => x.r === 2).length, mb = cs.rs.filter(x => x.r === 1).length, ng = n - ok - mb;
+    const pts = cs.rs.reduce((a, x) => a + x.pt, 0), more = Engine.cardsDue(u.id).length;
+    const face = !n ? "sleepy" : ok === n ? "joy" : ok >= n / 2 ? "happy" : "think";
+    const line = !n ? "今日のカードはおわり。また明日ね" : ok === n ? "ぜんぶ思い出せた！" : ng ? `わすれた${ng}枚は、明日また出すよ` : "あやしいのは3日後にもう一回";
+    return `<div class="hdr"><button class="icon-btn" id="back" aria-label="もどる">${IC.x}</button><div style="font-weight:900;font-size:16px">思い出しカード</div><span style="width:44px"></span></div>
+      <div class="cd-end"><div class="bubble">${line}</div><img class="chara" src="img/chara/cat_${face}.webp" alt="月丸" width="104" height="127"></div>
+      ${n ? `<div class="cd-tiles"><div><b class="num" style="color:var(--ok)">${ok}</b><small>おぼえてた</small></div><div><b class="num" style="color:var(--gold)">${mb}</b><small>あやしい</small></div><div><b class="num" style="color:var(--ng)">${ng}</b><small>わすれた</small></div></div>
+      <div class="cd-pt"><span class="k">ポイント</span><b class="num">+${pts}pt</b>${pts ? "" : '<small>今日のカードのポイントは受け取りずみ</small>'}</div>` : ""}
+      <p class="note" style="text-align:center;margin:14px 0">読み返すより「思い出す」ほうが記憶に残る。<br>日をあけて、またカードが出てきます。</p>
+      <div class="stack">${more ? `<button class="btn" data-cd="again"><span class="sheen"></span>${IC.redo}つづけて ${Math.min(more, C.CARDS.size)}枚</button>` : ""}
+      <button class="btn${more ? " dark" : ""}" data-cd="lesson">${more ? "" : '<span class="sheen"></span>'}${IC.play}この単元でレッスン</button>
+      <button class="link-btn" data-cd="unit" style="align-self:center">単元にもどる</button></div>`;
+  }
 
   /* テーマごとの正解率（単元の画面・親の画面） */
   function themeCard(all, weak, showUnit) {
