@@ -41,7 +41,9 @@
       // v1.14.0 リスニング本番チャレンジ
       exam: { tries: 0, passes: 0, best: null, lastPass: null },
       // v1.17.0 思い出しカード
-      cards: {}
+      cards: {},
+      // v1.19.0 暗記道場（島ごとのクリア回数・自己ベスト秒）
+      dojo: {}
     };
   }
   let S = null, saveT = 0;
