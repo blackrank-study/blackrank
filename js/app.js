@@ -147,7 +147,7 @@
     if (r === "home" || r === "shop" || r === "rank") Engine.rollover();
     const back = opt.back;
     route = r; routeArg = arg;
-    const full = ["lesson", "result", "parent", "welcome", "cards"].includes(r);
+    const full = ["lesson", "result", "parent", "welcome", "cards", "dojo"].includes(r);
     nav.classList.toggle("off", full);
     app.classList.toggle("full", full);
     const fn = SCREENS[r] || SCREENS.home;
@@ -340,6 +340,7 @@
     return `<div class="mrow"><button class="isl ${nd.st}" data-unit="${u.id}" style="left:${nd.x}px" aria-label="${u.name}">
       ${nd.st === "soon" ? "" : `<span class="rg">${ring(nd.p, 84)}</span>`}<span class="disc">${mid}</span>
       ${earn ? '<i class="ptd">pt</i>' : ""}
+      ${nd.st !== "soon" && Engine.dojoCleared(u.id) ? '<i class="hanko isl-hanko" aria-label="皆伝">皆伝</i>' : ""}
       <span class="lb">${u.name}${u.weak ? ' <span class="badge w">苦手</span>' : ""}</span>
       ${nd.st === "cur" ? `<img class="chara mcat ${side}" src="img/chara/cat_happy.webp" alt="月丸" width="58" height="70">` : ""}</button></div>`;
   }
@@ -450,6 +451,7 @@
         <p class="note" style="margin:10px 0 0">日をあけて3回正解すると「習得」。ヒント2まで見た正解は数えません。</p></div>
         ${id === C.LISTEN_EXAM.unit ? `<div style="margin-top:12px">${examCard()}</div>` : ""}
         ${cardEntry(id)}
+        ${dojoEntry(id)}
         ${themeCard(Engine.themeStats(null, id), Engine.weakThemes(null, 3, id))}
         <div class="path">${nodes}</div>
         <div class="stack" style="margin-top:8px"><button class="btn" id="go"><span class="sheen"></span>${IC.play}この単元でレッスン</button>
@@ -461,6 +463,7 @@
       const xb = $("#exam", r); if (xb) xb.onclick = examGate;
       const rv = $("#rv", r); if (rv) rv.onclick = () => startLesson(id, { reviewOnly: true });
       const cb = $("#cards", r); if (cb) cb.onclick = () => { SFX.play("pick"); go("cards", id); };
+      const db = $("#dojo", r); if (db) db.onclick = () => { SFX.play("pick"); dojo = null; go("dojo", id); };
       $$("[data-lv]", r).forEach(b => b.onclick = () => {
         const lv = +b.dataset.lv, us = Engine.unitStats(id);
         if (b.classList.contains("lock")) { SFX.play("glitch"); toast(`Lv${us.lv}で3問連続正解すると Lv${lv} に進めます`, 2600); return; }
@@ -534,6 +537,116 @@
       <div class="stack">${more ? `<button class="btn" data-cd="again"><span class="sheen"></span>${IC.redo}つづけて ${Math.min(more, C.CARDS.size)}枚</button>` : ""}
       <button class="btn${more ? " dark" : ""}" data-cd="lesson">${more ? "" : '<span class="sheen"></span>'}${IC.play}この単元でレッスン</button>
       <button class="link-btn" data-cd="unit" style="align-self:center">単元にもどる</button></div>`;
+  }
+
+  /* ---------- v1.19.0 暗記道場 ---------- */
+  // カードを覚えきるまで → 最後に漢字の見破り → クリアで島に「皆伝」のハンコ
+  const HANKO = (big) => `<span class="hanko${big ? " big" : ""}" aria-label="皆伝">皆伝</span>`;
+  const mmss = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+  function dojoEntry(id) {
+    const all = Engine.cardsOf(id); if (!all.length) return "";
+    const info = Engine.dojoInfo(id);
+    return `<button class="unit card-entry dojo-entry${info ? " cleared" : ""}" id="dojo"><div class="ring dj-ring">${info ? HANKO() : `<span class="hanko empty">道場</span>`}</div>
+      <div class="grow"><div class="nm">暗記道場</div><div class="ds">${all.length}枚を覚えきるまで${info ? ` ・ 自己ベスト ${mmss(info.best)}` : " ・ テスト前の一気おぼえ"}</div></div>
+      <span class="badge o">集中</span></button>`;
+  }
+  let dojo = null;
+  function newDojo(id) {
+    const deck = Engine.dojoDeck(id);
+    return { unit: id, q: deck, total: deck.length, open: false, again: 0, run: 0, pts: 0, start: Date.now(), phase: "card", kj: Engine.dojoKanji(id, C.DOJO.kanji), ki: 0, kok: 0, picked: null, res: null };
+  }
+  SCREENS.dojo = {
+    html(id) {
+      const u = Engine.data.units.find(x => x.id === id);
+      if (!dojo || dojo.unit !== id) dojo = newDojo(id);
+      const d = dojo;
+      if (d.phase === "done") return dojoDone(u);
+      if (d.phase === "kanji") return dojoKanjiHTML(u);
+      const c = d.q[0], left = d.q.length;
+      return `<div class="hdr"><button class="icon-btn" id="back" aria-label="やめる">${IC.x}</button><div style="font-weight:900;font-size:16px">暗記道場</div><span class="num dj-left"><b>${left}</b><small>枚</small></span></div>
+        <div class="dj-row"><span class="sub">${u.name} ・ のこり ${left}枚</span>${d.run >= 3 ? `<span class="badge o dj-run">${d.run}れんぞく！</span>` : ""}</div>
+        <div class="cd-bar dj-bar"><i style="width:${left / d.total * 100}%"></i></div>
+        <div class="cd-wrap"><button class="cd${d.open ? " open" : ""}" id="flip" aria-label="カードをめくる">
+          <div class="cd-face cd-front"><div class="k">${c.k}</div><div class="cd-q">${c.f}</div><div class="cd-tip">${I("bulb", "gold")} 頭の中で答えてから<br><b>タップしてめくる</b></div></div>
+          <div class="cd-face cd-back"><div class="k">こたえ</div><div class="cd-q small">${c.f}</div><div class="cd-a">${c.b}</div></div>
+        </button></div>
+        <div class="cd-rate${d.open ? " on" : ""}">
+          <div class="k" style="text-align:center;margin-bottom:8px">思い出せた？</div>
+          <div class="cd-btns dj-btns"><button class="cd-r ng" data-dj="0"><b>もう一回</b><small>${C.DOJO.again}枚あとに また出る</small></button><button class="cd-r ok" data-dj="1"><b>おぼえた</b><small>のこりが 1枚へる</small></button></div>
+        </div>`;
+    },
+    bind(r, id) {
+      const d = dojo;
+      const bk = $("#back", r);
+      if (bk) bk.onclick = () => {
+        if (d.phase === "done") { dojo = null; go("unit", id, { back: true }); return; }
+        confirmBox("道場をやめる？", "ここまでのタイムは残りません。もらったポイントはそのままです。", "やめる", () => { dojo = null; go("unit", id, { back: true }); }, true);
+      };
+      if (d.phase === "card") {
+        const fl = $("#flip", r);
+        fl.onclick = () => { if (d.open) return; d.open = true; fl.classList.add("open"); $(".cd-rate", r).classList.add("on"); SFX.play("whoosh"); };
+        $$("[data-dj]", r).forEach(b => b.onclick = () => {
+          if (!d.open) return;
+          const c = d.q.shift();
+          if (b.dataset.dj === "1") { d.pts += Engine.dojoGot(c); d.run++; if (d.run >= 3) SFX.play("combo", d.run); else SFX.play("ok"); }
+          else { d.q.splice(Math.min(C.DOJO.again, d.q.length), 0, c); d.again++; d.run = 0; SFX.play("key"); }
+          d.open = false;
+          if (!d.q.length) { d.cardSec = Math.round((Date.now() - d.start) / 1000); d.phase = d.kj.length ? "kanji" : "done"; if (d.phase === "done") dojoEnd(id); SFX.play("fanfare"); }
+          go("dojo", id);
+        });
+      } else if (d.phase === "kanji") {
+        $$("[data-kj]", r).forEach(b => b.onclick = () => {
+          if (d.picked !== null) return;
+          const k = d.kj[d.ki], v = k.ch[+b.dataset.kj];
+          d.picked = +b.dataset.kj;
+          const ok = v === k.a; if (ok) d.kok++;
+          $$("[data-kj]", r).forEach(x => { x.disabled = true; if (k.ch[+x.dataset.kj] === k.a) x.classList.add("good"); });
+          if (!ok) b.classList.add("bad");
+          SFX.play(ok ? "ok" : "ng");
+          const nx = $("#kjnext", r); nx.disabled = false; nx.textContent = d.ki + 1 < d.kj.length ? "つぎへ" : "クリア！";
+          $("#kjmsg", r).innerHTML = ok ? `<b style="color:var(--ok)">正解！</b>` : `<b style="color:var(--ng)">正しくは「${k.a}」</b>`;
+        });
+        $("#kjnext", r).onclick = () => {
+          if (d.picked === null) return;
+          d.ki++; d.picked = null;
+          if (d.ki >= d.kj.length) { d.phase = "done"; dojoEnd(id); SFX.play("fanfare"); }
+          go("dojo", id);
+        };
+      } else {
+        $$("[data-dd]", r).forEach(b => b.onclick = () => {
+          const a = b.dataset.dd; dojo = null;
+          if (a === "lesson") startLesson(id); else go("unit", id, { back: true });
+        });
+      }
+    }
+  };
+  function dojoEnd(id) {
+    const d = dojo, sec = Math.round((Date.now() - d.start) / 1000);
+    d.sec = sec;
+    d.res = Engine.dojoFinish(id, { n: d.total, again: d.again, sec, kj: d.kok, kn: d.kj.length, pts: d.pts });
+  }
+  function dojoKanjiHTML(u) {
+    const d = dojo, k = d.kj[d.ki];
+    return `<div class="hdr"><button class="icon-btn" id="back" aria-label="やめる">${IC.x}</button><div style="font-weight:900;font-size:16px">暗記道場</div><span style="width:44px"></span></div>
+      <div class="qtags"><span class="qtag lv">道場</span><span class="qtag">漢字の見破り ${d.ki + 1}/${d.kj.length}</span></div>
+      <p class="qtext">${k.f}。<br><b class="dj-kq">正しい漢字はどれ？</b></p>
+      <div class="chs">${k.ch.map((w, i) => `<button class="ch" data-kj="${i}"><span class="ck">${"ABCD"[i]}</span><span class="dj-kw">${w}</span></button>`).join("")}</div>
+      <p class="note" id="kjmsg" style="text-align:center;min-height:22px;margin:14px 0">テストでは、まちがった漢字は×になります</p>
+      <div class="lfoot"><button class="btn" id="kjnext" disabled>えらんでね</button></div>`;
+  }
+  function dojoDone(u) {
+    const d = dojo, r = d.res || { prev: null, best: d.sec };
+    const newBest = r.prev !== null && d.sec < r.prev, first = r.prev === null;
+    const face = d.again === 0 ? "joy" : "happy";
+    return `<div class="hdr"><button class="icon-btn" id="back" aria-label="とじる">${IC.x}</button><div style="font-weight:900;font-size:16px">暗記道場</div><span style="width:44px"></span></div>
+      <div class="cd-end"><div class="bubble">${u.name}の${d.total}枚、<br>ぜんぶ覚えきった！</div><img class="chara" src="img/chara/cat_${face}.webp" alt="月丸" width="104" height="127"></div>
+      <div class="dj-stamp">${HANKO(true)}</div>
+      <div class="dj-best">${first ? "はじめてのクリア！" : newBest ? `自己ベスト更新！ ${mmss(r.prev)} → ${mmss(d.sec)}` : `自己ベストは ${mmss(r.best)}`}</div>
+      <div class="cd-tiles"><div><b class="num">${mmss(d.sec)}</b><small>タイム</small></div><div><b class="num" style="color:var(--ng)">${d.again}</b><small>もう一回</small></div><div><b class="num" style="color:var(--ok)">${d.kok}/${d.kj.length}</b><small>漢字</small></div></div>
+      <div class="cd-pt"><span class="k">ポイント</span><b class="num">+${d.pts}pt</b>${d.pts ? "" : '<small>今日のカードのポイントは受け取りずみ</small>'}</div>
+      <p class="note" style="text-align:center;margin:14px 0">${first ? `マップの${u.name}の島に「皆伝」のハンコがつきました` : "テスト前に、もう一度やるとさらに速くなるよ"}</p>
+      <div class="stack"><button class="btn" data-dd="lesson"><span class="sheen"></span>${IC.play}この島でレッスン</button>
+      <button class="link-btn" data-dd="unit" style="align-self:center">島にもどる</button></div>`;
   }
 
   /* テーマごとの正解率（単元の画面・親の画面） */

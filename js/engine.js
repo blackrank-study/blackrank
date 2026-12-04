@@ -614,6 +614,36 @@
     Store.save(true);
   }
 
+  /* ---------- v1.19.0 暗記道場 ---------- */
+  // 島のカードをぜんぶ「おぼえた」にするまで続ける。もう一回 → 3枚あとにまた出る
+  // カードの「次に出す日」は変えない（毎日の思い出しカードとは別）。ポイントは思い出しカードと同じ上限を使う
+  const dojoRec = () => (S().dojo = S().dojo || {});
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  function dojoDeck(u) { return shuffle(cardsOf(u)); }
+  function dojoKanji(u, n) {
+    return shuffle((D.kanji || []).filter(k => k.unit === u)).slice(0, n || 3).map(k => ({ id: k.id, f: k.f, a: k.a, ch: shuffle([k.a].concat(k.w)) }));
+  }
+  function dojoGot(c) {
+    const d = dayRec(today()); d.cardIds = d.cardIds || [];
+    let pt = 0;
+    if (!d.cardIds.includes(c.id)) { if (d.cardIds.length < C.CARDS.ptMax) { pt = C.CARDS.pt; earn(pt); } d.cardIds.push(c.id); }
+    Store.save();
+    return pt;
+  }
+  function dojoFinish(u, r) {
+    const x = dojoRec()[u] || { clears: 0, best: null, last: null };
+    const prev = x.best;
+    x.clears++; x.last = today();
+    if (prev === null || r.sec < prev) x.best = r.sec;
+    dojoRec()[u] = x;
+    const d = dayRec(today()); d.dojo = (d.dojo || 0) + 1;
+    Store.log("dojo", { unit: u, n: r.n, again: r.again, sec: r.sec, best: x.best, kanji: r.kj + "/" + r.kn, pts: r.pts });
+    Store.save(true);
+    return { prev, best: x.best, clears: x.clears };
+  }
+  const dojoInfo = u => dojoRec()[u] || null;
+  const dojoCleared = u => !!(dojoRec()[u] && dojoRec()[u].clears);
+
   window.Engine = {
     setData(d) { D = d; }, get data() { return D; },
     today, addDays, diffDays, norm, grade, checkOne,
@@ -622,6 +652,7 @@
     streak, idleDays, decayState, applyDecay, rollover, isMet, isFrozen, buyTicket, ensureQuests, drain,
     unitStats, power, canEarn, startBoost, unitDoneToday, wallet, autoUnit, reviewUnit, themeStats, weakThemes, request, requestGift, decide, applyCommands,
     cardsOf, cardsDue, cardDeck, cardsLearned, cardRate, cardsFinish,
+    dojoDeck, dojoKanji, dojoGot, dojoFinish, dojoInfo, dojoCleared,
     _shift(days) { clockOffset += days * 864e5; }
   };
 })();

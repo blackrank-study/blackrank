@@ -1,6 +1,6 @@
 /* BLACK RANK 設定 — アップデートのたびに APP_VERSION を上げる */
 window.BR_CONFIG = {
-  APP_VERSION: "1.18.0",
+  APP_VERSION: "1.19.0",
   // スプレッドシート（Apps Script）のURLとあいことば。親の設定画面からも入れられる
   SYNC_URL: "",
   SYNC_KEY: "",
@@ -35,6 +35,8 @@ window.BR_CONFIG = {
   BOSS: { unit: "eiken-p2-vocab", size: 15, miss: 4, sec: 30, pts: 50 },
   // v1.17.0 思い出しカード：1回の枚数／1枚のpt／1日にptがつく枚数（同じカードは1日1回だけ）
   CARDS: { size: 10, pt: 1, ptMax: 10 },
+  // v1.19.0 暗記道場：「もう一回」のカードを何枚あとに出すか／最後の漢字の見破りの問題数（ポイントは CARDS と同じ上限）
+  DOJO: { again: 3, kanji: 3 },
   // v1.14.0 リスニング本番チャレンジ：問題数／合格ライン（正解数）／合格したときのpt（1日1回）
   LISTEN_EXAM: { unit: "e2-listen", size: 10, pass: 6, pts: 30 },
   MILESTONES: { 3: 30, 7: 70, 14: 150, 30: 300, 50: 500, 100: 1000 }
