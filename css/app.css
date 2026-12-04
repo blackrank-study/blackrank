@@ -790,3 +790,25 @@ button.stat:active{transform:translateY(4px);box-shadow:0 0 0 var(--edge)}
 .cd-pt b{font-size:22px;color:var(--gold);margin-left:8px}
 .cd-pt small{display:block;font-size:11px;color:var(--sub)}
 @media (prefers-reduced-motion:reduce){.cd{transition:none}.cd-rate{transition:none}}
+
+/* v1.19.0 暗記道場 */
+.hanko{display:inline-grid;white-space:nowrap;place-items:center;width:44px;height:44px;border-radius:50%;border:3px solid var(--gold);color:var(--gold);font:900 14px/1 var(--jp);letter-spacing:-.02em;transform:rotate(-12deg);box-shadow:0 0 14px rgba(230,190,90,.3);background:rgba(230,190,90,.06)}
+.hanko.empty{border:2px dashed var(--line2);color:var(--mute);box-shadow:none;background:none;transform:none;font-size:12px}
+.hanko.big{width:92px;height:92px;border-width:4px;font-size:28px;animation:hankoIn .55s .35s var(--spring) both}
+@keyframes hankoIn{from{transform:rotate(-12deg) scale(2.4);opacity:0}to{transform:rotate(-12deg) scale(1);opacity:1}}
+.dojo-entry{margin-top:10px}
+.dojo-entry.cleared{border-color:var(--gold)}
+.dj-ring{display:grid;place-items:center}
+.dj-left{width:44px;text-align:right}
+.dj-left b{color:var(--gold);font-size:17px}
+.dj-left small{font-size:11px;color:var(--sub)}
+.dj-row{display:flex;justify-content:space-between;align-items:center;min-height:24px;margin:4px 0 6px;font:800 13px var(--jp)}
+.dj-run{animation:bubIn .4s var(--spring) both}
+.dj-bar{height:10px;border-radius:5px}
+.dj-btns{grid-template-columns:1fr 1fr}
+.dj-kq{font-size:20px}
+.dj-kw{font-size:22px;letter-spacing:.08em}
+.dj-stamp{text-align:center;margin:14px 0 6px}
+.dj-best{text-align:center;font:900 15px var(--jp);color:var(--gold);margin-bottom:12px}
+.isl .isl-hanko{position:absolute;right:-8px;top:-6px;width:34px;height:34px;border-width:2px;font-size:11px;font-style:normal;background:var(--bg,#0b0f24);z-index:2}
+@media (prefers-reduced-motion:reduce){.hanko.big,.dj-run{animation:none}}
