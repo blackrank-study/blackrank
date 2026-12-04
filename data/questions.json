@@ -1,5 +1,5 @@
 {
- "version": "2026.12.01-4",
+ "version": "2026.12.04-1",
  "units": [
   {
    "id": "m1-plane",
@@ -147,6 +147,16 @@
    "name": "生物の体のつくりとはたらき",
    "weak": false,
    "status": "soon"
+  },
+  {
+   "id": "h2-edo",
+   "subject": "soc",
+   "stage": "中2いまの学年",
+   "name": "江戸時代",
+   "sub": "幕府のしくみ・鎖国・三大改革",
+   "weak": false,
+   "status": "open",
+   "focus": "2027-01-31"
   }
  ],
  "questions": [
@@ -12329,7 +12339,7 @@
    "a": "b",
    "k": "不定詞",
    "kind": "聞いて選ぶ",
-   "t": "🔊 英文を聞いて、合う意味を選ぼう。",
+   "t": "英文を聞いて、合う意味を選ぼう。",
    "au": "el-01",
    "say": "I want to buy a new bag.",
    "c": [
@@ -12352,7 +12362,7 @@
    "a": "b",
    "k": "動名詞",
    "kind": "聞いて選ぶ",
-   "t": "🔊 英文を聞いて、合う意味を選ぼう。",
+   "t": "英文を聞いて、合う意味を選ぼう。",
    "au": "el-02",
    "say": "I enjoyed playing tennis with my friends.",
    "c": [
@@ -12375,7 +12385,7 @@
    "a": "o",
    "k": "不定詞（目的）",
    "kind": "聞いて選ぶ",
-   "t": "🔊 英文を聞いて、合う意味を選ぼう。",
+   "t": "英文を聞いて、合う意味を選ぼう。",
    "au": "el-03",
    "say": "She went to the library to borrow books.",
    "c": [
@@ -12398,7 +12408,7 @@
    "a": "o",
    "k": "不定詞（〜するための）",
    "kind": "聞いて選ぶ",
-   "t": "🔊 英文を聞いて、合う意味を選ぼう。",
+   "t": "英文を聞いて、合う意味を選ぼう。",
    "au": "el-04",
    "say": "I have a lot of homework to do today.",
    "c": [
@@ -12421,7 +12431,7 @@
    "a": "h",
    "k": "動名詞（主語）",
    "kind": "聞いて選ぶ",
-   "t": "🔊 英文を聞いて、合う意味を選ぼう。",
+   "t": "英文を聞いて、合う意味を選ぼう。",
    "au": "el-05",
    "say": "Getting up early is hard for me.",
    "c": [
@@ -12444,7 +12454,7 @@
    "a": "b",
    "k": "比較級",
    "kind": "聞いて選ぶ",
-   "t": "🔊 英文を聞いて、合う意味を選ぼう。",
+   "t": "英文を聞いて、合う意味を選ぼう。",
    "au": "el-06",
    "say": "Ken is taller than his father.",
    "c": [
@@ -12467,7 +12477,7 @@
    "a": "b",
    "k": "最上級",
    "kind": "聞いて選ぶ",
-   "t": "🔊 英文を聞いて、合う意味を選ぼう。",
+   "t": "英文を聞いて、合う意味を選ぼう。",
    "au": "el-07",
    "say": "This is the oldest temple in this city.",
    "c": [
@@ -12490,7 +12500,7 @@
    "a": "o",
    "k": "as 〜 as",
    "kind": "聞いて選ぶ",
-   "t": "🔊 英文を聞いて、合う意味を選ぼう。",
+   "t": "英文を聞いて、合う意味を選ぼう。",
    "au": "el-08",
    "say": "My bag is as heavy as yours.",
    "c": [
@@ -12513,7 +12523,7 @@
    "a": "h",
    "k": "not as 〜 as",
    "kind": "聞いて選ぶ",
-   "t": "🔊 英文を聞いて、合う意味を選ぼう。",
+   "t": "英文を聞いて、合う意味を選ぼう。",
    "au": "el-09",
    "say": "This movie is not as interesting as that one.",
    "c": [
@@ -12536,7 +12546,7 @@
    "a": "h",
    "k": "like 〜 better",
    "kind": "聞いて選ぶ",
-   "t": "🔊 英文を聞いて、合う意味を選ぼう。",
+   "t": "英文を聞いて、合う意味を選ぼう。",
    "au": "el-10",
    "say": "I like summer better than winter.",
    "c": [
@@ -12559,7 +12569,7 @@
    "a": "b",
    "k": "受け身",
    "kind": "聞いて選ぶ",
-   "t": "🔊 英文を聞いて、合う意味を選ぼう。",
+   "t": "英文を聞いて、合う意味を選ぼう。",
    "au": "el-11",
    "say": "English is spoken in many countries.",
    "c": [
@@ -12582,7 +12592,7 @@
    "a": "b",
    "k": "過去の受け身",
    "kind": "聞いて選ぶ",
-   "t": "🔊 英文を聞いて、合う意味を選ぼう。",
+   "t": "英文を聞いて、合う意味を選ぼう。",
    "au": "el-12",
    "say": "This bridge was built ten years ago.",
    "c": [
@@ -12605,7 +12615,7 @@
    "a": "o",
    "k": "by 〜",
    "kind": "聞いて選ぶ",
-   "t": "🔊 英文を聞いて、合う意味を選ぼう。",
+   "t": "英文を聞いて、合う意味を選ぼう。",
    "au": "el-13",
    "say": "This song was written by a high school student.",
    "c": [
@@ -12628,7 +12638,7 @@
    "a": "o",
    "k": "受け身の否定文",
    "kind": "聞いて選ぶ",
-   "t": "🔊 英文を聞いて、合う意味を選ぼう。",
+   "t": "英文を聞いて、合う意味を選ぼう。",
    "au": "el-14",
    "say": "These cookies were not made by my mother.",
    "c": [
@@ -12651,7 +12661,7 @@
    "a": "h",
    "k": "受け身の疑問文",
    "kind": "聞いて選ぶ",
-   "t": "🔊 英文を聞いて、合う意味を選ぼう。",
+   "t": "英文を聞いて、合う意味を選ぼう。",
    "au": "el-15",
    "say": "Is this room cleaned every day?",
    "c": [
@@ -12674,7 +12684,7 @@
    "a": "b",
    "k": "不定詞",
    "kind": "聞いてならべる",
-   "t": "🔊 聞こえた英文になるように、単語をならべよう。",
+   "t": "聞こえた英文になるように、単語をならべよう。",
    "au": "el-16",
    "say": "I like to read books.",
    "ord": [
@@ -12722,7 +12732,7 @@
    "a": "b",
    "k": "動名詞",
    "kind": "聞いてならべる",
-   "t": "🔊 聞こえた英文になるように、単語をならべよう。",
+   "t": "聞こえた英文になるように、単語をならべよう。",
    "au": "el-17",
    "say": "We finished cleaning the room.",
    "ord": [
@@ -12770,7 +12780,7 @@
    "a": "o",
    "k": "不定詞（目的）",
    "kind": "聞いてならべる",
-   "t": "🔊 聞こえた英文になるように、単語をならべよう。",
+   "t": "聞こえた英文になるように、単語をならべよう。",
    "au": "el-18",
    "say": "He went to the park to play soccer.",
    "ord": [
@@ -12833,7 +12843,7 @@
    "a": "o",
    "k": "不定詞（〜するための）",
    "kind": "聞いてならべる",
-   "t": "🔊 聞こえた英文になるように、単語をならべよう。",
+   "t": "聞こえた英文になるように、単語をならべよう。",
    "au": "el-19",
    "say": "Do you have anything to drink?",
    "ord": [
@@ -12886,7 +12896,7 @@
    "a": "h",
    "k": "不定詞（〜すること）",
    "kind": "聞いてならべる",
-   "t": "🔊 聞こえた英文になるように、単語をならべよう。",
+   "t": "聞こえた英文になるように、単語をならべよう。",
    "au": "el-20",
    "say": "My dream is to be a teacher.",
    "ord": [
@@ -12944,7 +12954,7 @@
    "a": "b",
    "k": "比較級",
    "kind": "聞いてならべる",
-   "t": "🔊 聞こえた英文になるように、単語をならべよう。",
+   "t": "聞こえた英文になるように、単語をならべよう。",
    "au": "el-21",
    "say": "This box is bigger than that one.",
    "ord": [
@@ -13002,7 +13012,7 @@
    "a": "b",
    "k": "最上級",
    "kind": "聞いてならべる",
-   "t": "🔊 聞こえた英文になるように、単語をならべよう。",
+   "t": "聞こえた英文になるように、単語をならべよう。",
    "au": "el-22",
    "say": "Tom runs the fastest in his class.",
    "ord": [
@@ -13060,7 +13070,7 @@
    "a": "o",
    "k": "as 〜 as",
    "kind": "聞いてならべる",
-   "t": "🔊 聞こえた英文になるように、単語をならべよう。",
+   "t": "聞こえた英文になるように、単語をならべよう。",
    "au": "el-23",
    "say": "Math is as difficult as science.",
    "ord": [
@@ -13113,7 +13123,7 @@
    "a": "o",
    "k": "most 〜",
    "kind": "聞いてならべる",
-   "t": "🔊 聞こえた英文になるように、単語をならべよう。",
+   "t": "聞こえた英文になるように、単語をならべよう。",
    "au": "el-24",
    "say": "This is the most beautiful picture of all.",
    "ord": [
@@ -13176,7 +13186,7 @@
    "a": "h",
    "k": "比較級",
    "kind": "聞いてならべる",
-   "t": "🔊 聞こえた英文になるように、単語をならべよう。",
+   "t": "聞こえた英文になるように、単語をならべよう。",
    "au": "el-25",
    "say": "She can swim faster than her brother.",
    "ord": [
@@ -13234,7 +13244,7 @@
    "a": "b",
    "k": "受け身",
    "kind": "聞いてならべる",
-   "t": "🔊 聞こえた英文になるように、単語をならべよう。",
+   "t": "聞こえた英文になるように、単語をならべよう。",
    "au": "el-26",
    "say": "This car is made in Japan.",
    "ord": [
@@ -13287,7 +13297,7 @@
    "a": "b",
    "k": "過去の受け身",
    "kind": "聞いてならべる",
-   "t": "🔊 聞こえた英文になるように、単語をならべよう。",
+   "t": "聞こえた英文になるように、単語をならべよう。",
    "au": "el-27",
    "say": "The window was broken yesterday.",
    "ord": [
@@ -13337,7 +13347,7 @@
    "a": "o",
    "k": "by 〜",
    "kind": "聞いてならべる",
-   "t": "🔊 聞こえた英文になるように、単語をならべよう。",
+   "t": "聞こえた英文になるように、単語をならべよう。",
    "au": "el-28",
    "say": "This book is read by many students.",
    "ord": [
@@ -13395,7 +13405,7 @@
    "a": "o",
    "k": "受け身の否定文",
    "kind": "聞いてならべる",
-   "t": "🔊 聞こえた英文になるように、単語をならべよう。",
+   "t": "聞こえた英文になるように、単語をならべよう。",
    "au": "el-29",
    "say": "The letter was not written in English.",
    "ord": [
@@ -13453,7 +13463,7 @@
    "a": "h",
    "k": "受け身の疑問文",
    "kind": "聞いてならべる",
-   "t": "🔊 聞こえた英文になるように、単語をならべよう。",
+   "t": "聞こえた英文になるように、単語をならべよう。",
    "au": "el-30",
    "say": "When was this house built?",
    "ord": [
@@ -13501,7 +13511,7 @@
    "a": "b",
    "k": "不定詞",
    "kind": "返事を選ぶ",
-   "t": "🔊 セリフを聞いて、いちばん合う返事を選ぼう。",
+   "t": "セリフを聞いて、いちばん合う返事を選ぼう。",
    "au": "el-31",
    "say": "What do you want to do this weekend?",
    "c": [
@@ -13524,7 +13534,7 @@
    "a": "b",
    "k": "動名詞",
    "kind": "返事を選ぶ",
-   "t": "🔊 セリフを聞いて、いちばん合う返事を選ぼう。",
+   "t": "セリフを聞いて、いちばん合う返事を選ぼう。",
    "au": "el-32",
    "say": "Do you enjoy cooking?",
    "c": [
@@ -13547,7 +13557,7 @@
    "a": "o",
    "k": "不定詞（目的）",
    "kind": "返事を選ぶ",
-   "t": "🔊 セリフを聞いて、いちばん合う返事を選ぼう。",
+   "t": "セリフを聞いて、いちばん合う返事を選ぼう。",
    "au": "el-33",
    "say": "Why did you go to the station?",
    "c": [
@@ -13570,7 +13580,7 @@
    "a": "o",
    "k": "不定詞（〜するための）",
    "kind": "返事を選ぶ",
-   "t": "🔊 セリフを聞いて、いちばん合う返事を選ぼう。",
+   "t": "セリフを聞いて、いちばん合う返事を選ぼう。",
    "au": "el-34",
    "say": "Would you like something to drink?",
    "c": [
@@ -13593,7 +13603,7 @@
    "a": "h",
    "k": "動名詞",
    "kind": "返事を選ぶ",
-   "t": "🔊 セリフを聞いて、いちばん合う返事を選ぼう。",
+   "t": "セリフを聞いて、いちばん合う返事を選ぼう。",
    "au": "el-35",
    "say": "When did you finish doing your homework?",
    "c": [
@@ -13616,7 +13626,7 @@
    "a": "b",
    "k": "比較級",
    "kind": "返事を選ぶ",
-   "t": "🔊 セリフを聞いて、いちばん合う返事を選ぼう。",
+   "t": "セリフを聞いて、いちばん合う返事を選ぼう。",
    "au": "el-36",
    "say": "Which is bigger, the sun or the moon?",
    "c": [
@@ -13639,7 +13649,7 @@
    "a": "b",
    "k": "最上級",
    "kind": "返事を選ぶ",
-   "t": "🔊 セリフを聞いて、いちばん合う返事を選ぼう。",
+   "t": "セリフを聞いて、いちばん合う返事を選ぼう。",
    "au": "el-37",
    "say": "Who is the tallest in your family?",
    "c": [
@@ -13662,7 +13672,7 @@
    "a": "o",
    "k": "as 〜 as",
    "kind": "返事を選ぶ",
-   "t": "🔊 セリフを聞いて、いちばん合う返事を選ぼう。",
+   "t": "セリフを聞いて、いちばん合う返事を選ぼう。",
    "au": "el-38",
    "say": "Is your bag as heavy as mine?",
    "c": [
@@ -13685,7 +13695,7 @@
    "a": "o",
    "k": "最上級",
    "kind": "返事を選ぶ",
-   "t": "🔊 セリフを聞いて、いちばん合う返事を選ぼう。",
+   "t": "セリフを聞いて、いちばん合う返事を選ぼう。",
    "au": "el-39",
    "say": "Which season do you like the best?",
    "c": [
@@ -13708,7 +13718,7 @@
    "a": "h",
    "k": "比較級",
    "kind": "返事を選ぶ",
-   "t": "🔊 セリフを聞いて、いちばん合う返事を選ぼう。",
+   "t": "セリフを聞いて、いちばん合う返事を選ぼう。",
    "au": "el-40",
    "say": "Is math more difficult than English for you?",
    "c": [
@@ -13731,7 +13741,7 @@
    "a": "b",
    "k": "過去の受け身",
    "kind": "返事を選ぶ",
-   "t": "🔊 セリフを聞いて、いちばん合う返事を選ぼう。",
+   "t": "セリフを聞いて、いちばん合う返事を選ぼう。",
    "au": "el-41",
    "say": "When was this temple built?",
    "c": [
@@ -13754,7 +13764,7 @@
    "a": "b",
    "k": "受け身",
    "kind": "返事を選ぶ",
-   "t": "🔊 セリフを聞いて、いちばん合う返事を選ぼう。",
+   "t": "セリフを聞いて、いちばん合う返事を選ぼう。",
    "au": "el-42",
    "say": "What language is spoken in Brazil?",
    "c": [
@@ -13777,7 +13787,7 @@
    "a": "o",
    "k": "by 〜",
    "kind": "返事を選ぶ",
-   "t": "🔊 セリフを聞いて、いちばん合う返事を選ぼう。",
+   "t": "セリフを聞いて、いちばん合う返事を選ぼう。",
    "au": "el-43",
    "say": "Who was this picture painted by?",
    "c": [
@@ -13800,7 +13810,7 @@
    "a": "o",
    "k": "受け身の疑問文",
    "kind": "返事を選ぶ",
-   "t": "🔊 セリフを聞いて、いちばん合う返事を選ぼう。",
+   "t": "セリフを聞いて、いちばん合う返事を選ぼう。",
    "au": "el-44",
    "say": "Is this computer used by your sister?",
    "c": [
@@ -13823,7 +13833,7 @@
    "a": "h",
    "k": "受け身の疑問文",
    "kind": "返事を選ぶ",
-   "t": "🔊 セリフを聞いて、いちばん合う返事を選ぼう。",
+   "t": "セリフを聞いて、いちばん合う返事を選ぼう。",
    "au": "el-45",
    "say": "Were you invited to Ken's party?",
    "c": [
@@ -13846,7 +13856,7 @@
    "a": "b",
    "k": "不定詞",
    "kind": "1語あまる",
-   "t": "🔊 聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
+   "t": "聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
    "au": "el-46",
    "say": "I want to play the guitar.",
    "ord": [
@@ -13904,7 +13914,7 @@
    "a": "b",
    "k": "動名詞",
    "kind": "1語あまる",
-   "t": "🔊 聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
+   "t": "聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
    "au": "el-47",
    "say": "We enjoyed swimming in the sea.",
    "ord": [
@@ -13962,7 +13972,7 @@
    "a": "o",
    "k": "動名詞",
    "kind": "1語あまる",
-   "t": "🔊 聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
+   "t": "聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
    "au": "el-48",
    "say": "He finished reading the book.",
    "ord": [
@@ -14015,7 +14025,7 @@
    "a": "o",
    "k": "不定詞",
    "kind": "1語あまる",
-   "t": "🔊 聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
+   "t": "聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
    "au": "el-49",
    "say": "I hope to see you again.",
    "ord": [
@@ -14073,7 +14083,7 @@
    "a": "h",
    "k": "動名詞（主語）",
    "kind": "1語あまる",
-   "t": "🔊 聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
+   "t": "聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
    "au": "el-50",
    "say": "Playing soccer is fun.",
    "ord": [
@@ -14121,7 +14131,7 @@
    "a": "b",
    "k": "比較級",
    "kind": "1語あまる",
-   "t": "🔊 聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
+   "t": "聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
    "au": "el-51",
    "say": "This bag is smaller than that one.",
    "ord": [
@@ -14184,7 +14194,7 @@
    "a": "b",
    "k": "最上級",
    "kind": "1語あまる",
-   "t": "🔊 聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
+   "t": "聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
    "au": "el-52",
    "say": "She is the youngest of the four.",
    "ord": [
@@ -14247,7 +14257,7 @@
    "a": "o",
    "k": "比較級",
    "kind": "1語あまる",
-   "t": "🔊 聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
+   "t": "聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
    "au": "el-53",
    "say": "This question is more difficult than that one.",
    "ord": [
@@ -14315,7 +14325,7 @@
    "a": "o",
    "k": "as 〜 as",
    "kind": "1語あまる",
-   "t": "🔊 聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
+   "t": "聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
    "au": "el-54",
    "say": "I can run as fast as Ken.",
    "ord": [
@@ -14378,7 +14388,7 @@
    "a": "h",
    "k": "like 〜 better",
    "kind": "1語あまる",
-   "t": "🔊 聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
+   "t": "聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
    "au": "el-55",
    "say": "I like cats better than dogs.",
    "ord": [
@@ -14436,7 +14446,7 @@
    "a": "b",
    "k": "受け身",
    "kind": "1語あまる",
-   "t": "🔊 聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
+   "t": "聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
    "au": "el-56",
    "say": "This room is cleaned every day.",
    "ord": [
@@ -14494,7 +14504,7 @@
    "a": "b",
    "k": "by 〜",
    "kind": "1語あまる",
-   "t": "🔊 聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
+   "t": "聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
    "au": "el-57",
    "say": "The cake was made by my sister.",
    "ord": [
@@ -14557,7 +14567,7 @@
    "a": "o",
    "k": "過去の受け身",
    "kind": "1語あまる",
-   "t": "🔊 聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
+   "t": "聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
    "au": "el-58",
    "say": "These pictures were taken in Kyoto.",
    "ord": [
@@ -14615,7 +14625,7 @@
    "a": "o",
    "k": "受け身の疑問文",
    "kind": "1語あまる",
-   "t": "🔊 聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
+   "t": "聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
    "au": "el-59",
    "say": "Was this letter written by Mary?",
    "ord": [
@@ -14673,7 +14683,7 @@
    "a": "h",
    "k": "助動詞＋受け身",
    "kind": "1語あまる",
-   "t": "🔊 聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
+   "t": "聞こえた英文になるように、単語をならべよう。<b>使わない語が1つ</b>あるよ。",
    "au": "el-60",
    "say": "Many stars can be seen from here.",
    "ord": [
@@ -14736,7 +14746,7 @@
    "a": "b",
    "k": "than / then",
    "kind": "聞き分け",
-   "t": "🔊 英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
+   "t": "英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
    "au": "el-61",
    "say": "Ken is taller than his father.",
    "gap": "Ken is taller （　　） his （　　）.",
@@ -14764,7 +14774,7 @@
    "a": "b",
    "k": "by / for",
    "kind": "聞き分け",
-   "t": "🔊 英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
+   "t": "英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
    "au": "el-62",
    "say": "This cake was made by my mother.",
    "gap": "This cake was （　　） （　　） my mother.",
@@ -14792,7 +14802,7 @@
    "a": "b",
    "k": "play / pray",
    "kind": "聞き分け",
-   "t": "🔊 英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
+   "t": "英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
    "au": "el-63",
    "say": "I went to the park to play tennis.",
    "gap": "I （　　） to the park to （　　） tennis.",
@@ -14820,7 +14830,7 @@
    "a": "o",
    "k": "read / lead",
    "kind": "聞き分け",
-   "t": "🔊 英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
+   "t": "英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
    "au": "el-64",
    "say": "She enjoyed reading comics last night.",
    "gap": "She （　　） （　　） comics last night.",
@@ -14848,7 +14858,7 @@
    "a": "o",
    "k": "heavy / heavier",
    "kind": "聞き分け",
-   "t": "🔊 英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
+   "t": "英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
    "au": "el-65",
    "say": "My bag is as heavy as yours.",
    "gap": "My bag is as （　　） as （　　）.",
@@ -14876,7 +14886,7 @@
    "a": "o",
    "k": "most / more",
    "kind": "聞き分け",
-   "t": "🔊 英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
+   "t": "英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
    "au": "el-66",
    "say": "This is the most popular game in Japan.",
    "gap": "This is the （　　） popular game （　　） Japan.",
@@ -14904,7 +14914,7 @@
    "a": "b",
    "k": "many / money",
    "kind": "聞き分け",
-   "t": "🔊 英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
+   "t": "英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
    "au": "el-67",
    "say": "English is spoken in many countries.",
    "gap": "English is （　　） in （　　） countries.",
@@ -14932,7 +14942,7 @@
    "a": "h",
    "k": "were / was",
    "kind": "聞き分け",
-   "t": "🔊 英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
+   "t": "英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
    "au": "el-68",
    "say": "We were invited to the party.",
    "gap": "We （　　） （　　） to the party.",
@@ -14960,7 +14970,7 @@
    "a": "h",
    "k": "then / than",
    "kind": "聞き分け",
-   "t": "🔊 英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
+   "t": "英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
    "au": "el-69",
    "say": "Then I started to study English.",
    "gap": "（　　） I started to （　　） English.",
@@ -14988,7 +14998,7 @@
    "a": "b",
    "k": "walk / work",
    "kind": "聞き分け",
-   "t": "🔊 英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
+   "t": "英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
    "au": "el-70",
    "say": "He walked to school this morning.",
    "gap": "He （　　） to school （　　） morning.",
@@ -15016,7 +15026,7 @@
    "a": "o",
    "k": "cold / called",
    "kind": "聞き分け",
-   "t": "🔊 英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
+   "t": "英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
    "au": "el-71",
    "say": "I want something cold to drink.",
    "gap": "I want something （　　） to （　　）.",
@@ -15044,7 +15054,7 @@
    "a": "o",
    "k": "than / that",
    "kind": "聞き分け",
-   "t": "🔊 英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
+   "t": "英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
    "au": "el-72",
    "say": "This bridge is longer than that one.",
    "gap": "This bridge is （　　） （　　） that one.",
@@ -15072,7 +15082,7 @@
    "a": "h",
    "k": "sent / send",
    "kind": "聞き分け",
-   "t": "🔊 英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
+   "t": "英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
    "au": "el-73",
    "say": "The letters were sent from Canada.",
    "gap": "The letters were （　　） （　　） Canada.",
@@ -15100,7 +15110,7 @@
    "a": "h",
    "k": "word / world",
    "kind": "聞き分け",
-   "t": "🔊 英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
+   "t": "英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
    "au": "el-74",
    "say": "Can you read this word?",
    "gap": "Can you （　　） this （　　）?",
@@ -15128,7 +15138,7 @@
    "a": "h",
    "k": "every / very",
    "kind": "聞き分け",
-   "t": "🔊 英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
+   "t": "英文を聞いて、（　）に入る語を<b>2つ</b>選ぼう。",
    "au": "el-75",
    "say": "Is this room cleaned every day?",
    "gap": "Is this room （　　） （　　） day?",
@@ -15156,7 +15166,7 @@
    "a": "b",
    "k": "不定詞",
    "kind": "会話",
-   "t": "🔊 会話を聞いて、質問の答えを選ぼう。",
+   "t": "会話を聞いて、質問の答えを選ぼう。",
    "au": "el-76",
    "say": "Mom, I want to go to the library after lunch. OK. What are you going to do there? I need to borrow some books for my report. Good. Come home by five. Question: Why is the boy going to the library?",
    "conv": [
@@ -15193,9 +15203,9 @@
    "ans": 0,
    "h": [
     "質問の意味：男の子はなぜ図書館へ行くのですか。",
-    "会話：<br>👨 <span class=\"e\">Mom, I want to go to the library after lunch.</span><br>👩 <span class=\"e\">OK. What are you going to do there?</span><br>👨 <span class=\"e\">I need to borrow some books for my report.</span><br>👩 <span class=\"e\">Good. Come home by five.</span><br>❓ <span class=\"e\">Why is the boy going to the library?</span>"
+    "会話：<br><i class=\"spk m\">M</i><span class=\"e\">Mom, I want to go to the library after lunch.</span><br><i class=\"spk w\">W</i><span class=\"e\">OK. What are you going to do there?</span><br><i class=\"spk m\">M</i><span class=\"e\">I need to borrow some books for my report.</span><br><i class=\"spk w\">W</i><span class=\"e\">Good. Come home by five.</span><br><i class=\"spk q\">Q</i><span class=\"e\">Why is the boy going to the library?</span>"
    ],
-   "e": "👨 <span class=\"e\">Mom, I want to go to the library after lunch.</span><br><small>お母さん、昼ごはんのあと図書館に行きたいんだ。</small><br>👩 <span class=\"e\">OK. What are you going to do there?</span><br><small>いいわよ。そこで何をするの？</small><br>👨 <span class=\"e\">I need to borrow some books for my report.</span><br><small>レポートのために本を何冊か借りないといけないんだ。</small><br>👩 <span class=\"e\">Good. Come home by five.</span><br><small>いいわね。5時までに帰ってきてね。</small><br>❓ <span class=\"e\">Why is the boy going to the library?</span><br><small>男の子はなぜ図書館へ行くのですか。</small><br>正解：<span class=\"e\">To borrow some books.</span>（本を借りるため。）<br>男の子が I need to borrow some books と言っている。Why（なぜ）の質問には To 〜.（〜するため）で答えられる。",
+   "e": "<i class=\"spk m\">M</i><span class=\"e\">Mom, I want to go to the library after lunch.</span><br><small>お母さん、昼ごはんのあと図書館に行きたいんだ。</small><br><i class=\"spk w\">W</i><span class=\"e\">OK. What are you going to do there?</span><br><small>いいわよ。そこで何をするの？</small><br><i class=\"spk m\">M</i><span class=\"e\">I need to borrow some books for my report.</span><br><small>レポートのために本を何冊か借りないといけないんだ。</small><br><i class=\"spk w\">W</i><span class=\"e\">Good. Come home by five.</span><br><small>いいわね。5時までに帰ってきてね。</small><br><i class=\"spk q\">Q</i><span class=\"e\">Why is the boy going to the library?</span><br><small>男の子はなぜ図書館へ行くのですか。</small><br>正解：<span class=\"e\">To borrow some books.</span>（本を借りるため。）<br>男の子が I need to borrow some books と言っている。Why（なぜ）の質問には To 〜.（〜するため）で答えられる。",
    "unit": "e2-listen"
   },
   {
@@ -15204,7 +15214,7 @@
    "a": "b",
    "k": "動名詞",
    "kind": "会話",
-   "t": "🔊 会話を聞いて、質問の答えを選ぼう。",
+   "t": "会話を聞いて、質問の答えを選ぼう。",
    "au": "el-77",
    "say": "Did you enjoy your summer vacation, Takeshi? Yes. I enjoyed swimming in the sea with my family. That sounds fun. Where did you go? We went to Okinawa. Question: What did Takeshi enjoy during his summer vacation?",
    "conv": [
@@ -15241,9 +15251,9 @@
    "ans": 0,
    "h": [
     "質問の意味：タケシは夏休みに何を楽しみましたか。",
-    "会話：<br>👩 <span class=\"e\">Did you enjoy your summer vacation, Takeshi?</span><br>👨 <span class=\"e\">Yes. I enjoyed swimming in the sea with my family.</span><br>👩 <span class=\"e\">That sounds fun. Where did you go?</span><br>👨 <span class=\"e\">We went to Okinawa.</span><br>❓ <span class=\"e\">What did Takeshi enjoy during his summer vacation?</span>"
+    "会話：<br><i class=\"spk w\">W</i><span class=\"e\">Did you enjoy your summer vacation, Takeshi?</span><br><i class=\"spk m\">M</i><span class=\"e\">Yes. I enjoyed swimming in the sea with my family.</span><br><i class=\"spk w\">W</i><span class=\"e\">That sounds fun. Where did you go?</span><br><i class=\"spk m\">M</i><span class=\"e\">We went to Okinawa.</span><br><i class=\"spk q\">Q</i><span class=\"e\">What did Takeshi enjoy during his summer vacation?</span>"
    ],
-   "e": "👩 <span class=\"e\">Did you enjoy your summer vacation, Takeshi?</span><br><small>タケシ、夏休みは楽しかった？</small><br>👨 <span class=\"e\">Yes. I enjoyed swimming in the sea with my family.</span><br><small>うん。家族と海で泳いで楽しんだよ。</small><br>👩 <span class=\"e\">That sounds fun. Where did you go?</span><br><small>楽しそうね。どこへ行ったの？</small><br>👨 <span class=\"e\">We went to Okinawa.</span><br><small>沖縄に行ったよ。</small><br>❓ <span class=\"e\">What did Takeshi enjoy during his summer vacation?</span><br><small>タケシは夏休みに何を楽しみましたか。</small><br>正解：<span class=\"e\">Swimming in the sea.</span>（海で泳ぐこと。）<br>enjoyed swimming in the sea と言っている。enjoy 〜ing＝「〜して楽しむ」。Okinawa は行った場所で、したことではない。",
+   "e": "<i class=\"spk w\">W</i><span class=\"e\">Did you enjoy your summer vacation, Takeshi?</span><br><small>タケシ、夏休みは楽しかった？</small><br><i class=\"spk m\">M</i><span class=\"e\">Yes. I enjoyed swimming in the sea with my family.</span><br><small>うん。家族と海で泳いで楽しんだよ。</small><br><i class=\"spk w\">W</i><span class=\"e\">That sounds fun. Where did you go?</span><br><small>楽しそうね。どこへ行ったの？</small><br><i class=\"spk m\">M</i><span class=\"e\">We went to Okinawa.</span><br><small>沖縄に行ったよ。</small><br><i class=\"spk q\">Q</i><span class=\"e\">What did Takeshi enjoy during his summer vacation?</span><br><small>タケシは夏休みに何を楽しみましたか。</small><br>正解：<span class=\"e\">Swimming in the sea.</span>（海で泳ぐこと。）<br>enjoyed swimming in the sea と言っている。enjoy 〜ing＝「〜して楽しむ」。Okinawa は行った場所で、したことではない。",
    "unit": "e2-listen"
   },
   {
@@ -15252,7 +15262,7 @@
    "a": "o",
    "k": "不定詞（〜するための）",
    "kind": "会話",
-   "t": "🔊 会話を聞いて、質問の答えを選ぼう。",
+   "t": "会話を聞いて、質問の答えを選ぼう。",
    "au": "el-78",
    "say": "I'm hungry. Is there anything to eat? There are some sandwiches in the kitchen. Great. Can I have one? Sure. But don't eat them all. Your sister wants some, too. Question: What does the boy want?",
    "conv": [
@@ -15289,9 +15299,9 @@
    "ans": 0,
    "h": [
     "質問の意味：男の子は何をほしがっていますか。",
-    "会話：<br>👨 <span class=\"e\">I'm hungry. Is there anything to eat?</span><br>👩 <span class=\"e\">There are some sandwiches in the kitchen.</span><br>👨 <span class=\"e\">Great. Can I have one?</span><br>👩 <span class=\"e\">Sure. But don't eat them all. Your sister wants some, too.</span><br>❓ <span class=\"e\">What does the boy want?</span>"
+    "会話：<br><i class=\"spk m\">M</i><span class=\"e\">I'm hungry. Is there anything to eat?</span><br><i class=\"spk w\">W</i><span class=\"e\">There are some sandwiches in the kitchen.</span><br><i class=\"spk m\">M</i><span class=\"e\">Great. Can I have one?</span><br><i class=\"spk w\">W</i><span class=\"e\">Sure. But don't eat them all. Your sister wants some, too.</span><br><i class=\"spk q\">Q</i><span class=\"e\">What does the boy want?</span>"
    ],
-   "e": "👨 <span class=\"e\">I'm hungry. Is there anything to eat?</span><br><small>おなかすいた。何か食べるものある？</small><br>👩 <span class=\"e\">There are some sandwiches in the kitchen.</span><br><small>台所にサンドイッチがあるわよ。</small><br>👨 <span class=\"e\">Great. Can I have one?</span><br><small>やった。1つ食べてもいい？</small><br>👩 <span class=\"e\">Sure. But don't eat them all. Your sister wants some, too.</span><br><small>いいわよ。でも全部は食べないでね。妹もほしがっているから。</small><br>❓ <span class=\"e\">What does the boy want?</span><br><small>男の子は何をほしがっていますか。</small><br>正解：<span class=\"e\">Something to eat.</span>（何か食べるもの。）<br>最初に I'm hungry. Is there anything to eat? と言っている。anything to eat＝「何か食べるもの」。to drink だと「飲むもの」。",
+   "e": "<i class=\"spk m\">M</i><span class=\"e\">I'm hungry. Is there anything to eat?</span><br><small>おなかすいた。何か食べるものある？</small><br><i class=\"spk w\">W</i><span class=\"e\">There are some sandwiches in the kitchen.</span><br><small>台所にサンドイッチがあるわよ。</small><br><i class=\"spk m\">M</i><span class=\"e\">Great. Can I have one?</span><br><small>やった。1つ食べてもいい？</small><br><i class=\"spk w\">W</i><span class=\"e\">Sure. But don't eat them all. Your sister wants some, too.</span><br><small>いいわよ。でも全部は食べないでね。妹もほしがっているから。</small><br><i class=\"spk q\">Q</i><span class=\"e\">What does the boy want?</span><br><small>男の子は何をほしがっていますか。</small><br>正解：<span class=\"e\">Something to eat.</span>（何か食べるもの。）<br>最初に I'm hungry. Is there anything to eat? と言っている。anything to eat＝「何か食べるもの」。to drink だと「飲むもの」。",
    "unit": "e2-listen"
   },
   {
@@ -15300,7 +15310,7 @@
    "a": "o",
    "k": "不定詞（目的）",
    "kind": "会話",
-   "t": "🔊 会話を聞いて、質問の答えを選ぼう。",
+   "t": "会話を聞いて、質問の答えを選ぼう。",
    "au": "el-79",
    "say": "Excuse me. Is there a post office near here? Yes. Go straight and turn left at the bank. Thank you. I have to send this letter to my grandmother today. Then you should hurry. It closes at five. Question: Why does the woman want to go to the post office?",
    "conv": [
@@ -15337,9 +15347,9 @@
    "ans": 0,
    "h": [
     "質問の意味：女の人はなぜ郵便局へ行きたいのですか。",
-    "会話：<br>👩 <span class=\"e\">Excuse me. Is there a post office near here?</span><br>👨 <span class=\"e\">Yes. Go straight and turn left at the bank.</span><br>👩 <span class=\"e\">Thank you. I have to send this letter to my grandmother today.</span><br>👨 <span class=\"e\">Then you should hurry. It closes at five.</span><br>❓ <span class=\"e\">Why does the woman want to go to the post office?</span>"
+    "会話：<br><i class=\"spk w\">W</i><span class=\"e\">Excuse me. Is there a post office near here?</span><br><i class=\"spk m\">M</i><span class=\"e\">Yes. Go straight and turn left at the bank.</span><br><i class=\"spk w\">W</i><span class=\"e\">Thank you. I have to send this letter to my grandmother today.</span><br><i class=\"spk m\">M</i><span class=\"e\">Then you should hurry. It closes at five.</span><br><i class=\"spk q\">Q</i><span class=\"e\">Why does the woman want to go to the post office?</span>"
    ],
-   "e": "👩 <span class=\"e\">Excuse me. Is there a post office near here?</span><br><small>すみません。この近くに郵便局はありますか。</small><br>👨 <span class=\"e\">Yes. Go straight and turn left at the bank.</span><br><small>はい。まっすぐ行って、銀行のところを左に曲がってください。</small><br>👩 <span class=\"e\">Thank you. I have to send this letter to my grandmother today.</span><br><small>ありがとう。今日この手紙を祖母に送らないといけないんです。</small><br>👨 <span class=\"e\">Then you should hurry. It closes at five.</span><br><small>それなら急いだほうがいいですよ。5時に閉まります。</small><br>❓ <span class=\"e\">Why does the woman want to go to the post office?</span><br><small>女の人はなぜ郵便局へ行きたいのですか。</small><br>正解：<span class=\"e\">To send a letter.</span>（手紙を送るため。）<br>I have to send this letter と言っている。grandmother は手紙を送る相手で、会いに行くのではない。bank は道順の目じるし。",
+   "e": "<i class=\"spk w\">W</i><span class=\"e\">Excuse me. Is there a post office near here?</span><br><small>すみません。この近くに郵便局はありますか。</small><br><i class=\"spk m\">M</i><span class=\"e\">Yes. Go straight and turn left at the bank.</span><br><small>はい。まっすぐ行って、銀行のところを左に曲がってください。</small><br><i class=\"spk w\">W</i><span class=\"e\">Thank you. I have to send this letter to my grandmother today.</span><br><small>ありがとう。今日この手紙を祖母に送らないといけないんです。</small><br><i class=\"spk m\">M</i><span class=\"e\">Then you should hurry. It closes at five.</span><br><small>それなら急いだほうがいいですよ。5時に閉まります。</small><br><i class=\"spk q\">Q</i><span class=\"e\">Why does the woman want to go to the post office?</span><br><small>女の人はなぜ郵便局へ行きたいのですか。</small><br>正解：<span class=\"e\">To send a letter.</span>（手紙を送るため。）<br>I have to send this letter と言っている。grandmother は手紙を送る相手で、会いに行くのではない。bank は道順の目じるし。",
    "unit": "e2-listen"
   },
   {
@@ -15348,7 +15358,7 @@
    "a": "h",
    "k": "動名詞",
    "kind": "会話",
-   "t": "🔊 会話を聞いて、質問の答えを選ぼう。",
+   "t": "会話を聞いて、質問の答えを選ぼう。",
    "au": "el-80",
    "say": "Lisa, you look tired. I stayed up late last night. I didn't finish writing my essay until two. Wow. Is it finished now? Yes, but I'll go to bed early tonight. Question: Why is Lisa tired?",
    "conv": [
@@ -15385,9 +15395,9 @@
    "ans": 0,
    "h": [
     "質問の意味：リサはなぜつかれているのですか。",
-    "会話：<br>👨 <span class=\"e\">Lisa, you look tired.</span><br>👩 <span class=\"e\">I stayed up late last night. I didn't finish writing my essay until two.</span><br>👨 <span class=\"e\">Wow. Is it finished now?</span><br>👩 <span class=\"e\">Yes, but I'll go to bed early tonight.</span><br>❓ <span class=\"e\">Why is Lisa tired?</span>"
+    "会話：<br><i class=\"spk m\">M</i><span class=\"e\">Lisa, you look tired.</span><br><i class=\"spk w\">W</i><span class=\"e\">I stayed up late last night. I didn't finish writing my essay until two.</span><br><i class=\"spk m\">M</i><span class=\"e\">Wow. Is it finished now?</span><br><i class=\"spk w\">W</i><span class=\"e\">Yes, but I'll go to bed early tonight.</span><br><i class=\"spk q\">Q</i><span class=\"e\">Why is Lisa tired?</span>"
    ],
-   "e": "👨 <span class=\"e\">Lisa, you look tired.</span><br><small>リサ、つかれているみたいだね。</small><br>👩 <span class=\"e\">I stayed up late last night. I didn't finish writing my essay until two.</span><br><small>昨夜おそくまで起きていたの。2時まで作文を書き終わらなかったの。</small><br>👨 <span class=\"e\">Wow. Is it finished now?</span><br><small>わあ。もう終わったの？</small><br>👩 <span class=\"e\">Yes, but I'll go to bed early tonight.</span><br><small>うん。でも今夜は早く寝るわ。</small><br>❓ <span class=\"e\">Why is Lisa tired?</span><br><small>リサはなぜつかれているのですか。</small><br>正解：<span class=\"e\">She went to bed late.</span>（おそく寝たから。）<br>stayed up late（おそくまで起きていた）を、正解では went to bed late（おそく寝た）と言いかえている。英検は言いかえがよく出る。",
+   "e": "<i class=\"spk m\">M</i><span class=\"e\">Lisa, you look tired.</span><br><small>リサ、つかれているみたいだね。</small><br><i class=\"spk w\">W</i><span class=\"e\">I stayed up late last night. I didn't finish writing my essay until two.</span><br><small>昨夜おそくまで起きていたの。2時まで作文を書き終わらなかったの。</small><br><i class=\"spk m\">M</i><span class=\"e\">Wow. Is it finished now?</span><br><small>わあ。もう終わったの？</small><br><i class=\"spk w\">W</i><span class=\"e\">Yes, but I'll go to bed early tonight.</span><br><small>うん。でも今夜は早く寝るわ。</small><br><i class=\"spk q\">Q</i><span class=\"e\">Why is Lisa tired?</span><br><small>リサはなぜつかれているのですか。</small><br>正解：<span class=\"e\">She went to bed late.</span>（おそく寝たから。）<br>stayed up late（おそくまで起きていた）を、正解では went to bed late（おそく寝た）と言いかえている。英検は言いかえがよく出る。",
    "unit": "e2-listen"
   },
   {
@@ -15396,7 +15406,7 @@
    "a": "b",
    "k": "比較級",
    "kind": "会話",
-   "t": "🔊 会話を聞いて、質問の答えを選ぼう。",
+   "t": "会話を聞いて、質問の答えを選ぼう。",
    "au": "el-81",
    "say": "Which bag do you like, the black one or the white one? The black one. It's bigger than the white one. But it's more expensive. That's OK. I need a big bag for my soccer things. Question: Why does the boy like the black bag?",
    "conv": [
@@ -15433,9 +15443,9 @@
    "ans": 0,
    "h": [
     "質問の意味：男の子はなぜ黒いかばんが好きなのですか。",
-    "会話：<br>👩 <span class=\"e\">Which bag do you like, the black one or the white one?</span><br>👨 <span class=\"e\">The black one. It's bigger than the white one.</span><br>👩 <span class=\"e\">But it's more expensive.</span><br>👨 <span class=\"e\">That's OK. I need a big bag for my soccer things.</span><br>❓ <span class=\"e\">Why does the boy like the black bag?</span>"
+    "会話：<br><i class=\"spk w\">W</i><span class=\"e\">Which bag do you like, the black one or the white one?</span><br><i class=\"spk m\">M</i><span class=\"e\">The black one. It's bigger than the white one.</span><br><i class=\"spk w\">W</i><span class=\"e\">But it's more expensive.</span><br><i class=\"spk m\">M</i><span class=\"e\">That's OK. I need a big bag for my soccer things.</span><br><i class=\"spk q\">Q</i><span class=\"e\">Why does the boy like the black bag?</span>"
    ],
-   "e": "👩 <span class=\"e\">Which bag do you like, the black one or the white one?</span><br><small>黒いかばんと白いかばん、どっちが好き？</small><br>👨 <span class=\"e\">The black one. It's bigger than the white one.</span><br><small>黒いほう。白いのより大きいから。</small><br>👩 <span class=\"e\">But it's more expensive.</span><br><small>でも、そっちのほうが高いわよ。</small><br>👨 <span class=\"e\">That's OK. I need a big bag for my soccer things.</span><br><small>いいんだ。サッカーの道具用に大きいかばんがいるんだ。</small><br>❓ <span class=\"e\">Why does the boy like the black bag?</span><br><small>男の子はなぜ黒いかばんが好きなのですか。</small><br>正解：<span class=\"e\">It is bigger.</span>（大きいから。）<br>It's bigger than the white one と言っている。more expensive は「もっと高い」なので、cheaper（もっと安い）は反対。",
+   "e": "<i class=\"spk w\">W</i><span class=\"e\">Which bag do you like, the black one or the white one?</span><br><small>黒いかばんと白いかばん、どっちが好き？</small><br><i class=\"spk m\">M</i><span class=\"e\">The black one. It's bigger than the white one.</span><br><small>黒いほう。白いのより大きいから。</small><br><i class=\"spk w\">W</i><span class=\"e\">But it's more expensive.</span><br><small>でも、そっちのほうが高いわよ。</small><br><i class=\"spk m\">M</i><span class=\"e\">That's OK. I need a big bag for my soccer things.</span><br><small>いいんだ。サッカーの道具用に大きいかばんがいるんだ。</small><br><i class=\"spk q\">Q</i><span class=\"e\">Why does the boy like the black bag?</span><br><small>男の子はなぜ黒いかばんが好きなのですか。</small><br>正解：<span class=\"e\">It is bigger.</span>（大きいから。）<br>It's bigger than the white one と言っている。more expensive は「もっと高い」なので、cheaper（もっと安い）は反対。",
    "unit": "e2-listen"
   },
   {
@@ -15444,7 +15454,7 @@
    "a": "b",
    "k": "最上級",
    "kind": "会話",
-   "t": "🔊 会話を聞いて、質問の答えを選ぼう。",
+   "t": "会話を聞いて、質問の答えを選ぼう。",
    "au": "el-82",
    "say": "Who is the fastest runner in your class, Emi? Yuki is. She runs every morning. Really? How about you? I'm the second fastest. Question: Who is the fastest runner in Emi's class?",
    "conv": [
@@ -15481,9 +15491,9 @@
    "ans": 0,
    "h": [
     "質問の意味：エミのクラスでいちばん足が速いのはだれですか。",
-    "会話：<br>👨 <span class=\"e\">Who is the fastest runner in your class, Emi?</span><br>👩 <span class=\"e\">Yuki is. She runs every morning.</span><br>👨 <span class=\"e\">Really? How about you?</span><br>👩 <span class=\"e\">I'm the second fastest.</span><br>❓ <span class=\"e\">Who is the fastest runner in Emi's class?</span>"
+    "会話：<br><i class=\"spk m\">M</i><span class=\"e\">Who is the fastest runner in your class, Emi?</span><br><i class=\"spk w\">W</i><span class=\"e\">Yuki is. She runs every morning.</span><br><i class=\"spk m\">M</i><span class=\"e\">Really? How about you?</span><br><i class=\"spk w\">W</i><span class=\"e\">I'm the second fastest.</span><br><i class=\"spk q\">Q</i><span class=\"e\">Who is the fastest runner in Emi's class?</span>"
    ],
-   "e": "👨 <span class=\"e\">Who is the fastest runner in your class, Emi?</span><br><small>エミ、きみのクラスでいちばん足が速いのはだれ？</small><br>👩 <span class=\"e\">Yuki is. She runs every morning.</span><br><small>ユキよ。毎朝走っているの。</small><br>👨 <span class=\"e\">Really? How about you?</span><br><small>そうなんだ。きみは？</small><br>👩 <span class=\"e\">I'm the second fastest.</span><br><small>わたしは2番目に速いの。</small><br>❓ <span class=\"e\">Who is the fastest runner in Emi's class?</span><br><small>エミのクラスでいちばん足が速いのはだれですか。</small><br>正解：<span class=\"e\">Yuki.</span>（ユキ。）<br>Who is the fastest? に Yuki is. と答えている。エミは the second fastest（2番目に速い）。",
+   "e": "<i class=\"spk m\">M</i><span class=\"e\">Who is the fastest runner in your class, Emi?</span><br><small>エミ、きみのクラスでいちばん足が速いのはだれ？</small><br><i class=\"spk w\">W</i><span class=\"e\">Yuki is. She runs every morning.</span><br><small>ユキよ。毎朝走っているの。</small><br><i class=\"spk m\">M</i><span class=\"e\">Really? How about you?</span><br><small>そうなんだ。きみは？</small><br><i class=\"spk w\">W</i><span class=\"e\">I'm the second fastest.</span><br><small>わたしは2番目に速いの。</small><br><i class=\"spk q\">Q</i><span class=\"e\">Who is the fastest runner in Emi's class?</span><br><small>エミのクラスでいちばん足が速いのはだれですか。</small><br>正解：<span class=\"e\">Yuki.</span>（ユキ。）<br>Who is the fastest? に Yuki is. と答えている。エミは the second fastest（2番目に速い）。",
    "unit": "e2-listen"
   },
   {
@@ -15492,7 +15502,7 @@
    "a": "o",
    "k": "as 〜 as",
    "kind": "会話",
-   "t": "🔊 会話を聞いて、質問の答えを選ぼう。",
+   "t": "会話を聞いて、質問の答えを選ぼう。",
    "au": "el-83",
    "say": "How was the math test, Kenta? It wasn't as difficult as the last one. Good. Did you get a good score? I think so. I studied for three hours yesterday. Question: What does Kenta say about the math test?",
    "conv": [
@@ -15529,9 +15539,9 @@
    "ans": 0,
    "h": [
     "質問の意味：ケンタは数学のテストについて何と言っていますか。",
-    "会話：<br>👩 <span class=\"e\">How was the math test, Kenta?</span><br>👨 <span class=\"e\">It wasn't as difficult as the last one.</span><br>👩 <span class=\"e\">Good. Did you get a good score?</span><br>👨 <span class=\"e\">I think so. I studied for three hours yesterday.</span><br>❓ <span class=\"e\">What does Kenta say about the math test?</span>"
+    "会話：<br><i class=\"spk w\">W</i><span class=\"e\">How was the math test, Kenta?</span><br><i class=\"spk m\">M</i><span class=\"e\">It wasn't as difficult as the last one.</span><br><i class=\"spk w\">W</i><span class=\"e\">Good. Did you get a good score?</span><br><i class=\"spk m\">M</i><span class=\"e\">I think so. I studied for three hours yesterday.</span><br><i class=\"spk q\">Q</i><span class=\"e\">What does Kenta say about the math test?</span>"
    ],
-   "e": "👩 <span class=\"e\">How was the math test, Kenta?</span><br><small>ケンタ、数学のテストはどうだった？</small><br>👨 <span class=\"e\">It wasn't as difficult as the last one.</span><br><small>この前のテストほど難しくなかったよ。</small><br>👩 <span class=\"e\">Good. Did you get a good score?</span><br><small>よかったね。いい点だった？</small><br>👨 <span class=\"e\">I think so. I studied for three hours yesterday.</span><br><small>たぶんね。きのう3時間勉強したんだ。</small><br>❓ <span class=\"e\">What does Kenta say about the math test?</span><br><small>ケンタは数学のテストについて何と言っていますか。</small><br>正解：<span class=\"e\">It was easier than the last one.</span>（この前のテストより簡単だった。）<br>not as difficult as the last one＝「この前ほど難しくない」→ easier than the last one（この前より簡単）と同じ意味。",
+   "e": "<i class=\"spk w\">W</i><span class=\"e\">How was the math test, Kenta?</span><br><small>ケンタ、数学のテストはどうだった？</small><br><i class=\"spk m\">M</i><span class=\"e\">It wasn't as difficult as the last one.</span><br><small>この前のテストほど難しくなかったよ。</small><br><i class=\"spk w\">W</i><span class=\"e\">Good. Did you get a good score?</span><br><small>よかったね。いい点だった？</small><br><i class=\"spk m\">M</i><span class=\"e\">I think so. I studied for three hours yesterday.</span><br><small>たぶんね。きのう3時間勉強したんだ。</small><br><i class=\"spk q\">Q</i><span class=\"e\">What does Kenta say about the math test?</span><br><small>ケンタは数学のテストについて何と言っていますか。</small><br>正解：<span class=\"e\">It was easier than the last one.</span>（この前のテストより簡単だった。）<br>not as difficult as the last one＝「この前ほど難しくない」→ easier than the last one（この前より簡単）と同じ意味。",
    "unit": "e2-listen"
   },
   {
@@ -15540,7 +15550,7 @@
    "a": "o",
    "k": "like 〜 better",
    "kind": "会話",
-   "t": "🔊 会話を聞いて、質問の答えを選ぼう。",
+   "t": "会話を聞いて、質問の答えを選ぼう。",
    "au": "el-84",
    "say": "Do you want to go to the movies or go shopping this Sunday? Hmm, I like movies better than shopping. OK. There's a new action movie at the theater. Great. Let's meet at the station at ten. Question: What will they do on Sunday?",
    "conv": [
@@ -15577,9 +15587,9 @@
    "ans": 0,
    "h": [
     "質問の意味：2人は日曜日に何をしますか。",
-    "会話：<br>👨 <span class=\"e\">Do you want to go to the movies or go shopping this Sunday?</span><br>👩 <span class=\"e\">Hmm, I like movies better than shopping.</span><br>👨 <span class=\"e\">OK. There's a new action movie at the theater.</span><br>👩 <span class=\"e\">Great. Let's meet at the station at ten.</span><br>❓ <span class=\"e\">What will they do on Sunday?</span>"
+    "会話：<br><i class=\"spk m\">M</i><span class=\"e\">Do you want to go to the movies or go shopping this Sunday?</span><br><i class=\"spk w\">W</i><span class=\"e\">Hmm, I like movies better than shopping.</span><br><i class=\"spk m\">M</i><span class=\"e\">OK. There's a new action movie at the theater.</span><br><i class=\"spk w\">W</i><span class=\"e\">Great. Let's meet at the station at ten.</span><br><i class=\"spk q\">Q</i><span class=\"e\">What will they do on Sunday?</span>"
    ],
-   "e": "👨 <span class=\"e\">Do you want to go to the movies or go shopping this Sunday?</span><br><small>今度の日曜日、映画に行きたい？それとも買い物？</small><br>👩 <span class=\"e\">Hmm, I like movies better than shopping.</span><br><small>うーん、買い物より映画のほうが好きだな。</small><br>👨 <span class=\"e\">OK. There's a new action movie at the theater.</span><br><small>わかった。映画館で新しいアクション映画をやっているよ。</small><br>👩 <span class=\"e\">Great. Let's meet at the station at ten.</span><br><small>いいね。10時に駅で会おう。</small><br>❓ <span class=\"e\">What will they do on Sunday?</span><br><small>2人は日曜日に何をしますか。</small><br>正解：<span class=\"e\">See a movie.</span>（映画を見る。）<br>I like movies better than shopping＝「買い物より映画が好き」。そのあと映画の話になり、10時に駅で会う約束をしている。",
+   "e": "<i class=\"spk m\">M</i><span class=\"e\">Do you want to go to the movies or go shopping this Sunday?</span><br><small>今度の日曜日、映画に行きたい？それとも買い物？</small><br><i class=\"spk w\">W</i><span class=\"e\">Hmm, I like movies better than shopping.</span><br><small>うーん、買い物より映画のほうが好きだな。</small><br><i class=\"spk m\">M</i><span class=\"e\">OK. There's a new action movie at the theater.</span><br><small>わかった。映画館で新しいアクション映画をやっているよ。</small><br><i class=\"spk w\">W</i><span class=\"e\">Great. Let's meet at the station at ten.</span><br><small>いいね。10時に駅で会おう。</small><br><i class=\"spk q\">Q</i><span class=\"e\">What will they do on Sunday?</span><br><small>2人は日曜日に何をしますか。</small><br>正解：<span class=\"e\">See a movie.</span>（映画を見る。）<br>I like movies better than shopping＝「買い物より映画が好き」。そのあと映画の話になり、10時に駅で会う約束をしている。",
    "unit": "e2-listen"
   },
   {
@@ -15588,7 +15598,7 @@
    "a": "h",
    "k": "比較級",
    "kind": "会話",
-   "t": "🔊 会話を聞いて、質問の答えを選ぼう。",
+   "t": "会話を聞いて、質問の答えを選ぼう。",
    "au": "el-85",
    "say": "Dad, can I use your computer? Mine is too slow. Sure. Mine is newer, so it's faster than yours. Thanks. I need to finish my homework tonight. OK, but please turn it off when you're done. Question: Why does the girl want to use her father's computer?",
    "conv": [
@@ -15625,9 +15635,9 @@
    "ans": 0,
    "h": [
     "質問の意味：女の子はなぜお父さんのパソコンを使いたいのですか。",
-    "会話：<br>👩 <span class=\"e\">Dad, can I use your computer? Mine is too slow.</span><br>👨 <span class=\"e\">Sure. Mine is newer, so it's faster than yours.</span><br>👩 <span class=\"e\">Thanks. I need to finish my homework tonight.</span><br>👨 <span class=\"e\">OK, but please turn it off when you're done.</span><br>❓ <span class=\"e\">Why does the girl want to use her father's computer?</span>"
+    "会話：<br><i class=\"spk w\">W</i><span class=\"e\">Dad, can I use your computer? Mine is too slow.</span><br><i class=\"spk m\">M</i><span class=\"e\">Sure. Mine is newer, so it's faster than yours.</span><br><i class=\"spk w\">W</i><span class=\"e\">Thanks. I need to finish my homework tonight.</span><br><i class=\"spk m\">M</i><span class=\"e\">OK, but please turn it off when you're done.</span><br><i class=\"spk q\">Q</i><span class=\"e\">Why does the girl want to use her father's computer?</span>"
    ],
-   "e": "👩 <span class=\"e\">Dad, can I use your computer? Mine is too slow.</span><br><small>お父さん、パソコン使ってもいい？わたしのはおそすぎるの。</small><br>👨 <span class=\"e\">Sure. Mine is newer, so it's faster than yours.</span><br><small>いいよ。お父さんのは新しいから、おまえのより速いよ。</small><br>👩 <span class=\"e\">Thanks. I need to finish my homework tonight.</span><br><small>ありがとう。今夜宿題を終わらせないといけないの。</small><br>👨 <span class=\"e\">OK, but please turn it off when you're done.</span><br><small>いいよ。でも終わったら電源を切ってね。</small><br>❓ <span class=\"e\">Why does the girl want to use her father's computer?</span><br><small>女の子はなぜお父さんのパソコンを使いたいのですか。</small><br>正解：<span class=\"e\">Her computer is slow.</span>（自分のパソコンがおそいから。）<br>Mine is too slow（わたしのはおそすぎる）と言っている。Mine＝my computer。broken（こわれた）とは言っていない。",
+   "e": "<i class=\"spk w\">W</i><span class=\"e\">Dad, can I use your computer? Mine is too slow.</span><br><small>お父さん、パソコン使ってもいい？わたしのはおそすぎるの。</small><br><i class=\"spk m\">M</i><span class=\"e\">Sure. Mine is newer, so it's faster than yours.</span><br><small>いいよ。お父さんのは新しいから、おまえのより速いよ。</small><br><i class=\"spk w\">W</i><span class=\"e\">Thanks. I need to finish my homework tonight.</span><br><small>ありがとう。今夜宿題を終わらせないといけないの。</small><br><i class=\"spk m\">M</i><span class=\"e\">OK, but please turn it off when you're done.</span><br><small>いいよ。でも終わったら電源を切ってね。</small><br><i class=\"spk q\">Q</i><span class=\"e\">Why does the girl want to use her father's computer?</span><br><small>女の子はなぜお父さんのパソコンを使いたいのですか。</small><br>正解：<span class=\"e\">Her computer is slow.</span>（自分のパソコンがおそいから。）<br>Mine is too slow（わたしのはおそすぎる）と言っている。Mine＝my computer。broken（こわれた）とは言っていない。",
    "unit": "e2-listen"
   },
   {
@@ -15636,7 +15646,7 @@
    "a": "b",
    "k": "受け身",
    "kind": "会話",
-   "t": "🔊 会話を聞いて、質問の答えを選ぼう。",
+   "t": "会話を聞いて、質問の答えを選ぼう。",
    "au": "el-86",
    "say": "This is a nice picture. Who painted it? It was painted by my grandfather. Really? He's a great artist. Thank you. He painted it fifty years ago. Question: Who painted the picture?",
    "conv": [
@@ -15673,9 +15683,9 @@
    "ans": 0,
    "h": [
     "質問の意味：だれがその絵をかきましたか。",
-    "会話：<br>👨 <span class=\"e\">This is a nice picture. Who painted it?</span><br>👩 <span class=\"e\">It was painted by my grandfather.</span><br>👨 <span class=\"e\">Really? He's a great artist.</span><br>👩 <span class=\"e\">Thank you. He painted it fifty years ago.</span><br>❓ <span class=\"e\">Who painted the picture?</span>"
+    "会話：<br><i class=\"spk m\">M</i><span class=\"e\">This is a nice picture. Who painted it?</span><br><i class=\"spk w\">W</i><span class=\"e\">It was painted by my grandfather.</span><br><i class=\"spk m\">M</i><span class=\"e\">Really? He's a great artist.</span><br><i class=\"spk w\">W</i><span class=\"e\">Thank you. He painted it fifty years ago.</span><br><i class=\"spk q\">Q</i><span class=\"e\">Who painted the picture?</span>"
    ],
-   "e": "👨 <span class=\"e\">This is a nice picture. Who painted it?</span><br><small>すてきな絵だね。だれがかいたの？</small><br>👩 <span class=\"e\">It was painted by my grandfather.</span><br><small>祖父がかいたの。</small><br>👨 <span class=\"e\">Really? He's a great artist.</span><br><small>本当？すごい画家だね。</small><br>👩 <span class=\"e\">Thank you. He painted it fifty years ago.</span><br><small>ありがとう。50年前にかいたのよ。</small><br>❓ <span class=\"e\">Who painted the picture?</span><br><small>だれがその絵をかきましたか。</small><br>正解：<span class=\"e\">The girl's grandfather.</span>（女の子のおじいさん。）<br>It was painted by my grandfather＝「祖父によってかかれた」。by のあとが、かいた人。",
+   "e": "<i class=\"spk m\">M</i><span class=\"e\">This is a nice picture. Who painted it?</span><br><small>すてきな絵だね。だれがかいたの？</small><br><i class=\"spk w\">W</i><span class=\"e\">It was painted by my grandfather.</span><br><small>祖父がかいたの。</small><br><i class=\"spk m\">M</i><span class=\"e\">Really? He's a great artist.</span><br><small>本当？すごい画家だね。</small><br><i class=\"spk w\">W</i><span class=\"e\">Thank you. He painted it fifty years ago.</span><br><small>ありがとう。50年前にかいたのよ。</small><br><i class=\"spk q\">Q</i><span class=\"e\">Who painted the picture?</span><br><small>だれがその絵をかきましたか。</small><br>正解：<span class=\"e\">The girl's grandfather.</span>（女の子のおじいさん。）<br>It was painted by my grandfather＝「祖父によってかかれた」。by のあとが、かいた人。",
    "unit": "e2-listen"
   },
   {
@@ -15684,7 +15694,7 @@
    "a": "b",
    "k": "受け身",
    "kind": "会話",
-   "t": "🔊 会話を聞いて、質問の答えを選ぼう。",
+   "t": "会話を聞いて、質問の答えを選ぼう。",
    "au": "el-87",
    "say": "What language is spoken in Canada? English and French are spoken there. Wow, two languages! Can you speak French? Only a little. I'm learning it at school. Question: What is the boy learning at school?",
    "conv": [
@@ -15721,9 +15731,9 @@
    "ans": 0,
    "h": [
     "質問の意味：男の子は学校で何を習っていますか。",
-    "会話：<br>👩 <span class=\"e\">What language is spoken in Canada?</span><br>👨 <span class=\"e\">English and French are spoken there.</span><br>👩 <span class=\"e\">Wow, two languages! Can you speak French?</span><br>👨 <span class=\"e\">Only a little. I'm learning it at school.</span><br>❓ <span class=\"e\">What is the boy learning at school?</span>"
+    "会話：<br><i class=\"spk w\">W</i><span class=\"e\">What language is spoken in Canada?</span><br><i class=\"spk m\">M</i><span class=\"e\">English and French are spoken there.</span><br><i class=\"spk w\">W</i><span class=\"e\">Wow, two languages! Can you speak French?</span><br><i class=\"spk m\">M</i><span class=\"e\">Only a little. I'm learning it at school.</span><br><i class=\"spk q\">Q</i><span class=\"e\">What is the boy learning at school?</span>"
    ],
-   "e": "👩 <span class=\"e\">What language is spoken in Canada?</span><br><small>カナダでは何語が話されているの？</small><br>👨 <span class=\"e\">English and French are spoken there.</span><br><small>英語とフランス語が話されているよ。</small><br>👩 <span class=\"e\">Wow, two languages! Can you speak French?</span><br><small>わあ、2つの言葉！フランス語は話せる？</small><br>👨 <span class=\"e\">Only a little. I'm learning it at school.</span><br><small>少しだけ。学校で習っているんだ。</small><br>❓ <span class=\"e\">What is the boy learning at school?</span><br><small>男の子は学校で何を習っていますか。</small><br>正解：<span class=\"e\">French.</span>（フランス語。）<br>Can you speak French? に Only a little. I'm learning it at school. と答えている。it＝French。",
+   "e": "<i class=\"spk w\">W</i><span class=\"e\">What language is spoken in Canada?</span><br><small>カナダでは何語が話されているの？</small><br><i class=\"spk m\">M</i><span class=\"e\">English and French are spoken there.</span><br><small>英語とフランス語が話されているよ。</small><br><i class=\"spk w\">W</i><span class=\"e\">Wow, two languages! Can you speak French?</span><br><small>わあ、2つの言葉！フランス語は話せる？</small><br><i class=\"spk m\">M</i><span class=\"e\">Only a little. I'm learning it at school.</span><br><small>少しだけ。学校で習っているんだ。</small><br><i class=\"spk q\">Q</i><span class=\"e\">What is the boy learning at school?</span><br><small>男の子は学校で何を習っていますか。</small><br>正解：<span class=\"e\">French.</span>（フランス語。）<br>Can you speak French? に Only a little. I'm learning it at school. と答えている。it＝French。",
    "unit": "e2-listen"
   },
   {
@@ -15732,7 +15742,7 @@
    "a": "o",
    "k": "過去の受け身",
    "kind": "会話",
-   "t": "🔊 会話を聞いて、質問の答えを選ぼう。",
+   "t": "会話を聞いて、質問の答えを選ぼう。",
    "au": "el-88",
    "say": "This temple is beautiful. When was it built? It was built about six hundred years ago. Wow, it's very old. Can we go inside? Yes, but we have to take off our shoes. Question: What do they have to do before they go inside?",
    "conv": [
@@ -15769,9 +15779,9 @@
    "ans": 0,
    "h": [
     "質問の意味：2人は中に入る前に何をしなければなりませんか。",
-    "会話：<br>👩 <span class=\"e\">This temple is beautiful. When was it built?</span><br>👨 <span class=\"e\">It was built about six hundred years ago.</span><br>👩 <span class=\"e\">Wow, it's very old. Can we go inside?</span><br>👨 <span class=\"e\">Yes, but we have to take off our shoes.</span><br>❓ <span class=\"e\">What do they have to do before they go inside?</span>"
+    "会話：<br><i class=\"spk w\">W</i><span class=\"e\">This temple is beautiful. When was it built?</span><br><i class=\"spk m\">M</i><span class=\"e\">It was built about six hundred years ago.</span><br><i class=\"spk w\">W</i><span class=\"e\">Wow, it's very old. Can we go inside?</span><br><i class=\"spk m\">M</i><span class=\"e\">Yes, but we have to take off our shoes.</span><br><i class=\"spk q\">Q</i><span class=\"e\">What do they have to do before they go inside?</span>"
    ],
-   "e": "👩 <span class=\"e\">This temple is beautiful. When was it built?</span><br><small>このお寺、きれいね。いつ建てられたの？</small><br>👨 <span class=\"e\">It was built about six hundred years ago.</span><br><small>600年くらい前に建てられたんだ。</small><br>👩 <span class=\"e\">Wow, it's very old. Can we go inside?</span><br><small>わあ、とても古いのね。中に入れる？</small><br>👨 <span class=\"e\">Yes, but we have to take off our shoes.</span><br><small>うん。でもくつをぬがないといけないよ。</small><br>❓ <span class=\"e\">What do they have to do before they go inside?</span><br><small>2人は中に入る前に何をしなければなりませんか。</small><br>正解：<span class=\"e\">Take off their shoes.</span>（くつをぬぐ。）<br>最後に we have to take off our shoes と言っている。質問は最後のほうの答えになることが多い。最後まで集中して聞こう。",
+   "e": "<i class=\"spk w\">W</i><span class=\"e\">This temple is beautiful. When was it built?</span><br><small>このお寺、きれいね。いつ建てられたの？</small><br><i class=\"spk m\">M</i><span class=\"e\">It was built about six hundred years ago.</span><br><small>600年くらい前に建てられたんだ。</small><br><i class=\"spk w\">W</i><span class=\"e\">Wow, it's very old. Can we go inside?</span><br><small>わあ、とても古いのね。中に入れる？</small><br><i class=\"spk m\">M</i><span class=\"e\">Yes, but we have to take off our shoes.</span><br><small>うん。でもくつをぬがないといけないよ。</small><br><i class=\"spk q\">Q</i><span class=\"e\">What do they have to do before they go inside?</span><br><small>2人は中に入る前に何をしなければなりませんか。</small><br>正解：<span class=\"e\">Take off their shoes.</span>（くつをぬぐ。）<br>最後に we have to take off our shoes と言っている。質問は最後のほうの答えになることが多い。最後まで集中して聞こう。",
    "unit": "e2-listen"
   },
   {
@@ -15780,7 +15790,7 @@
    "a": "h",
    "k": "受け身",
    "kind": "会話",
-   "t": "🔊 会話を聞いて、質問の答えを選ぼう。",
+   "t": "会話を聞いて、質問の答えを選ぼう。",
    "au": "el-89",
    "say": "Did you go to Mike's birthday party? No, I wasn't invited. Oh, really? Maybe he forgot to send you a card. Maybe. I'll ask him tomorrow. Question: What will the boy do tomorrow?",
    "conv": [
@@ -15817,9 +15827,9 @@
    "ans": 0,
    "h": [
     "質問の意味：男の子は明日何をしますか。",
-    "会話：<br>👩 <span class=\"e\">Did you go to Mike's birthday party?</span><br>👨 <span class=\"e\">No, I wasn't invited.</span><br>👩 <span class=\"e\">Oh, really? Maybe he forgot to send you a card.</span><br>👨 <span class=\"e\">Maybe. I'll ask him tomorrow.</span><br>❓ <span class=\"e\">What will the boy do tomorrow?</span>"
+    "会話：<br><i class=\"spk w\">W</i><span class=\"e\">Did you go to Mike's birthday party?</span><br><i class=\"spk m\">M</i><span class=\"e\">No, I wasn't invited.</span><br><i class=\"spk w\">W</i><span class=\"e\">Oh, really? Maybe he forgot to send you a card.</span><br><i class=\"spk m\">M</i><span class=\"e\">Maybe. I'll ask him tomorrow.</span><br><i class=\"spk q\">Q</i><span class=\"e\">What will the boy do tomorrow?</span>"
    ],
-   "e": "👩 <span class=\"e\">Did you go to Mike's birthday party?</span><br><small>マイクの誕生日パーティーに行った？</small><br>👨 <span class=\"e\">No, I wasn't invited.</span><br><small>ううん。招待されなかったんだ。</small><br>👩 <span class=\"e\">Oh, really? Maybe he forgot to send you a card.</span><br><small>えっ、本当？たぶんカードを送るのをわすれたのよ。</small><br>👨 <span class=\"e\">Maybe. I'll ask him tomorrow.</span><br><small>そうかも。明日聞いてみるよ。</small><br>❓ <span class=\"e\">What will the boy do tomorrow?</span><br><small>男の子は明日何をしますか。</small><br>正解：<span class=\"e\">Ask Mike about the party.</span>（マイクにパーティーのことを聞く。）<br>I'll ask him tomorrow（明日彼に聞く）と言っている。him＝Mike。card を送るのはマイクがわすれたかもしれないこと。",
+   "e": "<i class=\"spk w\">W</i><span class=\"e\">Did you go to Mike's birthday party?</span><br><small>マイクの誕生日パーティーに行った？</small><br><i class=\"spk m\">M</i><span class=\"e\">No, I wasn't invited.</span><br><small>ううん。招待されなかったんだ。</small><br><i class=\"spk w\">W</i><span class=\"e\">Oh, really? Maybe he forgot to send you a card.</span><br><small>えっ、本当？たぶんカードを送るのをわすれたのよ。</small><br><i class=\"spk m\">M</i><span class=\"e\">Maybe. I'll ask him tomorrow.</span><br><small>そうかも。明日聞いてみるよ。</small><br><i class=\"spk q\">Q</i><span class=\"e\">What will the boy do tomorrow?</span><br><small>男の子は明日何をしますか。</small><br>正解：<span class=\"e\">Ask Mike about the party.</span>（マイクにパーティーのことを聞く。）<br>I'll ask him tomorrow（明日彼に聞く）と言っている。him＝Mike。card を送るのはマイクがわすれたかもしれないこと。",
    "unit": "e2-listen"
   },
   {
@@ -15828,7 +15838,7 @@
    "a": "h",
    "k": "不定詞（目的）",
    "kind": "会話",
-   "t": "🔊 会話を聞いて、質問の答えを選ぼう。",
+   "t": "会話を聞いて、質問の答えを選ぼう。",
    "au": "el-90",
    "say": "Excuse me. Is this seat free? Yes, it is. Please sit down. Thank you. Are you going to Kyoto, too? No, I'm getting off at the next station to visit my aunt. Question: Where is the woman going?",
    "conv": [
@@ -15865,10 +15875,1337 @@
    "ans": 0,
    "h": [
     "質問の意味：女の人はどこへ行くところですか。",
-    "会話：<br>👨 <span class=\"e\">Excuse me. Is this seat free?</span><br>👩 <span class=\"e\">Yes, it is. Please sit down.</span><br>👨 <span class=\"e\">Thank you. Are you going to Kyoto, too?</span><br>👩 <span class=\"e\">No, I'm getting off at the next station to visit my aunt.</span><br>❓ <span class=\"e\">Where is the woman going?</span>"
+    "会話：<br><i class=\"spk m\">M</i><span class=\"e\">Excuse me. Is this seat free?</span><br><i class=\"spk w\">W</i><span class=\"e\">Yes, it is. Please sit down.</span><br><i class=\"spk m\">M</i><span class=\"e\">Thank you. Are you going to Kyoto, too?</span><br><i class=\"spk w\">W</i><span class=\"e\">No, I'm getting off at the next station to visit my aunt.</span><br><i class=\"spk q\">Q</i><span class=\"e\">Where is the woman going?</span>"
    ],
-   "e": "👨 <span class=\"e\">Excuse me. Is this seat free?</span><br><small>すみません。この席、空いていますか。</small><br>👩 <span class=\"e\">Yes, it is. Please sit down.</span><br><small>はい、空いています。どうぞ。</small><br>👨 <span class=\"e\">Thank you. Are you going to Kyoto, too?</span><br><small>ありがとう。あなたも京都へ行くのですか。</small><br>👩 <span class=\"e\">No, I'm getting off at the next station to visit my aunt.</span><br><small>いいえ。おばに会うために次の駅でおります。</small><br>❓ <span class=\"e\">Where is the woman going?</span><br><small>女の人はどこへ行くところですか。</small><br>正解：<span class=\"e\">To her aunt's house.</span>（おばさんの家。）<br>Kyoto は男の人が行く場所。女の人は No と言って、to visit my aunt（おばに会うために）次の駅でおりる。",
+   "e": "<i class=\"spk m\">M</i><span class=\"e\">Excuse me. Is this seat free?</span><br><small>すみません。この席、空いていますか。</small><br><i class=\"spk w\">W</i><span class=\"e\">Yes, it is. Please sit down.</span><br><small>はい、空いています。どうぞ。</small><br><i class=\"spk m\">M</i><span class=\"e\">Thank you. Are you going to Kyoto, too?</span><br><small>ありがとう。あなたも京都へ行くのですか。</small><br><i class=\"spk w\">W</i><span class=\"e\">No, I'm getting off at the next station to visit my aunt.</span><br><small>いいえ。おばに会うために次の駅でおります。</small><br><i class=\"spk q\">Q</i><span class=\"e\">Where is the woman going?</span><br><small>女の人はどこへ行くところですか。</small><br>正解：<span class=\"e\">To her aunt's house.</span>（おばさんの家。）<br>Kyoto は男の人が行く場所。女の人は No と言って、to visit my aunt（おばに会うために）次の駅でおりる。",
    "unit": "e2-listen"
+  },
+  {
+   "id": "H1-01",
+   "lv": 1,
+   "a": "b",
+   "k": "江戸幕府のしくみ",
+   "t": "1600年の関ヶ原の戦いに勝ち、1603年に征夷大将軍になって江戸幕府を開いたのはだれ？",
+   "c": [
+    "徳川家康",
+    "豊臣秀吉",
+    "織田信長",
+    "徳川家光"
+   ],
+   "ans": 0,
+   "h": [
+    "「江戸幕府」の初代将軍。",
+    "名字は「徳川」。家光は3代目。"
+   ],
+   "e": "徳川家康。関ヶ原の戦い（1600年）で石田三成らに勝ち、1603年に征夷大将軍になった。<br><b>いまでいうと</b>：全国の大会で優勝したチームが、そのままリーグのルールを決める立場になったようなもの。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "h2-edo"
+  },
+  {
+   "id": "H1-02",
+   "lv": 1,
+   "a": "b",
+   "k": "江戸幕府のしくみ",
+   "t": "関ヶ原の戦いのころから徳川家に従い、江戸から遠い場所に置かれることが多かった大名を何という？",
+   "c": [
+    "外様大名",
+    "譜代大名",
+    "親藩",
+    "旗本"
+   ],
+   "ans": 0,
+   "h": [
+    "大名は「親藩・譜代・外様」の3つに分けられた。",
+    "「外（そと）」から来た、新しい家来。"
+   ],
+   "e": "外様大名。親藩＝徳川の一族、譜代＝関ヶ原より前からの家来、外様＝関ヶ原のころから従った大名。外様は信用されにくく、江戸から遠くに置かれた。<br><b>いまでいうと</b>：合併した別の会社から来た人は、本社から遠い支店に配属されるイメージ。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "h2-edo"
+  },
+  {
+   "id": "H1-03",
+   "lv": 1,
+   "a": "b",
+   "k": "江戸幕府のしくみ",
+   "t": "大名が守るべききまりとして、江戸幕府が定めた法律は？",
+   "c": [
+    "武家諸法度",
+    "御成敗式目",
+    "十七条の憲法",
+    "公事方御定書"
+   ],
+   "ans": 0,
+   "h": [
+    "「武家（武士）」の「諸（いろいろな）」「法度（きまり）」。",
+    "御成敗式目は鎌倉時代、十七条の憲法は聖徳太子。"
+   ],
+   "e": "武家諸法度。城を勝手に修理しない・大名どうしで勝手に結婚しない、などを定め、破った大名は領地を取り上げられることもあった。<br><b>いまでいうと</b>：会社の「就業規則」。破ると処分される。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "h2-edo"
+  },
+  {
+   "id": "H1-04",
+   "lv": 2,
+   "a": "k",
+   "k": "江戸幕府のしくみ",
+   "kind": "いまでいうと",
+   "t": "3代将軍の徳川家光が制度にした「参勤交代」。いまの会社にたとえると、いちばん近いのはどれ？",
+   "c": [
+    "支店長を1年おきに本社と支店で働かせ、家族は本社のある東京に住まわせる",
+    "社員全員の給料を同じにする",
+    "外国の会社との取り引きを禁止する",
+    "社員の意見を投書箱で集める"
+   ],
+   "ans": 0,
+   "h": [
+    "参勤交代では、大名は1年おきに江戸と領地を行き来した。",
+    "大名の妻と子は、どこに住まわされた？"
+   ],
+   "e": "参勤交代では、大名は1年おきに江戸と領地を往復し、妻と子は江戸に住まわされた。大名行列の費用や江戸での生活費で大名のお金が減り、幕府にさからう力が弱まった。<br><b>いまでいうと</b>：支店長に毎年の大移動と東京での二重生活をさせて、お金と力を使わせるしくみ。家族は本社のそばにいるので、うらぎりにくい。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "h2-edo"
+  },
+  {
+   "id": "H1-05",
+   "lv": 2,
+   "a": "o",
+   "k": "江戸幕府のしくみ",
+   "kind": "年代ならべかえ",
+   "t": "江戸幕府ができるまでのできごとを、古い順にならべよう。",
+   "ord": [
+    [
+     "関ヶ原の戦いで徳川家康が勝つ",
+     0
+    ],
+    [
+     "家康が征夷大将軍になり、江戸幕府を開く",
+     1
+    ],
+    [
+     "大阪の陣で豊臣氏がほろびる",
+     2
+    ]
+   ],
+   "ans": [
+    0,
+    1,
+    2
+   ],
+   "h": [
+    "関ヶ原の戦いは1600年。",
+    "豊臣氏は、幕府ができたあとも大阪城に残っていた。"
+   ],
+   "e": "関ヶ原の戦い（1600年）→ 江戸幕府を開く（1603年）→ 大阪の陣で豊臣氏がほろびる（1614〜15年）。幕府を開いたあとも大阪城の豊臣氏は残っていて、家康は最後のライバルを大阪の陣でたおした。<br><b>いまでいうと</b>：ライバル会社に勝って社長になったあと、残っていた元の創業家をついに退場させた流れ。",
+   "steps": 3,
+   "novel": 0,
+   "unit": "h2-edo"
+  },
+  {
+   "id": "H1-06",
+   "lv": 3,
+   "a": "h",
+   "k": "江戸幕府のしくみ",
+   "kind": "だれのセリフ",
+   "t": "だれのセリフ？<br>「わたしは生まれながらの将軍である。大名たちは家来として扱う。これからは1年おきに江戸に来てもらうぞ。」",
+   "c": [
+    "徳川家光",
+    "徳川家康",
+    "徳川吉宗",
+    "徳川綱吉"
+   ],
+   "ans": 0,
+   "h": [
+    "戦国時代を知らない、3代目の将軍。",
+    "参勤交代を制度にした将軍。"
+   ],
+   "e": "徳川家光（3代将軍）。生まれたときから幕府があった将軍で、武家諸法度に参勤交代を加えた。鎖国を完成させたのも家光の時代。<br><b>いまでいうと</b>：創業者の孫の3代目社長。「最初から社長の家に生まれた」強気なリーダー。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "h2-edo"
+  },
+  {
+   "id": "H1-07",
+   "lv": 2,
+   "a": "k",
+   "k": "江戸幕府のしくみ",
+   "kind": "グラフ",
+   "t": "下のグラフの A にあてはまる身分は？",
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 320 120\" role=\"img\" aria-label=\"図\" style=\"max-width:320px;margin:0 auto\"><text x=\"160\" y=\"16\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"middle\">江戸時代の身分別の人口の割合（およそ）</text><rect x=\"14.0\" y=\"30\" width=\"248.2\" height=\"44\" fill=\"#cfd0d8\"/><text x=\"138.1\" y=\"57\" font-family=\"ZKG,sans-serif\" font-size=\"14\" fill=\"#0b0b10\" text-anchor=\"middle\">A</text><rect x=\"262.2\" y=\"30\" width=\"20.4\" height=\"44\" fill=\"#8f909c\"/><rect x=\"282.6\" y=\"30\" width=\"14.6\" height=\"44\" fill=\"#5d5e69\"/><rect x=\"297.2\" y=\"30\" width=\"8.8\" height=\"44\" fill=\"#3a3a46\"/><g font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\"><text x=\"14\" y=\"96\">A 約85%</text><text x=\"104\" y=\"96\">B 約7%</text><text x=\"184\" y=\"96\">町人 約5%</text><text x=\"14\" y=\"112\">その他 約3%</text></g></svg>"
+   },
+   "c": [
+    "百姓",
+    "武士",
+    "町人",
+    "公家"
+   ],
+   "ans": 0,
+   "h": [
+    "A は全体の約85％。いちばん多い身分。",
+    "農村でくらし、年貢（米）を納めた人たち。"
+   ],
+   "e": "A は百姓（約85％）、B は武士（約7％）。人口のほとんどは農村の百姓で、百姓が納める年貢（米）が幕府や藩の収入の中心だった。<br><b>いまでいうと</b>：国の税金の大部分を、人数の一番多いグループが支えていたイメージ。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "h2-edo"
+  },
+  {
+   "id": "H1-08",
+   "lv": 3,
+   "a": "o",
+   "k": "江戸幕府のしくみ",
+   "t": "百姓を5戸ほどずつまとめ、年貢を納めることや犯罪の防止に、共同で責任を負わせたしくみは？",
+   "c": [
+    "五人組",
+    "株仲間",
+    "寺子屋",
+    "座"
+   ],
+   "ans": 0,
+   "h": [
+    "「5」がつくしくみ。",
+    "1人が年貢を納めないと、グループ全員の責任になる。"
+   ],
+   "e": "五人組。年貢を確実に納めさせ、おたがいを見張らせるためのしくみ。株仲間は商人の同業者組合、座は室町時代の商工業者の組合。<br><b>いまでいうと</b>：班の連帯責任。1人が宿題を出さないと、班全員が残される。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "h2-edo"
+  },
+  {
+   "id": "H1-09",
+   "lv": 1,
+   "a": "b",
+   "k": "鎖国への道",
+   "t": "1637年、キリスト教徒への弾圧と重い年貢に苦しんだ人々が、天草四郎（益田時貞）を大将にしておこした一揆は？",
+   "c": [
+    "島原・天草一揆",
+    "大塩平八郎の乱",
+    "正長の土一揆",
+    "山城国一揆"
+   ],
+   "ans": 0,
+   "h": [
+    "九州の島原（長崎県）と天草（熊本県）でおきた。",
+    "大将は少年の天草四郎。"
+   ],
+   "e": "島原・天草一揆（1637年）。幕府は大軍を送ってしずめたあと、キリスト教の取りしまりをいっそう強め、ポルトガル船の来航を禁止した。<br><b>いまでいうと</b>：信じるものを取り上げられ、税も重い。がまんの限界をこえた人たちの大きな反乱。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "h2-edo"
+  },
+  {
+   "id": "H1-10",
+   "lv": 1,
+   "a": "b",
+   "k": "鎖国への道",
+   "t": "鎖国のあいだ、長崎の出島で貿易を許されたヨーロッパの国は？",
+   "c": [
+    "オランダ",
+    "ポルトガル",
+    "スペイン",
+    "イギリス"
+   ],
+   "ans": 0,
+   "h": [
+    "ヨーロッパで1か国だけ。",
+    "のちに「蘭学（らんがく）」の「蘭」になった国。"
+   ],
+   "e": "オランダ。キリスト教を広めないと約束したので、出島での貿易を許された。ポルトガルとスペインは布教をしたため来航を禁止された。<br><b>いまでいうと</b>：「宣伝（布教）はしません、商売だけします」と約束した会社だけが取り引きを続けられた。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "h2-edo"
+  },
+  {
+   "id": "H1-11",
+   "lv": 3,
+   "a": "k",
+   "k": "鎖国への道",
+   "kind": "表",
+   "t": "鎖国のあいだも、日本には外国とつながる「4つの窓口」があった。下の表の ア〜ウ にあてはまる組み合わせは？",
+   "fig": {
+    "table": [
+     [
+      "窓口",
+      "相手"
+     ],
+     [
+      "長崎",
+      "オランダ・中国"
+     ],
+     [
+      "対馬藩",
+      "ア"
+     ],
+     [
+      "薩摩藩",
+      "イ"
+     ],
+     [
+      "松前藩",
+      "ウ"
+     ]
+    ]
+   },
+   "c": [
+    "ア 朝鮮　イ 琉球王国　ウ アイヌの人々",
+    "ア 琉球王国　イ 朝鮮　ウ アイヌの人々",
+    "ア 朝鮮　イ アイヌの人々　ウ 琉球王国",
+    "ア アイヌの人々　イ 琉球王国　ウ 朝鮮"
+   ],
+   "ans": 0,
+   "h": [
+    "対馬は九州と朝鮮半島のあいだ、薩摩は今の鹿児島県、松前は今の北海道。",
+    "それぞれ、いちばん近い相手を考えよう。"
+   ],
+   "e": "対馬藩＝朝鮮（朝鮮通信使が江戸に来た）、薩摩藩＝琉球王国、松前藩＝蝦夷地のアイヌの人々。長崎ではオランダ・中国と貿易した。「鎖国」でも完全に閉じていたわけではない。<br><b>いまでいうと</b>：本社が窓口を4つにしぼって、決まった支店だけが外国と取り引きしていたイメージ。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "h2-edo"
+  },
+  {
+   "id": "H1-12",
+   "lv": 1,
+   "a": "o",
+   "k": "鎖国への道",
+   "t": "江戸幕府が人々に、キリストや聖母マリアの像をふませた「絵踏」。そのねらいは？",
+   "c": [
+    "キリスト教徒を見つけ出すため",
+    "年貢の量を決めるため",
+    "外国人を見分けるため",
+    "寺子屋の入学試験のため"
+   ],
+   "ans": 0,
+   "h": [
+    "キリスト教を信じる人は、像をふむのをためらう。",
+    "幕府はキリスト教を禁止していた。"
+   ],
+   "e": "キリスト教徒を見つけ出すため。人々は寺の檀家にもなり、キリスト教徒でないことを寺に証明させた（寺請制度）。<br><b>いまでいうと</b>：ふむのをためらうかどうかで、こっそり信じている人を見分ける「チェック」。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "h2-edo"
+  },
+  {
+   "id": "H1-13",
+   "lv": 3,
+   "a": "h",
+   "k": "鎖国への道",
+   "kind": "つながり",
+   "t": "キリスト教が禁止され、鎖国が完成するまでの流れになるように、原因から結果の順にならべよう。",
+   "ord": [
+    [
+     "キリスト教の信者がふえ、幕府が「教えが広まると支配がゆらぐ」と心配する",
+     0
+    ],
+    [
+     "幕府がキリスト教を禁止し、信者をきびしく取りしまる",
+     1
+    ],
+    [
+     "島原・天草一揆がおきる",
+     2
+    ],
+    [
+     "ポルトガル船の来航を禁止し、オランダ商館を出島に移す",
+     3
+    ]
+   ],
+   "ans": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "h": [
+    "まず「心配」、次に「禁止」。",
+    "一揆のあとに、幕府はさらにきびしくした。"
+   ],
+   "e": "信者がふえる → 禁止して取りしまる → 島原・天草一揆（1637年）→ ポルトガル船の来航禁止（1639年）・オランダ商館を出島へ（1641年）。一揆が、鎖国を完成させる決め手になった。<br><b>いまでいうと</b>：「心配 → 禁止 → 反発 → さらに強い規制」は、いまのニュースでもよくある流れ。",
+   "steps": 4,
+   "novel": 0,
+   "unit": "h2-edo"
+  },
+  {
+   "id": "H1-14",
+   "lv": 4,
+   "a": "h",
+   "k": "鎖国への道",
+   "kind": "理由",
+   "t": "ヨーロッパの国の中で、オランダだけが鎖国中も日本と貿易を続けられた理由は？",
+   "c": [
+    "キリスト教を広める活動をしなかったから",
+    "日本からいちばん近い国だったから",
+    "島原・天草一揆で一揆軍を助けたから",
+    "日本に鉄砲を伝えた国だったから"
+   ],
+   "ans": 0,
+   "h": [
+    "幕府がいちばんおそれていたのは何？",
+    "ポルトガルやスペインとのちがいを考えよう。"
+   ],
+   "e": "オランダは布教をせず、貿易だけを行ったから。鉄砲を伝えたのはポルトガル人。オランダは一揆軍ではなく、幕府の側に協力した。<br><b>いまでいうと</b>：「売り込みだけで、宗教の勧誘はしません」という取り引き先だけ残した。",
+   "steps": 2,
+   "novel": 1,
+   "unit": "h2-edo"
+  },
+  {
+   "id": "H1-15",
+   "lv": 4,
+   "a": "k",
+   "k": "鎖国への道",
+   "kind": "ひとことで説明",
+   "t": "「鎖国」のねらいを説明した文として、いちばんよいものは？",
+   "c": [
+    "キリスト教を禁止し、外国との貿易や情報を幕府が独占して管理するため",
+    "外国に攻められないよう、すべての国との交流を完全にやめるため",
+    "日本の文化を海外に広めるため",
+    "大名どうしの戦いをやめさせるため"
+   ],
+   "ans": 0,
+   "h": [
+    "鎖国中も、オランダ・中国などとは交流があった。",
+    "「完全にやめる」はまちがい。だれが貿易をにぎった？"
+   ],
+   "e": "キリスト教の禁止と、貿易・情報の幕府による独占（管理）がねらい。大名が勝手に貿易で力をつけるのも防いだ。「完全に閉ざした」わけではない点がテストでよく出る。<br><b>いまでいうと</b>：本社が海外との取り引きを独占して、支店が勝手にもうけないようにした。",
+   "steps": 2,
+   "novel": 1,
+   "unit": "h2-edo"
+  },
+  {
+   "id": "H1-16",
+   "lv": 1,
+   "a": "b",
+   "k": "産業・都市・交通",
+   "t": "全国から年貢米や特産物が集まり、江戸時代に「天下の台所」とよばれた都市は？",
+   "c": [
+    "大阪",
+    "江戸",
+    "京都",
+    "長崎"
+   ],
+   "ans": 0,
+   "h": [
+    "江戸＝将軍のおひざもと、京都＝朝廷がある都市。",
+    "諸藩の蔵屋敷がたくさん置かれた、商業の中心。"
+   ],
+   "e": "大阪。諸藩が蔵屋敷を置き、年貢米や特産物を売ってお金にかえた。江戸＝「将軍のおひざもと」、京都＝朝廷があり文化の中心。この3つを「三都」という。<br><b>いまでいうと</b>：全国の商品が集まる、日本最大の「物流センター」兼「市場」。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "h2-edo"
+  },
+  {
+   "id": "H1-17",
+   "lv": 2,
+   "a": "b",
+   "k": "産業・都市・交通",
+   "t": "稲の穂からもみを取る作業（脱穀）を、それまでよりずっと速くした江戸時代の農具は？",
+   "c": [
+    "千歯こき",
+    "備中ぐわ",
+    "唐箕",
+    "石包丁"
+   ],
+   "ans": 0,
+   "h": [
+    "歯がたくさんならんだ道具に、稲をはさんで引く。",
+    "備中ぐわは田畑を深く耕す道具。"
+   ],
+   "e": "千歯こき。備中ぐわ＝深く耕す、唐箕＝風でもみとごみを分ける。石包丁は弥生時代。新しい農具で、少ない人数でも多くの米を作れるようになった。<br><b>いまでいうと</b>：手作業を何倍も速くした「新しい機械」。仕事の効率化。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "h2-edo"
+  },
+  {
+   "id": "H1-18",
+   "lv": 2,
+   "a": "o",
+   "k": "産業・都市・交通",
+   "t": "東海道・中山道などの「五街道」は、どこを起点（スタート）にしていた？",
+   "c": [
+    "江戸の日本橋",
+    "大阪城",
+    "京都の御所",
+    "長崎の出島"
+   ],
+   "ans": 0,
+   "h": [
+    "五街道は、幕府のある都市から全国へのびていた。",
+    "いまも道路の「日本の中心」とされる橋。"
+   ],
+   "e": "江戸の日本橋。参勤交代の大名行列も五街道を通った。街道には宿場が置かれ、関所で人の出入りを調べた。<br><b>いまでいうと</b>：高速道路の「起点」。いまも日本橋には「日本国道路元標」がある。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "h2-edo"
+  },
+  {
+   "id": "H1-19",
+   "lv": 3,
+   "a": "k",
+   "k": "産業・都市・交通",
+   "kind": "いまでいうと",
+   "t": "江戸時代の商人がつくった「株仲間」。いまの社会でいちばん近いものは？",
+   "c": [
+    "同じ業種の会社が集まる業界団体",
+    "会社の株を持っている株主",
+    "生徒会",
+    "町内会の防犯パトロール"
+   ],
+   "ans": 0,
+   "h": [
+    "「株」でも、株式会社の株とはちがう。",
+    "同じ商売の人たちがまとまって、何をした？"
+   ],
+   "e": "株仲間は、同じ商売の商人どうしの組合。幕府や藩に税（営業税）を納めるかわりに、その商売を独占する権利を認められた。<br><b>いまでいうと</b>：業界団体。仲間うちで値段やルールを決めるので、新しい店が入りにくくなる面もある。",
+   "steps": 2,
+   "novel": 1,
+   "unit": "h2-edo"
+  },
+  {
+   "id": "H1-20",
+   "lv": 3,
+   "a": "h",
+   "k": "産業・都市・交通",
+   "kind": "つながり",
+   "t": "大阪が「天下の台所」になった流れになるように、原因から結果の順にならべよう。",
+   "ord": [
+    [
+     "新田開発や農具の改良が進む",
+     0
+    ],
+    [
+     "米の生産量がふえる",
+     1
+    ],
+    [
+     "諸藩が年貢米や特産物を大阪の蔵屋敷に運び、売ってお金にかえる",
+     2
+    ],
+    [
+     "大阪が全国の商業の中心になる",
+     3
+    ]
+   ],
+   "ans": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "h": [
+    "まず「作る力」が上がる。",
+    "ふえた米は、お金にかえる必要があった。どこで？"
+   ],
+   "e": "新田開発・農具の改良 → 米がふえる → 諸藩が大阪の蔵屋敷で米を売る → 大阪が「天下の台所」に。武士は給料を米でもらっていたので、米をお金にかえる大きな市場が必要だった。<br><b>いまでいうと</b>：生産がふえる → 売り場が一か所に集まる → その町が経済の中心になる。",
+   "steps": 4,
+   "novel": 0,
+   "unit": "h2-edo"
+  },
+  {
+   "id": "H1-21",
+   "lv": 4,
+   "a": "k",
+   "k": "産業・都市・交通",
+   "kind": "グラフ",
+   "t": "下のグラフは、日本の耕地面積の変化です。グラフからわかることとして正しいものは？",
+   "fig": {
+    "svg": "<svg viewBox=\"0 0 320 210\" role=\"img\" aria-label=\"図\" style=\"max-width:320px;margin:0 auto\"><text x=\"160.0\" y=\"14\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"middle\">日本の耕地面積の変化</text><line x1=\"46\" y1=\"172.0\" x2=\"306\" y2=\"172.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"40\" y=\"176.0\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\" text-anchor=\"end\">0</text><line x1=\"46\" y1=\"122.7\" x2=\"306\" y2=\"122.7\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"40\" y=\"126.7\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\" text-anchor=\"end\">100</text><line x1=\"46\" y1=\"73.3\" x2=\"306\" y2=\"73.3\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"40\" y=\"77.3\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\" text-anchor=\"end\">200</text><line x1=\"46\" y1=\"24.0\" x2=\"306\" y2=\"24.0\" stroke=\"#3a3a46\" stroke-width=\"1\"/><text x=\"40\" y=\"28.0\" font-family=\"ZKG,sans-serif\" font-size=\"11\" fill=\"#a0a0ad\" text-anchor=\"end\">300</text><rect x=\"67.7\" y=\"125.1\" width=\"43.3\" height=\"46.9\" rx=\"3\" fill=\"#cfd0d8\" fill-opacity=\".85\"/><text x=\"89.3\" y=\"119.1\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#f3f3f6\" text-anchor=\"middle\">約95</text><text x=\"89.3\" y=\"188.0\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"middle\">1450年ごろ</text><rect x=\"154.3\" y=\"93.1\" width=\"43.3\" height=\"78.9\" rx=\"3\" fill=\"#cfd0d8\" fill-opacity=\".85\"/><text x=\"176.0\" y=\"87.1\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#f3f3f6\" text-anchor=\"middle\">約160</text><text x=\"176.0\" y=\"188.0\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"middle\">1600年ごろ</text><rect x=\"241.0\" y=\"24.0\" width=\"43.3\" height=\"148.0\" rx=\"3\" fill=\"#cfd0d8\" fill-opacity=\".85\"/><text x=\"262.7\" y=\"18.0\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#f3f3f6\" text-anchor=\"middle\">約300</text><text x=\"262.7\" y=\"188.0\" font-family=\"ZKG,sans-serif\" font-size=\"12\" fill=\"#a0a0ad\" text-anchor=\"middle\">1720年ごろ</text><text x=\"4\" y=\"16\" font-family=\"ZKG,sans-serif\" font-size=\"10\" fill=\"#a0a0ad\">（万町歩）</text></svg>"
+   },
+   "c": [
+    "江戸時代の前半（1600年ごろ〜1720年ごろ）に、耕地面積が大きくふえた",
+    "1450年ごろから1600年ごろのあいだが、いちばんふえた",
+    "1720年ごろの耕地面積は、1450年ごろの5倍以上になった",
+    "江戸時代に入ると、耕地面積はへった"
+   ],
+   "ans": 0,
+   "h": [
+    "となりどうしの差を計算しよう。",
+    "1600年→1720年は約140万町歩ふえた。300÷95 は何倍？"
+   ],
+   "e": "1450年→1600年は約65万町歩、1600年→1720年は約140万町歩ふえた。江戸時代の前半に新田開発が進んだから。1720年ごろは1450年ごろの約3倍（5倍以上ではない）。<br><b>いまでいうと</b>：会社が「新しい工場」をどんどん建てて、生産できる量を一気に2倍近くにした時期。",
+   "steps": 3,
+   "novel": 1,
+   "unit": "h2-edo"
+  },
+  {
+   "id": "H1-22",
+   "lv": 1,
+   "a": "b",
+   "k": "元禄文化と化政文化",
+   "t": "17世紀末〜18世紀はじめに栄えた「元禄文化」。その中心になった地域は？",
+   "c": [
+    "上方（大阪・京都）",
+    "江戸",
+    "長崎",
+    "鎌倉"
+   ],
+   "ans": 0,
+   "h": [
+    "元禄文化は「上方」の町人の文化。",
+    "あとの化政文化は「江戸」が中心。"
+   ],
+   "e": "上方（大阪・京都）。経済力をつけた上方の町人が担い手になった。19世紀はじめの化政文化は江戸が中心。<br><b>いまでいうと</b>：流行の発信地が、まず大阪・京都、あとで東京にうつったイメージ。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "h2-edo"
+  },
+  {
+   "id": "H1-23",
+   "lv": 2,
+   "a": "o",
+   "k": "元禄文化と化政文化",
+   "kind": "だれのセリフ",
+   "t": "だれのセリフ？<br>「人形浄瑠璃の脚本を書いている。大阪の曽根崎で本当にあった心中事件をもとにした『曽根崎心中』が大当たりしたぞ。」",
+   "c": [
+    "近松門左衛門",
+    "井原西鶴",
+    "松尾芭蕉",
+    "菱川師宣"
+   ],
+   "ans": 0,
+   "h": [
+    "人形浄瑠璃や歌舞伎の「脚本家」。",
+    "井原西鶴は小説（浮世草子）、芭蕉は俳諧。"
+   ],
+   "e": "近松門左衛門。曽根崎は、いまの大阪・梅田の近く（お初天神）。井原西鶴＝浮世草子（町人の小説）、松尾芭蕉＝俳諧、菱川師宣＝浮世絵「見返り美人図」。<br><b>いまでいうと</b>：実際のニュースをもとにした大ヒットドラマの脚本家。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "h2-edo"
+  },
+  {
+   "id": "H1-24",
+   "lv": 2,
+   "a": "b",
+   "k": "元禄文化と化政文化",
+   "kind": "だれのセリフ",
+   "t": "だれのセリフ？<br>「弟子と東北・北陸を旅しながら俳諧（俳句）をよみ、紀行文『奥の細道』を書いた。」",
+   "c": [
+    "松尾芭蕉",
+    "井原西鶴",
+    "近松門左衛門",
+    "本居宣長"
+   ],
+   "ans": 0,
+   "h": [
+    "「古池や　蛙飛びこむ　水の音」の作者。",
+    "俳諧を芸術にまで高めた人。"
+   ],
+   "e": "松尾芭蕉（元禄文化）。「奥の細道」は東北・北陸を旅したときの紀行文。<br><b>いまでいうと</b>：旅をしながら短いことばで発信した、江戸時代の「旅の投稿者」。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "h2-edo"
+  },
+  {
+   "id": "H1-25",
+   "lv": 1,
+   "a": "k",
+   "k": "元禄文化と化政文化",
+   "t": "富士山をいろいろな場所からえがいた浮世絵「富嶽三十六景」の作者は？",
+   "c": [
+    "葛飾北斎",
+    "歌川広重",
+    "菱川師宣",
+    "喜多川歌麿"
+   ],
+   "ans": 0,
+   "h": [
+    "化政文化の浮世絵師。大波の絵が世界的に有名。",
+    "歌川広重は「東海道五十三次」。"
+   ],
+   "e": "葛飾北斎（化政文化）。歌川広重＝東海道五十三次、喜多川歌麿＝美人画、菱川師宣＝見返り美人図（元禄文化）。北斎の絵は海外の画家にも影響をあたえた。<br><b>いまでいうと</b>：世界でバズった日本のイラストレーター。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "h2-edo"
+  },
+  {
+   "id": "H1-26",
+   "lv": 3,
+   "a": "b",
+   "k": "元禄文化と化政文化",
+   "t": "オランダ語の医学書を翻訳して『解体新書』を出版し、蘭学の基礎を築いたのは？",
+   "c": [
+    "杉田玄白",
+    "本居宣長",
+    "伊能忠敬",
+    "平賀源内"
+   ],
+   "ans": 0,
+   "h": [
+    "前野良沢といっしょに翻訳した医者。",
+    "本居宣長は日本の古典を研究する「国学」。"
+   ],
+   "e": "杉田玄白（前野良沢らと）。人体の解剖書を正確に翻訳し、蘭学（オランダ語で西洋の学問を学ぶ）が広まるきっかけになった。<br><b>いまでいうと</b>：辞書もないのに外国の専門書を訳しきった、根性の翻訳プロジェクト。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "h2-edo"
+  },
+  {
+   "id": "H1-27",
+   "lv": 4,
+   "a": "h",
+   "k": "元禄文化と化政文化",
+   "kind": "ミス探し",
+   "t": "江戸時代の文化について、<b>まちがっている</b>文はどれ？",
+   "c": [
+    "元禄文化は江戸の町人を中心に栄え、化政文化は上方の町人を中心に栄えた",
+    "本居宣長は『古事記伝』を書いて国学を大成した",
+    "庶民の子どもは寺子屋で「読み・書き・そろばん」を学んだ",
+    "伊能忠敬は全国を歩いて測量し、正確な日本地図をつくった"
+   ],
+   "ans": 0,
+   "h": [
+    "元禄文化と化政文化、それぞれの中心地は？",
+    "元禄＝上方（大阪・京都）、化政＝江戸。"
+   ],
+   "e": "元禄文化は上方、化政文化は江戸が中心。まちがいの文は中心地が逆になっている。ほかの3つは正しい。<br><b>いまでいうと</b>：「どっちがどっち」を入れかえるのは、テストのひっかけの定番。",
+   "steps": 2,
+   "novel": 1,
+   "unit": "h2-edo"
+  },
+  {
+   "id": "H1-28",
+   "lv": 1,
+   "a": "b",
+   "k": "田沼と三大改革",
+   "t": "18世紀前半に「享保の改革」を行った、8代将軍はだれ？",
+   "c": [
+    "徳川吉宗",
+    "徳川綱吉",
+    "徳川家光",
+    "徳川慶喜"
+   ],
+   "ans": 0,
+   "h": [
+    "紀伊藩（和歌山県）から将軍になった。",
+    "目安箱を置いた将軍。"
+   ],
+   "e": "徳川吉宗。幕府の財政を立て直すために享保の改革を行った。綱吉＝5代（生類憐みの令）、慶喜＝15代（最後の将軍）。<br><b>いまでいうと</b>：赤字の会社に、子会社から来て立て直しをした社長。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "h2-edo"
+  },
+  {
+   "id": "H1-29",
+   "lv": 2,
+   "a": "o",
+   "k": "田沼と三大改革",
+   "kind": "だれのセリフ",
+   "t": "だれのセリフ？<br>「人々の意見を聞きたい。投書は箱に入れて届けよ。裁判の基準も法律にまとめておくぞ。」",
+   "c": [
+    "徳川吉宗",
+    "松平定信",
+    "水野忠邦",
+    "田沼意次"
+   ],
+   "ans": 0,
+   "h": [
+    "「箱」＝目安箱。",
+    "裁判の基準の法律＝公事方御定書。"
+   ],
+   "e": "徳川吉宗（享保の改革）。目安箱で庶民の意見を集め、公事方御定書で裁判の基準を定めた。大名に米を納めさせる上げ米の制も行った。<br><b>いまでいうと</b>：目安箱＝会社の「ご意見ボックス」や、アプリの「お問い合わせフォーム」。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "h2-edo"
+  },
+  {
+   "id": "H1-30",
+   "lv": 3,
+   "a": "k",
+   "k": "田沼と三大改革",
+   "kind": "時事",
+   "t": "2025年のNHK大河ドラマ「べらぼう」で、渡辺謙さんが演じた老中・田沼意次。田沼が行ったこととして正しいものは？",
+   "c": [
+    "株仲間の結成をすすめ、商人から営業税をとって幕府の収入をふやした",
+    "株仲間を解散させた",
+    "目安箱を置いた",
+    "旗本・御家人の借金を帳消しにした"
+   ],
+   "ans": 0,
+   "h": [
+    "田沼は「米」より「商業」の力に目をつけた。",
+    "株仲間を「ふやした」のが田沼、「解散させた」のは水野忠邦。"
+   ],
+   "e": "田沼意次は株仲間をふやして営業税をとり、長崎貿易もさかんにした。一方でわいろが広まったと批判され、天明のききんもあって失脚した。「べらぼう」は、この時代の江戸の出版人・蔦屋重三郎が主人公。<br><b>いまでいうと</b>：「農業だけじゃなく、商売から税金をとろう」という、経済成長をねらう作戦。",
+   "steps": 2,
+   "novel": 1,
+   "unit": "h2-edo"
+  },
+  {
+   "id": "H1-31",
+   "lv": 3,
+   "a": "h",
+   "k": "田沼と三大改革",
+   "kind": "だれのセリフ",
+   "t": "だれのセリフ？<br>「前の老中の時代は、わいろが多すぎた。ききんに備えて米をたくわえさせ、旗本・御家人の借金は帳消しにするぞ。」",
+   "c": [
+    "松平定信",
+    "水野忠邦",
+    "徳川吉宗",
+    "田沼意次"
+   ],
+   "ans": 0,
+   "h": [
+    "「前の老中」＝田沼意次。そのあとに改革をした人。",
+    "ききんに備えて米をたくわえる＝囲い米。寛政の改革。"
+   ],
+   "e": "松平定信（寛政の改革）。田沼の政治を批判し、囲い米・借金の帳消し（棄捐令）・朱子学の重視などを行った。きびしすぎて人々の不満も大きかった。<br><b>いまでいうと</b>：前の社長の「ゆるさ」を反省して、節約と規律をきびしくした新社長。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "h2-edo"
+  },
+  {
+   "id": "H1-32",
+   "lv": 2,
+   "a": "o",
+   "k": "田沼と三大改革",
+   "kind": "年代ならべかえ",
+   "t": "江戸時代の政治を、古い順にならべよう。",
+   "ord": [
+    [
+     "享保の改革（徳川吉宗）",
+     0
+    ],
+    [
+     "田沼意次の政治",
+     1
+    ],
+    [
+     "寛政の改革（松平定信）",
+     2
+    ],
+    [
+     "天保の改革（水野忠邦）",
+     3
+    ]
+   ],
+   "ans": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "h": [
+    "3つの改革は「きょう・かん・てん」の順。",
+    "田沼意次は、吉宗と定信のあいだ。"
+   ],
+   "e": "享保の改革（1716年〜）→ 田沼意次の政治（1772年ごろ〜）→ 寛政の改革（1787年〜）→ 天保の改革（1841年〜）。覚え方：「今日（享保）、田沼が、完成（寛政）、点（天保）」。<br><b>いまでいうと</b>：立て直し → 成長戦略 → 引きしめ → また引きしめ、と方針が行ったり来たりした。",
+   "steps": 4,
+   "novel": 0,
+   "unit": "h2-edo"
+  },
+  {
+   "id": "H1-33",
+   "lv": 3,
+   "a": "k",
+   "k": "田沼と三大改革",
+   "kind": "いまでいうと",
+   "t": "天保の改革で、水野忠邦は株仲間を解散させた。そのねらいを、いまのことばで言うと？",
+   "c": [
+    "業界の独占をやめさせ、自由な競争で物価を下げる",
+    "会社にもっと税金をはらわせる",
+    "外国の会社を国内に入れない",
+    "給料を上げて景気をよくする"
+   ],
+   "ans": 0,
+   "h": [
+    "株仲間は商売を独占して、値段を高くしていると考えられた。",
+    "独占がなくなると、値段はどうなる？"
+   ],
+   "e": "水野忠邦は、株仲間が商品の流通を独占して物価が上がっていると考え、解散させた。しかし流通が混乱して、効果はあまり上がらなかった。<br><b>いまでいうと</b>：独占禁止。いまも公正取引委員会が、会社どうしで値段を決める「カルテル」を取りしまっている。",
+   "steps": 2,
+   "novel": 1,
+   "unit": "h2-edo"
+  },
+  {
+   "id": "H1-34",
+   "lv": 4,
+   "a": "h",
+   "k": "田沼と三大改革",
+   "kind": "ミス探し",
+   "t": "改革と、その内容の組み合わせとして正しいものは？",
+   "c": [
+    "享保の改革 ― 公事方御定書をつくった",
+    "寛政の改革 ― 上げ米の制を行った",
+    "天保の改革 ― 目安箱を置いた",
+    "田沼意次の政治 ― 囲い米を行った"
+   ],
+   "ans": 0,
+   "h": [
+    "上げ米の制・目安箱は、どれも同じ将軍の政策。",
+    "囲い米は松平定信。"
+   ],
+   "e": "公事方御定書・上げ米の制・目安箱は、すべて徳川吉宗の享保の改革。囲い米は松平定信の寛政の改革。<br><b>いまでいうと</b>：「だれが・何をしたか」の組み合わせは、テストで一番ねらわれる。表にして覚えよう。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "h2-edo"
+  },
+  {
+   "id": "H1-35",
+   "lv": 4,
+   "a": "k",
+   "k": "田沼と三大改革",
+   "kind": "ひとことで説明",
+   "t": "田沼意次と松平定信の政治のちがいを説明した文として、いちばんよいものは？",
+   "c": [
+    "田沼は商業の力で幕府の収入をふやそうとし、定信は倹約と農村の立て直しで財政を立て直そうとした",
+    "田沼は倹約と農村の立て直しを行い、定信は商業の力で収入をふやそうとした",
+    "田沼も定信も、株仲間を解散させて物価を下げようとした",
+    "田沼は鎖国を始め、定信は鎖国をやめた"
+   ],
+   "ans": 0,
+   "h": [
+    "田沼は「商業」、定信は「農業と節約」。",
+    "2つめの文は、2人が逆になっている。"
+   ],
+   "e": "田沼＝商業重視（株仲間・長崎貿易）、定信＝倹約・農村重視（囲い米・朱子学）。2つめの文は人物が逆。株仲間を解散させたのは水野忠邦。<br><b>いまでいうと</b>：「攻め（売上を伸ばす）」の田沼と、「守り（経費を削る）」の定信。",
+   "steps": 3,
+   "novel": 1,
+   "unit": "h2-edo"
+  },
+  {
+   "id": "H1-36",
+   "lv": 4,
+   "a": "h",
+   "k": "ゆらぐ幕府",
+   "kind": "ミス探し",
+   "t": "百姓一揆と打ちこわしについて、<b>まちがっている</b>文はどれ？",
+   "c": [
+    "百姓一揆は都市で、打ちこわしは農村でおきた",
+    "ききんの年には、百姓一揆や打ちこわしがふえた",
+    "打ちこわしでは、米を買いしめた商人などがおそわれた",
+    "百姓一揆では、年貢を軽くすることなどを求めた"
+   ],
+   "ans": 0,
+   "h": [
+    "「百姓」はどこでくらしていた？",
+    "打ちこわしは、米の値段が上がって困った町の人々がおこした。"
+   ],
+   "e": "百姓一揆は農村、打ちこわしは都市でおきた。まちがいの文は逆になっている。ききんで米が足りなくなると、どちらもふえた。<br><b>いまでいうと</b>：農村は「税を下げて」、都市は「値上げをやめて」。困りごとの場所によって、声のあげ方がちがった。",
+   "steps": 2,
+   "novel": 0,
+   "unit": "h2-edo"
+  },
+  {
+   "id": "H1-37",
+   "lv": 4,
+   "a": "h",
+   "k": "ゆらぐ幕府",
+   "kind": "つながり",
+   "t": "大阪でおきた反乱から天保の改革までの流れになるように、原因から結果の順にならべよう。",
+   "ord": [
+    [
+     "天保のききんで米が足りず、人々が苦しむ",
+     0
+    ],
+    [
+     "大阪で元役人の大塩平八郎が乱をおこす",
+     1
+    ],
+    [
+     "おどろいた幕府で、水野忠邦が天保の改革を始める",
+     2
+    ]
+   ],
+   "ans": [
+    0,
+    1,
+    2
+   ],
+   "h": [
+    "ききん → 反乱 → 幕府の対応、の順。",
+    "元役人が幕府の直接支配する大阪で反乱をおこしたので、幕府は大きなショックを受けた。"
+   ],
+   "e": "天保のききん → 大塩平八郎の乱（1837年）→ 天保の改革（1841年〜）。幕府の元役人が、幕府の重要な都市・大阪で反乱をおこしたことは、幕府に大きな衝撃をあたえた。<br><b>いまでいうと</b>：社内の元管理職が会社に反旗をひるがえし、経営陣があわてて改革を始めた流れ。",
+   "steps": 3,
+   "novel": 0,
+   "unit": "h2-edo"
+  },
+  {
+   "id": "H1-38",
+   "lv": 2,
+   "a": "o",
+   "k": "ゆらぐ幕府",
+   "kind": "だれのセリフ",
+   "t": "だれのセリフ？<br>「わしはもと大阪町奉行所の役人だ。ききんで苦しむ人々を見捨てる役人や商人は許せぬ。兵をあげるぞ！」",
+   "c": [
+    "大塩平八郎",
+    "天草四郎",
+    "杉田玄白",
+    "水野忠邦"
+   ],
+   "ans": 0,
+   "h": [
+    "陽明学者でもあった、元役人。",
+    "1837年、大阪でおきた乱。"
+   ],
+   "e": "大塩平八郎。米を買いしめる商人や、人々を救わない役人に怒り、1837年に大阪で乱をおこした。乱は1日でしずめられたが、幕府に大きなショックをあたえた。<br><b>いまでいうと</b>：ルールを守らせる側だった人が、「このやり方はおかしい」と立ち上がった。",
+   "steps": 1,
+   "novel": 0,
+   "unit": "h2-edo"
+  },
+  {
+   "id": "H1-39",
+   "lv": 4,
+   "a": "k",
+   "k": "ゆらぐ幕府",
+   "kind": "つながり",
+   "t": "外国船への対応が変わった流れになるように、原因から結果の順にならべよう。",
+   "ord": [
+    [
+     "外国船が日本の近くにたびたび現れる",
+     0
+    ],
+    [
+     "幕府が異国船打払令を出し、外国船を追い払うことにする",
+     1
+    ],
+    [
+     "アヘン戦争で、清がイギリスに負ける",
+     2
+    ],
+    [
+     "幕府がおどろき、外国船に水や燃料をあたえる方針に変える",
+     3
+    ]
+   ],
+   "ans": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "h": [
+    "打払令は1825年、アヘン戦争は1840〜42年。",
+    "大国の清が負けたのを見て、幕府は「打ち払うのは危ない」と考えた。"
+   ],
+   "e": "外国船が来る → 異国船打払令（1825年）→ アヘン戦争で清が負ける（1840〜42年）→ 打払令をやめ、水や燃料をあたえる方針に（1842年）。このあと、ペリーが来航して開国へ進む。<br><b>いまでいうと</b>：強気で断っていた相手が、となりの大企業を負かしたのを見て、あわてて対応を変えた。",
+   "steps": 4,
+   "novel": 1,
+   "unit": "h2-edo"
+  },
+  {
+   "id": "H1-40",
+   "lv": 4,
+   "a": "o",
+   "k": "ゆらぐ幕府",
+   "kind": "つながり",
+   "t": "ききんから幕府の改革までの流れになるように、原因から結果の順にならべよう。",
+   "ord": [
+    [
+     "冷害や天候不順でききんがおきる",
+     0
+    ],
+    [
+     "米が足りなくなり、米の値段が大きく上がる",
+     1
+    ],
+    [
+     "農村で百姓一揆、都市で打ちこわしがふえる",
+     2
+    ],
+    [
+     "幕府が政治の立て直し（改革）を行う",
+     3
+    ]
+   ],
+   "ans": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "h": [
+    "自然 → 経済 → 人々の行動 → 政治、の順。",
+    "米が足りないと、値段はどうなる？"
+   ],
+   "e": "ききん → 米不足で値段が上がる → 百姓一揆・打ちこわしがふえる → 幕府が改革。天明のききんのあとに寛政の改革、天保のききんのあとに天保の改革が行われた。<br><b>いまでいうと</b>：災害 → 物価高 → 不満の声 → 政治の対応。いまのニュースでもくり返されている流れ。",
+   "steps": 4,
+   "novel": 1,
+   "unit": "h2-edo"
+  }
+ ],
+ "cards": [
+  {
+   "id": "HC-01",
+   "unit": "h2-edo",
+   "k": "江戸幕府のしくみ",
+   "f": "江戸幕府を開いた人と年は？",
+   "b": "徳川家康・1603年"
+  },
+  {
+   "id": "HC-02",
+   "unit": "h2-edo",
+   "k": "江戸幕府のしくみ",
+   "f": "1600年、家康が勝った戦いは？",
+   "b": "関ヶ原の戦い"
+  },
+  {
+   "id": "HC-03",
+   "unit": "h2-edo",
+   "k": "江戸幕府のしくみ",
+   "f": "徳川の一族の大名を何という？",
+   "b": "親藩"
+  },
+  {
+   "id": "HC-04",
+   "unit": "h2-edo",
+   "k": "江戸幕府のしくみ",
+   "f": "関ヶ原より前からの徳川の家来の大名は？",
+   "b": "譜代大名"
+  },
+  {
+   "id": "HC-05",
+   "unit": "h2-edo",
+   "k": "江戸幕府のしくみ",
+   "f": "関ヶ原のころから従った大名は？",
+   "b": "外様大名（江戸から遠くに置かれた）"
+  },
+  {
+   "id": "HC-06",
+   "unit": "h2-edo",
+   "k": "江戸幕府のしくみ",
+   "f": "大名を取りしまる法律は？",
+   "b": "武家諸法度"
+  },
+  {
+   "id": "HC-07",
+   "unit": "h2-edo",
+   "k": "江戸幕府のしくみ",
+   "f": "参勤交代を制度にした将軍は？",
+   "b": "徳川家光（3代）"
+  },
+  {
+   "id": "HC-08",
+   "unit": "h2-edo",
+   "k": "江戸幕府のしくみ",
+   "f": "参勤交代で大名の妻子が住まわされた場所は？",
+   "b": "江戸"
+  },
+  {
+   "id": "HC-09",
+   "unit": "h2-edo",
+   "k": "江戸幕府のしくみ",
+   "f": "年貢などに共同責任を負わせた百姓のしくみは？",
+   "b": "五人組"
+  },
+  {
+   "id": "HC-10",
+   "unit": "h2-edo",
+   "k": "鎖国への道",
+   "f": "1637年、九州でおきたキリスト教徒らの一揆は？",
+   "b": "島原・天草一揆（大将：天草四郎）"
+  },
+  {
+   "id": "HC-11",
+   "unit": "h2-edo",
+   "k": "鎖国への道",
+   "f": "出島で貿易を許されたヨーロッパの国は？",
+   "b": "オランダ"
+  },
+  {
+   "id": "HC-12",
+   "unit": "h2-edo",
+   "k": "鎖国への道",
+   "f": "オランダ商館が置かれた長崎の人工島は？",
+   "b": "出島"
+  },
+  {
+   "id": "HC-13",
+   "unit": "h2-edo",
+   "k": "鎖国への道",
+   "f": "キリスト教徒を見つけるため像をふませたことは？",
+   "b": "絵踏"
+  },
+  {
+   "id": "HC-14",
+   "unit": "h2-edo",
+   "k": "鎖国への道",
+   "f": "対馬藩が窓口になった交流相手は？",
+   "b": "朝鮮（朝鮮通信使）"
+  },
+  {
+   "id": "HC-15",
+   "unit": "h2-edo",
+   "k": "鎖国への道",
+   "f": "薩摩藩が窓口になった交流相手は？",
+   "b": "琉球王国"
+  },
+  {
+   "id": "HC-16",
+   "unit": "h2-edo",
+   "k": "鎖国への道",
+   "f": "松前藩が窓口になった交流相手は？",
+   "b": "蝦夷地のアイヌの人々"
+  },
+  {
+   "id": "HC-17",
+   "unit": "h2-edo",
+   "k": "産業・都市・交通",
+   "f": "「天下の台所」とよばれた都市は？",
+   "b": "大阪"
+  },
+  {
+   "id": "HC-18",
+   "unit": "h2-edo",
+   "k": "産業・都市・交通",
+   "f": "諸藩が年貢米などを売るため大阪に置いた建物は？",
+   "b": "蔵屋敷"
+  },
+  {
+   "id": "HC-19",
+   "unit": "h2-edo",
+   "k": "産業・都市・交通",
+   "f": "脱穀を速くした農具は？",
+   "b": "千歯こき"
+  },
+  {
+   "id": "HC-20",
+   "unit": "h2-edo",
+   "k": "産業・都市・交通",
+   "f": "五街道の起点は？",
+   "b": "江戸の日本橋"
+  },
+  {
+   "id": "HC-21",
+   "unit": "h2-edo",
+   "k": "産業・都市・交通",
+   "f": "同業の商人がつくった組合は？",
+   "b": "株仲間"
+  },
+  {
+   "id": "HC-22",
+   "unit": "h2-edo",
+   "k": "産業・都市・交通",
+   "f": "江戸・大阪・京都をまとめて何という？",
+   "b": "三都"
+  },
+  {
+   "id": "HC-23",
+   "unit": "h2-edo",
+   "k": "元禄文化と化政文化",
+   "f": "上方の町人が中心の、17世紀末の文化は？",
+   "b": "元禄文化"
+  },
+  {
+   "id": "HC-24",
+   "unit": "h2-edo",
+   "k": "元禄文化と化政文化",
+   "f": "江戸の町人が中心の、19世紀はじめの文化は？",
+   "b": "化政文化"
+  },
+  {
+   "id": "HC-25",
+   "unit": "h2-edo",
+   "k": "元禄文化と化政文化",
+   "f": "『曽根崎心中』の作者は？",
+   "b": "近松門左衛門"
+  },
+  {
+   "id": "HC-26",
+   "unit": "h2-edo",
+   "k": "元禄文化と化政文化",
+   "f": "『奥の細道』の作者は？",
+   "b": "松尾芭蕉"
+  },
+  {
+   "id": "HC-27",
+   "unit": "h2-edo",
+   "k": "元禄文化と化政文化",
+   "f": "「富嶽三十六景」の作者は？",
+   "b": "葛飾北斎"
+  },
+  {
+   "id": "HC-28",
+   "unit": "h2-edo",
+   "k": "元禄文化と化政文化",
+   "f": "「東海道五十三次」の作者は？",
+   "b": "歌川広重"
+  },
+  {
+   "id": "HC-29",
+   "unit": "h2-edo",
+   "k": "元禄文化と化政文化",
+   "f": "『解体新書』を出した医者は？",
+   "b": "杉田玄白（と前野良沢）"
+  },
+  {
+   "id": "HC-30",
+   "unit": "h2-edo",
+   "k": "元禄文化と化政文化",
+   "f": "『古事記伝』を書き国学を大成したのは？",
+   "b": "本居宣長"
+  },
+  {
+   "id": "HC-31",
+   "unit": "h2-edo",
+   "k": "元禄文化と化政文化",
+   "f": "全国を測量して日本地図をつくったのは？",
+   "b": "伊能忠敬"
+  },
+  {
+   "id": "HC-32",
+   "unit": "h2-edo",
+   "k": "田沼と三大改革",
+   "f": "享保の改革を行った将軍は？",
+   "b": "徳川吉宗（8代）"
+  },
+  {
+   "id": "HC-33",
+   "unit": "h2-edo",
+   "k": "田沼と三大改革",
+   "f": "吉宗が庶民の意見を集めるため置いたものは？",
+   "b": "目安箱"
+  },
+  {
+   "id": "HC-34",
+   "unit": "h2-edo",
+   "k": "田沼と三大改革",
+   "f": "吉宗が定めた裁判の基準の法律は？",
+   "b": "公事方御定書"
+  },
+  {
+   "id": "HC-35",
+   "unit": "h2-edo",
+   "k": "田沼と三大改革",
+   "f": "株仲間をふやし商業を重視した老中は？",
+   "b": "田沼意次"
+  },
+  {
+   "id": "HC-36",
+   "unit": "h2-edo",
+   "k": "田沼と三大改革",
+   "f": "寛政の改革を行った老中は？",
+   "b": "松平定信"
+  },
+  {
+   "id": "HC-37",
+   "unit": "h2-edo",
+   "k": "田沼と三大改革",
+   "f": "天保の改革を行った老中は？",
+   "b": "水野忠邦（株仲間を解散）"
+  },
+  {
+   "id": "HC-38",
+   "unit": "h2-edo",
+   "k": "ゆらぐ幕府",
+   "f": "都市で米を買いしめた商人などをおそったことは？",
+   "b": "打ちこわし"
+  },
+  {
+   "id": "HC-39",
+   "unit": "h2-edo",
+   "k": "ゆらぐ幕府",
+   "f": "1837年、大阪で乱をおこした元役人は？",
+   "b": "大塩平八郎"
+  },
+  {
+   "id": "HC-40",
+   "unit": "h2-edo",
+   "k": "ゆらぐ幕府",
+   "f": "1825年、外国船を追い払うよう命じた法令は？",
+   "b": "異国船打払令"
   }
  ]
 }
