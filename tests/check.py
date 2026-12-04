@@ -31,6 +31,8 @@ BLACK RANK 公開前チェック（v1.10.0〜）
   9. v1.18.0 地理「日本のすがた」40問（Lv1〜4が10問ずつ・6テーマ・雨温図）・カード40枚・島からカードが開ける
  10. v1.19.0 暗記道場：漢字の見破り20問（4つともちがう字）／もう一回のカードは3枚あとに出る／全部おぼえたら漢字3問→クリア
                ／カードの「次に出す日」は変えない／ptは思い出しカードと同じ1日10枚まで／クリアで島に「皆伝」のハンコ
+ 11. v1.20.0 社会「開国・明治維新」48問（Lv1〜4が12問ずつ・6テーマ・グラフと表）・カード48枚・漢字の見破り10問
+               ／江戸時代のすぐ後ろの島・島からカードと道場が開ける・グラフの問題が画面に出る
 """
 import json, os, re, sys, threading, http.server, socketserver, functools
 from playwright.sync_api import sync_playwright
@@ -126,6 +128,17 @@ geo_fig = [q["id"] for q in geo_q if q.get("kind") == "雨温図" and not (q.get
 rec("v1.18.0", f"日本のすがた：6テーマ（{len(geo_th)}）・雨温図{sum(1 for q in geo_q if q.get('kind') == '雨温図')}問に気温の線と降水量の棒がある", len(geo_th) == 6 and not geo_fig and sum(1 for q in geo_q if q.get("kind") == "雨温図") >= 4, ", ".join(geo_fig))
 geo_cd = [c for c in D.get("cards", []) if c.get("unit") == "g2-japan"]
 rec("v1.18.0", f"日本のすがたのカード{len(geo_cd)}枚：テーマが問題と同じ", len(geo_cd) >= 40 and all(c["k"] in geo_th for c in geo_cd), "")
+# v1.20.0 社会「開国・明治維新」48問
+mj_q = [q for q in SOC if q["unit"] == "h2-meiji"]
+mj_lv = {lv: sum(1 for q in mj_q if q["lv"] == lv) for lv in (1, 2, 3, 4)}
+rec("v1.20.0", "開国・明治維新：Lv1〜4がそれぞれ12問（48問）", all(v == 12 for v in mj_lv.values()), str(mj_lv))
+mj_th = {q["k"] for q in mj_q}
+mj_fig = [q["id"] for q in mj_q if q.get("kind") in ("グラフ", "表") and not (q.get("fig", {}).get("svg", "").startswith("<svg") or q.get("fig", {}).get("table"))]
+rec("v1.20.0", f"開国・明治維新：6テーマ（{len(mj_th)}）・グラフと表{sum(1 for q in mj_q if q.get('kind') in ('グラフ', '表'))}問に図がある・つながり/年代ならべかえがある", len(mj_th) == 6 and not mj_fig and sum(1 for q in mj_q if q.get("kind") in ("グラフ", "表")) >= 4 and sum(1 for q in mj_q if q.get("ord")) >= 4, ", ".join(mj_fig))
+mj_cd = [c for c in D.get("cards", []) if c.get("unit") == "h2-meiji"]
+rec("v1.20.0", f"開国・明治維新のカード{len(mj_cd)}枚：テーマが問題と同じ／漢字の見破り{sum(1 for k in D.get('kanji', []) if k['unit'] == 'h2-meiji')}問", len(mj_cd) == 48 and all(c["k"] in mj_th for c in mj_cd) and sum(1 for k in D.get("kanji", []) if k["unit"] == "h2-meiji") == 10, "")
+su = [u["id"] for u in D["units"] if u.get("subject") == "soc"]
+rec("v1.20.0", "開国・明治維新の島は、江戸時代のすぐ後ろ", su.index("h2-meiji") == su.index("h2-edo") + 1, str(su))
 CD = D.get("cards", []); uids = {u["id"] for u in D["units"]}
 cd_bad = [c.get("id") for c in CD if not (c.get("f") and c.get("b") and c.get("k") and c.get("unit") in uids)]
 rec("v1.17.0", f"思い出しカード{len(CD)}枚：表・裏・テーマ・単元がそろっていて、IDが重ならない", len(CD) >= 40 and not cd_bad and len({c["id"] for c in CD}) == len(CD), ", ".join(map(str, cd_bad[:10])))
@@ -475,6 +488,16 @@ def main():
           BR.go("home"); await wait(100); return out; }""")
         rec("v1.19.0", "暗記道場：島から開ける・もう一回のカードは3枚あとに出る・40枚おぼえたら漢字の見破り（4択）が3問", dj.get("entry") and dj.get("againAt") == 3 and dj.get("n") == 40 and dj.get("kanji") and dj.get("m") == 3, str(dj))
         rec("v1.19.0", "暗記道場：クリアでハンコ・記録が残る／カードの次の日は変えない／ptは思い出しカードと同じ上限（もう上限なので0）／マップの島に皆伝", dj.get("done") and dj.get("rec") and dj.get("sched") and dj.get("pts") == 0 and dj.get("hanko"), str(dj))
+        # v1.20.0 開国・明治維新の島：マップに出る・カード48枚・道場の入口・グラフの問題が出る
+        mj = pg.evaluate("""async () => { const wait = ms => new Promise(r => setTimeout(r, ms)), out = {}, U = "h2-meiji";
+          Store.s.settings.subj = "soc"; BR.go("unit", U); await wait(100);
+          out.entry = !!document.querySelector("#cards") && !!document.querySelector("#dojo");
+          out.only = Engine.cardsOf(U).length === 48 && Engine.cardDeck(U).every(c => c.unit === U);
+          out.inMap = Engine.openUnits().some(u => u.id === U);
+          BR.show("M1-45"); await wait(150); out.graph = !!document.querySelector(".fig svg, svg rect") && document.body.textContent.includes("選挙権");
+          BR.show("M1-21"); await wait(150); out.table = !!document.querySelector("table") && document.body.textContent.includes("地租改正");
+          BR.go("home"); await wait(100); return out; }""")
+        rec("v1.20.0", "開国・明治維新：社会のマップに出て、島からカード（48枚）と道場が開ける／グラフと表の問題が画面に出る", mj.get("entry") and mj.get("only") and mj.get("inMap") and mj.get("graph") and mj.get("table"), str(mj))
         rec("画面", "画面でエラーが出ていない", not errs, " / ".join(errs[:3]))
         ctx.close()
         b.close()
