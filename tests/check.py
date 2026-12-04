@@ -33,6 +33,8 @@ BLACK RANK 公開前チェック（v1.10.0〜）
                ／カードの「次に出す日」は変えない／ptは思い出しカードと同じ1日10枚まで／クリアで島に「皆伝」のハンコ
  11. v1.20.0 社会「開国・明治維新」48問（Lv1〜4が12問ずつ・6テーマ・グラフと表）・カード48枚・漢字の見破り10問
                ／江戸時代のすぐ後ろの島・島からカードと道場が開ける・グラフの問題が画面に出る
+ 12. v1.21.0 地理「日本の諸地域・西」40問（Lv1〜4が10問ずつ・九州14／中国四国12／近畿14・表と雨温図とグラフ）
+               ・カード40枚・漢字の見破り10問／日本のすがたのすぐ後ろの島・島からカードと道場が開ける・表／雨温図／グラフが画面に出る
 """
 import json, os, re, sys, threading, http.server, socketserver, functools
 from playwright.sync_api import sync_playwright
@@ -139,6 +141,17 @@ mj_cd = [c for c in D.get("cards", []) if c.get("unit") == "h2-meiji"]
 rec("v1.20.0", f"開国・明治維新のカード{len(mj_cd)}枚：テーマが問題と同じ／漢字の見破り{sum(1 for k in D.get('kanji', []) if k['unit'] == 'h2-meiji')}問", len(mj_cd) == 48 and all(c["k"] in mj_th for c in mj_cd) and sum(1 for k in D.get("kanji", []) if k["unit"] == "h2-meiji") == 10, "")
 su = [u["id"] for u in D["units"] if u.get("subject") == "soc"]
 rec("v1.20.0", "開国・明治維新の島は、江戸時代のすぐ後ろ", su.index("h2-meiji") == su.index("h2-edo") + 1, str(su))
+# v1.21.0 地理「日本の諸地域・西」40問
+gw_q = [q for q in SOC if q["unit"] == "g2-west"]
+gw_lv = {lv: sum(1 for q in gw_q if q["lv"] == lv) for lv in (1, 2, 3, 4)}
+gw_k = {k: sum(1 for q in gw_q if q["k"] == k) for k in ("九州地方", "中国・四国地方", "近畿地方")}
+rec("v1.21.0", f"日本の諸地域・西：Lv1〜4がそれぞれ10問（40問）・地方の数 {gw_k}", all(v == 10 for v in gw_lv.values()) and gw_k == {"九州地方": 14, "中国・四国地方": 12, "近畿地方": 14} and len(gw_q) == 40, str(gw_lv))
+gw_fig = [q["id"] for q in gw_q if q.get("kind") in ("表", "雨温図", "グラフ") and not (q.get("fig", {}).get("svg", "").startswith("<svg") or q.get("fig", {}).get("table"))]
+rec("v1.21.0", "日本の諸地域・西：表・雨温図・グラフの問題に図がある（どれも1問以上）", not gw_fig and all(any(q.get("kind") == k for q in gw_q) for k in ("表", "雨温図", "グラフ")), ", ".join(gw_fig))
+gw_cd = [c for c in D.get("cards", []) if c.get("unit") == "g2-west"]
+gw_kj = [k for k in D.get("kanji", []) if k["unit"] == "g2-west"]
+rec("v1.21.0", f"日本の諸地域・西のカード{len(gw_cd)}枚：地方が問題と同じ／漢字の見破り{len(gw_kj)}問", len(gw_cd) == 40 and all(c["k"] in gw_k for c in gw_cd) and len(gw_kj) == 10, "")
+rec("v1.21.0", "日本の諸地域・西の島は、日本のすがたのすぐ後ろ", "g2-west" in su and su.index("g2-west") == su.index("g2-japan") + 1, str(su))
 CD = D.get("cards", []); uids = {u["id"] for u in D["units"]}
 cd_bad = [c.get("id") for c in CD if not (c.get("f") and c.get("b") and c.get("k") and c.get("unit") in uids)]
 rec("v1.17.0", f"思い出しカード{len(CD)}枚：表・裏・テーマ・単元がそろっていて、IDが重ならない", len(CD) >= 40 and not cd_bad and len({c["id"] for c in CD}) == len(CD), ", ".join(map(str, cd_bad[:10])))
@@ -498,6 +511,17 @@ def main():
           BR.show("M1-21"); await wait(150); out.table = !!document.querySelector("table") && document.body.textContent.includes("地租改正");
           BR.go("home"); await wait(100); return out; }""")
         rec("v1.20.0", "開国・明治維新：社会のマップに出て、島からカード（48枚）と道場が開ける／グラフと表の問題が画面に出る", mj.get("entry") and mj.get("only") and mj.get("inMap") and mj.get("graph") and mj.get("table"), str(mj))
+        # v1.21.0 日本の諸地域・西の島：マップに出る・カード40枚・道場の入口・表／雨温図／グラフが出る
+        gw = pg.evaluate("""async () => { const wait = ms => new Promise(r => setTimeout(r, ms)), out = {}, U = "g2-west";
+          Store.s.settings.subj = "soc"; BR.go("unit", U); await wait(100);
+          out.entry = !!document.querySelector("#cards") && !!document.querySelector("#dojo");
+          out.only = Engine.cardsOf(U).length === 40 && Engine.cardDeck(U).every(c => c.unit === U);
+          out.inMap = Engine.openUnits().some(u => u.id === U);
+          BR.show("GW-30"); await wait(150); out.table = !!document.querySelector("table") && document.body.textContent.includes("さんしょう");
+          BR.show("GW-31"); await wait(150); out.rain = !!document.querySelector("svg polyline") && document.body.textContent.includes("尾鷲");
+          BR.show("GW-40"); await wait(150); out.graph = !!document.querySelector(".fig svg, svg rect, svg polyline") && document.body.textContent.includes("木材自給率");
+          BR.go("home"); await wait(100); return out; }""")
+        rec("v1.21.0", "日本の諸地域・西：社会のマップに出て、島からカード（40枚）と道場が開ける／表・雨温図・グラフの問題が画面に出る", gw.get("entry") and gw.get("only") and gw.get("inMap") and gw.get("table") and gw.get("rain") and gw.get("graph"), str(gw))
         rec("画面", "画面でエラーが出ていない", not errs, " / ".join(errs[:3]))
         ctx.close()
         b.close()
