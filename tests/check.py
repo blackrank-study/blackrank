@@ -29,6 +29,8 @@ BLACK RANK 公開前チェック（v1.10.0〜）
                本番チャレンジ：リスニングだけ10問・いろいろな形・同じ問題なし・ヒントなし／6問で合格・ポイントは1日1回
   8. v1.17.0 社会「江戸時代」40問・思い出しカード
   9. v1.18.0 地理「日本のすがた」40問（Lv1〜4が10問ずつ・6テーマ・雨温図）・カード40枚・島からカードが開ける
+ 10. v1.19.0 暗記道場：漢字の見破り20問（4つともちがう字）／もう一回のカードは3枚あとに出る／全部おぼえたら漢字3問→クリア
+               ／カードの「次に出す日」は変えない／ptは思い出しカードと同じ1日10枚まで／クリアで島に「皆伝」のハンコ
 """
 import json, os, re, sys, threading, http.server, socketserver, functools
 from playwright.sync_api import sync_playwright
@@ -127,6 +129,12 @@ rec("v1.18.0", f"日本のすがたのカード{len(geo_cd)}枚：テーマが�
 CD = D.get("cards", []); uids = {u["id"] for u in D["units"]}
 cd_bad = [c.get("id") for c in CD if not (c.get("f") and c.get("b") and c.get("k") and c.get("unit") in uids)]
 rec("v1.17.0", f"思い出しカード{len(CD)}枚：表・裏・テーマ・単元がそろっていて、IDが重ならない", len(CD) >= 40 and not cd_bad and len({c["id"] for c in CD}) == len(CD), ", ".join(map(str, cd_bad[:10])))
+# v1.19.0 暗記道場：漢字の見破り
+KJ = D.get("kanji", [])
+kj_bad = [k.get("id") for k in KJ if not (k.get("f") and k.get("a") and len(k.get("w", [])) == 3 and len({k["a"], *k["w"]}) == 4 and k.get("unit") in uids)]
+kj_units = {u: sum(1 for k in KJ if k["unit"] == u) for u in {c["unit"] for c in CD}}
+rec("v1.19.0", f"漢字の見破り{len(KJ)}問：説明・正しい字・まちがい3つ（4つともちがう）・IDが重ならない", len(KJ) >= 20 and not kj_bad and len({k["id"] for k in KJ}) == len(KJ), ", ".join(map(str, kj_bad[:10])))
+rec("v1.19.0", "カードのある島には、漢字の見破りが3問以上ある", all(v >= 3 for v in kj_units.values()), str(kj_units))
 no_subj = [u["id"] for u in D["units"] if u.get("subject") not in ("math", "eng", "sci", "jpn", "soc")]
 rec("問題データ", "全単元に教科がついている", not no_subj, ", ".join(no_subj))
 
@@ -448,6 +456,25 @@ def main():
           out.inMap = Engine.openUnits().some(u => u.id === U);
           BR.go("home"); await wait(100); return out; }""")
         rec("v1.18.0", "日本のすがた：社会のマップに出て、島からカードを開ける（カードは地理の40枚だけ）", gj.get("entry") and gj.get("flip") and gj.get("only") and gj.get("inMap"), str(gj))
+        # v1.19.0 暗記道場（思い出しカードのあとなので、今日のカードのptはもう上限）
+        dj = pg.evaluate("""async () => { const wait = ms => new Promise(r => setTimeout(r, ms)), out = {}, S = Store.s, U = "g2-japan";
+          S.settings.subj = "soc"; BR.go("unit", U); await wait(100);
+          out.entry = !!document.querySelector("#dojo"); document.querySelector("#dojo").click(); await wait(100);
+          const before = JSON.stringify(S.cards), p0 = S.points.earned, cur = () => document.querySelector(".cd-front .cd-q").textContent;
+          document.querySelector("#flip").click(); await wait(20); const first = cur();
+          document.querySelector('[data-dj="0"]').click(); await wait(30);
+          const seen = []; let k = 0;
+          while (document.querySelector("#flip")) { seen.push(cur()); document.querySelector("#flip").click(); await wait(15); document.querySelector('[data-dj="1"]').click(); await wait(15); if (++k > 60) break; }
+          out.againAt = seen.indexOf(first); out.n = k;
+          out.kanji = !!document.querySelector("[data-kj]") && document.querySelectorAll("[data-kj]").length === 4;
+          let m = 0;
+          while (document.querySelector("[data-kj]")) { document.querySelector("[data-kj]").click(); await wait(20); document.querySelector("#kjnext").click(); await wait(30); if (++m > 5) break; }
+          out.m = m; out.done = !!document.querySelector(".dj-stamp .hanko"); out.pts = S.points.earned - p0;
+          out.sched = JSON.stringify(S.cards) === before; out.rec = !!(S.dojo && S.dojo[U] && S.dojo[U].clears === 1 && S.dojo[U].best >= 0);
+          BR.go("map"); await wait(100); out.hanko = !!document.querySelector('[data-unit="' + U + '"] .isl-hanko') && !document.querySelector('[data-unit="m1-solid"] .isl-hanko');
+          BR.go("home"); await wait(100); return out; }""")
+        rec("v1.19.0", "暗記道場：島から開ける・もう一回のカードは3枚あとに出る・40枚おぼえたら漢字の見破り（4択）が3問", dj.get("entry") and dj.get("againAt") == 3 and dj.get("n") == 40 and dj.get("kanji") and dj.get("m") == 3, str(dj))
+        rec("v1.19.0", "暗記道場：クリアでハンコ・記録が残る／カードの次の日は変えない／ptは思い出しカードと同じ上限（もう上限なので0）／マップの島に皆伝", dj.get("done") and dj.get("rec") and dj.get("sched") and dj.get("pts") == 0 and dj.get("hanko"), str(dj))
         rec("画面", "画面でエラーが出ていない", not errs, " / ".join(errs[:3]))
         ctx.close()
         b.close()
