@@ -177,6 +177,20 @@ gs_u = next((u for u in D["units"] if u["id"] == "g1-world"), {})
 rec("v1.26.0", "世界のすがたの島は、社会のいちばん前（中1復習の帯）", su and su[0] == "g1-world" and gs_u.get("stage") == "中1復習", str(su))
 gs_long = [q["id"] for q in gs_q if q.get("c") and max(len(x) for i, x in enumerate(q["c"]) if i != q["ans"]) >= 6 and len(q["c"][q["ans"]]) > 1.15 * max(len(x) for i, x in enumerate(q["c"]) if i != q["ans"])]
 rec("v1.26.0", "世界のすがた：答えだけが長い問題がない（用語問題をのぞく）", not gs_long, ", ".join(gs_long))
+# v1.27.0 地理「アジア州」40問（世界の地理の2単元目・中1復習）
+ga_q = [q for q in SOC if q["unit"] == "g1-asia"]
+ga_lv = {lv: sum(1 for q in ga_q if q["lv"] == lv) for lv in (1, 2, 3, 4)}
+ga_k = {k: sum(1 for q in ga_q if q["k"] == k) for k in ("東アジア", "東南アジア", "南アジア", "西アジア・中央アジア")}
+rec("v1.27.0", f"アジア州：Lv1〜4がそれぞれ10問（40問）・4地域が10問ずつ {ga_k}", all(v == 10 for v in ga_lv.values()) and all(v == 10 for v in ga_k.values()) and len(ga_q) == 40, str(ga_lv))
+ga_fig = [q["id"] for q in ga_q if q.get("kind") in ("表", "雨温図", "グラフ") and not (q.get("fig", {}).get("svg", "").startswith("<svg") or q.get("fig", {}).get("table"))]
+rec("v1.27.0", "アジア州：表・雨温図・グラフの問題に図がある／ならべかえ（つながり）が4問／地政学が3問以上", not ga_fig and sum(1 for q in ga_q if q.get("kind") == "表") >= 2 and sum(1 for q in ga_q if q.get("kind") == "雨温図") >= 2 and sum(1 for q in ga_q if q.get("ord")) == 4 and sum(1 for q in ga_q if q.get("kind") == "地政学") >= 3, ", ".join(ga_fig))
+ga_cd = [c for c in D.get("cards", []) if c.get("unit") == "g1-asia"]
+ga_kj = [k for k in D.get("kanji", []) if k["unit"] == "g1-asia"]
+rec("v1.27.0", f"アジア州のカード{len(ga_cd)}枚：地域が問題と同じ／漢字の見破り{len(ga_kj)}問", len(ga_cd) == 40 and all(c["k"] in ga_k for c in ga_cd) and len(ga_kj) == 10, "")
+ga_u = next((u for u in D["units"] if u["id"] == "g1-asia"), {})
+rec("v1.27.0", "アジア州の島は、世界のすがたのすぐ後ろ（中1復習の帯）", "g1-asia" in su and su.index("g1-asia") == su.index("g1-world") + 1 and ga_u.get("stage") == "中1復習", str(su))
+ga_long = [q["id"] for q in ga_q if q.get("c") and max(len(x) for i, x in enumerate(q["c"]) if i != q["ans"]) >= 6 and len(q["c"][q["ans"]]) > 1.15 * max(len(x) for i, x in enumerate(q["c"]) if i != q["ans"])]
+rec("v1.27.0", "アジア州：答えだけが長い問題がない（用語問題をのぞく）", not ga_long, ", ".join(ga_long))
 CD = D.get("cards", []); uids = {u["id"] for u in D["units"]}
 cd_bad = [c.get("id") for c in CD if not (c.get("f") and c.get("b") and c.get("k") and c.get("unit") in uids)]
 rec("v1.17.0", f"思い出しカード{len(CD)}枚：表・裏・テーマ・単元がそろっていて、IDが重ならない", len(CD) >= 40 and not cd_bad and len({c["id"] for c in CD}) == len(CD), ", ".join(map(str, cd_bad[:10])))
@@ -572,6 +586,19 @@ def main():
           BR.show("GS-40"); await wait(150); out.table2 = !!document.querySelector("table") && document.body.textContent.includes("ネパール");
           BR.go("home"); await wait(100); return out; }""")
         rec("v1.26.0", "世界のすがた：社会のマップ（中1復習の帯）に出て、島からカード（40枚）と道場が開ける／表・雨温図の問題が画面に出る", gs.get("entry") and gs.get("only") and gs.get("inMap") and gs.get("band") and gs.get("table") and gs.get("rain") and gs.get("rain1") and gs.get("table2"), str(gs))
+        # v1.27.0 アジア州の島：マップに出る・カード40枚・道場の入口・表／雨温図／グラフが出る
+        ga = pg.evaluate("""async () => { const wait = ms => new Promise(r => setTimeout(r, ms)), out = {}, U = "g1-asia";
+          Store.s.settings.subj = "soc"; BR.go("unit", U); await wait(100);
+          out.entry = !!document.querySelector("#cards") && !!document.querySelector("#dojo");
+          out.only = Engine.cardsOf(U).length === 40 && Engine.cardDeck(U).every(c => c.unit === U);
+          out.inMap = Engine.openUnits().some(u => u.id === U);
+          BR.go("map"); await wait(100); out.band = !!document.querySelector('[data-unit="' + U + '"]');
+          BR.show("GA-05"); await wait(150); out.table = !!document.querySelector("table") && document.body.textContent.includes("約10億トン");
+          BR.show("GA-23"); await wait(150); out.rain = document.querySelectorAll("svg polyline").length >= 3;
+          BR.show("GA-30"); await wait(150); out.graph = !!document.querySelector("svg rect") && document.body.textContent.includes("15〜64歳");
+          BR.show("GA-40"); await wait(150); out.table2 = !!document.querySelector("table") && document.body.textContent.includes("1090万");
+          BR.go("home"); await wait(100); return out; }""")
+        rec("v1.27.0", "アジア州：社会のマップに出て、島からカード（40枚）と道場が開ける／表・雨温図・グラフの問題が画面に出る", ga.get("entry") and ga.get("only") and ga.get("inMap") and ga.get("band") and ga.get("table") and ga.get("rain") and ga.get("graph") and ga.get("table2"), str(ga))
         rec("画面", "画面でエラーが出ていない", not errs, " / ".join(errs[:3]))
         ctx.close()
         b.close()
