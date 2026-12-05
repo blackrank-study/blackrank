@@ -311,8 +311,8 @@
   /* ---------- マップ（v1.16.0 縦の一本道） ---------- */
   // 上が中1 → 下へ進む。終わった島＝金、いまここ＝紅（月丸が横にすわる）、まだ＝暗い、準備中＝鍵
   const ZIG = [0, 56, 84, 56, 0, -56, -84, -56];
-  function mapNodes(sj) {
-    const units = Engine.data.units.filter(u => (u.subject || "math") === sj), out = [];
+  function mapNodes(sj, only) {
+    const units = Engine.data.units.filter(u => (u.subject || "math") === sj && (!only || only(u))), out = [];
     let cur = null, n = 0, lastStage = null;
     units.forEach(u => {
       if (u.stage !== lastStage) { out.push({ band: u.stage }); lastStage = u.stage; }
@@ -344,9 +344,9 @@
       <span class="lb">${u.name}${u.weak ? ' <span class="badge w">苦手</span>' : ""}</span>
       ${nd.st === "cur" ? `<img class="chara mcat ${side}" src="img/chara/cat_happy.webp" alt="月丸" width="58" height="70">` : ""}</button></div>`;
   }
-  function unitSheet(id) {
+  function unitSheet(id, note) {
     const u = Engine.data.units.find(x => x.id === id), us = Engine.unitStats(id), p = us.total ? us.mastered / us.total : 0;
-    openModal(`<h3>${u.name}${u.weak ? ' <span class="badge w">苦手</span>' : ""}</h3>
+    openModal(`<h3>${u.name}${u.weak ? ' <span class="badge w">苦手</span>' : ""}</h3>${note ? `<p class="sheet-note">${note}</p>` : ""}
       <div class="meter ok" style="margin:10px 0 8px"><i style="width:${p * 100}%"></i></div>
       <p class="sub" style="margin:0 0 16px;font-size:14px">習得 ${us.mastered}/${us.total}問 ・ いま Lv${us.lv}</p>
       <div class="stack"><button class="btn" data-ok>はじめる</button><button class="btn dark" data-cancel>とじる</button></div>`, b => {
@@ -368,19 +368,161 @@
     }
     box.insertAdjacentHTML("afterbegin", `<svg class="road" width="${box.offsetWidth}" height="${box.offsetHeight}"><path d="${d}" class="rd"/><path d="${g}" class="rd lit"/></svg>`);
   }
+  /* ---------- v1.33.0 地理の入口「真夜中の地球儀」 ---------- */
+  // 世界地図の州 → 日本を押すと日本地図へズーム → 7地方。押すとその単元へ（地図クイズではない）
+  // 光り方：単元なし＝暗い／解ける＝ぼんやり（進むほど明るく）／クリア＝明るく光る
+  const GEO_W = { asia: ["アジア", "g1-asia"], europe: ["ヨーロッパ", "g1-europe"], africa: ["アフリカ", "g1-africa"],
+    namerica: ["北アメリカ", "g1-namerica"], samerica: ["南アメリカ", "g1-samerica"], oceania: ["オセアニア", "g1-oceania"] };
+  const GEO_J = { hokkaido: ["北海道", "g2-east"], tohoku: ["東北", "g2-east"], kanto: ["関東", "g2-east"], chubu: ["中部", "g2-east"],
+    kinki: ["近畿", "g2-west"], chushikoku: ["中国・四国", "g2-west"], kyushu: ["九州", "g2-west"] };
+  const isGeo = u => (u.subject === "soc") && /^g\d/.test(u.id);
+  function geoState(uid) {
+    const u = uid && Engine.data.units.find(x => x.id === uid);
+    if (!u || u.status !== "open") return { st: "none", p: 0, u };
+    const us = Engine.unitStats(u.id), p = us.total ? us.mastered / us.total : 0;
+    return { st: p >= 1 ? "done" : "open", p, u };
+  }
+  const geoCheck = (x, y, s) => `<path class="gl-ck" transform="translate(${x} ${y}) scale(${s})" d="M-4 0l3 3 6-7"/>`;
+  function globeHTML() {
+    const G = window.BR_GLOBE; if (!G) return "";
+    const W = G.world, J = G.japan, onMap = new Set([...Object.values(GEO_W), ...Object.values(GEO_J)].map(v => v[1]));
+    let lit = 0, all = 0;
+    const wReg = Object.entries(GEO_W).map(([k, [nm, uid]]) => {
+      const g = geoState(uid); all++; if (g.st === "done") lit++;
+      return { k, nm, uid, ...g };
+    });
+    const jReg = Object.entries(GEO_J).map(([k, [nm, uid]]) => ({ k, nm, uid, ...geoState(uid) }));
+    const jBest = jReg.some(r => r.st === "done") ? "done" : jReg.some(r => r.st === "open") ? "open" : "none";
+    const jP = Math.max(0, ...jReg.map(r => r.p));
+    const jIds = [...new Set(jReg.map(r => r.uid))]; jIds.forEach(id => { all++; if (geoState(id).st === "done") lit++; });
+    const off = Engine.data.units.filter(u => isGeo(u) && !onMap.has(u.id));
+    off.forEach(u => { all++; if (geoState(u.id).st === "done") lit++; });
+    const lw = 34, jb = W.jpBox, jx = (jb[0] + jb[2]) / 2, jy = (jb[1] + jb[3]) / 2;
+    const defs = `<defs>
+      <radialGradient id="glSea" cx="50%" cy="42%" r="62%"><stop offset="0" stop-color="#16195a"/><stop offset=".7" stop-color="#0c0f36"/><stop offset="1" stop-color="#080a26"/></radialGradient>
+      <linearGradient id="glRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f7bff"/><stop offset=".5" stop-color="#d36bff"/><stop offset="1" stop-color="#ff4fb8"/></linearGradient>
+      <linearGradient id="glOpen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d2f8f"/><stop offset="1" stop-color="#2a1a5c"/></linearGradient>
+      <linearGradient id="glDone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b7bff"/><stop offset=".55" stop-color="#d066ff"/><stop offset="1" stop-color="#ff5fbf"/></linearGradient>
+      <linearGradient id="glSweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#e9d8ff" stop-opacity=".13"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <filter id="glGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <filter id="glSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+      <filter id="glGlowJ" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <filter id="glSoftJ" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+      <clipPath id="glClip"><path d="${W.edge}"/></clipPath></defs>`;
+    const regPath = (r, d, glow) => `<g class="gl-r ${r.st}" style="--p:${r.p.toFixed(2)}" data-gr="${r.k}" data-uref="${r.uid}" role="button" aria-label="${r.nm}">
+      ${r.st !== "none" ? `<path class="gl-halo" d="${d}" filter="url(#${glow})"/>` : ""}<path class="gl-land" d="${d}"/><path class="gl-hit" d="${d}"/></g>`;
+    const seal = (r, fs) => r.st !== "none" && Engine.dojoCleared(r.uid) ? `<g class="isl-hanko gl-seal" transform="translate(${(r.nm.length * fs * .55 + fs * .55).toFixed(1)} ${(-fs * .2).toFixed(1)}) rotate(-12)" aria-label="皆伝"><circle r="${(fs * .62).toFixed(1)}"/><text font-size="${(fs * .42).toFixed(1)}" text-anchor="middle" dominant-baseline="central">皆伝</text></g>` : "";
+    const label = (r, x, y, fs, ck) => `<g class="gl-lb ${r.st}" data-uref="${r.uid}" transform="translate(${x} ${y})"><text font-size="${fs}" text-anchor="middle" dominant-baseline="central">${r.nm}</text>${r.st === "done" ? geoCheck(0, -fs * 1.05, ck) : ""}${seal(r, fs)}</g>`;
+    const world = `<svg class="gl-w" viewBox="${W.vb.join(" ")}" aria-label="世界地図">${defs}
+      <path class="gl-rim-glow" d="${W.edge}" filter="url(#glSoft)"/><path class="gl-sea" d="${W.edge}"/>
+      <g clip-path="url(#glClip)"><path class="gl-grat" d="${W.grat}"/><path class="gl-eq" d="${W.eq}"/>
+      ${wReg.map(r => regPath(r, W.reg[r.k], "glGlow")).join("")}
+      <g class="gl-r ${jBest}" style="--p:${jP.toFixed(2)}" data-gr="jp"><path class="gl-halo" d="${W.jp}" filter="url(#glGlow)"/><path class="gl-land" d="${W.jp}"/></g>
+      <rect class="gl-sweep" x="${W.vb[0]}" y="${W.vb[1]}" width="260" height="${W.vb[3]}" fill="url(#glSweep)"/></g>
+      <path class="gl-rim" d="${W.edge}"/>
+      <g class="gl-jpm ${jBest}" data-gr="jp" transform="translate(${jx.toFixed(1)} ${jy.toFixed(1)})"><circle class="gl-jp-ring" r="26"/><circle class="gl-jp-ring r2" r="26"/><circle class="gl-jp-hit" r="46"/></g>
+      <g class="gl-lb jp ${jBest}" data-gr="jp" transform="translate(${(jx + 62).toFixed(1)} ${(jy + 4).toFixed(1)})"><rect class="gl-tag" x="-34" y="-22" width="68" height="44" rx="22"/><text font-size="${lw * .82}" text-anchor="middle" dominant-baseline="central">日本</text></g>
+      ${wReg.map(r => label(r, W.lab[r.k][0], W.lab[r.k][1], lw, 2.6)).join("")}</svg>`;
+    const ji = J.inset;
+    const japan = `<svg class="gl-j" viewBox="${J.vb.join(" ")}" aria-label="日本地図">
+      ${ji ? `<rect class="gl-inset" x="${ji[0]}" y="${ji[1]}" width="${ji[2]}" height="${ji[3]}" rx="3"/><text class="gl-inset-t" x="${ji[0] + 3}" y="${ji[1] + 6.5}" font-size="4.6">沖縄・奄美</text>` : ""}
+      ${jReg.map(r => regPath(r, J.reg[r.k], "glGlowJ")).join("")}
+      ${jReg.filter(r => J.lab[r.k].length > 2).map(r => { const [x, y, ax, ay] = J.lab[r.k], dx = x - ax, dy = y - ay, L = Math.hypot(dx, dy) || 1, cut = Math.min(L - 1, Math.abs(dx / L) * r.nm.length * 4.1 + Math.abs(dy / L) * 5.2);
+        return `<path class="gl-lead ${r.st}" d="M${ax} ${ay}L${(x - dx / L * cut).toFixed(1)} ${(y - dy / L * cut).toFixed(1)}"/><circle class="gl-lead-d ${r.st}" cx="${ax}" cy="${ay}" r="1"/>`; }).join("")}
+      ${jReg.map(r => label(r, J.lab[r.k][0], J.lab[r.k][1], 7.2, .55)).join("")}</svg>`;
+    const offBtns = off.map(u => {
+      const g = geoState(u.id), pc = Math.round(g.p * 100);
+      return `<button class="gl-btn ${g.st}" data-gu="${u.id}" data-uref="${u.id}" style="--p:${g.p.toFixed(2)}">${g.st !== "none" && Engine.dojoCleared(u.id) ? '<i class="hanko isl-hanko gl-bh" aria-label="皆伝">皆伝</i>' : ""}
+        <span class="gl-med"><svg viewBox="0 0 40 40"><circle class="t" cx="20" cy="20" r="17"/><circle class="v" cx="20" cy="20" r="17" pathLength="100" stroke-dasharray="${pc} 100"/></svg>
+        ${g.st === "done" ? `<svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>` : g.st === "none" ? IC.lock : `<b>${pc}</b>`}</span>
+        <span class="gl-bt"><b>${esc(u.name)}</b><small>${esc(u.sub || "")}</small></span><i class="gl-shine"></i></button>`;
+    }).join("");
+    return `<section class="globe">
+      <div class="gl-head"><div><div class="en gl-k">MIDNIGHT GLOBE</div><div class="gl-ttl">真夜中の地球儀</div></div>
+      <div class="gl-cnt"><span class="num">${lit}</span><small>/ ${all}</small><em>光った場所</em></div></div>
+      <div class="gl-stage${S.settings.geoJp ? " jp" : ""}" id="glStage" data-o="${W.vb.join(",")},${jx.toFixed(1)},${jy.toFixed(1)}">
+        <i class="gl-stars" aria-hidden="true"></i>${world}${japan}
+        <button class="gl-back" id="glBack" aria-label="世界地図へもどる"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>世界へ</span></button>
+        <div class="gl-place" id="glPlace">${S.settings.geoJp ? "日本" : "世界"}</div></div>
+      <div class="gl-legend"><span class="none"><i></i>準備中</span><span class="open"><i></i>解ける</span><span class="done"><i></i>クリア</span></div>
+      ${offBtns ? `<div class="stage-h">地図の外の単元</div><div class="gl-btns">${offBtns}</div>` : ""}
+    </section>`;
+  }
+  function geoNote(k) {
+    const r = GEO_J[k]; if (!r) return "";
+    const u = Engine.data.units.find(x => x.id === r[1]);
+    return u ? `${r[0]}${k === "hokkaido" ? "" : "地方"}は「${u.name}」で学べます` : "";
+  }
+  function glOrigin(st) {
+    // 地図の変形（ズーム中）に左右されないように、viewBox から日本の位置を計算する
+    const sv = st.querySelector(".gl-w"), cs = getComputedStyle(sv), pd = parseFloat(cs.paddingLeft) || 0;
+    const [vx, vy, vw, vh, jx, jy] = st.dataset.o.split(",").map(Number), w = sv.clientWidth - pd * 2, h = sv.clientHeight - pd * 2, s = Math.min(w / vw, h / vh);
+    const x = pd + (w - vw * s) / 2 + (jx - vx) * s, y = pd + (h - vh * s) / 2 + (jy - vy) * s;
+    st.style.setProperty("--ox", x + "px"); st.style.setProperty("--oy", y + "px");
+    const R = st.getBoundingClientRect(); return [R.left + x, R.top + y];
+  }
+  function bindGlobe(r) {
+    const st = $("#glStage", r); if (!st) return;
+    const place = $("#glPlace", st);
+    const ripple = (x, y, big) => {
+      const R = st.getBoundingClientRect(), i = document.createElement("i");
+      i.className = "gl-rip" + (big ? " big" : ""); i.style.left = (x - R.left) + "px"; i.style.top = (y - R.top) + "px";
+      st.appendChild(i); setTimeout(() => i.remove(), 1100);
+    };
+    const jpOrigin = () => glOrigin(st);
+    jpOrigin();
+    const zoom = on => {
+      if (st.classList.contains("busy")) return;
+      st.classList.add("busy"); jpOrigin();
+      S.settings.geoJp = on; Store.save(); SFX.play("whoosh");
+      st.classList.toggle("jp", on); place.textContent = on ? "日本" : "世界";
+      setTimeout(() => st.classList.remove("busy"), 950);
+    };
+    const open = (g, ev, note) => {
+      ripple(ev.clientX, ev.clientY);
+      const grp = ev.currentTarget; grp.classList.remove("tap"); void grp.getBoundingClientRect(); grp.classList.add("tap");
+      if (!g.u || g.st === "none") { SFX.play("glitch"); toast("ここの単元は次のアップデートで追加します"); return; }
+      SFX.play("pick");
+      setTimeout(() => unitSheet(g.u.id, note), 360);
+    };
+    $$(".gl-w [data-gr]", st).forEach(el => el.addEventListener("click", ev => {
+      const k = el.dataset.gr;
+      if (k === "jp") { const [x, y] = jpOrigin(); ripple(x, y, true); zoom(true); return; }
+      open(geoState(GEO_W[k][1]), ev);
+    }));
+    $$(".gl-j [data-gr]", st).forEach(el => el.addEventListener("click", ev => {
+      const k = el.dataset.gr; open(geoState(GEO_J[k][1]), ev, geoNote(k));
+    }));
+    $("#glBack", st).onclick = () => zoom(false);
+    $$("[data-gu]", r).forEach(b => b.onclick = ev => {
+      const g = geoState(b.dataset.gu);
+      const R = b.getBoundingClientRect(), i = document.createElement("i");
+      i.className = "gl-rip"; i.style.left = (ev.clientX - R.left) + "px"; i.style.top = (ev.clientY - R.top) + "px"; b.appendChild(i); setTimeout(() => i.remove(), 1100);
+      if (g.st === "none") { SFX.play("glitch"); toast(g.u.name + "は次のアップデートで追加します"); return; }
+      SFX.play("pick"); setTimeout(() => unitSheet(g.u.id), 300);
+    });
+    if (!window._glRz) { window._glRz = 1; addEventListener("resize", () => { const g = route === "map" && $("#glStage"); if (g) glOrigin(g); }); }
+  }
+  const socSeg = () => { const v = S.settings.socView || "geo";
+    return `<div class="seg" role="tablist"><button class="${v === "geo" ? "on" : ""}" data-sv="geo" role="tab" aria-selected="${v === "geo"}">地理</button><button class="${v === "his" ? "on" : ""}" data-sv="his" role="tab" aria-selected="${v === "his"}">歴史</button><i class="seg-ink${v === "his" ? " r" : ""}"></i></div>`; };
+
   SCREENS.map = {
     html() {
-      const nodes = mapNodes(curSubj().id), hasCur = nodes.some(n => n.st === "cur");
+      const soc = curSubj().id === "soc", geo = soc && (S.settings.socView || "geo") === "geo";
+      const nodes = geo ? [] : mapNodes(curSubj().id, soc ? (u => !isGeo(u)) : null), hasCur = nodes.some(n => n.st === "cur");
       return `<div class="hdr"><div><div class="k en sub" style="font-size:11px;letter-spacing:.2em">${curSubj().en}</div><div style="font-weight:900;font-size:22px">単元マップ</div></div>
         <span class="pill">${IC.pt}<span>${fmt(Engine.wallet().balance)}</span></span></div>
         <p class="sub" style="margin:-6px 0 0;font-size:13px">苦手な単元から順番に解放していきます</p>
         <div style="margin-top:14px">${subjTabs()}</div>
-        <div class="mpath"><div class="msky" aria-hidden="true"><i class="mmoon"></i><svg class="tou" viewBox="0 0 60 150"><g><rect x="28" y="0" width="4" height="24"/><path d="M4 36h52l-10-12H14z"/><path d="M9 62h42l-9-12H18z"/><path d="M6 88h48l-9-12H15z"/><path d="M3 114h54l-10-12H13z"/><rect x="16" y="114" width="28" height="36"/></g></svg></div>
-        ${nodes.map(islandHTML).join("")}</div>
+        ${soc ? socSeg() : ""}
+        ${geo ? globeHTML() : `<div class="mpath"><div class="msky" aria-hidden="true"><i class="mmoon"></i><svg class="tou" viewBox="0 0 60 150"><g><rect x="28" y="0" width="4" height="24"/><path d="M4 36h52l-10-12H14z"/><path d="M9 62h42l-9-12H18z"/><path d="M6 88h48l-9-12H15z"/><path d="M3 114h54l-10-12H13z"/><rect x="16" y="114" width="28" height="36"/></g></svg></div>
+        ${nodes.map(islandHTML).join("")}</div>`}
         ${hasCur ? `<div class="gocur"><button class="btn sm" id="gocur">いまここへ</button></div>` : ""}`;
     },
     bind(r) {
       bindTabs(r, "map");
+      $$("[data-sv]", r).forEach(b => b.onclick = () => { if ((S.settings.socView || "geo") === b.dataset.sv) return; S.settings.socView = b.dataset.sv; Store.save(); SFX.play("pick"); const ink = $(".seg-ink", r); ink && ink.classList.toggle("r", b.dataset.sv === "his"); setTimeout(() => go("map"), 260); });
+      bindGlobe(r);
       const bb = $("#boss", r); if (bb) bb.onclick = bossGate;
       const xb = $("#exam", r); if (xb) xb.onclick = examGate;
       $$("[data-unit]", r).forEach(b => b.onclick = () => {
