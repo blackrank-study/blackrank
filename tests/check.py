@@ -247,6 +247,20 @@ gm_u = next((u for u in D["units"] if u["id"] == "g1-samerica"), {})
 rec("v1.31.0", "南アメリカ州の島は、北アメリカ州のすぐ後ろ（中1復習の帯）", "g1-samerica" in su and su.index("g1-samerica") == su.index("g1-namerica") + 1 and gm_u.get("stage") == "中1復習", str(su))
 gm_long = [q["id"] for q in gm_q if q.get("c") and max(len(x) for i, x in enumerate(q["c"]) if i != q["ans"]) >= 6 and len(q["c"][q["ans"]]) > 1.15 * max(len(x) for i, x in enumerate(q["c"]) if i != q["ans"])]
 rec("v1.31.0", "南アメリカ州：答えだけが長い問題がない（用語問題をのぞく）", not gm_long, ", ".join(gm_long))
+# v1.32.0 地理「オセアニア州」40問（世界の地理の7単元目・中1復習）
+go_q = [q for q in SOC if q["unit"] == "g1-oceania"]
+go_lv = {lv: sum(1 for q in go_q if q["lv"] == lv) for lv in (1, 2, 3, 4)}
+go_k = {k: sum(1 for q in go_q if q["k"] == k) for k in ("自然と気候", "農業と資源", "人々と多文化社会", "太平洋とつながり")}
+rec("v1.32.0", f"オセアニア州：Lv1〜4がそれぞれ10問（40問）・4テーマが10問ずつ {go_k}", all(v == 10 for v in go_lv.values()) and all(v == 10 for v in go_k.values()) and len(go_q) == 40, str(go_lv))
+go_fig = [q["id"] for q in go_q if q.get("kind") in ("表", "雨温図", "グラフ") and not (q.get("fig", {}).get("svg", "").startswith("<svg") or q.get("fig", {}).get("table"))]
+rec("v1.32.0", "オセアニア州：表・雨温図・グラフの問題に図がある／ならべかえ（つながり）が4問／地政学が3問以上", not go_fig and sum(1 for q in go_q if q.get("kind") == "表") >= 2 and sum(1 for q in go_q if q.get("kind") == "雨温図") >= 2 and sum(1 for q in go_q if q.get("ord")) == 4 and sum(1 for q in go_q if q.get("kind") == "地政学") >= 3, ", ".join(go_fig))
+go_cd = [c for c in D.get("cards", []) if c.get("unit") == "g1-oceania"]
+go_kj = [k for k in D.get("kanji", []) if k["unit"] == "g1-oceania"]
+rec("v1.32.0", f"オセアニア州のカード{len(go_cd)}枚：テーマが問題と同じ／漢字の見破り{len(go_kj)}問", len(go_cd) == 40 and all(c["k"] in go_k for c in go_cd) and len(go_kj) == 10, "")
+go_u = next((u for u in D["units"] if u["id"] == "g1-oceania"), {})
+rec("v1.32.0", "オセアニア州の島は、南アメリカ州のすぐ後ろ（中1復習の帯）", "g1-oceania" in su and su.index("g1-oceania") == su.index("g1-samerica") + 1 and go_u.get("stage") == "中1復習", str(su))
+go_long = [q["id"] for q in go_q if q.get("c") and max(len(x) for i, x in enumerate(q["c"]) if i != q["ans"]) >= 6 and len(q["c"][q["ans"]]) > 1.15 * max(len(x) for i, x in enumerate(q["c"]) if i != q["ans"])]
+rec("v1.32.0", "オセアニア州：答えだけが長い問題がない（用語問題をのぞく）", not go_long, ", ".join(go_long))
 CD = D.get("cards", []); uids = {u["id"] for u in D["units"]}
 cd_bad = [c.get("id") for c in CD if not (c.get("f") and c.get("b") and c.get("k") and c.get("unit") in uids)]
 rec("v1.17.0", f"思い出しカード{len(CD)}枚：表・裏・テーマ・単元がそろっていて、IDが重ならない", len(CD) >= 40 and not cd_bad and len({c["id"] for c in CD}) == len(CD), ", ".join(map(str, cd_bad[:10])))
@@ -707,6 +721,19 @@ def main():
           BR.show("GM-36"); await wait(150); out.table2 = !!document.querySelector("table") && document.body.textContent.includes("約21万人");
           BR.go("home"); await wait(100); return out; }""")
         rec("v1.31.0", "南アメリカ州：社会のマップに出て、島からカード（40枚）と道場が開ける／表・雨温図・グラフの問題が画面に出る", gm.get("entry") and gm.get("only") and gm.get("inMap") and gm.get("band") and gm.get("table") and gm.get("rain") and gm.get("graph") and gm.get("table2"), str(gm))
+        # v1.32.0 オセアニア州の島：マップに出る・カード40枚・道場の入口・表／雨温図／グラフが出る
+        go = pg.evaluate("""async () => { const wait = ms => new Promise(r => setTimeout(r, ms)), out = {}, U = "g1-oceania";
+          Store.s.settings.subj = "soc"; BR.go("unit", U); await wait(100);
+          out.entry = !!document.querySelector("#cards") && !!document.querySelector("#dojo");
+          out.only = Engine.cardsOf(U).length === 40 && Engine.cardDeck(U).every(c => c.unit === U);
+          out.inMap = Engine.openUnits().some(u => u.id === U);
+          BR.go("map"); await wait(100); out.band = !!document.querySelector('[data-unit="' + U + '"]');
+          BR.show("GO-14"); await wait(150); out.table = !!document.querySelector("table") && document.body.textContent.includes("液化天然ガス");
+          BR.show("GO-04"); await wait(150); out.rain = document.querySelectorAll("svg polyline").length >= 3;
+          BR.show("GO-35"); await wait(150); out.graph = !!document.querySelector("svg rect") && document.body.textContent.includes("輸出相手の割合"); BR.show("GO-24"); await wait(150); out.line = document.querySelectorAll("svg polyline").length >= 1 && document.body.textContent.includes("外国生まれ");
+          BR.show("GO-17"); await wait(150); out.table2 = !!document.querySelector("table") && document.body.textContent.includes("1960年");
+          BR.go("home"); await wait(100); return out; }""")
+        rec("v1.32.0", "オセアニア州：社会のマップに出て、島からカード（40枚）と道場が開ける／表・雨温図・グラフの問題が画面に出る", go.get("entry") and go.get("only") and go.get("inMap") and go.get("band") and go.get("table") and go.get("rain") and go.get("graph") and go.get("line") and go.get("table2"), str(go))
         rec("画面", "画面でエラーが出ていない", not errs, " / ".join(errs[:3]))
         ctx.close()
         b.close()
