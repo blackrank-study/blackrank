@@ -191,6 +191,20 @@ ga_u = next((u for u in D["units"] if u["id"] == "g1-asia"), {})
 rec("v1.27.0", "アジア州の島は、世界のすがたのすぐ後ろ（中1復習の帯）", "g1-asia" in su and su.index("g1-asia") == su.index("g1-world") + 1 and ga_u.get("stage") == "中1復習", str(su))
 ga_long = [q["id"] for q in ga_q if q.get("c") and max(len(x) for i, x in enumerate(q["c"]) if i != q["ans"]) >= 6 and len(q["c"][q["ans"]]) > 1.15 * max(len(x) for i, x in enumerate(q["c"]) if i != q["ans"])]
 rec("v1.27.0", "アジア州：答えだけが長い問題がない（用語問題をのぞく）", not ga_long, ", ".join(ga_long))
+# v1.28.0 地理「ヨーロッパ州」40問（世界の地理の3単元目・中1復習）
+gu_q = [q for q in SOC if q["unit"] == "g1-europe"]
+gu_lv = {lv: sum(1 for q in gu_q if q["lv"] == lv) for lv in (1, 2, 3, 4)}
+gu_k = {k: sum(1 for q in gu_q if q["k"] == k) for k in ("自然と農業", "EUとくらし", "工業とエネルギー", "ロシアと東ヨーロッパ")}
+rec("v1.28.0", f"ヨーロッパ州：Lv1〜4がそれぞれ10問（40問）・4テーマが10問ずつ {gu_k}", all(v == 10 for v in gu_lv.values()) and all(v == 10 for v in gu_k.values()) and len(gu_q) == 40, str(gu_lv))
+gu_fig = [q["id"] for q in gu_q if q.get("kind") in ("表", "雨温図", "グラフ") and not (q.get("fig", {}).get("svg", "").startswith("<svg") or q.get("fig", {}).get("table"))]
+rec("v1.28.0", "ヨーロッパ州：表・雨温図・グラフの問題に図がある／ならべかえ（つながり）が4問／地政学が3問以上", not gu_fig and sum(1 for q in gu_q if q.get("kind") == "表") >= 2 and sum(1 for q in gu_q if q.get("kind") == "雨温図") >= 2 and sum(1 for q in gu_q if q.get("ord")) == 4 and sum(1 for q in gu_q if q.get("kind") == "地政学") >= 3, ", ".join(gu_fig))
+gu_cd = [c for c in D.get("cards", []) if c.get("unit") == "g1-europe"]
+gu_kj = [k for k in D.get("kanji", []) if k["unit"] == "g1-europe"]
+rec("v1.28.0", f"ヨーロッパ州のカード{len(gu_cd)}枚：テーマが問題と同じ／漢字の見破り{len(gu_kj)}問", len(gu_cd) == 40 and all(c["k"] in gu_k for c in gu_cd) and len(gu_kj) == 10, "")
+gu_u = next((u for u in D["units"] if u["id"] == "g1-europe"), {})
+rec("v1.28.0", "ヨーロッパ州の島は、アジア州のすぐ後ろ（中1復習の帯）", "g1-europe" in su and su.index("g1-europe") == su.index("g1-asia") + 1 and gu_u.get("stage") == "中1復習", str(su))
+gu_long = [q["id"] for q in gu_q if q.get("c") and max(len(x) for i, x in enumerate(q["c"]) if i != q["ans"]) >= 6 and len(q["c"][q["ans"]]) > 1.15 * max(len(x) for i, x in enumerate(q["c"]) if i != q["ans"])]
+rec("v1.28.0", "ヨーロッパ州：答えだけが長い問題がない（用語問題をのぞく）", not gu_long, ", ".join(gu_long))
 CD = D.get("cards", []); uids = {u["id"] for u in D["units"]}
 cd_bad = [c.get("id") for c in CD if not (c.get("f") and c.get("b") and c.get("k") and c.get("unit") in uids)]
 rec("v1.17.0", f"思い出しカード{len(CD)}枚：表・裏・テーマ・単元がそろっていて、IDが重ならない", len(CD) >= 40 and not cd_bad and len({c["id"] for c in CD}) == len(CD), ", ".join(map(str, cd_bad[:10])))
@@ -599,6 +613,19 @@ def main():
           BR.show("GA-40"); await wait(150); out.table2 = !!document.querySelector("table") && document.body.textContent.includes("1090万");
           BR.go("home"); await wait(100); return out; }""")
         rec("v1.27.0", "アジア州：社会のマップに出て、島からカード（40枚）と道場が開ける／表・雨温図・グラフの問題が画面に出る", ga.get("entry") and ga.get("only") and ga.get("inMap") and ga.get("band") and ga.get("table") and ga.get("rain") and ga.get("graph") and ga.get("table2"), str(ga))
+        # v1.28.0 ヨーロッパ州の島：マップに出る・カード40枚・道場の入口・表／雨温図／グラフが出る
+        gu = pg.evaluate("""async () => { const wait = ms => new Promise(r => setTimeout(r, ms)), out = {}, U = "g1-europe";
+          Store.s.settings.subj = "soc"; BR.go("unit", U); await wait(100);
+          out.entry = !!document.querySelector("#cards") && !!document.querySelector("#dojo");
+          out.only = Engine.cardsOf(U).length === 40 && Engine.cardDeck(U).every(c => c.unit === U);
+          out.inMap = Engine.openUnits().some(u => u.id === U);
+          BR.go("map"); await wait(100); out.band = !!document.querySelector('[data-unit="' + U + '"]');
+          BR.show("GU-14"); await wait(150); out.table = !!document.querySelector("table") && document.body.textContent.includes("スラブ系");
+          BR.show("GU-04"); await wait(150); out.rain = document.querySelectorAll("svg polyline").length >= 3;
+          BR.show("GU-23"); await wait(150); out.graph = !!document.querySelector("svg polyline") && document.body.textContent.includes("ロシア産");
+          BR.show("GU-15"); await wait(150); out.table2 = !!document.querySelector("table") && document.body.textContent.includes("約13万ドル");
+          BR.go("home"); await wait(100); return out; }""")
+        rec("v1.28.0", "ヨーロッパ州：社会のマップに出て、島からカード（40枚）と道場が開ける／表・雨温図・グラフの問題が画面に出る", gu.get("entry") and gu.get("only") and gu.get("inMap") and gu.get("band") and gu.get("table") and gu.get("rain") and gu.get("graph") and gu.get("table2"), str(gu))
         rec("画面", "画面でエラーが出ていない", not errs, " / ".join(errs[:3]))
         ctx.close()
         b.close()
