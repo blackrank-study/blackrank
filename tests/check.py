@@ -152,6 +152,17 @@ gw_cd = [c for c in D.get("cards", []) if c.get("unit") == "g2-west"]
 gw_kj = [k for k in D.get("kanji", []) if k["unit"] == "g2-west"]
 rec("v1.21.0", f"日本の諸地域・西のカード{len(gw_cd)}枚：地方が問題と同じ／漢字の見破り{len(gw_kj)}問", len(gw_cd) == 40 and all(c["k"] in gw_k for c in gw_cd) and len(gw_kj) == 10, "")
 rec("v1.21.0", "日本の諸地域・西の島は、日本のすがたのすぐ後ろ", "g2-west" in su and su.index("g2-west") == su.index("g2-japan") + 1, str(su))
+# v1.25.0 地理「日本の諸地域・東」40問
+ge_q = [q for q in SOC if q["unit"] == "g2-east"]
+ge_lv = {lv: sum(1 for q in ge_q if q["lv"] == lv) for lv in (1, 2, 3, 4)}
+ge_k = {k: sum(1 for q in ge_q if q["k"] == k) for k in ("中部地方", "関東地方", "東北地方", "北海道地方")}
+rec("v1.25.0", f"日本の諸地域・東：Lv1〜4がそれぞれ10問（40問）・4地方が10問ずつ {ge_k}", all(v == 10 for v in ge_lv.values()) and all(v == 10 for v in ge_k.values()) and len(ge_q) == 40, str(ge_lv))
+ge_fig = [q["id"] for q in ge_q if q.get("kind") in ("表", "雨温図", "グラフ") and not (q.get("fig", {}).get("svg", "").startswith("<svg") or q.get("fig", {}).get("table"))]
+rec("v1.25.0", "日本の諸地域・東：表・雨温図の問題に図がある／ならべかえ（つながり）が4問", not ge_fig and sum(1 for q in ge_q if q.get("kind") == "表") >= 2 and sum(1 for q in ge_q if q.get("kind") == "雨温図") >= 2 and sum(1 for q in ge_q if q.get("ord")) == 4, ", ".join(ge_fig))
+ge_cd = [c for c in D.get("cards", []) if c.get("unit") == "g2-east"]
+ge_kj = [k for k in D.get("kanji", []) if k["unit"] == "g2-east"]
+rec("v1.25.0", f"日本の諸地域・東のカード{len(ge_cd)}枚：地方が問題と同じ／漢字の見破り{len(ge_kj)}問", len(ge_cd) == 40 and all(c["k"] in ge_k for c in ge_cd) and len(ge_kj) == 10, "")
+rec("v1.25.0", "日本の諸地域・東の島は、西のすぐ後ろ", "g2-east" in su and su.index("g2-east") == su.index("g2-west") + 1, str(su))
 CD = D.get("cards", []); uids = {u["id"] for u in D["units"]}
 cd_bad = [c.get("id") for c in CD if not (c.get("f") and c.get("b") and c.get("k") and c.get("unit") in uids)]
 rec("v1.17.0", f"思い出しカード{len(CD)}枚：表・裏・テーマ・単元がそろっていて、IDが重ならない", len(CD) >= 40 and not cd_bad and len({c["id"] for c in CD}) == len(CD), ", ".join(map(str, cd_bad[:10])))
@@ -522,6 +533,18 @@ def main():
           BR.show("GW-40"); await wait(150); out.graph = !!document.querySelector(".fig svg, svg rect, svg polyline") && document.body.textContent.includes("木材自給率");
           BR.go("home"); await wait(100); return out; }""")
         rec("v1.21.0", "日本の諸地域・西：社会のマップに出て、島からカード（40枚）と道場が開ける／表・雨温図・グラフの問題が画面に出る", gw.get("entry") and gw.get("only") and gw.get("inMap") and gw.get("table") and gw.get("rain") and gw.get("graph"), str(gw))
+        # v1.25.0 日本の諸地域・東の島：マップに出る・カード40枚・道場の入口・表／雨温図／ならべかえが出る
+        ge = pg.evaluate("""async () => { const wait = ms => new Promise(r => setTimeout(r, ms)), out = {}, U = "g2-east";
+          Store.s.settings.subj = "soc"; BR.go("unit", U); await wait(100);
+          out.entry = !!document.querySelector("#cards") && !!document.querySelector("#dojo");
+          out.only = Engine.cardsOf(U).length === 40 && Engine.cardDeck(U).every(c => c.unit === U);
+          out.inMap = Engine.openUnits().some(u => u.id === U);
+          BR.show("GE-04"); await wait(150); out.table = !!document.querySelector("table") && document.body.textContent.includes("ミネラルウォーター");
+          BR.show("GE-05"); await wait(150); out.rain = document.querySelectorAll("svg polyline").length >= 3;
+          BR.show("GE-33"); await wait(150); out.rain1 = !!document.querySelector("svg polyline") && document.body.textContent.includes("酪農");
+          BR.show("GE-40"); await wait(150); out.table2 = !!document.querySelector("table") && document.body.textContent.includes("213%");
+          BR.go("home"); await wait(100); return out; }""")
+        rec("v1.25.0", "日本の諸地域・東：社会のマップに出て、島からカード（40枚）と道場が開ける／表・雨温図の問題が画面に出る", ge.get("entry") and ge.get("only") and ge.get("inMap") and ge.get("table") and ge.get("rain") and ge.get("rain1") and ge.get("table2"), str(ge))
         rec("画面", "画面でエラーが出ていない", not errs, " / ".join(errs[:3]))
         ctx.close()
         b.close()
