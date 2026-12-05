@@ -33,6 +33,7 @@ BLACK RANK 公開前チェック（v1.10.0〜）
                ／カードの「次に出す日」は変えない／ptは思い出しカードと同じ1日10枚まで／クリアで島に「皆伝」のハンコ
  11. v1.20.0 社会「開国・明治維新」48問（Lv1〜4が12問ずつ・6テーマ・グラフと表）・カード48枚・漢字の見破り10問
                ／江戸時代のすぐ後ろの島・島からカードと道場が開ける・グラフの問題が画面に出る
+ 13. v1.33.0 地理の入口「真夜中の地球儀」（世界6州→日本7地方へズーム・地図の外の単元・歴史は島の道）
  12. v1.21.0 地理「日本の諸地域・西」40問（Lv1〜4が10問ずつ・九州14／中国四国12／近畿14・表と雨温図とグラフ）
                ・カード40枚・漢字の見破り10問／日本のすがたのすぐ後ろの島・島からカードと道場が開ける・表／雨温図／グラフが画面に出る
 """
@@ -247,6 +248,9 @@ gm_u = next((u for u in D["units"] if u["id"] == "g1-samerica"), {})
 rec("v1.31.0", "南アメリカ州の島は、北アメリカ州のすぐ後ろ（中1復習の帯）", "g1-samerica" in su and su.index("g1-samerica") == su.index("g1-namerica") + 1 and gm_u.get("stage") == "中1復習", str(su))
 gm_long = [q["id"] for q in gm_q if q.get("c") and max(len(x) for i, x in enumerate(q["c"]) if i != q["ans"]) >= 6 and len(q["c"][q["ans"]]) > 1.15 * max(len(x) for i, x in enumerate(q["c"]) if i != q["ans"])]
 rec("v1.31.0", "南アメリカ州：答えだけが長い問題がない（用語問題をのぞく）", not gm_long, ", ".join(gm_long))
+# v1.33.0 地球儀の地図データ（js/globe.js）が sw.js と index.html に入っている
+idx = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+rec("v1.33.0", "地球儀の地図データ js/globe.js が index.html と sw.js に入っている（app.js より前）", "js/globe.js" in files and idx.find("js/globe.js") != -1 and idx.find("js/globe.js") < idx.find("js/app.js"), "")
 # v1.32.0 地理「オセアニア州」40問（世界の地理の7単元目・中1復習）
 go_q = [q for q in SOC if q["unit"] == "g1-oceania"]
 go_lv = {lv: sum(1 for q in go_q if q["lv"] == lv) for lv in (1, 2, 3, 4)}
@@ -286,6 +290,7 @@ URL = f"http://127.0.0.1:{httpd.server_address[1]}/index.html"
 
 # ブラウザの中で使う関数（正解・まちがいの答えを作る）
 HELPERS = r"""
+window.__inMap = U => !!document.querySelector('[data-unit="' + U + '"],[data-uref="' + U + '"]');
 window.__right = q => q.pk ? q.ans.slice() : q.sp ? [].concat(q.ans)[0] : q.c ? q.ans : q.ord ? q.ord.map((x, i) => x[1] >= 0 ? i : -1).filter(i => i >= 0)
   : q.inp.map((_, k) => String(q.ans[k]).split("|")[0]);
 window.__wrong = q => {
@@ -606,7 +611,7 @@ def main():
           while (document.querySelector("[data-kj]")) { document.querySelector("[data-kj]").click(); await wait(20); document.querySelector("#kjnext").click(); await wait(30); if (++m > 5) break; }
           out.m = m; out.done = !!document.querySelector(".dj-stamp .hanko"); out.pts = S.points.earned - p0;
           out.sched = JSON.stringify(S.cards) === before; out.rec = !!(S.dojo && S.dojo[U] && S.dojo[U].clears === 1 && S.dojo[U].best >= 0);
-          BR.go("map"); await wait(100); out.hanko = !!document.querySelector('[data-unit="' + U + '"] .isl-hanko') && !document.querySelector('[data-unit="m1-solid"] .isl-hanko');
+          BR.go("map"); await wait(100); out.hanko = !!document.querySelector('[data-unit="' + U + '"] .isl-hanko, [data-uref="' + U + '"] .isl-hanko') && !document.querySelector('[data-unit="m1-solid"] .isl-hanko');
           BR.go("home"); await wait(100); return out; }""")
         rec("v1.19.0", "暗記道場：島から開ける・もう一回のカードは3枚あとに出る・40枚おぼえたら漢字の見破り（4択）が3問", dj.get("entry") and dj.get("againAt") == 3 and dj.get("n") == 40 and dj.get("kanji") and dj.get("m") == 3, str(dj))
         rec("v1.19.0", "暗記道場：クリアでハンコ・記録が残る／カードの次の日は変えない／ptは思い出しカードと同じ上限（もう上限なので0）／マップの島に皆伝", dj.get("done") and dj.get("rec") and dj.get("sched") and dj.get("pts") == 0 and dj.get("hanko"), str(dj))
@@ -649,7 +654,7 @@ def main():
           out.entry = !!document.querySelector("#cards") && !!document.querySelector("#dojo");
           out.only = Engine.cardsOf(U).length === 40 && Engine.cardDeck(U).every(c => c.unit === U);
           out.inMap = Engine.openUnits().some(u => u.id === U);
-          BR.go("map"); await wait(100); out.band = document.body.textContent.includes("中1復習") && !!document.querySelector('[data-unit="' + U + '"]');
+          BR.go("map"); await wait(100); out.band = __inMap(U);
           BR.show("GS-10"); await wait(150); out.table = !!document.querySelector("table") && document.body.textContent.includes("1710万");
           BR.show("GS-23"); await wait(150); out.rain = document.querySelectorAll("svg polyline").length >= 4;
           BR.show("GS-24"); await wait(150); out.rain1 = !!document.querySelector("svg polyline") && document.body.textContent.includes("南半球");
@@ -662,7 +667,7 @@ def main():
           out.entry = !!document.querySelector("#cards") && !!document.querySelector("#dojo");
           out.only = Engine.cardsOf(U).length === 40 && Engine.cardDeck(U).every(c => c.unit === U);
           out.inMap = Engine.openUnits().some(u => u.id === U);
-          BR.go("map"); await wait(100); out.band = !!document.querySelector('[data-unit="' + U + '"]');
+          BR.go("map"); await wait(100); out.band = __inMap(U);
           BR.show("GA-05"); await wait(150); out.table = !!document.querySelector("table") && document.body.textContent.includes("約10億トン");
           BR.show("GA-23"); await wait(150); out.rain = document.querySelectorAll("svg polyline").length >= 3;
           BR.show("GA-30"); await wait(150); out.graph = !!document.querySelector("svg rect") && document.body.textContent.includes("15〜64歳");
@@ -675,7 +680,7 @@ def main():
           out.entry = !!document.querySelector("#cards") && !!document.querySelector("#dojo");
           out.only = Engine.cardsOf(U).length === 40 && Engine.cardDeck(U).every(c => c.unit === U);
           out.inMap = Engine.openUnits().some(u => u.id === U);
-          BR.go("map"); await wait(100); out.band = !!document.querySelector('[data-unit="' + U + '"]');
+          BR.go("map"); await wait(100); out.band = __inMap(U);
           BR.show("GU-14"); await wait(150); out.table = !!document.querySelector("table") && document.body.textContent.includes("スラブ系");
           BR.show("GU-04"); await wait(150); out.rain = document.querySelectorAll("svg polyline").length >= 3;
           BR.show("GU-23"); await wait(150); out.graph = !!document.querySelector("svg polyline") && document.body.textContent.includes("ロシア産");
@@ -688,7 +693,7 @@ def main():
           out.entry = !!document.querySelector("#cards") && !!document.querySelector("#dojo");
           out.only = Engine.cardsOf(U).length === 40 && Engine.cardDeck(U).every(c => c.unit === U);
           out.inMap = Engine.openUnits().some(u => u.id === U);
-          BR.go("map"); await wait(100); out.band = !!document.querySelector('[data-unit="' + U + '"]');
+          BR.go("map"); await wait(100); out.band = __inMap(U);
           BR.show("GF-13"); await wait(150); out.table = !!document.querySelector("table") && document.body.textContent.includes("CFAフラン");
           BR.show("GF-04"); await wait(150); out.rain = document.querySelectorAll("svg polyline").length >= 3;
           BR.show("GF-23"); await wait(150); out.graph = !!document.querySelector("svg polyline") && document.body.textContent.includes("アフリカの割合");
@@ -701,7 +706,7 @@ def main():
           out.entry = !!document.querySelector("#cards") && !!document.querySelector("#dojo");
           out.only = Engine.cardsOf(U).length === 40 && Engine.cardDeck(U).every(c => c.unit === U);
           out.inMap = Engine.openUnits().some(u => u.id === U);
-          BR.go("map"); await wait(100); out.band = !!document.querySelector('[data-unit="' + U + '"]');
+          BR.go("map"); await wait(100); out.band = __inMap(U);
           BR.show("GN-27"); await wait(150); out.table = !!document.querySelector("table") && document.body.textContent.includes("ヒューストン");
           BR.show("GN-04"); await wait(150); out.rain = document.querySelectorAll("svg polyline").length >= 3;
           BR.show("GN-34"); await wait(150); out.graph = !!document.querySelector("svg polyline") && document.body.textContent.includes("ヒスパニックの割合");
@@ -714,7 +719,7 @@ def main():
           out.entry = !!document.querySelector("#cards") && !!document.querySelector("#dojo");
           out.only = Engine.cardsOf(U).length === 40 && Engine.cardDeck(U).every(c => c.unit === U);
           out.inMap = Engine.openUnits().some(u => u.id === U);
-          BR.go("map"); await wait(100); out.band = !!document.querySelector('[data-unit="' + U + '"]');
+          BR.go("map"); await wait(100); out.band = __inMap(U);
           BR.show("GM-27"); await wait(150); out.table = !!document.querySelector("table") && document.body.textContent.includes("エクアドル");
           BR.show("GM-04"); await wait(150); out.rain = document.querySelectorAll("svg polyline").length >= 3;
           BR.show("GM-25"); await wait(150); out.graph = !!document.querySelector("svg rect") && document.body.textContent.includes("リチウムの生産量");
@@ -727,13 +732,34 @@ def main():
           out.entry = !!document.querySelector("#cards") && !!document.querySelector("#dojo");
           out.only = Engine.cardsOf(U).length === 40 && Engine.cardDeck(U).every(c => c.unit === U);
           out.inMap = Engine.openUnits().some(u => u.id === U);
-          BR.go("map"); await wait(100); out.band = !!document.querySelector('[data-unit="' + U + '"]');
+          BR.go("map"); await wait(100); out.band = __inMap(U);
           BR.show("GO-14"); await wait(150); out.table = !!document.querySelector("table") && document.body.textContent.includes("液化天然ガス");
           BR.show("GO-04"); await wait(150); out.rain = document.querySelectorAll("svg polyline").length >= 3;
           BR.show("GO-35"); await wait(150); out.graph = !!document.querySelector("svg rect") && document.body.textContent.includes("輸出相手の割合"); BR.show("GO-24"); await wait(150); out.line = document.querySelectorAll("svg polyline").length >= 1 && document.body.textContent.includes("外国生まれ");
           BR.show("GO-17"); await wait(150); out.table2 = !!document.querySelector("table") && document.body.textContent.includes("1960年");
           BR.go("home"); await wait(100); return out; }""")
         rec("v1.32.0", "オセアニア州：社会のマップに出て、島からカード（40枚）と道場が開ける／表・雨温図・グラフの問題が画面に出る", go.get("entry") and go.get("only") and go.get("inMap") and go.get("band") and go.get("table") and go.get("rain") and go.get("graph") and go.get("line") and go.get("table2"), str(go))
+        # v1.33.0 地理の入口「真夜中の地球儀」
+        gl = pg.evaluate("""async () => { const wait = ms => new Promise(r => setTimeout(r, ms)), out = {};
+          Store.s.settings.subj = "soc"; Store.s.settings.socView = "geo"; Store.s.settings.geoJp = false; BR.go("map"); await wait(150);
+          const W = ["asia","europe","africa","namerica","samerica","oceania"], J = ["hokkaido","tohoku","kanto","chubu","kinki","chushikoku","kyushu"];
+          out.world = W.every(k => document.querySelector('.gl-w [data-gr="' + k + '"] .gl-land'));
+          out.japan = J.every(k => document.querySelector('.gl-j [data-gr="' + k + '"] .gl-land'));
+          out.noIsl = !document.querySelector(".isl");
+          out.off = ["g1-world","g2-japan"].every(id => document.querySelector('[data-gu="' + id + '"]'));
+          out.all = Engine.data.units.filter(u => u.subject === "soc" && /^g\\d/.test(u.id)).every(u => __inMap(u.id));
+          document.querySelector(".gl-jp-hit").dispatchEvent(new MouseEvent("click", { bubbles: true })); await wait(1100);
+          out.zoom = document.querySelector("#glStage").classList.contains("jp") && Store.s.settings.geoJp === true;
+          document.querySelector('.gl-j [data-gr="kyushu"]').dispatchEvent(new MouseEvent("click", { bubbles: true })); await wait(500);
+          out.sheet = document.querySelector("#modal").classList.contains("show") && document.querySelector("#modal").textContent.includes("日本の諸地域・西");
+          document.querySelector("[data-cancel]").click(); await wait(100);
+          BR.go("map"); await wait(150); out.keep = document.querySelector("#glStage").classList.contains("jp");
+          document.querySelector("#glBack").click(); await wait(1100); out.back = !document.querySelector("#glStage").classList.contains("jp");
+          Store.s.settings.socView = "his"; BR.go("map"); await wait(150);
+          out.his = !!document.querySelector('[data-unit="h2-edo"]') && !document.querySelector('[data-unit^="g"]') && !document.querySelector(".globe");
+          Store.s.settings.socView = "geo"; Store.s.settings.geoJp = false; BR.go("home"); await wait(100); return out; }""")
+        rec("v1.33.0", "真夜中の地球儀：世界6州・日本7地方が押せる／地図の外の単元のボタン／地理の単元が全部地図から入れる／島は出ない", gl.get("world") and gl.get("japan") and gl.get("off") and gl.get("all") and gl.get("noIsl"), str(gl))
+        rec("v1.33.0", "真夜中の地球儀：日本を押すとズーム・九州で「日本の諸地域・西」が開く・もどると日本のまま・世界へもどれる／歴史は島の道", gl.get("zoom") and gl.get("sheet") and gl.get("keep") and gl.get("back") and gl.get("his"), str(gl))
         rec("画面", "画面でエラーが出ていない", not errs, " / ".join(errs[:3]))
         ctx.close()
         b.close()
