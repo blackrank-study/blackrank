@@ -1,5 +1,5 @@
 /* BLACK RANK service worker — 電波がなくても動くように保存する */
-const VERSION = "br-1.25.0";
+const VERSION = "br-1.26.0";
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "css/app.css",
   "js/config.js", "js/sfx.js", "js/figs.js", "js/gems.js", "js/store.js", "js/engine.js", "js/app.js",
