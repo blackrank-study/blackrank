@@ -1,8 +1,8 @@
 /* BLACK RANK service worker — 電波がなくても動くように保存する */
-const VERSION = "br-1.32.0";
+const VERSION = "br-1.33.0";
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "css/app.css",
-  "js/config.js", "js/sfx.js", "js/figs.js", "js/gems.js", "js/store.js", "js/engine.js", "js/app.js",
+  "js/config.js", "js/sfx.js", "js/figs.js", "js/gems.js", "js/store.js", "js/engine.js", "js/globe.js", "js/app.js",
   "data/questions.json",
   "img/chara/cat_normal.webp", "img/chara/cat_happy.webp", "img/chara/cat_joy.webp", "img/chara/cat_sad.webp", "img/chara/cat_sleepy.webp", "img/chara/cat_sulk.webp", "img/chara/cat_surprised.webp", "img/chara/cat_think.webp",
   "audio/el-01_n.mp3", "audio/el-01_s.mp3", "audio/el-02_n.mp3", "audio/el-02_s.mp3",
