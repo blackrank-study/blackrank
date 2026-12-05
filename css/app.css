@@ -818,3 +818,135 @@ button.stat:active{transform:translateY(4px);box-shadow:0 0 0 var(--edge)}
 .hero-cat .bubble{right:4px;top:auto;bottom:104px;max-width:calc(100% - 4px);font-size:12.5px;padding:8px 11px}
 .hero-cat .bubble::after{right:30px}
 @media (max-width:360px){.hero-cat{left:132px}.hero-cat .bubble{right:2px;font-size:12px}}
+
+/* ============ v1.33.0 真夜中の地球儀（地理の入口） ============ */
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;margin-top:12px;padding:4px;border-radius:14px;background:var(--bg2)}
+.seg button{position:relative;z-index:1;min-height:40px;border:0;background:none;color:var(--sub);font:800 14px var(--jp);letter-spacing:.3em;padding-left:.3em;cursor:pointer;transition:color .3s}
+.seg button.on{color:var(--ink)}
+.seg-ink{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:10px;background:linear-gradient(180deg,#2c2575,#1c1a52);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 16px rgba(170,110,255,.28);transition:transform .38s var(--spring)}
+.seg-ink::after{content:"";position:absolute;left:28%;right:28%;bottom:3px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#e07bff,transparent);box-shadow:0 0 8px #e07bff}
+.seg-ink.r{transform:translateX(100%)}
+
+.globe{margin-top:16px;container-type:inline-size}
+.gl-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:0 2px}
+.gl-k{font-size:10px;letter-spacing:.32em;color:#9d8cff;opacity:.85}
+.gl-ttl{font-weight:900;font-size:21px;letter-spacing:.12em;line-height:1.3;background:linear-gradient(180deg,#fff,#d9cdff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(190,120,255,.35))}
+.gl-cnt{display:flex;align-items:baseline;gap:3px;line-height:1}
+.gl-cnt .num{font-size:26px;font-weight:700;color:#f3dcff;text-shadow:0 0 12px rgba(230,120,255,.7)}
+.gl-cnt small{font:600 13px var(--en);color:var(--sub)}
+.gl-cnt em{font-style:normal;font-size:11px;color:var(--sub);margin-left:6px;letter-spacing:.1em}
+
+.gl-stage{position:relative;margin-top:10px;height:62cqw;transition:height .9s cubic-bezier(.7,0,.2,1);border-radius:24px;overflow:hidden;isolation:isolate;
+ background:radial-gradient(70% 55% at 50% 48%,rgba(120,70,220,.20),transparent 70%),radial-gradient(120% 90% at 50% 120%,rgba(90,30,90,.45),transparent 60%),linear-gradient(180deg,#070920,#0a0c2a 60%,#0d0b28);
+ box-shadow:inset 0 0 0 1px rgba(160,130,255,.07),inset 0 -30px 60px rgba(0,0,0,.35)}
+.gl-stars{position:absolute;inset:0;pointer-events:none;opacity:.8;
+ background-image:radial-gradient(1.2px 1.2px at 12% 14%,#fff,transparent),radial-gradient(1px 1px at 28% 8%,#cfc6ff,transparent),radial-gradient(1.4px 1.4px at 71% 11%,#fff,transparent),radial-gradient(1px 1px at 88% 22%,#e6c8ff,transparent),radial-gradient(1px 1px at 8% 82%,#cfc6ff,transparent),radial-gradient(1.3px 1.3px at 93% 86%,#fff,transparent),radial-gradient(1px 1px at 56% 93%,#d9c9ff,transparent),radial-gradient(1px 1px at 40% 4%,#fff,transparent);
+ animation:glTw 5s ease-in-out infinite alternate}
+@keyframes glTw{from{opacity:.45}to{opacity:.95}}
+.gl-stage.jp{height:96cqw}
+.gl-w,.gl-j{position:absolute;left:0;top:0;width:100%;transform-origin:var(--ox,50%) var(--oy,40%);
+ transition:transform .95s cubic-bezier(.7,0,.2,1),opacity .7s var(--ease),filter .7s var(--ease)}
+.gl-w{height:62cqw;padding:8px}
+.gl-j{height:96cqw;padding:14px 10px 12px;opacity:0;transform:scale(.12);pointer-events:none;filter:blur(2px)}
+.gl-stage.jp .gl-w{transform:scale(8);opacity:0;pointer-events:none;filter:blur(3px)}
+.gl-stage.jp .gl-j{transform:none;opacity:1;pointer-events:auto;filter:none;transition-delay:.12s,.25s,.25s}
+.gl-stage:not(.jp) .gl-w{transition-delay:.12s,.2s,.2s}
+
+.gl-sea{fill:url(#glSea)}
+.gl-rim{fill:none;stroke:url(#glRim);stroke-width:1.4;vector-effect:non-scaling-stroke}
+.gl-rim-glow{fill:none;stroke:#b25cff;stroke-width:12;opacity:.45;animation:glRim 4s ease-in-out infinite alternate}
+@keyframes glRim{from{opacity:.28}to{opacity:.55}}
+.gl-grat{fill:none;stroke:rgba(165,150,255,.09);stroke-width:.8;vector-effect:non-scaling-stroke}
+.gl-eq{fill:none;stroke:rgba(255,120,220,.16);stroke-width:.8;stroke-dasharray:3 4;vector-effect:non-scaling-stroke}
+.gl-sweep{animation:glSweep 9s linear infinite;pointer-events:none}
+@keyframes glSweep{from{transform:translateX(-300px)}to{transform:translateX(1100px)}}
+
+.gl-r{cursor:pointer;animation:glIn .9s var(--ease) both}
+.gl-r:nth-child(4){animation-delay:.05s}.gl-r:nth-child(5){animation-delay:.12s}.gl-r:nth-child(6){animation-delay:.19s}.gl-r:nth-child(7){animation-delay:.26s}.gl-r:nth-child(8){animation-delay:.33s}.gl-r:nth-child(9){animation-delay:.4s}.gl-r:nth-child(10){animation-delay:.47s}
+@keyframes glIn{from{opacity:0}to{opacity:1}}
+.gl-land{fill:#151a47;stroke:rgba(150,140,235,.28);stroke-width:.7;vector-effect:non-scaling-stroke;transition:filter .3s}
+.gl-hit{fill:transparent;stroke:transparent;stroke-width:16;pointer-events:all}
+.gl-j .gl-hit{stroke-width:4.5}
+.gl-halo{fill:none;stroke:#a465ff;stroke-width:5;opacity:calc(.3 + var(--p) * .45);pointer-events:none;animation:glBreath 3.4s ease-in-out infinite}
+.gl-j .gl-halo{stroke-width:1.6}
+@keyframes glBreath{0%,100%{opacity:calc(.22 + var(--p) * .4)}50%{opacity:calc(.5 + var(--p) * .4)}}
+.gl-r.open .gl-land{fill:url(#glOpen);stroke:#b98bff;stroke-width:1;filter:brightness(calc(1 + var(--p) * .45))}
+.gl-r.done .gl-land{fill:url(#glDone);stroke:#ffe3ff;stroke-width:1.2}
+.gl-r.done .gl-halo{stroke:#ff7ad9;stroke-width:9;fill:#d46bff;fill-opacity:.35;opacity:.85;animation:glBreathD 2.6s ease-in-out infinite}
+.gl-j .gl-r.done .gl-halo{stroke-width:2.8}
+@keyframes glBreathD{0%,100%{opacity:.65}50%{opacity:1}}
+.gl-r.none{cursor:default}
+.gl-r.tap .gl-land{animation:glTap .7s var(--ease)}
+@keyframes glTap{0%{filter:brightness(1)}25%{filter:brightness(2.4) saturate(1.3)}100%{filter:brightness(1)}}
+
+.gl-lb{pointer-events:none}
+.gl-lb text{fill:#ece6ff;font-family:var(--jp);font-weight:800;letter-spacing:.06em;paint-order:stroke;stroke:#080a26;stroke-width:6px;stroke-linejoin:round}
+.gl-j .gl-lb text{stroke-width:1.5px}
+.gl-lb.none text{fill:#7d7eaa}
+.gl-lb.done text{fill:#fff;stroke:#3a0f4a}
+.gl-ck{fill:none;stroke:var(--gold);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 3px rgba(255,210,122,.9))}
+.gl-lb.jp{pointer-events:all;cursor:pointer}
+.gl-tag{fill:rgba(26,18,70,.88);stroke:#d36bff;stroke-width:1.2;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 6px rgba(220,110,255,.8))}
+.gl-lb.jp text{stroke:none;fill:#fff}
+.gl-jpm{cursor:pointer}
+.gl-jp-ring{fill:none;stroke:#ff7ad9;stroke-width:1.4;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;animation:glPing 2.4s cubic-bezier(.2,.7,.3,1) infinite}
+.gl-jp-ring.r2{animation-delay:1.2s}
+@keyframes glPing{0%{transform:scale(.35);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.gl-jp-hit{fill:transparent;pointer-events:all}
+.gl-inset-t{fill:#8f8cc4;font-family:var(--jp);font-weight:700;letter-spacing:.1em;pointer-events:none}
+.gl-lead{fill:none;stroke:rgba(200,170,255,.55);stroke-width:.8;vector-effect:non-scaling-stroke}
+.gl-lead.done{stroke:#ffb8f0}.gl-lead-d{fill:#d9b8ff}
+.gl-inset{fill:rgba(255,255,255,.015);stroke:rgba(170,150,255,.3);stroke-width:.8;stroke-dasharray:2 2;vector-effect:non-scaling-stroke}
+
+.gl-back{position:absolute;left:12px;top:12px;z-index:3;display:flex;align-items:center;gap:4px;height:38px;padding:0 14px 0 8px;border-radius:999px;border:0;cursor:pointer;color:var(--ink);font:800 13px var(--jp);letter-spacing:.12em;
+ background:linear-gradient(180deg,rgba(52,42,130,.85),rgba(26,22,72,.9));box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 0 1px rgba(190,140,255,.28),0 0 18px rgba(170,90,255,.35);
+ opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .4s .5s,transform .4s .5s var(--ease)}
+.gl-back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.gl-back:active{transform:scale(.95)}
+.gl-stage.jp .gl-back{opacity:1;transform:none;pointer-events:auto}
+.gl-place{position:absolute;right:16px;top:16px;z-index:2;font:700 11px var(--jp);letter-spacing:.4em;color:#b9a8ff;opacity:.75;pointer-events:none;display:flex;align-items:center;gap:8px}
+.gl-place::before{content:"";width:18px;height:1px;background:linear-gradient(90deg,transparent,#b9a8ff)}
+
+.gl-rip{position:absolute;z-index:4;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle,rgba(255,230,255,.95) 0,rgba(255,110,220,.6) 30%,rgba(160,90,255,.25) 55%,transparent 72%);
+ box-shadow:0 0 0 1px rgba(255,170,240,.55);animation:glRip .9s cubic-bezier(.2,.7,.3,1) forwards}
+.gl-rip.big{animation-name:glRipB;animation-duration:1.05s}
+@keyframes glRip{0%{transform:scale(0);opacity:1}100%{transform:scale(9);opacity:0}}
+@keyframes glRipB{0%{transform:scale(0);opacity:1}100%{transform:scale(26);opacity:0}}
+
+.gl-legend{display:flex;justify-content:center;gap:18px;margin:10px 0 2px;font-size:11px;color:var(--sub);letter-spacing:.08em}
+.gl-legend span{display:flex;align-items:center;gap:6px}
+.gl-legend i{width:10px;height:10px;border-radius:50%;background:#151a47;box-shadow:inset 0 0 0 1px rgba(150,140,235,.4)}
+.gl-legend .open i{background:#3d2f8f;box-shadow:inset 0 0 0 1px #b98bff,0 0 8px rgba(164,101,255,.7)}
+.gl-legend .done i{background:linear-gradient(135deg,#9b7bff,#ff5fbf);box-shadow:0 0 10px rgba(255,122,217,.95)}
+
+.gl-btns{display:grid;gap:12px}
+.gl-btn{position:relative;display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border:0;border-radius:18px;text-align:left;cursor:pointer;overflow:hidden;color:var(--ink);
+ background:linear-gradient(180deg,rgba(46,38,112,.6),rgba(17,21,58,.95) 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 5px 0 #060814,0 10px 24px rgba(0,0,0,.25);transition:transform .08s,box-shadow .08s}
+.gl-btn::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+ background:linear-gradient(115deg,rgba(160,125,255,.6),rgba(255,90,200,.12) 35%,rgba(150,120,255,.04) 65%,rgba(255,95,200,.5));
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.gl-btn:active,.gl-btn.press{transform:translateY(5px);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 0 0 #060814,0 0 26px rgba(200,110,255,.35)}
+.gl-btn.done::before{background:linear-gradient(115deg,rgba(255,210,122,.75),rgba(255,95,200,.25) 40%,rgba(150,120,255,.06) 65%,rgba(255,210,122,.55))}
+.gl-btn.none{opacity:.55}
+.gl-med{position:relative;flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#2d2675,#12143e 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 calc(4px + var(--p) * 14px) rgba(200,110,255,calc(.25 + var(--p) * .5))}
+.gl-med>svg:first-child{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.gl-med circle{fill:none;stroke-width:2.6}
+.gl-med .t{stroke:rgba(255,255,255,.07)}
+.gl-med .v{stroke:url(#glRim);stroke-linecap:round}
+.gl-btn.done .gl-med .v{stroke:var(--gold)}
+.gl-med b{font:700 14px var(--en);color:#efe6ff}
+.gl-med .ck{width:22px;height:22px;fill:none;stroke:var(--gold);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px rgba(255,210,122,.8))}
+.gl-med>svg:not(:first-child):not(.ck){width:18px;height:18px;color:var(--mute)}
+.gl-bt{display:flex;flex-direction:column;min-width:0}
+.gl-bt b{font-weight:900;font-size:16px;letter-spacing:.06em;line-height:1.4}
+.gl-bt small{font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gl-shine{position:absolute;inset:0;pointer-events:none;border-radius:inherit;overflow:hidden}
+.gl-shine::before{content:"";position:absolute;top:-60%;left:-40%;width:30%;height:220%;background:linear-gradient(90deg,transparent,rgba(230,200,255,.14),transparent);transform:rotate(18deg);animation:glShine 6s 1.5s infinite}
+@keyframes glShine{0%{left:-40%}35%,100%{left:130%}}
+.gl-btn .gl-rip{width:24px;height:24px;margin:-12px 0 0 -12px}
+.gl-seal circle{fill:#0b0f24;stroke:var(--gold);stroke-width:1.6;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 3px rgba(230,190,90,.6))}
+.gl-seal text{fill:var(--gold)!important;stroke:none!important;font-weight:900;letter-spacing:-.04em}
+.gl-btn .gl-bh{position:absolute;right:12px;top:50%;margin-top:-17px;width:34px;height:34px;border-width:2px;font-size:11px;font-style:normal}
+.sheet-note{margin:0 0 10px;padding-left:10px;font-size:13px;color:var(--sub);border-left:2px solid #b06bff}
+@media (prefers-reduced-motion:reduce){.gl-sweep,.gl-halo,.gl-jp-ring,.gl-stars,.gl-rim-glow,.gl-shine::before{animation:none}.gl-w,.gl-j{transition-duration:.01s}}
