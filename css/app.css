@@ -812,3 +812,9 @@ button.stat:active{transform:translateY(4px);box-shadow:0 0 0 var(--edge)}
 .dj-best{text-align:center;font:900 15px var(--jp);color:var(--gold);margin-bottom:12px}
 .isl .isl-hanko{position:absolute;right:-8px;top:-6px;width:34px;height:34px;border-width:2px;font-size:11px;font-style:normal;background:var(--bg,#0b0f24);z-index:2}
 @media (prefers-reduced-motion:reduce){.hanko.big,.dj-run{animation:none}}
+
+/* v1.24.0 吹き出しが宝石にかぶらないように：月丸の場所を「宝石の右がわ全部」に広げ、吹き出しはその中におさめる */
+.hero-cat{left:160px;width:auto}
+.hero-cat .bubble{right:4px;top:auto;bottom:104px;max-width:calc(100% - 4px);font-size:12.5px;padding:8px 11px}
+.hero-cat .bubble::after{right:30px}
+@media (max-width:360px){.hero-cat{left:132px}.hero-cat .bubble{right:2px;font-size:12px}}
