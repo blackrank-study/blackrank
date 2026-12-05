@@ -1107,6 +1107,7 @@
         <div class="card flat" style="margin-top:14px"><div class="k" style="margin-bottom:4px">休みすぎると…</div>
           <div class="kv"><span>${C.DECAY.crack}日</span><span style="font-family:var(--jp)">宝石にヒビ</span></div><div class="kv"><span>${C.DECAY.glitch}日</span><span style="font-family:var(--jp)">グリッチ（画面がバグる）</span></div><div class="kv"><span>${C.DECAY.down}日</span><span style="font-family:var(--jp)">ランクが1つ下がる</span></div>
           <p class="note" style="margin:8px 0 0">1問でも解けば元にもどる。おやすみチケットを使った日は数えない</p></div>
+        ${Store.hasParent() ? `<div class="sec-title"><b>PARENT</b><span>親用</span></div><div class="card flat"><div class="setting"><div><div class="t">親用の画面へ</div><div class="d">娘さんの記録を見る・交換を承認する</div></div><button class="btn dark sm inline" id="toparent">切りかえ</button></div></div>` : ""}
         <div class="sec-title"><b>SETTINGS</b></div>
         <div class="card flat"><div class="setting"><div><div class="t">効果音</div></div><button class="switch" data-set="sound" role="switch" aria-checked="${S.settings.sound}" aria-label="効果音"></button></div>
         <div class="setting"><div><div class="t">振動</div><div class="d">対応しているスマホだけ</div></div><button class="switch" data-set="haptic" role="switch" aria-checked="${S.settings.haptic}" aria-label="振動"></button></div></div>
@@ -1114,6 +1115,7 @@
     },
     bind(r) {
       $("#parent", r).onclick = () => pinGate(() => go("parent"));
+      const tp = $("#toparent", r); if (tp) tp.onclick = () => Store.switchTo("parent");
       $$("[data-set]", r).forEach(b => b.onclick = () => {
         const k = b.dataset.set; S.settings[k] = !S.settings[k]; b.setAttribute("aria-checked", S.settings[k]);
         SFX.set({ on: S.settings.sound, haptic: S.settings.haptic }); Store.save(); SFX.play("pick");
@@ -1236,7 +1238,7 @@
       ${!remote && S.sync.url ? `<div class="card flat"><div class="k" style="margin-bottom:6px">親のスマホで見る</div><p class="note" style="margin:0 0 10px">このリンクを親のスマホで開くと、娘さんの記録を見たり、交換を承認したりできます（LINEなどで自分に送ってください）。</p><button class="btn dark sm" id="plink">${IC.share}親用リンクをコピー</button></div>` : ""}
       ${!remote ? `<div class="sec-title"><b>DATA</b></div><div class="card flat"><div class="setting"><div><div class="t">記録をファイルに保存</div><div class="d">機種変更のときのバックアップ</div></div><button class="btn dark sm inline" id="exp">保存</button></div>
       <div class="setting"><div><div class="t">ファイルから戻す</div></div><button class="btn dark sm inline" id="imp">選ぶ</button><input type="file" id="impf" accept="application/json" class="hide"></div>
-      <div class="setting"><div><div class="t" style="color:var(--ng)">記録をぜんぶ消す</div></div><button class="btn ng sm inline" id="rst">消す</button></div></div>` : `<div class="card flat"><div class="setting"><div><div class="t">このスマホを娘さん用にもどす</div></div><button class="btn dark sm inline" id="tostu">もどす</button></div></div>`}
+      <div class="setting"><div><div class="t" style="color:var(--ng)">記録をぜんぶ消す</div></div><button class="btn ng sm inline" id="rst">消す</button></div></div>` : `<div class="card flat"><div class="setting"><div><div class="t">自分の勉強へ</div><div class="d">このスマホで、自分の記録をつけます。娘さんの記録とはつながりません</div></div><button class="btn dark sm inline" id="tostu">切りかえ</button></div></div>`}
       <input type="hidden" id="baseurl" value="${esc(base)}">`;
   }
   function bindParent(r, tab) {
@@ -1284,7 +1286,16 @@
     const rs = $("#rst", r);
     if (rs) rs.onclick = () => confirmBox("記録をぜんぶ消す？", "ポイント・ランク・習得がすべて最初にもどります。元にはもどせません。", "ぜんぶ消す", () => { const sync = S.sync; Store.reset(); S = Store.s; S.sync = sync; Store.save(true); go("welcome"); }, true);
     const ts = $("#tostu", r);
-    if (ts) ts.onclick = () => confirmBox("娘さん用にもどす？", "このスマホは親用ではなくなります。", "もどす", () => { S.role = "student"; S.remote = null; Store.save(true); go("home"); });
+    if (ts) ts.onclick = () => {
+      if (!Store.studentLooksCopied()) { Store.switchTo("student"); return; }
+      // 自分の勉強のほうに、娘さんの記録のコピーが入っているとき
+      openModal(`<h3>自分の勉強を始める？</h3><p class="sub" style="margin:0 0 18px;font-size:15px">このスマホの「自分の勉強」には、娘さんの記録のコピーが入っています。<br>新しく始めると、コピーを消して、まっさらな自分の記録でスタートします。娘さんの記録（娘さんのスマホ・スプレッドシート）はそのままです。</p>
+        <div class="stack"><button class="btn" data-new>新しく始める</button><button class="btn dark" data-own>娘さんのスマホとして使う</button><button class="btn dark" data-cancel>やめる</button></div>`, b => {
+        $("[data-new]", b).onclick = () => { closeModal(); Store.resetStudent(); Store.switchTo("student"); };
+        $("[data-own]", b).onclick = () => { closeModal(); Store.dropParent(); Store.switchTo("student"); };
+        $("[data-cancel]", b).onclick = closeModal;
+      });
+    };
   }
 
   /* ---------- はじめての画面 ---------- */
@@ -1368,14 +1379,14 @@
 
   /* ---------- 起動 ---------- */
   async function boot() {
-    S = Store.load();
-    SFX.set({ on: S.settings.sound, haptic: S.settings.haptic });
-    // 親用リンク
+    // 親用リンク（v1.22.0：親用の置き場所にだけ入れる。自分の勉強の記録にはさわらない）
     const m = location.hash.match(/parent=([^&]+)/);
     if (m) {
-      try { const j = JSON.parse(decodeURIComponent(escape(atob(m[1])))); S.sync.url = j.u; S.sync.key = j.k; S.role = "parent"; Store.save(true); } catch (e) { }
+      try { const j = JSON.parse(decodeURIComponent(escape(atob(m[1])))); Store.setParentLink(j.u, j.k); } catch (e) { }
       history.replaceState(null, "", location.pathname + location.search);
     }
+    S = Store.load();
+    SFX.set({ on: S.settings.sound, haptic: S.settings.haptic });
     let data;
     try { data = await (await fetch("data/questions.json", { cache: "no-cache" })).json(); }
     catch (e) { app.innerHTML = '<div class="empty">問題データが読みこめませんでした。電波のあるところで一度開いてください。</div>'; $("#boot").classList.add("off"); return; }
