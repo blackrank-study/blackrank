@@ -298,6 +298,25 @@ rec("v1.35.0", "日本の地域構成：答えだけが長い問題がない", n
 CD = D.get("cards", []); uids = {u["id"] for u in D["units"]}
 cd_bad = [c.get("id") for c in CD if not (c.get("f") and c.get("b") and c.get("k") and c.get("unit") in uids)]
 rec("v1.17.0", f"思い出しカード{len(CD)}枚：表・裏・テーマ・単元がそろっていて、IDが重ならない", len(CD) >= 40 and not cd_bad and len({c["id"] for c in CD}) == len(CD), ", ".join(map(str, cd_bad[:10])))
+# v1.37.0 国語「漢字・語句」40問（Lv1〜4が10問ずつ・4テーマ×10問・書きは手書き10問・カード40枚・漢字10問）
+jk_q = [q for q in D["questions"] if q["unit"] == "j2-kanji"]
+jk_lv = {lv: sum(1 for q in jk_q if q["lv"] == lv) for lv in (1, 2, 3, 4)}
+jk_k = {k: sum(1 for q in jk_q if q["k"] == k) for k in ("漢字の読み", "漢字の書き", "同音異義語・同訓異字", "慣用句・ことわざ・四字熟語")}
+rec("v1.37.0", f"国語 漢字・語句：Lv1〜4がそれぞれ10問（40問）・4テーマが10問ずつ {jk_k}", len(jk_q) == 40 and all(v == 10 for v in jk_lv.values()) and all(v == 10 for v in jk_k.values()), str(jk_lv))
+jk_wr = [q for q in jk_q if q.get("wr")]
+jk_wr_bad = [q["id"] for q in jk_wr if not (q["k"] == "漢字の書き" and 1 <= len(q["wr"]) <= 3 and re.fullmatch(r"[一-龥々]+", q["wr"]) and "<u>" in q["t"] and re.search(r"<u>[ァ-ヶー]+</u>", q["t"]) and not q.get("c"))]
+rec("v1.37.0", f"国語 漢字の書き{len(jk_wr)}問：答えは漢字1〜3字・――線部はカタカナ・選択肢なし（手書き）", len(jk_wr) == 10 and not jk_wr_bad, ", ".join(jk_wr_bad))
+jk_c = [q for q in jk_q if q.get("c")]
+jk_c_bad = [q["id"] for q in jk_c if not (len(q["c"]) == 4 and len(set(q["c"])) == 4 and 0 <= q["ans"] < 4 and len(q.get("h", [])) == 2 and q.get("e"))]
+jk_long = [q["id"] for q in jk_c if max(len(x) for i, x in enumerate(q["c"]) if i != q["ans"]) >= 6 and len(q["c"][q["ans"]]) > 1.15 * max(len(x) for i, x in enumerate(q["c"]) if i != q["ans"])]
+rec("v1.37.0", f"国語 選択問題{len(jk_c)}問：選択肢4つ（全部ちがう）・ヒント2つ・解説あり／答えだけが長い問題がない", not jk_c_bad and not jk_long, ", ".join(jk_c_bad + jk_long))
+jk_pos = {q["ans"] for q in jk_c}
+rec("v1.37.0", f"国語 選択問題：正解の位置が1か所にかたよらない {sorted(jk_pos)}", len(jk_pos) == 4, "")
+jk_cd = [c for c in D.get("cards", []) if c.get("unit") == "j2-kanji"]
+jk_kj = [k for k in D.get("kanji", []) if k["unit"] == "j2-kanji"]
+rec("v1.37.0", f"国語 漢字・語句のカード{len(jk_cd)}枚：テーマが問題と同じ／漢字の見破り{len(jk_kj)}問", len(jk_cd) == 40 and all(c["k"] in jk_k for c in jk_cd) and len(jk_kj) == 10, "")
+jpn_u = [u for u in D["units"] if u.get("subject") == "jpn"]
+rec("v1.37.0", "国語の単元：漢字・語句が使える／文法・古文・漢文・読解は準備中", [u["id"] for u in jpn_u if u["status"] == "open"] == ["j2-kanji"] and len(jpn_u) == 4, str([(u["id"], u["status"]) for u in jpn_u]))
 # v1.19.0 暗記道場：漢字の見破り
 KJ = D.get("kanji", [])
 kj_bad = [k.get("id") for k in KJ if not (k.get("f") and k.get("a") and len(k.get("w", [])) == 3 and len({k["a"], *k["w"]}) == 4 and k.get("unit") in uids)]
@@ -321,9 +340,10 @@ URL = f"http://127.0.0.1:{httpd.server_address[1]}/index.html"
 # ブラウザの中で使う関数（正解・まちがいの答えを作る）
 HELPERS = r"""
 window.__inMap = U => !!document.querySelector('[data-unit="' + U + '"],[data-uref="' + U + '"]');
-window.__right = q => q.pk ? q.ans.slice() : q.sp ? [].concat(q.ans)[0] : q.c ? q.ans : q.ord ? q.ord.map((x, i) => x[1] >= 0 ? i : -1).filter(i => i >= 0)
+window.__right = q => q.wr ? true : q.pk ? q.ans.slice() : q.sp ? [].concat(q.ans)[0] : q.c ? q.ans : q.ord ? q.ord.map((x, i) => x[1] >= 0 ? i : -1).filter(i => i >= 0)
   : q.inp.map((_, k) => String(q.ans[k]).split("|")[0]);
 window.__wrong = q => {
+  if (q.wr) return false;
   if (q.pk) { for (let i = 0; i < q.pk.length; i++) if (!q.ans.includes(i)) return [q.ans[0], i]; return []; }
   if (q.sp) { for (let i = 0; i < q.sp.length; i++) if (![].concat(q.ans).includes(i)) return i; return -1; }
   if (q.c) return (q.ans + 1) % q.c.length;
@@ -814,6 +834,44 @@ def main():
           BR.go("home"); await wait(100); return out; }""")
         rec("v1.35.0", "日本の地域構成：地図の外の単元に出る・島からカード（40枚）と道場が開ける", gr.get("off") and gr.get("entry") and gr.get("only"), str(gr))
         rec("v1.35.0", "日本の地域構成：地図の図が出る／数を入れる問題の欄が出て採点できる", gr.get("map") and gr.get("field") and gr.get("grade"), str(gr))
+        # v1.37.0 国語：タブが開く・マップに漢字・語句の島・手書きの問題を画面で解く
+        jp = pg.evaluate("""async () => { const wait = ms => new Promise(r => setTimeout(r, ms)), out = {}, Q = Engine.data.questions;
+          BR.go("home"); await wait(100);
+          const tab = document.querySelector('[data-subj="jpn"]'); out.tab = !!tab; if (tab) tab.click(); await wait(150);
+          out.subj = Store.s.settings.subj === "jpn";
+          BR.go("map"); await wait(120); out.inMap = __inMap("j2-kanji");
+          BR.go("unit", "j2-kanji"); await wait(120); out.entry = !!document.querySelector("#cards") && !!document.querySelector("#dojo");
+          // 書けた → 正解
+          let q = Q.find(x => x.wr && x.wr.length === 2); BR.show(q.id); await wait(250);
+          const chk = () => document.querySelector("#chk");
+          out.boxes = document.querySelectorAll(".wr-box canvas").length === 2;
+          out.noInk = chk().disabled;
+          const draw = cv => { const b = cv.getBoundingClientRect(), ev = (t, x, y) => cv.dispatchEvent(new PointerEvent(t, { bubbles: true, clientX: b.left + x, clientY: b.top + y, pointerId: 1 }));
+            ev("pointerdown", 20, 20); ev("pointermove", 60, 60); ev("pointermove", 90, 40); ev("pointerup", 90, 40); };
+          draw(document.querySelector(".wr-box canvas")); await wait(30);
+          out.inked = !chk().disabled;
+          document.querySelector("#wrClr").click(); await wait(30); out.cleared = chk().disabled;
+          draw(document.querySelector(".wr-box canvas")); await wait(30);
+          chk().click(); await wait(80);
+          out.rev = document.querySelector("#wr").classList.contains("rev") && !document.querySelector("#wrJ").classList.contains("hide") && getComputedStyle(document.querySelector(".wr-ans")).display === "flex";
+          out.notYet = BR.sess.results.length === 0 || BR.sess.results.slice(-1)[0].id !== q.id;
+          document.querySelector("#wrOk").click(); await wait(150);
+          const r1 = BR.sess.results.slice(-1)[0]; out.ok = !!r1 && r1.ok === true;
+          out.sheet = document.querySelector("#sheet").classList.contains("show");
+          // ちがった → まちがい・0pt
+          q = Q.find(x => x.wr && x.wr.length === 1); BR.show(q.id); await wait(250);
+          draw(document.querySelector(".wr-box canvas")); await wait(30); chk().click(); await wait(60);
+          document.querySelector("#wrNg").click(); await wait(150);
+          const r2 = BR.sess.results.slice(-1)[0]; out.ng = !!r2 && r2.ok === false && r2.pts === 0 && document.body.textContent.includes("正しい答え");
+          // 選択問題の文（――線部）が出る
+          q = Q.find(x => x.unit === "j2-kanji" && x.c); BR.show(q.id); await wait(200);
+          out.jsen = !!document.querySelector(".qtext .jsen u") && document.querySelectorAll(".ch").length === 4;
+          Store.s.settings.subj = "math"; BR.go("home"); await wait(100);
+          return out; }""")
+        rec("v1.37.0", "国語：タブが開いて、マップに漢字・語句の島・島からカードと道場が開ける", jp.get("tab") and jp.get("subj") and jp.get("inMap") and jp.get("entry"), str(jp))
+        rec("v1.37.0", "国語 漢字の書き：字数ぶんの枠・書くまでチェックできない・書きなおしで消える", jp.get("boxes") and jp.get("noInk") and jp.get("inked") and jp.get("cleared"), str(jp))
+        rec("v1.37.0", "国語 漢字の書き：チェックでお手本が重なる→「書けた」で正解／「ちがった」でまちがい・0pt・正しい答え", jp.get("rev") and jp.get("ok") and jp.get("sheet") and jp.get("ng"), str(jp))
+        rec("v1.37.0", "国語：選択問題に――線部の文と選択肢4つが出る", jp.get("jsen"), str(jp))
         rec("画面", "画面でエラーが出ていない", not errs, " / ".join(errs[:3]))
         ctx.close()
         b.close()
