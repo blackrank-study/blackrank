@@ -238,7 +238,7 @@
         ${questCard()}
         <div class="sec-title"><b>THIS WEEK</b><span>${IC.check.replace("<svg", '<svg width="11" height="11" style="vertical-align:-1px"')} ノルマ達成　${IC.moon.replace("<svg", '<svg width="11" height="11" style="vertical-align:-1px"')} おやすみ</span></div>
         <div class="card flat"><div class="week">${wk}</div></div>
-        <p class="note" style="text-align:center;margin:4px 0 0">v${C.APP_VERSION}</p>
+        <p class="note" style="text-align:center;margin:4px 0 0">v${C.APP_VERSION}<br><small style="opacity:.7">書き順データ：<a href="https://kanjivg.tagaini.net" target="_blank" rel="noopener" style="color:inherit">KanjiVG</a>（CC BY-SA 3.0）</small></p>
       </div>`;
     },
     bind(r) {
@@ -808,10 +808,12 @@
     SFX.play("whoosh");
     nextQ();
   }
-  function nextQ() {
+  function nextQ(force) {
     stopTimer(); auStop(); document.body.classList.remove("once-on");
     hideSheet();
-    cur = Engine.pick(sess);
+    // force：テスト用（その問題を「新しい問題」として出す）
+    cur = typeof force === "string" ? { q: Engine.data.questions.find(x => x.id === force), review: false } : Engine.pick(sess);
+    if (typeof force === "string") sess.used.push(force);
     if (!cur) return endLesson();
     lessonState = { sel: null, vals: (cur.q.inp || []).map(() => ""), field: 0, hints: 0, done: false, order: cur.q.c ? shuffle(cur.q.c.map((_, k) => k)) : cur.q.pk ? shuffle(cur.q.pk.map((_, k) => k)) : cur.q.ord ? shuffleNot(cur.q.ord.map((_, k) => k)) : [], seq: [], pick: [], cut: [] };
     go("lesson");
@@ -848,6 +850,8 @@
         ? `<div class="sp-lead"><span>${I("search")} 読む順に漢字をタップ（もう一度タップでやり直し）</span></div><div class="kd" id="kd">${q.kd.map((t, k) => `<button class="kd-t" data-k="${k}" aria-label="${t[0]}"><span class="kd-c">${t[0]}</span>${t[1] ? `<span class="kd-o">${t[1]}</span>` : ""}${t[2] ? `<span class="kd-m">${t[2]}</span>` : ""}<span class="kd-n"></span></button>`).join("")}</div><div class="kd-line" id="kdl"></div>`
         : q.cut
         ? `<div class="sp-lead"><span>${I("search")} 区切るところ（文字と文字のあいだ）をタップ</span></div><div class="cut" id="cut">${[...q.cut.join("")].map((ch, i, a) => `<span class="cut-c" data-i="${i}">${ch}</span>` + (i < a.length - 1 && !/[。、]/.test(a[i + 1]) ? `<button class="cut-g" data-g="${i}" aria-label="${i + 1}文字目のあとで区切る"></button>` : "")).join("")}</div><p class="note cut-note">${q.kind === "単語" ? "「ネ」を入れて切れるのが文節。単語は、それをさらに細かく分ける" : "「ネ」を入れて自然に切れるところが、文節の切れ目"}</p>`
+        : q.wr && kkOn(q)
+        ? kkHTML(q, ls)
         : q.wr
         ? `<div class="wr" id="wr"><div class="wr-boxes">${[...q.wr].map((ch, k) => `<div class="wr-box"><canvas data-w="${k}" aria-label="${k + 1}文字目を書く"></canvas><span class="wr-ans" aria-hidden="true">${ch}</span></div>`).join("")}</div>
           <div class="wr-tools"><span class="note">指で書こう。とめ・はね・はらいまでていねいに</span><button class="wr-clr" id="wrClr">${IC.redo}書きなおす</button></div>
@@ -861,7 +865,7 @@
         ${cur.review ? `<div class="rv-note"><b>${I("redo")} 前にまちがえた問題${cur.ngAt ? `（${Number(cur.ngAt.slice(5, 7))}/${Number(cur.ngAt.slice(8, 10))}）` : ""}</b><span>もう一度チャレンジ！ 正解すると次は3日後、まちがえたら明日また出ます</span></div>` : ""}
         <p class="qtext">${q.t}</p>${q.au ? `<div class="au"><button class="au-b" data-r="n">${I("speaker")}<span class="au-l">${isOnce() ? "1回だけ再生" : "ふつう"}</span></button><button class="au-b slow" data-r="s">${I("turtle")}ゆっくり</button></div><div class="au-sub"><span id="aumsg"></span><button class="au-txt" id="autxt">音が出ないときは：文字で見る</button></div>${sess.exam ? "" : `<label class="once-sw"><input type="checkbox" id="onceSw"${S.settings.once ? " checked" : ""}><span>${I("target")} 1回だけモード<small>英検の本番と同じ。音声は1回だけ・ゆっくりなし</small></span></label>`}` : ""}${q.ask ? `<div class="ask"><b>QUESTION</b><span class="ask-t">${q.ask}</span><span class="ask-h">質問は音声の最後に流れるよ（本番と同じ）</span></div>` : ""}${FIG(q.fig)}${body}
         <div class="hints${sess.boss || sess.exam ? " hide" : ""}"><button class="hint-btn" id="hint">${IC.bulb}${q.cj ? "ヒント（日本語にする）" : "ヒント"}</button><div id="hs" class="stack" style="gap:10px"></div></div>
-        <div class="lfoot"><button class="btn" id="chk" disabled>チェック</button></div>`;
+        <div class="lfoot${q.wr && kkOn(q) ? " hide" : ""}"><button class="btn" id="chk" disabled>チェック</button></div>`;
     },
     bind(r) {
       const q = cur.q, ls = lessonState;
@@ -885,6 +889,7 @@
       });
       else if (q.kd) bindKd(r);
       else if (q.cut) bindCut(r);
+      else if (q.wr && kkOn(q)) bindKk(r);
       else if (q.wr) bindWr(r);
       else if (q.c) $$(".ch", r).forEach(b => b.onclick = () => {
         if (ls.done) return;
@@ -961,6 +966,94 @@
       $$(".cut-g", box).forEach(b => b.classList.toggle("on", ls.cut.includes(+b.dataset.g)));
       SFX.play("pick"); updChk();
     };
+  }
+  /* ---------- v1.40.0 書き取りパッド（自動採点）：① 見る → ② なぞる → ③ 何も見ずに書く ---------- */
+  // 書き順データがある字だけ。はじめての問題は ①②③、2回目からは ③ だけ（「書き順を見る」はヒント2あつかい）
+  const kkOn = q => !!(window.Kaki && Kaki.has(q.wr));
+  const kkLearn = q => !(S.qs[q.id] && S.qs[q.id].seen) && !cur.review && !sess.exam && !sess.boss && !sess.kentei;
+  function kkHTML(q, ls) {
+    ls.kk = { learn: kkLearn(q), k: 0, miss: 0, order: 0, give: false, help: false, allow: 0, phase: "learn" };
+    const chs = [...q.wr];
+    return `<div class="kk" id="kk">
+      ${ls.kk.learn ? `<div class="kk-steps" id="kkSteps"><span data-s="1"><b>1</b>見る</span><i></i><span data-s="2"><b>2</b>なぞる</span><i></i><span data-s="3"><b>3</b>書く</span></div>` : ""}
+      ${chs.length > 1 ? `<div class="kk-slots">${chs.map((ch, k) => `<div class="kk-slot" data-k="${k}"><span class="kk-q">${k + 1}</span></div>`).join("")}</div>` : ""}
+      <div class="kk-pad" id="kkPad"></div>
+      <p class="kk-msg" id="kkMsg"></p>
+      <div class="kk-tools"><button class="wr-clr" id="kkShow">${I("play")}書き順を見る</button><button class="wr-clr" id="kkGive">${I("help")}わからない</button></div></div>`;
+  }
+  function bindKk(r) {
+    const ls = lessonState, q = cur.q, kk = ls.kk, chs = [...q.wr], box = $("#kkPad", r), msg = $("#kkMsg", r);
+    const live = () => lessonState === ls && route === "lesson" && !ls.done;
+    const later = (f, ms) => setTimeout(() => { if (live()) f(); }, ms);
+    let pad = null;
+    kk.allow = chs.reduce((s, ch) => s + Math.max(1, Math.floor(Kaki._strokes(ch).length / 6)), 0);
+    const step = n => { const st = $("#kkSteps", r); if (st) $$("[data-s]", st).forEach(x => { x.classList.toggle("on", +x.dataset.s === n); x.classList.toggle("did", +x.dataset.s < n); }); };
+    const slot = (k, cls, html) => { const s = $(`.kk-slot[data-k="${k}"]`, r); if (!s) return; s.className = "kk-slot" + (cls ? " " + cls : ""); if (html != null) s.innerHTML = html; };
+    const blank = k => slot(k, "", `<span class="kk-q">${k + 1}</span>`);
+    const say = t => { msg.innerHTML = t; };
+    const mk = (k, o) => { if (pad) pad.destroy(); slot(k, "cur"); kk.k = k; return (pad = Kaki.pad(box, chs[k], Object.assign({ label: chs.length > 1 ? `${k + 1}文字目` : "漢字" }, o))); };
+    const of = k => chs.length > 1 ? `（${k + 1}文字目）` : "";
+    // ① 見る → ② なぞる。おわったら back()
+    function learnChar(k, back) {
+      if (!live()) return;
+      kk.phase = "learn"; kk.back = back;
+      step(1); say(`${I("play")} <b>書き順を見よう</b>${of(k)}`);
+      const p = mk(k, {
+        onDone: () => { slot(k, "did", Kaki.mini(chs[k])); later(back, 380); },
+        onMiss: () => say(`${I("redo")} <b>うすい線にそって</b>、光っている画をなぞろう`)
+      });
+      p.demo().then(() => { if (!live() || pad !== p) return; step(2); say(`${I("pencil")} <b>うすい線をなぞろう</b>　光っている画から`); p.start("trace"); });
+    }
+    // ③ 何も見ずに書く
+    function testChar(k) {
+      if (!live()) return;
+      kk.phase = "test"; step(3);
+      say(`${I("pencil")} <b>何も見ないで書こう</b>${of(k)}`);
+      chs.forEach((ch, j) => { if (j > k) blank(j); });
+      const p = mk(k, {
+        onDone: res => {
+          kk.miss += res.miss; kk.order += res.order;
+          slot(k, res.miss ? "did warn" : "did", Kaki.mini(chs[k]));
+          if (k + 1 < chs.length) later(() => testChar(k + 1), 420); else later(finish, 300);
+        },
+        onMiss: res => say(res.rev ? `${I("redo")} <b>書く向きが逆</b>かも。もう一度` : `${I("redo")} 形がちがうみたい。もう一度`),
+        onHint: () => say(`${I("bulb")} ヒント：光った線がつぎの画`)
+      });
+      p.start("test");
+    }
+    function finish() { kk.phase = "fin"; ls.self = !kk.give && kk.miss <= kk.allow; check(); }  // 書き順を見たときは正解でもヒント2あつかい（習得に数えない）
+    function runLearn(k) {
+      if (k >= chs.length) { chs.forEach((ch, j) => blank(j)); later(() => testChar(0), 300); return; }
+      learnChar(k, () => runLearn(k + 1));
+    }
+    $("#kkShow", r).onclick = () => {
+      if (!live() || !pad) return;
+      SFX.play("hint");
+      if (kk.phase === "test") {
+        if (!kk.help) { kk.help = true; ls.hints = Math.max(ls.hints, 2); const hb = $("#hint", r); if (hb) { hb.innerHTML = IC.bulb + "ヒントはここまで"; hb.disabled = true; } }
+        const k = kk.k; learnChar(k, () => testChar(k));
+      } else if (kk.phase === "learn") learnChar(kk.k, kk.back);
+    };
+    $("#kkGive", r).onclick = () => { if (!live()) return; kk.give = true; ls.self = false; check(); };
+    kk.pad = () => pad;
+    if (kk.learn) runLearn(0); else testChar(0);
+  }
+  function kkFinish(ok) {
+    const ls = lessonState, q = cur.q, kk = ls.kk, chs = [...q.wr];
+    $$(".kk-slot").forEach((s, k) => { s.className = "kk-slot did " + (ok ? "good" : "bad"); s.innerHTML = Kaki.mini(chs[k]); });
+    const pad = kk.pad && kk.pad(); if (pad) pad.destroy();
+    if (kk.give || !ok) { const box = $("#kkPad"); if (box) Kaki.pad(box, chs[Math.min(kk.k, chs.length - 1)]).show(); }
+    $("#kk").classList.add("done", ok ? "good" : "bad");
+    $$("#kk .kk-tools button").forEach(b => b.disabled = true);
+    const st = $("#kkSteps"); if (st) st.classList.add("hide");
+    const parts = [];
+    if (kk.give) parts.push("「わからない」を選んだので、明日もう一度出ます");
+    else {
+      parts.push(kk.miss ? `書きまちがい ${kk.miss}画（${kk.allow}画までなら正解）` : "書きまちがい 0画");
+      if (kk.order) parts.push(`書き順ちがい ${kk.order}画`);
+      if (kk.help) parts.push("書き順を見たので、ヒント2あつかい");
+    }
+    $("#kkMsg").innerHTML = parts.join("<br>");
   }
   /* v1.37.0 漢字の書き：指で書く → お手本と重ねる → 自分で○×（手書きアプリの「お手本合わせ」の形） */
   function bindWr(r) {
@@ -1058,7 +1151,7 @@
   function ordNeed(q) { return q.ord.length - (q.x || 0); }
   function updChk() {
     const ls = lessonState, q = cur.q;
-    const ready = q.wr ? (ls.rev ? ls.self != null : !!ls.inked) : q.kd ? ls.seq.length === q.kd.length : q.cut ? ls.cut.length > 0 : q.ord ? ls.seq.length === ordNeed(q) : q.pk ? ls.pick.length === q.ans.length : (q.c || q.sp) ? ls.sel !== null : ls.vals.every(v => v.trim());
+    const ready = q.wr ? (ls.kk ? ls.self != null : ls.rev ? ls.self != null : !!ls.inked) : q.kd ? ls.seq.length === q.kd.length : q.cut ? ls.cut.length > 0 : q.ord ? ls.seq.length === ordNeed(q) : q.pk ? ls.pick.length === q.ans.length : (q.c || q.sp) ? ls.sel !== null : ls.vals.every(v => v.trim());
     const b = $("#chk"); if (b) b.disabled = !ready;
     const kb = $("#kchk"); if (kb) kb.disabled = !ready;
   }
@@ -1104,18 +1197,19 @@
     const ls = lessonState, q = cur.q;
     if (ls.done) return;
     timeout = timeout === true;
-    const ready = q.wr ? (ls.rev ? ls.self != null : !!ls.inked) : q.kd ? ls.seq.length === q.kd.length : q.cut ? ls.cut.length > 0 : q.ord ? ls.seq.length === ordNeed(q) : q.pk ? ls.pick.length === q.ans.length : (q.c || q.sp) ? ls.sel !== null : ls.vals.every(v => v.trim());
+    const ready = q.wr ? (ls.kk ? ls.self != null : ls.rev ? ls.self != null : !!ls.inked) : q.kd ? ls.seq.length === q.kd.length : q.cut ? ls.cut.length > 0 : q.ord ? ls.seq.length === ordNeed(q) : q.pk ? ls.pick.length === q.ans.length : (q.c || q.sp) ? ls.sel !== null : ls.vals.every(v => v.trim());
     if (!ready && !timeout) return;
     ls.done = true; hideKbd(); stopTimer();
     if (q.au) paintOnce();
     const given = q.wr ? ls.self === true : q.kd ? (timeout ? [] : ls.seq.slice()) : q.cut ? (timeout ? [] : ls.cut.slice()) : timeout ? (q.ord || q.pk ? [] : (q.c || q.sp) ? -1 : ls.vals) : q.ord ? ls.seq.slice() : q.pk ? ls.pick.slice() : (q.c || q.sp) ? ls.sel : ls.vals;
     const res = Engine.answer(sess, cur, given, ls.hints);
-    const btn = $("#chk"), rect = (q.wr ? $("#wrJ") : btn).getBoundingClientRect();
+    const btn = $("#chk"), rect = (q.wr ? (ls.kk ? $("#kkPad") : $("#wrJ")) : btn).getBoundingClientRect();
     if (q.ord) { paintOrd(); $("#oseq").classList.add(res.ok ? "good" : "bad"); }
     else if (q.pk) { $$(".pk-w").forEach(b => { const k = +b.dataset.k; b.disabled = true; if (q.ans.includes(k)) b.classList.add("good"); else if (ls.pick.includes(k)) b.classList.add("bad"); }); const gp = $(".gap"); if (gp) gp.innerHTML = answerText(q); }
     else if (q.sp) $$(".sp-w").forEach(b => { const k = +b.dataset.k; b.disabled = true; if ([].concat(q.ans).includes(k)) b.classList.add("good"); else if (k === ls.sel) b.classList.add("bad"); });
     else if (q.kd) { paintKd(); $("#kd").classList.add("done", res.ok ? "good" : "bad"); }
     else if (q.cut) { const R = Engine.cutAns(q); $$(".cut-g").forEach(b => { const g = +b.dataset.g, on = ls.cut.includes(g); b.disabled = true; if (on && R.includes(g)) b.classList.add("good"); else if (on) b.classList.add("bad"); else if (R.includes(g)) b.classList.add("miss"); }); $("#cut").classList.add("done", res.ok ? "good" : "bad"); }
+    else if (q.wr && ls.kk) kkFinish(res.ok);
     else if (q.wr) { $$("#wrJ button").forEach(b => b.disabled = true); $("#wrJ").classList.add("hide"); $("#wr").classList.add(res.ok ? "good" : "bad"); }
     else if (q.c) $$(".ch").forEach(b => { const k = +b.dataset.k; b.disabled = true; if (k === q.ans) b.classList.add("good"); else if (k === ls.sel) b.classList.add("bad"); });
     else $$(".field").forEach((f, k) => { f.classList.remove("on"); f.classList.add(res.parts[k] ? "good" : "bad"); });
@@ -1336,7 +1430,7 @@
         <div class="sec-title"><b>SETTINGS</b></div>
         <div class="card flat"><div class="setting"><div><div class="t">効果音</div></div><button class="switch" data-set="sound" role="switch" aria-checked="${S.settings.sound}" aria-label="効果音"></button></div>
         <div class="setting"><div><div class="t">振動</div><div class="d">対応しているスマホだけ</div></div><button class="switch" data-set="haptic" role="switch" aria-checked="${S.settings.haptic}" aria-label="振動"></button></div></div>
-        <p class="note" style="text-align:center">BLACK RANK v${C.APP_VERSION} ・ 問題データ ${Engine.data.version}</p>`;
+        <p class="note" style="text-align:center">BLACK RANK v${C.APP_VERSION} ・ 問題データ ${Engine.data.version}<br>書き順データ：KanjiVG（CC BY-SA 3.0, kanjivg.tagaini.net）</p>`;
     },
     bind(r) {
       $("#parent", r).onclick = () => pinGate(() => go("parent"));
@@ -1613,9 +1707,12 @@
     S = Store.load();
     SFX.set({ on: S.settings.sound, haptic: S.settings.haptic });
     let data;
+    // v1.40.0 書き順データ（なくても動く：そのときは自分で○×の形）
+    const kp = window.Kaki ? Kaki.load().catch(() => null) : Promise.resolve(null);
     try { data = await (await fetch("data/questions.json", { cache: "no-cache" })).json(); }
     catch (e) { app.innerHTML = '<div class="empty">問題データが読みこめませんでした。電波のあるところで一度開いてください。</div>'; $("#boot").classList.add("off"); return; }
     Engine.setData(data);
+    await kp;
     // スマホの記録が空で、スプレッドシートに記録があれば戻す（機種変更・消えたとき）
     if (S.role === "student" && !S.lastStudy && Sync.ready()) {
       try { const j = await Sync.get({ a: "pull" }); if (j.snapshot && j.snapshot.lastStudy) { const sync = S.sync; Store.replace(j.snapshot); S = Store.s; S.sync = sync; S.role = "student"; Store.save(true); toast("スプレッドシートから記録を戻しました", 3000); } } catch (e) { }
@@ -1636,6 +1733,6 @@
     document.addEventListener("visibilitychange", () => { if (!document.hidden) { syncNow(); if (route === "home") { go("home"); decayIntro(true); } } });
     setInterval(() => { if (S.queue.length && route !== "lesson") syncNow(); }, 90 * 1000);
   }
-  window.BR = { show(id) { sess = Engine.newSession(); sess.reviews = [id]; sess.size = 1; nextQ(); }, go, get sess() { return sess; }, get cur() { return cur; }, get ls() { return lessonState; }, press, check, start: startLesson, paintOnce };
+  window.BR = { show(id) { sess = Engine.newSession(); sess.reviews = [id]; sess.size = 1; nextQ(); }, showNew(id) { sess = Engine.newSession(); sess.reviews = []; sess.size = 1; nextQ(id); }, go, get sess() { return sess; }, get cur() { return cur; }, get ls() { return lessonState; }, press, check, start: startLesson, paintOnce };
   document.addEventListener("DOMContentLoaded", boot);
 })();
