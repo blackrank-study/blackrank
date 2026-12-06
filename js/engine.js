@@ -56,6 +56,8 @@
     if (q.pk) { const a = [].concat(answer == null ? [] : answer); const ok = a.length === q.ans.length && new Set(a).size === a.length && q.ans.every(i => a.includes(i)); return { ok, parts: [ok] }; }
     // v1.37.0 漢字の書き：お手本と重ねて自分で○×（true が「書けた」）
     if (q.wr) { const ok = answer === true; return { ok, parts: [ok] }; }
+    // v1.39.0 漢文の読む順：タップした順が、返り点どおりの順（kdo）とぴったり同じなら正解
+    if (q.kd) { const a = [].concat(answer == null ? [] : answer); const ok = a.length === q.kdo.length && q.kdo.every((v, i) => v === a[i]); return { ok, parts: [ok] }; }
     // v1.38.0 文節・単語の区切り：入れた「／」の位置が、正しい区切りとぴったり同じなら正解
     if (q.cut) { const R = cutAns(q), a = [...new Set([].concat(answer == null ? [] : answer))].sort((x, y) => x - y); const ok = a.length === R.length && R.every((v, i) => v === a[i]); return { ok, parts: [ok] }; }
     if (q.c) return { ok: answer === q.ans, parts: [answer === q.ans] };
@@ -241,7 +243,7 @@
     S().lastStudy = t;
     if (sess.boss) Store.log("boss-answer", { q: q.id, ok, timeout: given === -1 || (Array.isArray(given) && !given.length) });
     questStep({ ok, nohint: ok && !hints, lv2: ok && q.lv >= 2, review: !!item.review, combo: sess.combo });
-    Store.log("answer", { q: q.id, unit: q.unit, lv: q.lv, ok, hints, review: item.review, pts, given: String(q.ord && q.w ? given.map(i => q.ord[i][0]).join(" ") : q.pk ? "聞き分け:" + [].concat(given).map(i => q.pk[i]).join(" / ") : q.sp ? "見破り:" + q.sp[given] : q.cut ? "区切り:" + [...q.cut.join("")].map((ch, i) => ch + ([].concat(given).includes(i) ? "／" : "")).join("") : q.ord ? given.map(i => i + 1).join("→") : Array.isArray(given) ? given.join(" / ") : (q.c ? q.c[given] : given)).replace(/<[^>]+>/g, "") });
+    Store.log("answer", { q: q.id, unit: q.unit, lv: q.lv, ok, hints, review: item.review, pts, given: String(q.ord && q.w ? given.map(i => q.ord[i][0]).join(" ") : q.pk ? "聞き分け:" + [].concat(given).map(i => q.pk[i]).join(" / ") : q.sp ? "見破り:" + q.sp[given] : q.kd ? "読む順:" + [].concat(given).map(i => (q.kd[i] || ["?"])[0]).join("→") : q.cut ? "区切り:" + [...q.cut.join("")].map((ch, i) => ch + ([].concat(given).includes(i) ? "／" : "")).join("") : q.ord ? given.map(i => i + 1).join("→") : Array.isArray(given) ? given.join(" / ") : (q.c ? q.c[given] : given)).replace(/<[^>]+>/g, "") });
     Store.save();
     return { ok, parts: g.parts, pts, mastered, lvChange, lv: c.lv, charged };
   }
