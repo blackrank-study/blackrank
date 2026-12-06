@@ -987,3 +987,20 @@ button.stat:active{transform:translateY(4px);box-shadow:0 0 0 var(--edge)}
 .cut.good{border-color:var(--ok)}.cut.bad{border-color:var(--ng)}
 .cut-note{margin-top:8px}
 .cut-a{font-weight:800;letter-spacing:.02em}.cut-a i{font-style:normal;color:var(--gold);margin:0 2px}
+/* v1.39.0 漢文の読む順：縦にならべた漢字を、読む順にタップ（左下＝返り点・右下＝送り仮名・左上＝番号） */
+.kd{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 12px;border-radius:15px;border:2px solid transparent;background:var(--s1);user-select:none;-webkit-user-select:none}
+.kd-t{position:relative;width:74px;height:54px;padding:0;border:1.5px solid rgba(238,240,246,.08);border-radius:12px;background:none;color:inherit;cursor:pointer;touch-action:manipulation;transition:background .15s,border-color .15s}
+.kd-c{font:700 32px/54px var(--jp)}
+.kd-o{position:absolute;left:56px;top:22px;writing-mode:vertical-rl;white-space:nowrap;font:700 11px/1 var(--jp);letter-spacing:.06em;opacity:.7}
+.kd-m{position:absolute;right:55px;bottom:5px;font:800 15px/1 var(--jp);color:var(--gold)}
+.kd-n{position:absolute;left:-12px;top:-6px;min-width:24px;height:24px;border-radius:12px;font:800 13px/24px var(--jp);text-align:center;opacity:0;transform:scale(.6);transition:all .15s}
+.kd-t.on{border-color:var(--gold);background:rgba(255,210,122,.08)}
+.kd-t.on .kd-n,.kd.done .kd-n{opacity:1;transform:none;background:var(--gold);color:#111}
+.kd-t.good{border-color:var(--ok)}.kd-t.good .kd-n{background:var(--ok)}
+.kd-t.bad{border-color:var(--ng)}.kd-t.bad .kd-n{background:var(--ng);color:#fff}
+.kd-t:disabled{cursor:default}
+.kd.good{border-color:var(--ok)}.kd.bad{border-color:var(--ng)}
+.kd-line{min-height:28px;margin:10px 0 4px;text-align:center;font:700 18px/1.5 var(--jp)}
+.kd-line i{font-style:normal;opacity:.4;margin:0 6px;font-size:14px}
+.kd-a{font-weight:800;font-family:var(--jp)}
+.kd-hint{font:600 13px/1.5 var(--jp)}
