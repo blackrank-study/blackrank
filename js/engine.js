@@ -52,6 +52,8 @@
     if (q.sp) { const ok = [].concat(q.ans).includes(answer); return { ok, parts: [ok] }; }
     // v1.13.0 聞き分け：5つから2つ（順番は自由）
     if (q.pk) { const a = [].concat(answer == null ? [] : answer); const ok = a.length === q.ans.length && new Set(a).size === a.length && q.ans.every(i => a.includes(i)); return { ok, parts: [ok] }; }
+    // v1.37.0 漢字の書き：お手本と重ねて自分で○×（true が「書けた」）
+    if (q.wr) { const ok = answer === true; return { ok, parts: [ok] }; }
     if (q.c) return { ok: answer === q.ans, parts: [answer === q.ans] };
     const parts = q.inp.map((_, k) => checkOne(answer[k] || "", q.ans[k]));
     return { ok: parts.every(Boolean), parts };
