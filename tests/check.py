@@ -34,6 +34,7 @@ BLACK RANK 公開前チェック（v1.10.0〜）
  11. v1.20.0 社会「開国・明治維新」48問（Lv1〜4が12問ずつ・6テーマ・グラフと表）・カード48枚・漢字の見破り10問
                ／江戸時代のすぐ後ろの島・島からカードと道場が開ける・グラフの問題が画面に出る
  13. v1.33.0 地理の入口「真夜中の地球儀」（世界6州→日本7地方へズーム・地図の外の単元・歴史は島の道）
+ 14. v1.39.0 国語「古文・漢文」40問（読む順タップ5問：返り点から作った順と一致・画面で正解／不正解）
  12. v1.36.0 地理「日本の諸地域」7地方（九州〜北海道・各40問・Lv1〜4が10問ずつ・4テーマ×10問・つながり4問）
                ・カード40枚・漢字の見破り10問／日本のすがたのすぐ後ろ・どの地方もカードと道場が開ける・答えだけが長い問題がない
                ・もとの西／東の80問は ID そのままで引きついで、娘さんの記録が消えない
@@ -316,7 +317,7 @@ jk_cd = [c for c in D.get("cards", []) if c.get("unit") == "j2-kanji"]
 jk_kj = [k for k in D.get("kanji", []) if k["unit"] == "j2-kanji"]
 rec("v1.37.0", f"国語 漢字・語句のカード{len(jk_cd)}枚：テーマが問題と同じ／漢字の見破り{len(jk_kj)}問", len(jk_cd) == 40 and all(c["k"] in jk_k for c in jk_cd) and len(jk_kj) == 10, "")
 jpn_u = [u for u in D["units"] if u.get("subject") == "jpn"]
-rec("v1.38.0", "国語の単元：漢字・語句と文法が使える／古文・漢文・読解は準備中", [u["id"] for u in jpn_u if u["status"] == "open"] == ["j2-kanji", "j2-grammar"] and len(jpn_u) == 4, str([(u["id"], u["status"]) for u in jpn_u]))
+rec("v1.39.0", "国語の単元：漢字・語句・文法・古文漢文が使える／読解は準備中", [u["id"] for u in jpn_u if u["status"] == "open"] == ["j2-kanji", "j2-grammar", "j2-kobun"] and len(jpn_u) == 4, str([(u["id"], u["status"]) for u in jpn_u]))
 # v1.38.0 国語「文法」40問（Lv1〜4が10問ずつ・4テーマ×10問・区切り7問・カード40枚・用語の見破り10問）
 jg_q = [q for q in D["questions"] if q["unit"] == "j2-grammar"]
 jg_lv = {lv: sum(1 for q in jg_q if q["lv"] == lv) for lv in (1, 2, 3, 4)}
@@ -332,6 +333,34 @@ rec("v1.38.0", f"国語 文法の選択問題{len(jg_c)}問：選択肢4つ（�
 jg_cd = [c for c in D.get("cards", []) if c.get("unit") == "j2-grammar"]
 jg_kj = [k for k in D.get("kanji", []) if k["unit"] == "j2-grammar"]
 rec("v1.38.0", f"国語 文法のカード{len(jg_cd)}枚：テーマが問題と同じ／用語の見破り{len(jg_kj)}問", len(jg_cd) == 40 and all(c["k"] in jg_k for c in jg_cd) and len(jg_kj) == 10, "")
+# v1.39.0 国語「古文・漢文」40問（Lv1〜4が10問ずつ・4テーマ×10問・読む順タップ5問・カード40枚・用語の見破り10問）
+jb_q = [q for q in D["questions"] if q["unit"] == "j2-kobun"]
+jb_lv = {lv: sum(1 for q in jb_q if q["lv"] == lv) for lv in (1, 2, 3, 4)}
+jb_k = {k: sum(1 for q in jb_q if q["k"] == k) for k in ("古文の入口", "平家物語", "徒然草", "漢文・漢詩")}
+rec("v1.39.0", f"国語 古文・漢文：Lv1〜4がそれぞれ10問（40問）・4テーマが10問ずつ {jb_k}", len(jb_q) == 40 and all(v == 10 for v in jb_lv.values()) and all(v == 10 for v in jb_k.values()), str(jb_lv))
+def kd_order(kd):  # 返り点から読む順を、アプリとは別に作って確かめる（レ・一二三・上中下）
+    ms = [m for _, _, m in kd]; out = []; wait = {}
+    def rd(i):
+        out.append(i); c = ms[i].replace("レ", "")
+        nx = {"一": "二", "二": "三", "三": "四", "上": "中" if "中" in wait else "下", "中": "下"}.get(c)
+        if nx and nx in wait: rd(wait.pop(nx))
+        if i and "レ" in ms[i - 1] and i - 1 not in out: rd(i - 1)
+    for i, m in enumerate(ms):
+        if "レ" in m: continue
+        if m in ("二", "三", "四", "中", "下"): wait[m] = i; continue
+        rd(i)
+    return out
+jb_kd = [q for q in jb_q if q.get("kd")]
+jb_kd_bad = [q["id"] for q in jb_kd if not (2 <= len(q["kd"]) <= 8 and all(len(t) == 3 and len(t[0]) == 1 and re.fullmatch(r"[ァ-ヶー]*", t[1]) and t[2] in ("", "レ", "一", "二", "三", "上", "下", "一レ", "上レ") for t in q["kd"])
+    and q["kdo"] == kd_order(q["kd"]) and sorted(q["kdo"]) == list(range(len(q["kd"]))) and q["kdo"] != list(range(len(q["kd"]))) and q.get("yomi") and q["k"] == "漢文・漢詩" and not q.get("c") and len(q.get("h", [])) == 2 and q.get("e"))]
+rec("v1.39.0", f"国語 漢文の読む順{len(jb_kd)}問：返り点から作った順と一致・上から順に読むと不正解・書き下し文とヒント2つ・解説あり", len(jb_kd) == 5 and not jb_kd_bad, ", ".join(jb_kd_bad))
+jb_c = [q for q in jb_q if q.get("c")]
+jb_c_bad = [q["id"] for q in jb_c if not (len(q["c"]) == 4 and len(set(q["c"])) == 4 and 0 <= q["ans"] < 4 and len(q.get("h", [])) == 2 and q.get("e"))]
+jb_long = [q["id"] for q in jb_c if max(len(x) for i, x in enumerate(q["c"]) if i != q["ans"]) >= 6 and len(q["c"][q["ans"]]) > 1.15 * max(len(x) for i, x in enumerate(q["c"]) if i != q["ans"])]
+rec("v1.39.0", f"国語 古文・漢文の選択問題{len(jb_c)}問：選択肢4つ（全部ちがう）・ヒント2つ・解説あり／答えだけが長い問題がない／正解の位置がかたよらない", len(jb_c) == 35 and not jb_c_bad and not jb_long and len({q["ans"] for q in jb_c}) == 4, ", ".join(jb_c_bad + jb_long))
+jb_cd = [c for c in D.get("cards", []) if c.get("unit") == "j2-kobun"]
+jb_kj = [k for k in D.get("kanji", []) if k["unit"] == "j2-kobun"]
+rec("v1.39.0", f"国語 古文・漢文のカード{len(jb_cd)}枚：テーマが問題と同じ／用語の見破り{len(jb_kj)}問", len(jb_cd) == 40 and all(c["k"] in jb_k for c in jb_cd) and len(jb_kj) == 10, "")
 # v1.19.0 暗記道場：漢字の見破り
 KJ = D.get("kanji", [])
 kj_bad = [k.get("id") for k in KJ if not (k.get("f") and k.get("a") and len(k.get("w", [])) == 3 and len({k["a"], *k["w"]}) == 4 and k.get("unit") in uids)]
@@ -355,10 +384,11 @@ URL = f"http://127.0.0.1:{httpd.server_address[1]}/index.html"
 # ブラウザの中で使う関数（正解・まちがいの答えを作る）
 HELPERS = r"""
 window.__inMap = U => !!document.querySelector('[data-unit="' + U + '"],[data-uref="' + U + '"]');
-window.__right = q => q.wr ? true : q.cut ? Engine.cutAns(q) : q.pk ? q.ans.slice() : q.sp ? [].concat(q.ans)[0] : q.c ? q.ans : q.ord ? q.ord.map((x, i) => x[1] >= 0 ? i : -1).filter(i => i >= 0)
+window.__right = q => q.wr ? true : q.kd ? q.kdo.slice() : q.cut ? Engine.cutAns(q) : q.pk ? q.ans.slice() : q.sp ? [].concat(q.ans)[0] : q.c ? q.ans : q.ord ? q.ord.map((x, i) => x[1] >= 0 ? i : -1).filter(i => i >= 0)
   : q.inp.map((_, k) => String(q.ans[k]).split("|")[0]);
 window.__wrong = q => {
   if (q.wr) return false;
+  if (q.kd) return q.kd.map((_, i) => i);
   if (q.cut) return Engine.cutAns(q).slice(1);
   if (q.pk) { for (let i = 0; i < q.pk.length; i++) if (!q.ans.includes(i)) return [q.ans[0], i]; return []; }
   if (q.sp) { for (let i = 0; i < q.sp.length; i++) if (![].concat(q.ans).includes(i)) return i; return -1; }
@@ -921,6 +951,34 @@ def main():
         rec("v1.38.0", "国語 文法：マップに文法の島・島からカードと道場が開ける", jg.get("inMap") and jg.get("entry"), str(jg))
         rec("v1.38.0", "国語 文法の区切り：文字とすき間が出る・入れるまでチェックできない・文字の右半分のタップでも入る・もう一度タップで消える", jg.get("gaps") and jg.get("noCut") and jg.get("half") and jg.get("toggle") and jg.get("ready"), str(jg))
         rec("v1.38.0", "国語 文法の区切り：正しく区切ると正解／たりないとまちがい・0pt・たりない所に点線・正しい区切りが出る", jg.get("ok") and jg.get("ng") and jg.get("ch"), str(jg))
+        # v1.39.0 国語 古文・漢文：マップに島・読む順タップを画面で解く
+        jb = pg.evaluate("""async () => { const wait = ms => new Promise(r => setTimeout(r, ms)), out = {}, Q = Engine.data.questions;
+          Store.s.settings.subj = "jpn"; BR.go("map"); await wait(150); out.inMap = __inMap("j2-kobun");
+          BR.go("unit", "j2-kobun"); await wait(120); out.entry = !!document.querySelector("#cards") && !!document.querySelector("#dojo");
+          const chk = () => document.querySelector("#chk"), t = k => document.querySelector(`.kd-t[data-k="${k}"]`);
+          // 正しい順にタップ → 正解・番号が出る
+          let q = Q.find(x => x.id === "JB-38"); BR.show(q.id); await wait(250);
+          out.boxes = document.querySelectorAll("#kd .kd-t").length === q.kd.length && !!document.querySelector(".kd-m") && !!document.querySelector(".kd-o");
+          out.noTap = chk().disabled;
+          t(q.kdo[0]).click(); t(q.kdo[1]).click(); await wait(20);
+          out.num = t(q.kdo[1]).querySelector(".kd-n").textContent === "2" && document.querySelector("#kdl").textContent.includes("→");
+          // タップずみをもう一度 → そこから後がもどる
+          t(q.kdo[1]).click(); await wait(20);
+          out.undo = !t(q.kdo[1]).classList.contains("on") && t(q.kdo[0]).classList.contains("on");
+          q.kdo.slice(1, -1).forEach(k => t(k).click()); await wait(20);
+          out.notYet = chk().disabled; t(q.kdo[q.kdo.length - 1]).click(); await wait(20);
+          out.ready = !chk().disabled; chk().click(); await wait(150);
+          const r1 = BR.sess.results.slice(-1)[0]; out.ok = !!r1 && r1.id === q.id && r1.ok === true && document.querySelectorAll(".kd-t.good").length === q.kd.length && document.body.textContent.includes(q.yomi);
+          // 上から順にタップ → まちがい・0pt・正しい番号と書き下し文
+          q = Q.find(x => x.id === "JB-34"); BR.show(q.id); await wait(250);
+          q.kd.forEach((_, k) => t(k).click()); await wait(20); chk().click(); await wait(150);
+          const r2 = BR.sess.results.slice(-1)[0]; out.ng = !!r2 && r2.ok === false && r2.pts === 0 && document.querySelectorAll(".kd-t.bad").length > 0 && t(4).querySelector(".kd-n").textContent === "3" && document.body.textContent.includes("春眠暁を覚えず");
+          q = Q.find(x => x.unit === "j2-kobun" && x.c); BR.show(q.id); await wait(200); out.ch = document.querySelectorAll(".ch").length === 4;
+          Store.s.settings.subj = "math"; BR.go("home"); await wait(100);
+          return out; }""")
+        rec("v1.39.0", "国語 古文・漢文：マップに島・島からカードと道場が開ける", jb.get("inMap") and jb.get("entry"), str(jb))
+        rec("v1.39.0", "国語 漢文の読む順：漢字・返り点・送り仮名が出る／全部タップするまでチェックできない／番号が出る／もう一度タップでやり直し", jb.get("boxes") and jb.get("noTap") and jb.get("num") and jb.get("undo") and jb.get("notYet") and jb.get("ready"), str(jb))
+        rec("v1.39.0", "国語 漢文の読む順：正しい順で正解／上から順だとまちがい・0pt・正しい番号と書き下し文が出る", jb.get("ok") and jb.get("ng") and jb.get("ch"), str(jb))
         rec("画面", "画面でエラーが出ていない", not errs, " / ".join(errs[:3]))
         ctx.close()
         b.close()
