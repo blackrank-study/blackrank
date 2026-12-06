@@ -280,6 +280,20 @@ rec("v1.34.0", f"地形図のカード{len(gt_cd)}枚：テーマが問題と同
 rec("v1.34.0", "地形図の単元は、日本の諸地域・東のすぐ後ろ（g で始まるので地球儀の「地図の外の単元」に出る）", "g2-topo" in su and su.index("g2-topo") == su.index("g2-east") + 1, str(su))
 gt_long = [q["id"] for q in gt_q if q.get("c") and max(len(x) for i, x in enumerate(q["c"]) if i != q["ans"]) >= 6 and len(q["c"][q["ans"]]) > 1.15 * max(len(x) for i, x in enumerate(q["c"]) if i != q["ans"])]
 rec("v1.34.0", "地形図：答えだけが長い問題がない", not gt_long, ", ".join(gt_long))
+# v1.35.0 地理「日本の地域構成」40問（中1復習・地図の外の単元）
+gr_q = [q for q in SOC if q["unit"] == "g1-region"]
+gr_lv = {lv: sum(1 for q in gr_q if q["lv"] == lv) for lv in (1, 2, 3, 4)}
+gr_k = {k: sum(1 for q in gr_q if q["k"] == k) for k in ("日本の位置と時差", "領域と海", "都道府県と県庁所在地", "7地方区分")}
+rec("v1.35.0", f"日本の地域構成：Lv1〜4がそれぞれ10問（40問）・4テーマが10問ずつ {gr_k}", all(v == 10 for v in gr_lv.values()) and all(v == 10 for v in gr_k.values()) and len(gr_q) == 40, str(gr_lv))
+gr_fig = [q["id"] for q in gr_q if q.get("kind") in ("図", "資料の読み取り") and not q.get("fig", {}).get("svg", "").startswith("<svg")]
+rec("v1.35.0", f"日本の地域構成：図・資料{sum(1 for q in gr_q if q.get('fig'))}問に図がある／計算{sum(1 for q in gr_q if q.get('kind') == '計算')}問（数を入れる{sum(1 for q in gr_q if q.get('inp'))}問）／ならべかえ・時事がある", not gr_fig and sum(1 for q in gr_q if q.get("fig")) >= 4 and sum(1 for q in gr_q if q.get("inp")) >= 3 and any(q.get("ord") for q in gr_q) and any(q.get("kind") == "時事" for q in gr_q), ", ".join(gr_fig))
+gr_cd = [c for c in D.get("cards", []) if c.get("unit") == "g1-region"]
+gr_kj = [k for k in D.get("kanji", []) if k["unit"] == "g1-region"]
+rec("v1.35.0", f"日本の地域構成のカード{len(gr_cd)}枚：テーマが問題と同じ／漢字の見破り{len(gr_kj)}問", len(gr_cd) == 40 and all(c["k"] in gr_k for c in gr_cd) and len(gr_kj) == 10, "")
+gr_u = next((u for u in D["units"] if u["id"] == "g1-region"), {})
+rec("v1.35.0", "日本の地域構成の単元は、オセアニア州のすぐ後ろ（中1復習の帯・地図の外の単元）", "g1-region" in su and su.index("g1-region") == su.index("g1-oceania") + 1 and gr_u.get("stage") == "中1復習", str(su))
+gr_long = [q["id"] for q in gr_q if q.get("c") and max(len(x) for i, x in enumerate(q["c"]) if i != q["ans"]) >= 6 and len(q["c"][q["ans"]]) > 1.15 * max(len(x) for i, x in enumerate(q["c"]) if i != q["ans"])]
+rec("v1.35.0", "日本の地域構成：答えだけが長い問題がない", not gr_long, ", ".join(gr_long))
 CD = D.get("cards", []); uids = {u["id"] for u in D["units"]}
 cd_bad = [c.get("id") for c in CD if not (c.get("f") and c.get("b") and c.get("k") and c.get("unit") in uids)]
 rec("v1.17.0", f"思い出しカード{len(CD)}枚：表・裏・テーマ・単元がそろっていて、IDが重ならない", len(CD) >= 40 and not cd_bad and len({c["id"] for c in CD}) == len(CD), ", ".join(map(str, cd_bad[:10])))
@@ -792,6 +806,20 @@ def main():
           BR.go("home"); await wait(100); return out; }""")
         rec("v1.34.0", "地形図：地球儀の「地図の外の単元」に出る・島からカード（40枚）と道場が開ける", gt.get("off") and gt.get("entry") and gt.get("only"), str(gt))
         rec("v1.34.0", "地形図：等高線の図・断面図が画面に出る／数を入れる問題の欄が出て、0.5 と 1/2 のどちらも正解になる", gt.get("fig") and gt.get("prof") and gt.get("field") and gt.get("grade") and gt.get("grade2"), str(gt))
+        # v1.35.0 日本の地域構成：地図の外の単元に出る・カードと道場・地図の図と数を入れる問題が動く
+        gr = pg.evaluate("""async () => { const wait = ms => new Promise(r => setTimeout(r, ms)), out = {}, U = "g1-region";
+          Store.s.settings.subj = "soc"; Store.s.settings.socView = "geo"; Store.s.settings.geoJp = false; BR.go("map"); await wait(150);
+          out.off = !!document.querySelector('[data-gu="' + U + '"]');
+          BR.go("unit", U); await wait(100);
+          out.entry = !!document.querySelector("#cards") && !!document.querySelector("#dojo");
+          out.only = Engine.cardsOf(U).length === 40 && Engine.cardDeck(U).every(c => c.unit === U) && Engine.dojoKanji(U, 3).length === 3;
+          BR.show("GR-12"); await wait(150); out.map = document.querySelectorAll("svg path").length >= 1 && document.body.textContent.includes("東経135度");
+          BR.show("GR-07"); await wait(150); out.field = !!document.querySelector(".field");
+          const q = Engine.data.questions.find(x => x.id === "GR-10");
+          out.grade = Engine.grade(q, ["8"]).ok && !Engine.grade(q, ["5"]).ok;
+          BR.go("home"); await wait(100); return out; }""")
+        rec("v1.35.0", "日本の地域構成：地図の外の単元に出る・島からカード（40枚）と道場が開ける", gr.get("off") and gr.get("entry") and gr.get("only"), str(gr))
+        rec("v1.35.0", "日本の地域構成：地図の図が出る／数を入れる問題の欄が出て採点できる", gr.get("map") and gr.get("field") and gr.get("grade"), str(gr))
         rec("画面", "画面でエラーが出ていない", not errs, " / ".join(errs[:3]))
         ctx.close()
         b.close()
