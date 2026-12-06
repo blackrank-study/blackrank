@@ -116,6 +116,7 @@ rec("v1.14.0", "会話の音声は会話＋質問の長さがある（8秒以上
 # v1.17.0 社会：江戸時代40問と思い出しカード
 SOC = [q for q in D["questions"] if (next((u for u in D["units"] if u["id"] == q["unit"]), {}) or {}).get("subject") == "soc"]
 def socok(q):
+    if q.get("inp"): return len(q["inp"]) >= 1 and len(q["ans"]) == len(q["inp"])  # v1.34.0 地形図の計算は数を入れる
     if q.get("ord"): return len(q["ord"]) >= 3 and [r for _, r in q["ord"]] == sorted(r for _, r in q["ord"])
     return len(q.get("c", [])) == 4 and len(set(q["c"])) == 4 and q["ans"] in range(4)
 soc_bad = [q["id"] for q in SOC if not (socok(q) and len(q.get("h", [])) == 2 and "いまでいうと" in q["e"])]
@@ -265,6 +266,20 @@ go_u = next((u for u in D["units"] if u["id"] == "g1-oceania"), {})
 rec("v1.32.0", "オセアニア州の島は、南アメリカ州のすぐ後ろ（中1復習の帯）", "g1-oceania" in su and su.index("g1-oceania") == su.index("g1-samerica") + 1 and go_u.get("stage") == "中1復習", str(su))
 go_long = [q["id"] for q in go_q if q.get("c") and max(len(x) for i, x in enumerate(q["c"]) if i != q["ans"]) >= 6 and len(q["c"][q["ans"]]) > 1.15 * max(len(x) for i, x in enumerate(q["c"]) if i != q["ans"])]
 rec("v1.32.0", "オセアニア州：答えだけが長い問題がない（用語問題をのぞく）", not go_long, ", ".join(go_long))
+# v1.34.0 地理「地形図」40問（日本の地理・地図の外の単元）
+gt_q = [q for q in SOC if q["unit"] == "g2-topo"]
+gt_lv = {lv: sum(1 for q in gt_q if q["lv"] == lv) for lv in (1, 2, 3, 4)}
+gt_k = {k: sum(1 for q in gt_q if q["k"] == k) for k in ("縮尺と距離", "等高線と土地の高さ", "地図記号と方位", "地形と新旧の地形図")}
+rec("v1.34.0", f"地形図：Lv1〜4がそれぞれ10問（40問）・4テーマが10問ずつ {gt_k}", all(v == 10 for v in gt_lv.values()) and all(v == 10 for v in gt_k.values()) and len(gt_q) == 40, str(gt_lv))
+gt_calc = [q for q in gt_q if q.get("kind") == "計算"]
+gt_fig = [q["id"] for q in gt_q if q.get("kind") == "図" and not q.get("fig", {}).get("svg", "").startswith("<svg")]
+rec("v1.34.0", f"地形図：計算{len(gt_calc)}問（数を入れる{sum(1 for q in gt_q if q.get('inp'))}問）・図の問題{sum(1 for q in gt_q if q.get('fig'))}問に図がある・ならべかえ1問", len(gt_calc) >= 8 and sum(1 for q in gt_q if q.get("inp")) >= 6 and not gt_fig and sum(1 for q in gt_q if q.get("fig")) >= 8 and sum(1 for q in gt_q if q.get("ord")) >= 1, ", ".join(gt_fig))
+gt_cd = [c for c in D.get("cards", []) if c.get("unit") == "g2-topo"]
+gt_kj = [k for k in D.get("kanji", []) if k["unit"] == "g2-topo"]
+rec("v1.34.0", f"地形図のカード{len(gt_cd)}枚：テーマが問題と同じ／漢字の見破り{len(gt_kj)}問", len(gt_cd) == 40 and all(c["k"] in gt_k for c in gt_cd) and len(gt_kj) == 10, "")
+rec("v1.34.0", "地形図の単元は、日本の諸地域・東のすぐ後ろ（g で始まるので地球儀の「地図の外の単元」に出る）", "g2-topo" in su and su.index("g2-topo") == su.index("g2-east") + 1, str(su))
+gt_long = [q["id"] for q in gt_q if q.get("c") and max(len(x) for i, x in enumerate(q["c"]) if i != q["ans"]) >= 6 and len(q["c"][q["ans"]]) > 1.15 * max(len(x) for i, x in enumerate(q["c"]) if i != q["ans"])]
+rec("v1.34.0", "地形図：答えだけが長い問題がない", not gt_long, ", ".join(gt_long))
 CD = D.get("cards", []); uids = {u["id"] for u in D["units"]}
 cd_bad = [c.get("id") for c in CD if not (c.get("f") and c.get("b") and c.get("k") and c.get("unit") in uids)]
 rec("v1.17.0", f"思い出しカード{len(CD)}枚：表・裏・テーマ・単元がそろっていて、IDが重ならない", len(CD) >= 40 and not cd_bad and len({c["id"] for c in CD}) == len(CD), ", ".join(map(str, cd_bad[:10])))
@@ -760,6 +775,23 @@ def main():
           Store.s.settings.socView = "geo"; Store.s.settings.geoJp = false; BR.go("home"); await wait(100); return out; }""")
         rec("v1.33.0", "真夜中の地球儀：世界6州・日本7地方が押せる／地図の外の単元のボタン／地理の単元が全部地図から入れる／島は出ない", gl.get("world") and gl.get("japan") and gl.get("off") and gl.get("all") and gl.get("noIsl"), str(gl))
         rec("v1.33.0", "真夜中の地球儀：日本を押すとズーム・九州で「日本の諸地域・西」が開く・もどると日本のまま・世界へもどれる／歴史は島の道", gl.get("zoom") and gl.get("sheet") and gl.get("keep") and gl.get("back") and gl.get("his"), str(gl))
+        # v1.34.0 地形図：地球儀の「地図の外の単元」に出る・カードと道場・図と数を入れる問題が動く
+        gt = pg.evaluate("""async () => { const wait = ms => new Promise(r => setTimeout(r, ms)), out = {}, U = "g2-topo";
+          Store.s.settings.subj = "soc"; Store.s.settings.socView = "geo"; Store.s.settings.geoJp = false; BR.go("map"); await wait(150);
+          out.off = !!document.querySelector('[data-gu="' + U + '"]');
+          BR.go("unit", U); await wait(100);
+          out.entry = !!document.querySelector("#cards") && !!document.querySelector("#dojo");
+          out.only = Engine.cardsOf(U).length === 40 && Engine.cardDeck(U).every(c => c.unit === U) && Engine.dojoKanji(U, 3).length === 3;
+          BR.show("GT-14"); await wait(150); out.fig = document.querySelectorAll(".qtext ~ * svg polyline, svg polyline").length >= 7 && document.body.textContent.includes("A地点の標高");
+          BR.show("GT-18"); await wait(150); out.prof = document.querySelectorAll("svg ellipse").length === 6 && document.body.textContent.includes("断面図");
+          BR.show("GT-02"); await wait(150); out.field = !!document.querySelector(".field") && document.body.textContent.includes("m");
+          const q = Engine.data.questions.find(x => x.id === "GT-08");
+          out.grade = Engine.grade(q, ["0.5"]).ok && Engine.grade(q, ["1/2"]).ok && !Engine.grade(q, ["8"]).ok;
+          const q2 = Engine.data.questions.find(x => x.id === "GT-20");
+          out.grade2 = Engine.grade(q2, ["160"]).ok && !Engine.grade(q2, ["230"]).ok;
+          BR.go("home"); await wait(100); return out; }""")
+        rec("v1.34.0", "地形図：地球儀の「地図の外の単元」に出る・島からカード（40枚）と道場が開ける", gt.get("off") and gt.get("entry") and gt.get("only"), str(gt))
+        rec("v1.34.0", "地形図：等高線の図・断面図が画面に出る／数を入れる問題の欄が出て、0.5 と 1/2 のどちらも正解になる", gt.get("fig") and gt.get("prof") and gt.get("field") and gt.get("grade") and gt.get("grade2"), str(gt))
         rec("画面", "画面でエラーが出ていない", not errs, " / ".join(errs[:3]))
         ctx.close()
         b.close()
