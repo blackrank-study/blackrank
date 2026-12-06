@@ -34,8 +34,9 @@ BLACK RANK 公開前チェック（v1.10.0〜）
  11. v1.20.0 社会「開国・明治維新」48問（Lv1〜4が12問ずつ・6テーマ・グラフと表）・カード48枚・漢字の見破り10問
                ／江戸時代のすぐ後ろの島・島からカードと道場が開ける・グラフの問題が画面に出る
  13. v1.33.0 地理の入口「真夜中の地球儀」（世界6州→日本7地方へズーム・地図の外の単元・歴史は島の道）
- 12. v1.21.0 地理「日本の諸地域・西」40問（Lv1〜4が10問ずつ・九州14／中国四国12／近畿14・表と雨温図とグラフ）
-               ・カード40枚・漢字の見破り10問／日本のすがたのすぐ後ろの島・島からカードと道場が開ける・表／雨温図／グラフが画面に出る
+ 12. v1.36.0 地理「日本の諸地域」7地方（九州〜北海道・各40問・Lv1〜4が10問ずつ・4テーマ×10問・つながり4問）
+               ・カード40枚・漢字の見破り10問／日本のすがたのすぐ後ろ・どの地方もカードと道場が開ける・答えだけが長い問題がない
+               ・もとの西／東の80問は ID そのままで引きついで、娘さんの記録が消えない
 """
 import json, os, re, sys, threading, http.server, socketserver, functools
 from playwright.sync_api import sync_playwright
@@ -143,28 +144,28 @@ mj_cd = [c for c in D.get("cards", []) if c.get("unit") == "h2-meiji"]
 rec("v1.20.0", f"開国・明治維新のカード{len(mj_cd)}枚：テーマが問題と同じ／漢字の見破り{sum(1 for k in D.get('kanji', []) if k['unit'] == 'h2-meiji')}問", len(mj_cd) == 48 and all(c["k"] in mj_th for c in mj_cd) and sum(1 for k in D.get("kanji", []) if k["unit"] == "h2-meiji") == 10, "")
 su = [u["id"] for u in D["units"] if u.get("subject") == "soc"]
 rec("v1.20.0", "開国・明治維新の島は、江戸時代のすぐ後ろ", su.index("h2-meiji") == su.index("h2-edo") + 1, str(su))
-# v1.21.0 地理「日本の諸地域・西」40問
-gw_q = [q for q in SOC if q["unit"] == "g2-west"]
-gw_lv = {lv: sum(1 for q in gw_q if q["lv"] == lv) for lv in (1, 2, 3, 4)}
-gw_k = {k: sum(1 for q in gw_q if q["k"] == k) for k in ("九州地方", "中国・四国地方", "近畿地方")}
-rec("v1.21.0", f"日本の諸地域・西：Lv1〜4がそれぞれ10問（40問）・地方の数 {gw_k}", all(v == 10 for v in gw_lv.values()) and gw_k == {"九州地方": 14, "中国・四国地方": 12, "近畿地方": 14} and len(gw_q) == 40, str(gw_lv))
-gw_fig = [q["id"] for q in gw_q if q.get("kind") in ("表", "雨温図", "グラフ") and not (q.get("fig", {}).get("svg", "").startswith("<svg") or q.get("fig", {}).get("table"))]
-rec("v1.21.0", "日本の諸地域・西：表・雨温図・グラフの問題に図がある（どれも1問以上）", not gw_fig and all(any(q.get("kind") == k for q in gw_q) for k in ("表", "雨温図", "グラフ")), ", ".join(gw_fig))
-gw_cd = [c for c in D.get("cards", []) if c.get("unit") == "g2-west"]
-gw_kj = [k for k in D.get("kanji", []) if k["unit"] == "g2-west"]
-rec("v1.21.0", f"日本の諸地域・西のカード{len(gw_cd)}枚：地方が問題と同じ／漢字の見破り{len(gw_kj)}問", len(gw_cd) == 40 and all(c["k"] in gw_k for c in gw_cd) and len(gw_kj) == 10, "")
-rec("v1.21.0", "日本の諸地域・西の島は、日本のすがたのすぐ後ろ", "g2-west" in su and su.index("g2-west") == su.index("g2-japan") + 1, str(su))
-# v1.25.0 地理「日本の諸地域・東」40問
-ge_q = [q for q in SOC if q["unit"] == "g2-east"]
-ge_lv = {lv: sum(1 for q in ge_q if q["lv"] == lv) for lv in (1, 2, 3, 4)}
-ge_k = {k: sum(1 for q in ge_q if q["k"] == k) for k in ("中部地方", "関東地方", "東北地方", "北海道地方")}
-rec("v1.25.0", f"日本の諸地域・東：Lv1〜4がそれぞれ10問（40問）・4地方が10問ずつ {ge_k}", all(v == 10 for v in ge_lv.values()) and all(v == 10 for v in ge_k.values()) and len(ge_q) == 40, str(ge_lv))
-ge_fig = [q["id"] for q in ge_q if q.get("kind") in ("表", "雨温図", "グラフ") and not (q.get("fig", {}).get("svg", "").startswith("<svg") or q.get("fig", {}).get("table"))]
-rec("v1.25.0", "日本の諸地域・東：表・雨温図の問題に図がある／ならべかえ（つながり）が4問", not ge_fig and sum(1 for q in ge_q if q.get("kind") == "表") >= 2 and sum(1 for q in ge_q if q.get("kind") == "雨温図") >= 2 and sum(1 for q in ge_q if q.get("ord")) == 4, ", ".join(ge_fig))
-ge_cd = [c for c in D.get("cards", []) if c.get("unit") == "g2-east"]
-ge_kj = [k for k in D.get("kanji", []) if k["unit"] == "g2-east"]
-rec("v1.25.0", f"日本の諸地域・東のカード{len(ge_cd)}枚：地方が問題と同じ／漢字の見破り{len(ge_kj)}問", len(ge_cd) == 40 and all(c["k"] in ge_k for c in ge_cd) and len(ge_kj) == 10, "")
-rec("v1.25.0", "日本の諸地域・東の島は、西のすぐ後ろ", "g2-east" in su and su.index("g2-east") == su.index("g2-west") + 1, str(su))
+# v1.36.0 地理「日本の諸地域」を7地方の単元に（九州→北海道・各40問・Lv1〜4が10問ずつ・4テーマ×10問・カード40枚・漢字10問）
+J7 = [("g2-kyushu", "九州地方"), ("g2-chushi", "中国・四国地方"), ("g2-kinki", "近畿地方"), ("g2-chubu", "中部地方"),
+      ("g2-kanto", "関東地方"), ("g2-tohoku", "東北地方"), ("g2-hokkaido", "北海道地方")]
+rec("v1.36.0", "もとの「日本の諸地域・西／東」の単元・問題・カード・漢字は残っていない",
+    not ({"g2-west", "g2-east"} & {u["id"] for u in D["units"]}) and not [x for k in ("questions", "cards", "kanji") for x in D.get(k, []) if x.get("unit") in ("g2-west", "g2-east")], "")
+rec("v1.36.0", "7地方の単元は、日本のすがたのすぐ後ろに九州→中国四国→近畿→中部→関東→東北→北海道の順", su[su.index("g2-japan") + 1: su.index("g2-japan") + 8] == [u for u, _ in J7], str(su))
+for uid, nm in J7:
+    jq = [q for q in SOC if q["unit"] == uid]
+    jlv = {lv: sum(1 for q in jq if q["lv"] == lv) for lv in (1, 2, 3, 4)}
+    jth = {}
+    for q in jq: jth[q["k"]] = jth.get(q["k"], 0) + 1
+    jcd = [c for c in D.get("cards", []) if c.get("unit") == uid]
+    jkj = [k for k in D.get("kanji", []) if k["unit"] == uid]
+    jun = next((u for u in D["units"] if u["id"] == uid), {})
+    jlong = [q["id"] for q in jq if q.get("c") and max(len(x) for i, x in enumerate(q["c"]) if i != q["ans"]) >= 6 and len(q["c"][q["ans"]]) > 1.15 * max(len(x) for i, x in enumerate(q["c"]) if i != q["ans"])]
+    jfig = [q["id"] for q in jq if q.get("kind") in ("表", "雨温図", "グラフ") and not (q.get("fig", {}).get("svg", "").startswith("<svg") or q.get("fig", {}).get("table"))]
+    rec("v1.36.0", f"{nm}：40問・Lv1〜4が10問ずつ・4テーマが10問ずつ {jth}", len(jq) == 40 and all(v == 10 for v in jlv.values()) and len(jth) == 4 and all(v == 10 for v in jth.values()) and jun.get("name") == nm, str(jlv))
+    rec("v1.36.0", f"{nm}：ならべかえ（つながり）4問・図の問題に図がある・答えだけが長い問題がない", sum(1 for q in jq if q.get("ord")) == 4 and not jfig and not jlong, ", ".join(jfig + jlong))
+    rec("v1.36.0", f"{nm}：カード{len(jcd)}枚（テーマが問題と同じ）・漢字の見破り{len(jkj)}問", len(jcd) == 40 and all(c["k"] in jth for c in jcd) and len(jkj) == 10, "")
+# もとの問題（GW-／GE-）は ID をそのまま使い、娘さんの記録（習得・出し直し）が引きつがれる
+j7ids = {q["id"] for q in SOC if q["unit"] in [u for u, _ in J7]}
+rec("v1.36.0", "もとの日本の諸地域80問（GW-01〜40・GE-01〜40）が、IDそのままで7地方の単元に入っている", all(f"G{x}-{n:02d}" in j7ids for x in "WE" for n in range(1, 41)), "")
 # v1.26.0 地理「世界のすがた」40問（世界の地理の1単元目・中1復習）
 gs_q = [q for q in SOC if q["unit"] == "g1-world"]
 gs_lv = {lv: sum(1 for q in gs_q if q["lv"] == lv) for lv in (1, 2, 3, 4)}
@@ -277,7 +278,7 @@ rec("v1.34.0", f"地形図：計算{len(gt_calc)}問（数を入れる{sum(1 for
 gt_cd = [c for c in D.get("cards", []) if c.get("unit") == "g2-topo"]
 gt_kj = [k for k in D.get("kanji", []) if k["unit"] == "g2-topo"]
 rec("v1.34.0", f"地形図のカード{len(gt_cd)}枚：テーマが問題と同じ／漢字の見破り{len(gt_kj)}問", len(gt_cd) == 40 and all(c["k"] in gt_k for c in gt_cd) and len(gt_kj) == 10, "")
-rec("v1.34.0", "地形図の単元は、日本の諸地域・東のすぐ後ろ（g で始まるので地球儀の「地図の外の単元」に出る）", "g2-topo" in su and su.index("g2-topo") == su.index("g2-east") + 1, str(su))
+rec("v1.34.0", "地形図の単元は、日本の諸地域（北海道地方）のすぐ後ろ（g で始まるので地球儀の「地図の外の単元」に出る）", "g2-topo" in su and su.index("g2-topo") == su.index("g2-hokkaido") + 1, str(su))
 gt_long = [q["id"] for q in gt_q if q.get("c") and max(len(x) for i, x in enumerate(q["c"]) if i != q["ans"]) >= 6 and len(q["c"][q["ans"]]) > 1.15 * max(len(x) for i, x in enumerate(q["c"]) if i != q["ans"])]
 rec("v1.34.0", "地形図：答えだけが長い問題がない", not gt_long, ", ".join(gt_long))
 # v1.35.0 地理「日本の地域構成」40問（中1復習・地図の外の単元）
@@ -654,29 +655,21 @@ def main():
           BR.show("M1-21"); await wait(150); out.table = !!document.querySelector("table") && document.body.textContent.includes("地租改正");
           BR.go("home"); await wait(100); return out; }""")
         rec("v1.20.0", "開国・明治維新：社会のマップに出て、島からカード（48枚）と道場が開ける／グラフと表の問題が画面に出る", mj.get("entry") and mj.get("only") and mj.get("inMap") and mj.get("graph") and mj.get("table"), str(mj))
-        # v1.21.0 日本の諸地域・西の島：マップに出る・カード40枚・道場の入口・表／雨温図／グラフが出る
-        gw = pg.evaluate("""async () => { const wait = ms => new Promise(r => setTimeout(r, ms)), out = {}, U = "g2-west";
-          Store.s.settings.subj = "soc"; BR.go("unit", U); await wait(100);
-          out.entry = !!document.querySelector("#cards") && !!document.querySelector("#dojo");
-          out.only = Engine.cardsOf(U).length === 40 && Engine.cardDeck(U).every(c => c.unit === U);
-          out.inMap = Engine.openUnits().some(u => u.id === U);
+        # v1.36.0 日本の諸地域7地方：どの地方もマップに出て、カード40枚と道場が開ける／表・雨温図・グラフの問題が画面に出る
+        j7 = pg.evaluate("""async () => { const wait = ms => new Promise(r => setTimeout(r, ms)), out = {};
+          const U = ["g2-kyushu","g2-chushi","g2-kinki","g2-chubu","g2-kanto","g2-tohoku","g2-hokkaido"];
+          Store.s.settings.subj = "soc"; out.ok = [];
+          for (const u of U) { BR.go("unit", u); await wait(80);
+            if (document.querySelector("#cards") && document.querySelector("#dojo") && Engine.cardsOf(u).length === 40 && Engine.cardDeck(u).every(c => c.unit === u) && Engine.openUnits().some(x => x.id === u)) out.ok.push(u); }
+          out.all = out.ok.length === 7;
           BR.show("GW-30"); await wait(150); out.table = !!document.querySelector("table") && document.body.textContent.includes("さんしょう");
           BR.show("GW-31"); await wait(150); out.rain = !!document.querySelector("svg polyline") && document.body.textContent.includes("尾鷲");
           BR.show("GW-40"); await wait(150); out.graph = !!document.querySelector(".fig svg, svg rect, svg polyline") && document.body.textContent.includes("木材自給率");
-          BR.go("home"); await wait(100); return out; }""")
-        rec("v1.21.0", "日本の諸地域・西：社会のマップに出て、島からカード（40枚）と道場が開ける／表・雨温図・グラフの問題が画面に出る", gw.get("entry") and gw.get("only") and gw.get("inMap") and gw.get("table") and gw.get("rain") and gw.get("graph"), str(gw))
-        # v1.25.0 日本の諸地域・東の島：マップに出る・カード40枚・道場の入口・表／雨温図／ならべかえが出る
-        ge = pg.evaluate("""async () => { const wait = ms => new Promise(r => setTimeout(r, ms)), out = {}, U = "g2-east";
-          Store.s.settings.subj = "soc"; BR.go("unit", U); await wait(100);
-          out.entry = !!document.querySelector("#cards") && !!document.querySelector("#dojo");
-          out.only = Engine.cardsOf(U).length === 40 && Engine.cardDeck(U).every(c => c.unit === U);
-          out.inMap = Engine.openUnits().some(u => u.id === U);
-          BR.show("GE-04"); await wait(150); out.table = !!document.querySelector("table") && document.body.textContent.includes("ミネラルウォーター");
-          BR.show("GE-05"); await wait(150); out.rain = document.querySelectorAll("svg polyline").length >= 3;
-          BR.show("GE-33"); await wait(150); out.rain1 = !!document.querySelector("svg polyline") && document.body.textContent.includes("酪農");
+          BR.show("GE-05"); await wait(150); out.rain3 = document.querySelectorAll("svg polyline").length >= 3;
           BR.show("GE-40"); await wait(150); out.table2 = !!document.querySelector("table") && document.body.textContent.includes("213%");
+          BR.show("GCS-21"); await wait(150); out.table3 = !!document.querySelector("table") && document.body.textContent.includes("児島");
           BR.go("home"); await wait(100); return out; }""")
-        rec("v1.25.0", "日本の諸地域・東：社会のマップに出て、島からカード（40枚）と道場が開ける／表・雨温図の問題が画面に出る", ge.get("entry") and ge.get("only") and ge.get("inMap") and ge.get("table") and ge.get("rain") and ge.get("rain1") and ge.get("table2"), str(ge))
+        rec("v1.36.0", "日本の諸地域7地方：どの地方も社会のマップに出て、カード（40枚）と道場が開ける／表・雨温図・グラフの問題が画面に出る", j7.get("all") and j7.get("table") and j7.get("rain") and j7.get("graph") and j7.get("rain3") and j7.get("table2") and j7.get("table3"), str(j7))
         # v1.26.0 世界のすがたの島：マップに出る・カード40枚・道場の入口・表／雨温図が出る
         gs = pg.evaluate("""async () => { const wait = ms => new Promise(r => setTimeout(r, ms)), out = {}, U = "g1-world";
           Store.s.settings.subj = "soc"; BR.go("unit", U); await wait(100);
@@ -780,7 +773,8 @@ def main():
           document.querySelector(".gl-jp-hit").dispatchEvent(new MouseEvent("click", { bubbles: true })); await wait(1100);
           out.zoom = document.querySelector("#glStage").classList.contains("jp") && Store.s.settings.geoJp === true;
           document.querySelector('.gl-j [data-gr="kyushu"]').dispatchEvent(new MouseEvent("click", { bubbles: true })); await wait(500);
-          out.sheet = document.querySelector("#modal").classList.contains("show") && document.querySelector("#modal").textContent.includes("日本の諸地域・西");
+          out.sheet = document.querySelector("#modal").classList.contains("show") && document.querySelector("#modal").textContent.includes("九州地方");
+          out.j7 = J.every((k, i) => (document.querySelector('.gl-j [data-gr="' + k + '"]') || {}).dataset?.uref === ["g2-hokkaido","g2-tohoku","g2-kanto","g2-chubu","g2-kinki","g2-chushi","g2-kyushu"][i]);
           document.querySelector("[data-cancel]").click(); await wait(100);
           BR.go("map"); await wait(150); out.keep = document.querySelector("#glStage").classList.contains("jp");
           document.querySelector("#glBack").click(); await wait(1100); out.back = !document.querySelector("#glStage").classList.contains("jp");
@@ -788,7 +782,7 @@ def main():
           out.his = !!document.querySelector('[data-unit="h2-edo"]') && !document.querySelector('[data-unit^="g"]') && !document.querySelector(".globe");
           Store.s.settings.socView = "geo"; Store.s.settings.geoJp = false; BR.go("home"); await wait(100); return out; }""")
         rec("v1.33.0", "真夜中の地球儀：世界6州・日本7地方が押せる／地図の外の単元のボタン／地理の単元が全部地図から入れる／島は出ない", gl.get("world") and gl.get("japan") and gl.get("off") and gl.get("all") and gl.get("noIsl"), str(gl))
-        rec("v1.33.0", "真夜中の地球儀：日本を押すとズーム・九州で「日本の諸地域・西」が開く・もどると日本のまま・世界へもどれる／歴史は島の道", gl.get("zoom") and gl.get("sheet") and gl.get("keep") and gl.get("back") and gl.get("his"), str(gl))
+        rec("v1.33.0", "真夜中の地球儀：日本を押すとズーム・九州で「九州地方」が開く（7地方がそれぞれ自分の単元へ）・もどると日本のまま・世界へもどれる／歴史は島の道", gl.get("zoom") and gl.get("sheet") and gl.get("j7") and gl.get("keep") and gl.get("back") and gl.get("his"), str(gl))
         # v1.34.0 地形図：地球儀の「地図の外の単元」に出る・カードと道場・図と数を入れる問題が動く
         gt = pg.evaluate("""async () => { const wait = ms => new Promise(r => setTimeout(r, ms)), out = {}, U = "g2-topo";
           Store.s.settings.subj = "soc"; Store.s.settings.socView = "geo"; Store.s.settings.geoJp = false; BR.go("map"); await wait(150);
