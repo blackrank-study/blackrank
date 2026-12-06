@@ -823,6 +823,7 @@
     if (q.sp) return `<span class="en-ans"><s>${[].concat(q.ans).map(i => q.sp[i]).join(" ")}</s> → ${q.fix}</span>`;
     if (q.ord) return '<ol class="ord-ans">' + q.ord.map(x => `<li>${x[0]}</li>`).join("") + "</ol>";
     if (q.wr) return `<span class="wr-a">${q.wr}</span>`;
+    if (q.kd) return `<span class="kd-a">${q.yomi}</span><br><span class="sub">読む順：${q.kdo.map(i => q.kd[i][0]).join(" → ")}</span>`;
     if (q.cut) return `<span class="cut-a">${q.cut.join('<i>／</i>')}</span>`;
     if (q.c) return q.c[q.ans];
     return q.inp.map((x, k) => `${x.l} ${String(q.ans[k]).split("|")[0].replace(/-/g, "−")} ${x.u || ""}`).join("　");
@@ -843,6 +844,8 @@
         ? `<div class="ord words"><div class="ord-seq" id="oseq"></div><div class="k" style="margin:14px 0 6px">単語をタップしてならべよう</div><div class="ord-pool" id="opool"></div></div>`
         : q.ord
         ? `<div class="ord"><div class="k" style="margin:14px 0 6px">あなたの順番</div><div class="ord-seq" id="oseq"></div><div class="k" style="margin:14px 0 6px">タップして上にならべよう</div><div class="ord-pool" id="opool"></div></div>`
+        : q.kd
+        ? `<div class="sp-lead"><span>${I("search")} 読む順に漢字をタップ（もう一度タップでやり直し）</span></div><div class="kd" id="kd">${q.kd.map((t, k) => `<button class="kd-t" data-k="${k}" aria-label="${t[0]}"><span class="kd-c">${t[0]}</span>${t[1] ? `<span class="kd-o">${t[1]}</span>` : ""}${t[2] ? `<span class="kd-m">${t[2]}</span>` : ""}<span class="kd-n"></span></button>`).join("")}</div><div class="kd-line" id="kdl"></div>`
         : q.cut
         ? `<div class="sp-lead"><span>${I("search")} 区切るところ（文字と文字のあいだ）をタップ</span></div><div class="cut" id="cut">${[...q.cut.join("")].map((ch, i, a) => `<span class="cut-c" data-i="${i}">${ch}</span>` + (i < a.length - 1 && !/[。、]/.test(a[i + 1]) ? `<button class="cut-g" data-g="${i}" aria-label="${i + 1}文字目のあとで区切る"></button>` : "")).join("")}</div><p class="note cut-note">${q.kind === "単語" ? "「ネ」を入れて切れるのが文節。単語は、それをさらに細かく分ける" : "「ネ」を入れて自然に切れるところが、文節の切れ目"}</p>`
         : q.wr
@@ -880,6 +883,7 @@
         $$(".sp-w", r).forEach(x => x.classList.remove("on")); b.classList.add("on");
         ls.sel = +b.dataset.k; SFX.play("pick"); updChk();
       });
+      else if (q.kd) bindKd(r);
       else if (q.cut) bindCut(r);
       else if (q.wr) bindWr(r);
       else if (q.c) $$(".ch", r).forEach(b => b.onclick = () => {
@@ -921,6 +925,29 @@
       $("#chk", r).onclick = () => q.wr && !ls.rev ? wrReveal() : check();
     }
   };
+  /* v1.39.0 漢文の読む順：漢字を読む順にタップ（タップずみの字をもう一度タップすると、そこから後をやり直し） */
+  function bindKd(r) {
+    const ls = lessonState;
+    $$(".kd-t", r).forEach(b => b.onclick = () => {
+      if (ls.done) return;
+      const k = +b.dataset.k, at = ls.seq.indexOf(k);
+      ls.seq = at >= 0 ? ls.seq.slice(0, at) : ls.seq.concat(k);
+      paintKd(); SFX.play("pick"); updChk();
+    });
+    paintKd();
+  }
+  function paintKd() {
+    const q = cur.q, ls = lessonState, done = ls.done;
+    $$(".kd-t").forEach(b => {
+      const k = +b.dataset.k, at = ls.seq.indexOf(k), right = q.kdo.indexOf(k);
+      b.classList.toggle("on", at >= 0);
+      b.querySelector(".kd-n").textContent = done ? right + 1 : at >= 0 ? at + 1 : "";
+      if (done) { b.disabled = true; b.classList.add(ls.seq[right] === k ? "good" : "bad"); }
+    });
+    const l = $("#kdl"); if (!l) return;
+    const seq = done ? q.kdo : ls.seq;
+    l.innerHTML = seq.length ? seq.map(k => `<b>${q.kd[k][0]}</b>`).join("<i>→</i>") : '<span class="sub kd-hint">左下＝返り点　右下＝送り仮名</span>';
+  }
   /* v1.38.0 文節・単語の区切り：文字と文字のあいだをタップして「／」を入れる（文字をタップしても、近いほうのあいだが切りかわる） */
   function bindCut(r) {
     const ls = lessonState, box = $("#cut", r), n = [...cur.q.cut.join("")].length;
@@ -1031,7 +1058,7 @@
   function ordNeed(q) { return q.ord.length - (q.x || 0); }
   function updChk() {
     const ls = lessonState, q = cur.q;
-    const ready = q.wr ? (ls.rev ? ls.self != null : !!ls.inked) : q.cut ? ls.cut.length > 0 : q.ord ? ls.seq.length === ordNeed(q) : q.pk ? ls.pick.length === q.ans.length : (q.c || q.sp) ? ls.sel !== null : ls.vals.every(v => v.trim());
+    const ready = q.wr ? (ls.rev ? ls.self != null : !!ls.inked) : q.kd ? ls.seq.length === q.kd.length : q.cut ? ls.cut.length > 0 : q.ord ? ls.seq.length === ordNeed(q) : q.pk ? ls.pick.length === q.ans.length : (q.c || q.sp) ? ls.sel !== null : ls.vals.every(v => v.trim());
     const b = $("#chk"); if (b) b.disabled = !ready;
     const kb = $("#kchk"); if (kb) kb.disabled = !ready;
   }
@@ -1077,16 +1104,17 @@
     const ls = lessonState, q = cur.q;
     if (ls.done) return;
     timeout = timeout === true;
-    const ready = q.wr ? (ls.rev ? ls.self != null : !!ls.inked) : q.cut ? ls.cut.length > 0 : q.ord ? ls.seq.length === ordNeed(q) : q.pk ? ls.pick.length === q.ans.length : (q.c || q.sp) ? ls.sel !== null : ls.vals.every(v => v.trim());
+    const ready = q.wr ? (ls.rev ? ls.self != null : !!ls.inked) : q.kd ? ls.seq.length === q.kd.length : q.cut ? ls.cut.length > 0 : q.ord ? ls.seq.length === ordNeed(q) : q.pk ? ls.pick.length === q.ans.length : (q.c || q.sp) ? ls.sel !== null : ls.vals.every(v => v.trim());
     if (!ready && !timeout) return;
     ls.done = true; hideKbd(); stopTimer();
     if (q.au) paintOnce();
-    const given = q.wr ? ls.self === true : q.cut ? (timeout ? [] : ls.cut.slice()) : timeout ? (q.ord || q.pk ? [] : (q.c || q.sp) ? -1 : ls.vals) : q.ord ? ls.seq.slice() : q.pk ? ls.pick.slice() : (q.c || q.sp) ? ls.sel : ls.vals;
+    const given = q.wr ? ls.self === true : q.kd ? (timeout ? [] : ls.seq.slice()) : q.cut ? (timeout ? [] : ls.cut.slice()) : timeout ? (q.ord || q.pk ? [] : (q.c || q.sp) ? -1 : ls.vals) : q.ord ? ls.seq.slice() : q.pk ? ls.pick.slice() : (q.c || q.sp) ? ls.sel : ls.vals;
     const res = Engine.answer(sess, cur, given, ls.hints);
     const btn = $("#chk"), rect = (q.wr ? $("#wrJ") : btn).getBoundingClientRect();
     if (q.ord) { paintOrd(); $("#oseq").classList.add(res.ok ? "good" : "bad"); }
     else if (q.pk) { $$(".pk-w").forEach(b => { const k = +b.dataset.k; b.disabled = true; if (q.ans.includes(k)) b.classList.add("good"); else if (ls.pick.includes(k)) b.classList.add("bad"); }); const gp = $(".gap"); if (gp) gp.innerHTML = answerText(q); }
     else if (q.sp) $$(".sp-w").forEach(b => { const k = +b.dataset.k; b.disabled = true; if ([].concat(q.ans).includes(k)) b.classList.add("good"); else if (k === ls.sel) b.classList.add("bad"); });
+    else if (q.kd) { paintKd(); $("#kd").classList.add("done", res.ok ? "good" : "bad"); }
     else if (q.cut) { const R = Engine.cutAns(q); $$(".cut-g").forEach(b => { const g = +b.dataset.g, on = ls.cut.includes(g); b.disabled = true; if (on && R.includes(g)) b.classList.add("good"); else if (on) b.classList.add("bad"); else if (R.includes(g)) b.classList.add("miss"); }); $("#cut").classList.add("done", res.ok ? "good" : "bad"); }
     else if (q.wr) { $$("#wrJ button").forEach(b => b.disabled = true); $("#wrJ").classList.add("hide"); $("#wr").classList.add(res.ok ? "good" : "bad"); }
     else if (q.c) $$(".ch").forEach(b => { const k = +b.dataset.k; b.disabled = true; if (k === q.ans) b.classList.add("good"); else if (k === ls.sel) b.classList.add("bad"); });
