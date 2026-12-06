@@ -972,3 +972,18 @@ button.stat:active{transform:translateY(4px);box-shadow:0 0 0 var(--edge)}
 .wr-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .wr-a{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;font-size:30px;font-weight:600;letter-spacing:.08em}
 @keyframes wrIn{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:none}}
+/* v1.38.0 文節・単語の区切り（すき間をタップして「／」） */
+.cut{display:flex;flex-wrap:wrap;align-items:center;row-gap:10px;padding:18px 12px;border-radius:15px;border:2px solid transparent;background:var(--s1);font:800 24px/1.2 var(--jp);letter-spacing:0;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.cut-c{display:inline-block;padding:8px 1px;cursor:pointer}
+.cut-g{position:relative;width:10px;height:44px;margin:0 -2px;padding:0;border:0;background:none;cursor:pointer;flex:none;touch-action:manipulation}
+.cut-g::before{content:"";position:absolute;left:50%;top:10px;bottom:10px;width:2px;margin-left:-1px;border-radius:2px;background:#eef0f6;opacity:.13;transition:all .15s}
+.cut-g.on{width:22px;margin:0 1px}
+.cut-g.on::before{top:4px;bottom:4px;width:3px;margin-left:-1.5px;background:var(--gold);opacity:1;transform:rotate(18deg)}
+.cut-g.good::before{background:var(--ok)}
+.cut-g.bad::before{background:var(--ng)}
+.cut-g.miss{width:22px;margin:0 1px}
+.cut-g.miss::before{top:4px;bottom:4px;width:0;margin-left:-1px;border-left:3px dashed var(--ok);background:none;opacity:1;transform:rotate(18deg)}
+.cut-g:disabled{cursor:default}
+.cut.good{border-color:var(--ok)}.cut.bad{border-color:var(--ng)}
+.cut-note{margin-top:8px}
+.cut-a{font-weight:800;letter-spacing:.02em}.cut-a i{font-style:normal;color:var(--gold);margin:0 2px}
