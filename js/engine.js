@@ -32,6 +32,8 @@
     const gv = toNum(g);
     return !isNaN(gv) && alts.some(a => { const av = toNum(a); return !isNaN(av) && Math.abs(av - gv) < 1e-9; });
   }
+  // 区切りの位置（何文字目のあとか、0から）
+  function cutAns(q) { const R = []; let n = 0; q.cut.slice(0, -1).forEach(w => { n += [...w].length; R.push(n - 1); }); return R; }
   function grade(q, answer) {
     // 並べかえ：同じグループ（順番を入れかえてもよい行）の中は自由。グループの順が守られていれば正解
     // 英語の単語ならべかえ：同じ単語どうしは入れかわってもよいので、文字で比べる
@@ -54,6 +56,8 @@
     if (q.pk) { const a = [].concat(answer == null ? [] : answer); const ok = a.length === q.ans.length && new Set(a).size === a.length && q.ans.every(i => a.includes(i)); return { ok, parts: [ok] }; }
     // v1.37.0 漢字の書き：お手本と重ねて自分で○×（true が「書けた」）
     if (q.wr) { const ok = answer === true; return { ok, parts: [ok] }; }
+    // v1.38.0 文節・単語の区切り：入れた「／」の位置が、正しい区切りとぴったり同じなら正解
+    if (q.cut) { const R = cutAns(q), a = [...new Set([].concat(answer == null ? [] : answer))].sort((x, y) => x - y); const ok = a.length === R.length && R.every((v, i) => v === a[i]); return { ok, parts: [ok] }; }
     if (q.c) return { ok: answer === q.ans, parts: [answer === q.ans] };
     const parts = q.inp.map((_, k) => checkOne(answer[k] || "", q.ans[k]));
     return { ok: parts.every(Boolean), parts };
@@ -237,7 +241,7 @@
     S().lastStudy = t;
     if (sess.boss) Store.log("boss-answer", { q: q.id, ok, timeout: given === -1 || (Array.isArray(given) && !given.length) });
     questStep({ ok, nohint: ok && !hints, lv2: ok && q.lv >= 2, review: !!item.review, combo: sess.combo });
-    Store.log("answer", { q: q.id, unit: q.unit, lv: q.lv, ok, hints, review: item.review, pts, given: String(q.ord && q.w ? given.map(i => q.ord[i][0]).join(" ") : q.pk ? "聞き分け:" + [].concat(given).map(i => q.pk[i]).join(" / ") : q.sp ? "見破り:" + q.sp[given] : q.ord ? given.map(i => i + 1).join("→") : Array.isArray(given) ? given.join(" / ") : (q.c ? q.c[given] : given)).replace(/<[^>]+>/g, "") });
+    Store.log("answer", { q: q.id, unit: q.unit, lv: q.lv, ok, hints, review: item.review, pts, given: String(q.ord && q.w ? given.map(i => q.ord[i][0]).join(" ") : q.pk ? "聞き分け:" + [].concat(given).map(i => q.pk[i]).join(" / ") : q.sp ? "見破り:" + q.sp[given] : q.cut ? "区切り:" + [...q.cut.join("")].map((ch, i) => ch + ([].concat(given).includes(i) ? "／" : "")).join("") : q.ord ? given.map(i => i + 1).join("→") : Array.isArray(given) ? given.join(" / ") : (q.c ? q.c[given] : given)).replace(/<[^>]+>/g, "") });
     Store.save();
     return { ok, parts: g.parts, pts, mastered, lvChange, lv: c.lv, charged };
   }
@@ -648,7 +652,7 @@
 
   window.Engine = {
     setData(d) { D = d; }, get data() { return D; },
-    today, addDays, diffDays, norm, grade, checkOne,
+    today, addDays, diffDays, norm, grade, checkOne, cutAns,
     qs, ctl, unitQs, openUnits, dueList, quota, week,
     newSession, pick, answer, finish, bossOpen, bossWonToday, examOpen, examPassedToday,
     streak, idleDays, decayState, applyDecay, rollover, isMet, isFrozen, buyTicket, ensureQuests, drain,

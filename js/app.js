@@ -813,7 +813,7 @@
     hideSheet();
     cur = Engine.pick(sess);
     if (!cur) return endLesson();
-    lessonState = { sel: null, vals: (cur.q.inp || []).map(() => ""), field: 0, hints: 0, done: false, order: cur.q.c ? shuffle(cur.q.c.map((_, k) => k)) : cur.q.pk ? shuffle(cur.q.pk.map((_, k) => k)) : cur.q.ord ? shuffleNot(cur.q.ord.map((_, k) => k)) : [], seq: [], pick: [] };
+    lessonState = { sel: null, vals: (cur.q.inp || []).map(() => ""), field: 0, hints: 0, done: false, order: cur.q.c ? shuffle(cur.q.c.map((_, k) => k)) : cur.q.pk ? shuffle(cur.q.pk.map((_, k) => k)) : cur.q.ord ? shuffleNot(cur.q.ord.map((_, k) => k)) : [], seq: [], pick: [], cut: [] };
     go("lesson");
   }
   // 正しい答えを文字にする（並べかえは番号つきの行）
@@ -823,6 +823,7 @@
     if (q.sp) return `<span class="en-ans"><s>${[].concat(q.ans).map(i => q.sp[i]).join(" ")}</s> → ${q.fix}</span>`;
     if (q.ord) return '<ol class="ord-ans">' + q.ord.map(x => `<li>${x[0]}</li>`).join("") + "</ol>";
     if (q.wr) return `<span class="wr-a">${q.wr}</span>`;
+    if (q.cut) return `<span class="cut-a">${q.cut.join('<i>／</i>')}</span>`;
     if (q.c) return q.c[q.ans];
     return q.inp.map((x, k) => `${x.l} ${String(q.ans[k]).split("|")[0].replace(/-/g, "−")} ${x.u || ""}`).join("　");
   }
@@ -842,6 +843,8 @@
         ? `<div class="ord words"><div class="ord-seq" id="oseq"></div><div class="k" style="margin:14px 0 6px">単語をタップしてならべよう</div><div class="ord-pool" id="opool"></div></div>`
         : q.ord
         ? `<div class="ord"><div class="k" style="margin:14px 0 6px">あなたの順番</div><div class="ord-seq" id="oseq"></div><div class="k" style="margin:14px 0 6px">タップして上にならべよう</div><div class="ord-pool" id="opool"></div></div>`
+        : q.cut
+        ? `<div class="sp-lead"><span>${I("search")} 区切るところ（文字と文字のあいだ）をタップ</span></div><div class="cut" id="cut">${[...q.cut.join("")].map((ch, i, a) => `<span class="cut-c" data-i="${i}">${ch}</span>` + (i < a.length - 1 && !/[。、]/.test(a[i + 1]) ? `<button class="cut-g" data-g="${i}" aria-label="${i + 1}文字目のあとで区切る"></button>` : "")).join("")}</div><p class="note cut-note">${q.kind === "単語" ? "「ネ」を入れて切れるのが文節。単語は、それをさらに細かく分ける" : "「ネ」を入れて自然に切れるところが、文節の切れ目"}</p>`
         : q.wr
         ? `<div class="wr" id="wr"><div class="wr-boxes">${[...q.wr].map((ch, k) => `<div class="wr-box"><canvas data-w="${k}" aria-label="${k + 1}文字目を書く"></canvas><span class="wr-ans" aria-hidden="true">${ch}</span></div>`).join("")}</div>
           <div class="wr-tools"><span class="note">指で書こう。とめ・はね・はらいまでていねいに</span><button class="wr-clr" id="wrClr">${IC.redo}書きなおす</button></div>
@@ -877,6 +880,7 @@
         $$(".sp-w", r).forEach(x => x.classList.remove("on")); b.classList.add("on");
         ls.sel = +b.dataset.k; SFX.play("pick"); updChk();
       });
+      else if (q.cut) bindCut(r);
       else if (q.wr) bindWr(r);
       else if (q.c) $$(".ch", r).forEach(b => b.onclick = () => {
         if (ls.done) return;
@@ -917,6 +921,20 @@
       $("#chk", r).onclick = () => q.wr && !ls.rev ? wrReveal() : check();
     }
   };
+  /* v1.38.0 文節・単語の区切り：文字と文字のあいだをタップして「／」を入れる（文字をタップしても、近いほうのあいだが切りかわる） */
+  function bindCut(r) {
+    const ls = lessonState, box = $("#cut", r), n = [...cur.q.cut.join("")].length;
+    box.onclick = e => {
+      if (ls.done) return;
+      let g = -1; const gb = e.target.closest(".cut-g"), cc = e.target.closest(".cut-c");
+      if (gb) g = +gb.dataset.g;
+      else if (cc) { const i = +cc.dataset.i, b = cc.getBoundingClientRect(); g = e.clientX < b.left + b.width / 2 ? i - 1 : i; }
+      if (g < 0 || g >= n - 1) return;
+      ls.cut = ls.cut.includes(g) ? ls.cut.filter(x => x !== g) : ls.cut.concat(g).sort((a, b) => a - b);
+      $$(".cut-g", box).forEach(b => b.classList.toggle("on", ls.cut.includes(+b.dataset.g)));
+      SFX.play("pick"); updChk();
+    };
+  }
   /* v1.37.0 漢字の書き：指で書く → お手本と重ねる → 自分で○×（手書きアプリの「お手本合わせ」の形） */
   function bindWr(r) {
     const ls = lessonState;
@@ -929,7 +947,7 @@
       const g = cv.getContext("2d");
       let down = false, lx = 0, ly = 0;
       const pos = e => { const b = cv.getBoundingClientRect(); return [(e.clientX - b.left) * dpr, (e.clientY - b.top) * dpr]; };
-      const pen = () => { g.lineCap = "round"; g.lineJoin = "round"; g.strokeStyle = g.fillStyle = "#eef0f6"; g.lineWidth = Math.max(4, sz() * dpr * 0.05); };
+      const pen = () => { g.lineCap = "round"; g.lineJoin = "round"; g.strokeStyle = g.fillStyle = "#eef0f6"; g.lineWidth = Math.max(3, sz() * dpr * 0.03); };
       cv.onpointerdown = e => { if (ls.rev || ls.done) return; e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (x) {} down = true; [lx, ly] = pos(e); pen(); g.beginPath(); g.arc(lx, ly, g.lineWidth / 2, 0, Math.PI * 2); g.fill(); if (!ls.inked) { ls.inked = true; updChk(); } };
       cv.onpointermove = e => { if (!down) return; e.preventDefault(); const [x, y] = pos(e); pen(); g.beginPath(); g.moveTo(lx, ly); g.lineTo(x, y); g.stroke(); lx = x; ly = y; };
       cv.onpointerup = cv.onpointercancel = () => { down = false; };
@@ -1013,7 +1031,7 @@
   function ordNeed(q) { return q.ord.length - (q.x || 0); }
   function updChk() {
     const ls = lessonState, q = cur.q;
-    const ready = q.wr ? (ls.rev ? ls.self != null : !!ls.inked) : q.ord ? ls.seq.length === ordNeed(q) : q.pk ? ls.pick.length === q.ans.length : (q.c || q.sp) ? ls.sel !== null : ls.vals.every(v => v.trim());
+    const ready = q.wr ? (ls.rev ? ls.self != null : !!ls.inked) : q.cut ? ls.cut.length > 0 : q.ord ? ls.seq.length === ordNeed(q) : q.pk ? ls.pick.length === q.ans.length : (q.c || q.sp) ? ls.sel !== null : ls.vals.every(v => v.trim());
     const b = $("#chk"); if (b) b.disabled = !ready;
     const kb = $("#kchk"); if (kb) kb.disabled = !ready;
   }
@@ -1059,16 +1077,17 @@
     const ls = lessonState, q = cur.q;
     if (ls.done) return;
     timeout = timeout === true;
-    const ready = q.wr ? (ls.rev ? ls.self != null : !!ls.inked) : q.ord ? ls.seq.length === ordNeed(q) : q.pk ? ls.pick.length === q.ans.length : (q.c || q.sp) ? ls.sel !== null : ls.vals.every(v => v.trim());
+    const ready = q.wr ? (ls.rev ? ls.self != null : !!ls.inked) : q.cut ? ls.cut.length > 0 : q.ord ? ls.seq.length === ordNeed(q) : q.pk ? ls.pick.length === q.ans.length : (q.c || q.sp) ? ls.sel !== null : ls.vals.every(v => v.trim());
     if (!ready && !timeout) return;
     ls.done = true; hideKbd(); stopTimer();
     if (q.au) paintOnce();
-    const given = q.wr ? ls.self === true : timeout ? (q.ord || q.pk ? [] : (q.c || q.sp) ? -1 : ls.vals) : q.ord ? ls.seq.slice() : q.pk ? ls.pick.slice() : (q.c || q.sp) ? ls.sel : ls.vals;
+    const given = q.wr ? ls.self === true : q.cut ? (timeout ? [] : ls.cut.slice()) : timeout ? (q.ord || q.pk ? [] : (q.c || q.sp) ? -1 : ls.vals) : q.ord ? ls.seq.slice() : q.pk ? ls.pick.slice() : (q.c || q.sp) ? ls.sel : ls.vals;
     const res = Engine.answer(sess, cur, given, ls.hints);
     const btn = $("#chk"), rect = (q.wr ? $("#wrJ") : btn).getBoundingClientRect();
     if (q.ord) { paintOrd(); $("#oseq").classList.add(res.ok ? "good" : "bad"); }
     else if (q.pk) { $$(".pk-w").forEach(b => { const k = +b.dataset.k; b.disabled = true; if (q.ans.includes(k)) b.classList.add("good"); else if (ls.pick.includes(k)) b.classList.add("bad"); }); const gp = $(".gap"); if (gp) gp.innerHTML = answerText(q); }
     else if (q.sp) $$(".sp-w").forEach(b => { const k = +b.dataset.k; b.disabled = true; if ([].concat(q.ans).includes(k)) b.classList.add("good"); else if (k === ls.sel) b.classList.add("bad"); });
+    else if (q.cut) { const R = Engine.cutAns(q); $$(".cut-g").forEach(b => { const g = +b.dataset.g, on = ls.cut.includes(g); b.disabled = true; if (on && R.includes(g)) b.classList.add("good"); else if (on) b.classList.add("bad"); else if (R.includes(g)) b.classList.add("miss"); }); $("#cut").classList.add("done", res.ok ? "good" : "bad"); }
     else if (q.wr) { $$("#wrJ button").forEach(b => b.disabled = true); $("#wrJ").classList.add("hide"); $("#wr").classList.add(res.ok ? "good" : "bad"); }
     else if (q.c) $$(".ch").forEach(b => { const k = +b.dataset.k; b.disabled = true; if (k === q.ans) b.classList.add("good"); else if (k === ls.sel) b.classList.add("bad"); });
     else $$(".field").forEach((f, k) => { f.classList.remove("on"); f.classList.add(res.parts[k] ? "good" : "bad"); });
