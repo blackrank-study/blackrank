@@ -316,7 +316,22 @@ jk_cd = [c for c in D.get("cards", []) if c.get("unit") == "j2-kanji"]
 jk_kj = [k for k in D.get("kanji", []) if k["unit"] == "j2-kanji"]
 rec("v1.37.0", f"国語 漢字・語句のカード{len(jk_cd)}枚：テーマが問題と同じ／漢字の見破り{len(jk_kj)}問", len(jk_cd) == 40 and all(c["k"] in jk_k for c in jk_cd) and len(jk_kj) == 10, "")
 jpn_u = [u for u in D["units"] if u.get("subject") == "jpn"]
-rec("v1.37.0", "国語の単元：漢字・語句が使える／文法・古文・漢文・読解は準備中", [u["id"] for u in jpn_u if u["status"] == "open"] == ["j2-kanji"] and len(jpn_u) == 4, str([(u["id"], u["status"]) for u in jpn_u]))
+rec("v1.38.0", "国語の単元：漢字・語句と文法が使える／古文・漢文・読解は準備中", [u["id"] for u in jpn_u if u["status"] == "open"] == ["j2-kanji", "j2-grammar"] and len(jpn_u) == 4, str([(u["id"], u["status"]) for u in jpn_u]))
+# v1.38.0 国語「文法」40問（Lv1〜4が10問ずつ・4テーマ×10問・区切り7問・カード40枚・用語の見破り10問）
+jg_q = [q for q in D["questions"] if q["unit"] == "j2-grammar"]
+jg_lv = {lv: sum(1 for q in jg_q if q["lv"] == lv) for lv in (1, 2, 3, 4)}
+jg_k = {k: sum(1 for q in jg_q if q["k"] == k) for k in ("文節・単語・文の組み立て", "品詞", "用言の活用", "助詞・助動詞")}
+rec("v1.38.0", f"国語 文法：Lv1〜4がそれぞれ10問（40問）・4テーマが10問ずつ {jg_k}", len(jg_q) == 40 and all(v == 10 for v in jg_lv.values()) and all(v == 10 for v in jg_k.values()), str(jg_lv))
+jg_cut = [q for q in jg_q if q.get("cut")]
+jg_cut_bad = [q["id"] for q in jg_cut if not (len(q["cut"]) >= 3 and all(q["cut"]) and q["kind"] in ("文節", "単語") and not q.get("c") and len(q.get("h", [])) == 2 and q.get("e") and not re.search(r"[、。]", "".join(q["cut"])[:-1]))]
+rec("v1.38.0", f"国語 文法の区切り{len(jg_cut)}問：3かたまり以上・文節か単語・ヒント2つと解説・句読点は文の最後だけ", len(jg_cut) == 7 and not jg_cut_bad, ", ".join(jg_cut_bad))
+jg_c = [q for q in jg_q if q.get("c")]
+jg_c_bad = [q["id"] for q in jg_c if not (len(q["c"]) == 4 and len(set(q["c"])) == 4 and 0 <= q["ans"] < 4 and len(q.get("h", [])) == 2 and q.get("e"))]
+jg_long = [q["id"] for q in jg_c if max(len(x) for i, x in enumerate(q["c"]) if i != q["ans"]) >= 6 and len(q["c"][q["ans"]]) > 1.15 * max(len(x) for i, x in enumerate(q["c"]) if i != q["ans"])]
+rec("v1.38.0", f"国語 文法の選択問題{len(jg_c)}問：選択肢4つ（全部ちがう）・ヒント2つ・解説あり／答えだけが長い問題がない／正解の位置がかたよらない", len(jg_c) == 33 and not jg_c_bad and not jg_long and len({q["ans"] for q in jg_c}) == 4, ", ".join(jg_c_bad + jg_long))
+jg_cd = [c for c in D.get("cards", []) if c.get("unit") == "j2-grammar"]
+jg_kj = [k for k in D.get("kanji", []) if k["unit"] == "j2-grammar"]
+rec("v1.38.0", f"国語 文法のカード{len(jg_cd)}枚：テーマが問題と同じ／用語の見破り{len(jg_kj)}問", len(jg_cd) == 40 and all(c["k"] in jg_k for c in jg_cd) and len(jg_kj) == 10, "")
 # v1.19.0 暗記道場：漢字の見破り
 KJ = D.get("kanji", [])
 kj_bad = [k.get("id") for k in KJ if not (k.get("f") and k.get("a") and len(k.get("w", [])) == 3 and len({k["a"], *k["w"]}) == 4 and k.get("unit") in uids)]
@@ -340,10 +355,11 @@ URL = f"http://127.0.0.1:{httpd.server_address[1]}/index.html"
 # ブラウザの中で使う関数（正解・まちがいの答えを作る）
 HELPERS = r"""
 window.__inMap = U => !!document.querySelector('[data-unit="' + U + '"],[data-uref="' + U + '"]');
-window.__right = q => q.wr ? true : q.pk ? q.ans.slice() : q.sp ? [].concat(q.ans)[0] : q.c ? q.ans : q.ord ? q.ord.map((x, i) => x[1] >= 0 ? i : -1).filter(i => i >= 0)
+window.__right = q => q.wr ? true : q.cut ? Engine.cutAns(q) : q.pk ? q.ans.slice() : q.sp ? [].concat(q.ans)[0] : q.c ? q.ans : q.ord ? q.ord.map((x, i) => x[1] >= 0 ? i : -1).filter(i => i >= 0)
   : q.inp.map((_, k) => String(q.ans[k]).split("|")[0]);
 window.__wrong = q => {
   if (q.wr) return false;
+  if (q.cut) return Engine.cutAns(q).slice(1);
   if (q.pk) { for (let i = 0; i < q.pk.length; i++) if (!q.ans.includes(i)) return [q.ans[0], i]; return []; }
   if (q.sp) { for (let i = 0; i < q.sp.length; i++) if (![].concat(q.ans).includes(i)) return i; return -1; }
   if (q.c) return (q.ans + 1) % q.c.length;
@@ -872,6 +888,39 @@ def main():
         rec("v1.37.0", "国語 漢字の書き：字数ぶんの枠・書くまでチェックできない・書きなおしで消える", jp.get("boxes") and jp.get("noInk") and jp.get("inked") and jp.get("cleared"), str(jp))
         rec("v1.37.0", "国語 漢字の書き：チェックでお手本が重なる→「書けた」で正解／「ちがった」でまちがい・0pt・正しい答え", jp.get("rev") and jp.get("ok") and jp.get("sheet") and jp.get("ng"), str(jp))
         rec("v1.37.0", "国語：選択問題に――線部の文と選択肢4つが出る", jp.get("jsen"), str(jp))
+        # v1.38.0 国語 文法：マップに文法の島・区切りの問題を画面で解く
+        jg = pg.evaluate("""async () => { const wait = ms => new Promise(r => setTimeout(r, ms)), out = {}, Q = Engine.data.questions;
+          Store.s.settings.subj = "jpn"; BR.go("map"); await wait(150); out.inMap = __inMap("j2-grammar");
+          BR.go("unit", "j2-grammar"); await wait(120); out.entry = !!document.querySelector("#cards") && !!document.querySelector("#dojo");
+          const chk = () => document.querySelector("#chk");
+          // 正しく区切る → 正解（すき間のボタンと、文字の右半分のタップの両方で）
+          let q = Q.find(x => x.id === "JG-01"); BR.show(q.id); await wait(250);
+          const n = [...q.cut.join("")].length;
+          out.gaps = document.querySelectorAll("#cut .cut-g").length === n - 1 - [...q.cut.join("")].slice(1).filter(ch => /[。、]/.test(ch)).length && !document.querySelector(`.cut-g[data-g="${n - 2}"]`) && document.querySelectorAll("#cut .cut-c").length === n;
+          out.noCut = chk().disabled;
+          const R = Engine.cutAns(q);
+          document.querySelector(`.cut-g[data-g="${R[0]}"]`).click(); await wait(20);
+          const c = document.querySelector(`.cut-c[data-i="${R[1]}"]`), b = c.getBoundingClientRect();
+          c.dispatchEvent(new MouseEvent("click", { bubbles: true, clientX: b.right - 2, clientY: b.top + b.height / 2 })); await wait(20);
+          out.half = document.querySelector(`.cut-g[data-g="${R[1]}"]`).classList.contains("on");
+          // まちがえて入れて、もう一度タップで消える
+          const x = R.includes(0) ? 1 : 0; document.querySelector(`.cut-g[data-g="${x}"]`).click(); await wait(20); document.querySelector(`.cut-g[data-g="${x}"]`).click(); await wait(20);
+          out.toggle = !document.querySelector(`.cut-g[data-g="${x}"]`).classList.contains("on");
+          R.slice(2).forEach(g => document.querySelector(`.cut-g[data-g="${g}"]`).click()); await wait(20);
+          out.ready = !chk().disabled; chk().click(); await wait(150);
+          const r1 = BR.sess.results.slice(-1)[0]; out.ok = !!r1 && r1.id === q.id && r1.ok === true && document.querySelectorAll(".cut-g.good").length === R.length;
+          // 1か所たりない → まちがい・0pt・たりない所に点線・正しい区切りが出る
+          q = Q.find(x => x.id === "JG-04"); BR.show(q.id); await wait(250);
+          const R2 = Engine.cutAns(q); R2.slice(0, -1).forEach(g => document.querySelector(`.cut-g[data-g="${g}"]`).click()); await wait(20);
+          chk().click(); await wait(150);
+          const r2 = BR.sess.results.slice(-1)[0]; out.ng = !!r2 && r2.ok === false && r2.pts === 0 && document.querySelectorAll(".cut-g.miss").length === 1 && document.body.textContent.includes("読んで／いる");
+          // 選択問題
+          q = Q.find(x => x.unit === "j2-grammar" && x.c); BR.show(q.id); await wait(200); out.ch = document.querySelectorAll(".ch").length === 4;
+          Store.s.settings.subj = "math"; BR.go("home"); await wait(100);
+          return out; }""")
+        rec("v1.38.0", "国語 文法：マップに文法の島・島からカードと道場が開ける", jg.get("inMap") and jg.get("entry"), str(jg))
+        rec("v1.38.0", "国語 文法の区切り：文字とすき間が出る・入れるまでチェックできない・文字の右半分のタップでも入る・もう一度タップで消える", jg.get("gaps") and jg.get("noCut") and jg.get("half") and jg.get("toggle") and jg.get("ready"), str(jg))
+        rec("v1.38.0", "国語 文法の区切り：正しく区切ると正解／たりないとまちがい・0pt・たりない所に点線・正しい区切りが出る", jg.get("ok") and jg.get("ng") and jg.get("ch"), str(jg))
         rec("画面", "画面でエラーが出ていない", not errs, " / ".join(errs[:3]))
         ctx.close()
         b.close()
