@@ -950,3 +950,25 @@ button.stat:active{transform:translateY(4px);box-shadow:0 0 0 var(--edge)}
 .gl-btn .gl-bh{position:absolute;right:12px;top:50%;margin-top:-17px;width:34px;height:34px;border-width:2px;font-size:11px;font-style:normal}
 .sheet-note{margin:0 0 10px;padding-left:10px;font-size:13px;color:var(--sub);border-left:2px solid #b06bff}
 @media (prefers-reduced-motion:reduce){.gl-sweep,.gl-halo,.gl-jp-ring,.gl-stars,.gl-rim-glow,.gl-shine::before{animation:none}.gl-w,.gl-j{transition-duration:.01s}}
+/* v1.37.0 国語：問題の文・漢字の書き（指で書く→お手本と重ねる→自分で○×） */
+.qtext .jsen{display:block;margin-top:10px;font-size:21px;font-weight:800;letter-spacing:.04em;line-height:1.75}
+.qtext .jsen u,.cd-q u{text-decoration:none;border-bottom:2px solid var(--gold);padding-bottom:1px}
+.wr{margin-top:14px}
+.wr-boxes{display:flex;gap:12px;justify-content:center}
+.wr-box{position:relative;flex:1;max-width:min(62vw,240px);aspect-ratio:1;border-radius:16px;background-color:var(--s2);border:1.5px solid var(--edge);overflow:hidden;
+  background-image:linear-gradient(90deg,transparent calc(50% - .5px),var(--line) calc(50% - .5px),var(--line) calc(50% + .5px),transparent calc(50% + .5px)),linear-gradient(180deg,transparent calc(50% - .5px),var(--line) calc(50% - .5px),var(--line) calc(50% + .5px),transparent calc(50% + .5px))}
+.wr-box canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;z-index:2;cursor:crosshair}
+.wr-ans{position:absolute;inset:0;display:none;align-items:center;justify-content:center;z-index:1;pointer-events:none;line-height:1;font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;font-weight:600;color:rgba(62,232,181,.42)}
+.wr.rev .wr-ans{display:flex;animation:wrIn .35s ease}
+.wr.good .wr-box{border-color:var(--ok)}
+.wr.bad .wr-box{border-color:var(--ng)}
+.wr-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.wr-tools .note{margin:0;font-size:12px;color:var(--sub)}
+.wr-clr{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--edge);background:transparent;color:var(--ink);font:700 13px var(--jp);cursor:pointer}
+.wr-clr svg{width:16px;height:16px}
+.wr-clr:disabled{opacity:.35}
+.wr-judge{margin-top:16px;text-align:center}
+.wr-q{font-weight:800;margin:0 0 10px}
+.wr-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wr-a{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;font-size:30px;font-weight:600;letter-spacing:.08em}
+@keyframes wrIn{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:none}}
