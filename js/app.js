@@ -17,7 +17,7 @@
     { id: "eng", name: "英語", en: "ENGLISH ・ 中2＋英検準2級", open: true },
     { id: "sci", name: "理科", en: "SCIENCE ・ 啓林館", open: true },
     { id: "soc", name: "社会", en: "SOCIAL ・ 帝国書院", open: true },
-    { id: "jpn", name: "国語" }
+    { id: "jpn", name: "国語", en: "JAPANESE ・ 三省堂", open: true }
   ];
   const curSubj = () => SUBJ.find(x => x.id === (S.settings.subj || "math")) || SUBJ[0];
   const subjTabs = () => `<div class="tabs" role="tablist">${SUBJ.map(x => x.open
@@ -822,6 +822,7 @@
     if (q.pk) return `<span class="en-ans">${q.say.split(" ").map((w, n) => q.gap.split(" ")[n].startsWith("（") ? `<u>${w}</u>` : w).join(" ")}</span>`;
     if (q.sp) return `<span class="en-ans"><s>${[].concat(q.ans).map(i => q.sp[i]).join(" ")}</s> → ${q.fix}</span>`;
     if (q.ord) return '<ol class="ord-ans">' + q.ord.map(x => `<li>${x[0]}</li>`).join("") + "</ol>";
+    if (q.wr) return `<span class="wr-a">${q.wr}</span>`;
     if (q.c) return q.c[q.ans];
     return q.inp.map((x, k) => `${x.l} ${String(q.ans[k]).split("|")[0].replace(/-/g, "−")} ${x.u || ""}`).join("　");
   }
@@ -841,6 +842,10 @@
         ? `<div class="ord words"><div class="ord-seq" id="oseq"></div><div class="k" style="margin:14px 0 6px">単語をタップしてならべよう</div><div class="ord-pool" id="opool"></div></div>`
         : q.ord
         ? `<div class="ord"><div class="k" style="margin:14px 0 6px">あなたの順番</div><div class="ord-seq" id="oseq"></div><div class="k" style="margin:14px 0 6px">タップして上にならべよう</div><div class="ord-pool" id="opool"></div></div>`
+        : q.wr
+        ? `<div class="wr" id="wr"><div class="wr-boxes">${[...q.wr].map((ch, k) => `<div class="wr-box"><canvas data-w="${k}" aria-label="${k + 1}文字目を書く"></canvas><span class="wr-ans" aria-hidden="true">${ch}</span></div>`).join("")}</div>
+          <div class="wr-tools"><span class="note">指で書こう。とめ・はね・はらいまでていねいに</span><button class="wr-clr" id="wrClr">${IC.redo}書きなおす</button></div>
+          <div class="wr-judge hide" id="wrJ"><p class="wr-q">お手本と重ねてみよう。書けた？</p><div class="wr-btns"><button class="btn dark" id="wrNg">${IC.ng}ちがった</button><button class="btn" id="wrOk">${IC.ok}書けた</button></div></div></div>`
         : q.c
         ? `<div class="chs">${ls.order.map((k, i) => `<button class="ch" data-k="${k}"><span class="ck">${"ABCD"[i]}</span><span>${q.c[k]}</span></button>`).join("")}</div>`
         : `<div class="inps">${q.inp.map((x, k) => `<div class="inp">${x.l ? `<label>${x.l}</label>` : ""}<div class="field" data-f="${k}" role="textbox" tabindex="0" aria-label="${esc(x.l || "答え")}"></div>${x.u ? `<span class="u">${x.u}</span>` : ""}</div>`).join("")}</div>${piNote}`;
@@ -872,6 +877,7 @@
         $$(".sp-w", r).forEach(x => x.classList.remove("on")); b.classList.add("on");
         ls.sel = +b.dataset.k; SFX.play("pick"); updChk();
       });
+      else if (q.wr) bindWr(r);
       else if (q.c) $$(".ch", r).forEach(b => b.onclick = () => {
         if (ls.done) return;
         $$(".ch", r).forEach(x => x.classList.remove("on")); b.classList.add("on");
@@ -908,9 +914,37 @@
         if (ls.hints >= 2) { ls.textShown = true; const at = $("#autxt", r); if (at) at.disabled = true; }
         setTimeout(() => d.scrollIntoView({ behavior: "smooth", block: "nearest" }), 50);
       };
-      $("#chk", r).onclick = check;
+      $("#chk", r).onclick = () => q.wr && !ls.rev ? wrReveal() : check();
     }
   };
+  /* v1.37.0 漢字の書き：指で書く → お手本と重ねる → 自分で○×（手書きアプリの「お手本合わせ」の形） */
+  function bindWr(r) {
+    const ls = lessonState;
+    ls.inked = false;
+    $$("canvas[data-w]", r).forEach(cv => {
+      const box = cv.parentElement, dpr = Math.min(3, window.devicePixelRatio || 1);
+      const sz = () => box.clientWidth;
+      const fit = () => { const w = sz(); cv.width = w * dpr; cv.height = w * dpr; const a = $(".wr-ans", box); if (a) a.style.fontSize = Math.round(w * 0.8) + "px"; };
+      fit();
+      const g = cv.getContext("2d");
+      let down = false, lx = 0, ly = 0;
+      const pos = e => { const b = cv.getBoundingClientRect(); return [(e.clientX - b.left) * dpr, (e.clientY - b.top) * dpr]; };
+      const pen = () => { g.lineCap = "round"; g.lineJoin = "round"; g.strokeStyle = g.fillStyle = "#eef0f6"; g.lineWidth = Math.max(4, sz() * dpr * 0.05); };
+      cv.onpointerdown = e => { if (ls.rev || ls.done) return; e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (x) {} down = true; [lx, ly] = pos(e); pen(); g.beginPath(); g.arc(lx, ly, g.lineWidth / 2, 0, Math.PI * 2); g.fill(); if (!ls.inked) { ls.inked = true; updChk(); } };
+      cv.onpointermove = e => { if (!down) return; e.preventDefault(); const [x, y] = pos(e); pen(); g.beginPath(); g.moveTo(lx, ly); g.lineTo(x, y); g.stroke(); lx = x; ly = y; };
+      cv.onpointerup = cv.onpointercancel = () => { down = false; };
+    });
+    $("#wrClr", r).onclick = () => { if (ls.rev || ls.done) return; $$("canvas[data-w]", r).forEach(cv => cv.getContext("2d").clearRect(0, 0, cv.width, cv.height)); ls.inked = false; SFX.play("key"); updChk(); };
+    $("#wrOk", r).onclick = () => { if (ls.done) return; ls.self = true; check(); };
+    $("#wrNg", r).onclick = () => { if (ls.done) return; ls.self = false; check(); };
+  }
+  function wrReveal() {
+    const ls = lessonState; if (!ls.inked || ls.rev) return;
+    ls.rev = true; SFX.play("pick");
+    $("#wr").classList.add("rev"); $("#wrJ").classList.remove("hide"); $("#wrClr").disabled = true;
+    $("#chk").parentElement.classList.add("hide"); $("#hint").disabled = true;
+    setTimeout(() => { const j = $("#wrJ"); if (j) j.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 60);
+  }
   /* リスニング：音声ファイルを再生（v1.12.0） */
   const auEl = new Audio(); auEl.preload = "auto";
   let auBtn = null;
@@ -979,7 +1013,7 @@
   function ordNeed(q) { return q.ord.length - (q.x || 0); }
   function updChk() {
     const ls = lessonState, q = cur.q;
-    const ready = q.ord ? ls.seq.length === ordNeed(q) : q.pk ? ls.pick.length === q.ans.length : (q.c || q.sp) ? ls.sel !== null : ls.vals.every(v => v.trim());
+    const ready = q.wr ? (ls.rev ? ls.self != null : !!ls.inked) : q.ord ? ls.seq.length === ordNeed(q) : q.pk ? ls.pick.length === q.ans.length : (q.c || q.sp) ? ls.sel !== null : ls.vals.every(v => v.trim());
     const b = $("#chk"); if (b) b.disabled = !ready;
     const kb = $("#kchk"); if (kb) kb.disabled = !ready;
   }
@@ -1025,16 +1059,17 @@
     const ls = lessonState, q = cur.q;
     if (ls.done) return;
     timeout = timeout === true;
-    const ready = q.ord ? ls.seq.length === ordNeed(q) : q.pk ? ls.pick.length === q.ans.length : (q.c || q.sp) ? ls.sel !== null : ls.vals.every(v => v.trim());
+    const ready = q.wr ? (ls.rev ? ls.self != null : !!ls.inked) : q.ord ? ls.seq.length === ordNeed(q) : q.pk ? ls.pick.length === q.ans.length : (q.c || q.sp) ? ls.sel !== null : ls.vals.every(v => v.trim());
     if (!ready && !timeout) return;
     ls.done = true; hideKbd(); stopTimer();
     if (q.au) paintOnce();
-    const given = timeout ? (q.ord || q.pk ? [] : (q.c || q.sp) ? -1 : ls.vals) : q.ord ? ls.seq.slice() : q.pk ? ls.pick.slice() : (q.c || q.sp) ? ls.sel : ls.vals;
+    const given = q.wr ? ls.self === true : timeout ? (q.ord || q.pk ? [] : (q.c || q.sp) ? -1 : ls.vals) : q.ord ? ls.seq.slice() : q.pk ? ls.pick.slice() : (q.c || q.sp) ? ls.sel : ls.vals;
     const res = Engine.answer(sess, cur, given, ls.hints);
-    const btn = $("#chk"), rect = btn.getBoundingClientRect();
+    const btn = $("#chk"), rect = (q.wr ? $("#wrJ") : btn).getBoundingClientRect();
     if (q.ord) { paintOrd(); $("#oseq").classList.add(res.ok ? "good" : "bad"); }
     else if (q.pk) { $$(".pk-w").forEach(b => { const k = +b.dataset.k; b.disabled = true; if (q.ans.includes(k)) b.classList.add("good"); else if (ls.pick.includes(k)) b.classList.add("bad"); }); const gp = $(".gap"); if (gp) gp.innerHTML = answerText(q); }
     else if (q.sp) $$(".sp-w").forEach(b => { const k = +b.dataset.k; b.disabled = true; if ([].concat(q.ans).includes(k)) b.classList.add("good"); else if (k === ls.sel) b.classList.add("bad"); });
+    else if (q.wr) { $$("#wrJ button").forEach(b => b.disabled = true); $("#wrJ").classList.add("hide"); $("#wr").classList.add(res.ok ? "good" : "bad"); }
     else if (q.c) $$(".ch").forEach(b => { const k = +b.dataset.k; b.disabled = true; if (k === q.ans) b.classList.add("good"); else if (k === ls.sel) b.classList.add("bad"); });
     else $$(".field").forEach((f, k) => { f.classList.remove("on"); f.classList.add(res.parts[k] ? "good" : "bad"); });
     $("#hint").disabled = true;
