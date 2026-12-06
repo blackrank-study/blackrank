@@ -373,8 +373,9 @@
   // 光り方：単元なし＝暗い／解ける＝ぼんやり（進むほど明るく）／クリア＝明るく光る
   const GEO_W = { asia: ["アジア", "g1-asia"], europe: ["ヨーロッパ", "g1-europe"], africa: ["アフリカ", "g1-africa"],
     namerica: ["北アメリカ", "g1-namerica"], samerica: ["南アメリカ", "g1-samerica"], oceania: ["オセアニア", "g1-oceania"] };
-  const GEO_J = { hokkaido: ["北海道", "g2-east"], tohoku: ["東北", "g2-east"], kanto: ["関東", "g2-east"], chubu: ["中部", "g2-east"],
-    kinki: ["近畿", "g2-west"], chushikoku: ["中国・四国", "g2-west"], kyushu: ["九州", "g2-west"] };
+  // v1.36.0 日本の諸地域を7地方の単元に分けた（1地方＝1単元）
+  const GEO_J = { hokkaido: ["北海道", "g2-hokkaido"], tohoku: ["東北", "g2-tohoku"], kanto: ["関東", "g2-kanto"], chubu: ["中部", "g2-chubu"],
+    kinki: ["近畿", "g2-kinki"], chushikoku: ["中国・四国", "g2-chushi"], kyushu: ["九州", "g2-kyushu"] };
   const isGeo = u => (u.subject === "soc") && /^g\d/.test(u.id);
   function geoState(uid) {
     const u = uid && Engine.data.units.find(x => x.id === uid);
