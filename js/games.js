@@ -158,7 +158,7 @@
   const ERAS = [
     { id: "ko", nm: "古代", ds: "奴国の金印〜壇ノ浦", img: "era_ko" },
     { id: "chu", nm: "中世", ds: "鎌倉〜戦国・関ヶ原", img: "era_chu" },
-    { id: "kin", nm: "近世", ds: "江戸幕府〜大政奉還" },
+    { id: "kin", nm: "近世", ds: "江戸幕府〜大政奉還", img: "era_kin" },
     { id: "kn", nm: "近代・現代", ds: "明治維新〜石油危機", img: "era_kn" },
     { id: "all", nm: "全時代", ds: "時代をまたいで並べる", img: "heijo" }
   ];
