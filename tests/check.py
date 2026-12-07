@@ -387,8 +387,25 @@ kj_bad = [k.get("id") for k in KJ if not (k.get("f") and k.get("a") and len(k.ge
 kj_units = {u: sum(1 for k in KJ if k["unit"] == u) for u in {c["unit"] for c in CD}}
 rec("v1.19.0", f"漢字の見破り{len(KJ)}問：説明・正しい字・まちがい3つ（4つともちがう）・IDが重ならない", len(KJ) >= 20 and not kj_bad and len({k["id"] for k in KJ}) == len(KJ), ", ".join(map(str, kj_bad[:10])))
 rec("v1.19.0", "カードのある島には、漢字の見破りが3問以上ある", all(v >= 3 for v in kj_units.values()), str(kj_units))
-no_subj = [u["id"] for u in D["units"] if u.get("subject") not in ("math", "eng", "sci", "jpn", "soc")]
+no_subj = [u["id"] for u in D["units"] if u.get("subject") not in ("math", "eng", "sci", "jpn", "soc", "kanken")]
 rec("問題データ", "全単元に教科がついている", not no_subj, ", ".join(no_subj))
+# v1.43.0 漢検4級：313字（漢検協会の級別漢字表・2020年度〜）を8つの条に。1字につき読み1問・書き取り1問
+KK4 = "丈与丘丹乾互介仰伺依侵俗倒偉傍傾僧儀兼冒凡凶刈到刺剣剤劣勧匹占即却及叫召吐含吹咲唐嘆噴圏坊執堅堤塔壁壊壱奇奥奴妙姓威娘婚寂寝尋尽尾屈峠峰巡巨帽幅幾床弐弾彩影彼征御微徴忙怒怖恋恐恒恥恵悩惑惨慎慢慮憶戒戯扇払扱抗抜抱抵押拍拓拠振捕掘描握援搬摘撃攻敏敷斜旨旬是普暇暦曇更替朱朽杯枯柄柔桃欄歓歳殖殿汗汚沈沢沼況泊浜浮浸涙淡添渡溶滴漫澄濁濃為烈煙煮燥爆狂狩狭猛獣獲玄珍環甘畳疲療皆盆盗監盤盾眠瞬矛砲祈秀称稲稿突端箇範粒紋紫紹絡継維網緯縁繁繰罰翼耐肩肪胴脂脚脱腐腕腰膚致舗舞舟般芋芝茂荒菓蓄薄薪被襲触訴詰詳誇誉謡豪販賦贈越趣距跡跳踊踏躍軒較載輝輩込迎迫逃透途遅違遣避郎釈鈍鉛鋭鎖鑑闘陣陰隠隣隷雄雅雌離雷需震霧露響項頼飾駆騒驚髪鬼鮮麗黙鼓齢"
+kk_u = [u for u in D["units"] if u.get("subject") == "kanken"]
+kk_q = [q for q in D["questions"] if q["unit"] in {u["id"] for u in kk_u}]
+kk_chars = "".join(u.get("kk", "") for u in kk_u)
+rec("v1.43.0", f"漢検4級：8つの条・ステージ「漢検4級」・字は{len(set(kk_chars))}字（級別漢字表の313字とぴったり同じ・重なりなし）",
+    len(kk_u) == 8 and all(u["stage"] == "漢検4級" and u["status"] == "open" for u in kk_u) and len(KK4) == 313 and sorted(kk_chars) == sorted(KK4), f"{len(kk_u)}条・{len(kk_chars)}字")
+kk_bad = [u["id"] + ":" + k for u in kk_u for k in u["kk"]
+          if sorted(q["k"] for q in kk_q if q["unit"] == u["id"] and q.get("kj") == k) != ["書き取り", "読み"]]
+rec("v1.43.0", f"漢検4級{len(kk_q)}問：どの字も、その条に「読み」1問と「書き取り」1問", len(kk_q) == 626 and not kk_bad, ", ".join(kk_bad[:10]))
+kk_r = [q for q in kk_q if q["k"] == "読み"]; kk_w = [q for q in kk_q if q["k"] == "書き取り"]
+kk_rbad = [q["id"] for q in kk_r if not (len(q.get("c", [])) == 4 and len(set(q["c"])) == 4 and all(re.fullmatch(r"[ぁ-ゖー]+", c) for c in q["c"]) and q["c"][q["ans"]] in q["e"] and q["kj"] in q["t"] and "<u>" in q["t"] and len(q["h"]) == 2)]
+kk_rlong = [q["id"] for q in kk_r if len(q["c"][q["ans"]]) > max(len(c) for i, c in enumerate(q["c"]) if i != q["ans"])]
+rec("v1.43.0", "漢検4級の読み：ひらがなの選択肢4つ（全部ちがう）・――線部に字がある・解説に正解・答えだけが長くない・正解の位置がかたよらない",
+    not kk_rbad and not kk_rlong and min(sum(1 for q in kk_r if q["ans"] == k) for k in range(4)) >= 50, ", ".join(kk_rbad[:10] + kk_rlong[:10]))
+kk_wbad = [q["id"] for q in kk_w if not (q.get("wr") and q["kj"] in q["wr"] and not q.get("c") and re.search(r"<u>[ァ-ヶー]+</u>", q["t"]) and q["wr"] in q["e"] and len(q["h"]) == 2)]
+rec("v1.43.0", "漢検4級の書き取り：答えにその字がある・――線部はカタカナ・選択肢なし・ヒント2つ・解説に答え", not kk_wbad, ", ".join(kk_wbad[:10]))
 
 
 # ---------- サーバー ----------
@@ -1047,6 +1064,32 @@ def main():
         rec("v1.39.0", "国語 古文・漢文：マップに島・島からカードと道場が開ける", jb.get("inMap") and jb.get("entry"), str(jb))
         rec("v1.39.0", "国語 漢文の読む順：漢字・返り点・送り仮名が出る／全部タップするまでチェックできない／番号が出る／もう一度タップでやり直し", jb.get("boxes") and jb.get("noTap") and jb.get("num") and jb.get("undo") and jb.get("notYet") and jb.get("ready"), str(jb))
         rec("v1.39.0", "国語 漢文の読む順：正しい順で正解／上から順だとまちがい・0pt・正しい番号と書き下し文が出る", jb.get("ok") and jb.get("ng") and jb.get("ch"), str(jb))
+        # v1.43.0 漢検の門
+        kk = pg.evaluate("""async () => {
+          const wait = ms => new Promise(r => setTimeout(r, ms)), out = {}, S = Store.s;
+          S.settings.subj = "math"; Store.save(true);
+          const p0 = Engine.power();
+          BR.go("home"); await wait(100);
+          const b = document.querySelector("#kkGo"); out.home = !!b; b.click(); await wait(150);
+          out.screen = document.querySelectorAll(".kn-jo").length === 8 && document.querySelectorAll(".kn-c").length === 313 && document.querySelectorAll(".kn-gate").length === 4;
+          document.querySelector('[data-gate="3"]').click(); await wait(50); out.lock = document.querySelectorAll(".kn-jo").length === 8;
+          document.querySelector('.kn-c').click(); await wait(80); out.card = !!document.querySelector(".kn-big"); document.querySelector("[data-cancel]").click();
+          document.querySelector('[data-kk="kk4-1"][data-th="読み"]').click(); await wait(250);
+          const qs = []; for (let i = 0; i < 12 && BR.cur; i++) { const q = BR.cur.q; qs.push(q); BR.ls.sel = q.ans; BR.check(); await wait(30); document.querySelector("#next") && document.querySelector("#next").click(); await wait(120); if (document.querySelector("#tomap")) break; }
+          out.only = qs.length > 0 && qs.every(q => q.unit === "kk4-1" && q.k === "読み");
+          out.subj = S.settings.subj === "math";
+          const tm = document.querySelector("#tomap"); out.res = !!tm && tm.textContent.includes("漢検の門");
+          if (tm) { tm.click(); await wait(150); }
+          out.back = !!document.querySelector(".kn-sum") && S.settings.subj === "math";
+          out.mark = document.querySelectorAll(".kn-c.r1, .kn-c.r2").length > 0;
+          out.power = Math.abs(Engine.power() - p0) < 1e-9;
+          document.querySelector('[data-kk="kk4-2"][data-th="書き取り"]').click(); await wait(300);
+          out.wr = !!BR.cur && BR.cur.q.unit === "kk4-2" && !!BR.cur.q.wr && !!document.querySelector(".kk-pad, .kpad");
+          BR.go("home"); await wait(100);
+          return out; }""")
+        rec("v1.43.0", "漢検の門：ホームの入口から開く・門4つ（4級だけ開く）・8つの条・313字の一覧・字をタップで例が出る", kk.get("home") and kk.get("screen") and kk.get("lock") and kk.get("card"), str(kk))
+        rec("v1.43.0", "漢検の門：条の「読み」はその条の読みだけ出る／結果から漢検の門へもどる／教科の選択は変わらない／一覧に印がつく", kk.get("only") and kk.get("res") and kk.get("back") and kk.get("subj") and kk.get("mark"), str(kk))
+        rec("v1.43.0", "漢検の門：書き取りは手書きパッド／漢検はランクの実力ゲージに入らない", kk.get("wr") and kk.get("power"), str(kk))
         rec("画面", "画面でエラーが出ていない", not errs, " / ".join(errs[:3]))
         ctx.close()
         b.close()

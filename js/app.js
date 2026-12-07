@@ -10,7 +10,7 @@
   const ANG = { b: "① 基本", o: "② 応用", h: "③ ひとひねり", k: "④ 形を変える" };
   const LVN = { 1: "基本", 2: "標準", 3: "応用", 4: "C問題形式" };
   // 理科・社会は C問題がないので Lv4 は「入試形式」
-  const lvn = (lv, unit) => lv === 4 && ["sci", "soc"].includes((Engine.data.units.find(u => u.id === unit) || {}).subject) ? "入試形式" : LVN[lv];
+  const lvn = (lv, unit) => { const sj = (Engine.data.units.find(u => u.id === unit) || {}).subject; return lv === 4 && ["sci", "soc"].includes(sj) ? "入試形式" : lv === 4 && sj === "kanken" ? "難しい字" : LVN[lv]; };
   // 教科（open: 使える教科）
   const SUBJ = [
     { id: "math", name: "数学", en: "MATH ・ 東京書籍", open: true },
@@ -41,6 +41,7 @@
     ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke-width="2.2"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>',
     ng: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="12" cy="12" r="10" stroke-width="2.2"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg>',
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>',
+    gate: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M2 7.5h20l-3-3.5H5zM4.5 12h15l-2-2.5h-11zM6 12v9M18 12v9M10 12v9M14 12v9M12 4V2.5"/></svg>',
     lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
     bulb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>',
     back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
@@ -233,6 +234,7 @@
         <div class="sec-title"><b>MORE</b><span>ほかの練習</span></div>
         <div class="card flat more-list">
           <button class="more" id="weakGo"><i class="mi ng">${IC.target}</i><div class="grow"><div class="nm">ニガテ特訓</div><div class="ds">${weakN ? `ニガテが ${weakN}こ。選んで集中練習` : "テーマを選んで集中練習"}</div></div>${chev}</button>
+          <button class="more" id="kkGo"><i class="mi kk">${IC.gate}</i><div class="grow"><div class="nm">漢検の門</div><div class="ds">${kkHomeLine()}</div></div>${chev}</button>
           ${due ? `<button class="more" id="review"><i class="mi">${IC.redo}<b class="num">${due}</b></i><div class="grow"><div class="nm">出し直しの問題</div><div class="ds">前にまちがえた問題が ${due}問${(() => { const ru = Engine.reviewUnit(curSubj().id), uu = Engine.data.units.find(x => x.id === ru); return uu ? "。まずは「" + uu.name + "」から" : ""; })()}</div></div>${chev}</button>` : ""}
         </div>
         ${questCard()}
@@ -244,6 +246,7 @@
     bind(r) {
       $("#start", r).onclick = () => startLesson();
       $("#weakGo", r).onclick = () => go("weak");
+      $("#kkGo", r).onclick = () => { SFX.play("pick"); go("kanken"); };
       const rv = $("#review", r); if (rv) rv.onclick = () => startLesson(null, { reviewOnly: true });
       $$("[data-lock]", r).forEach(b => b.onclick = () => { SFX.play("glitch"); toast(b.dataset.lock + "は準備中です"); });
       bindTabs(r, "home");
@@ -544,6 +547,87 @@
       if (!window._mapRz) { window._mapRz = 1; addEventListener("resize", () => { if (route === "map") drawPath(app); }); }
     }
   };
+  /* ---------- v1.43.0 漢検の門（4級から。平城京の条に分けた313字） ---------- */
+  const KK_GATES = [
+    { id: "4", name: "4級", sub: "中学在学程度", open: true },
+    { id: "3", name: "3級", sub: "中学卒業程度" },
+    { id: "p2", name: "準2級", sub: "高校在学程度" },
+    { id: "2", name: "2級", sub: "高校卒業程度" }
+  ];
+  const isKK = uid => { const u = uid && Engine.data.units.find(x => x.id === uid); return !!(u && u.subject === "kanken"); };
+  const kkUnits = () => Engine.data.units.filter(u => u.subject === "kanken" && u.status === "open");
+  // 字ごとの状態：0 まだ／1 正解したことがある／2 習得（日をあけて3回正解）
+  function kkMap() {
+    const m = {};
+    Engine.data.questions.forEach(q => {
+      if (!q.kj || !isKK(q.unit)) return;
+      const s = S.qs[q.id] || {}, v = s.mastered ? 2 : (s.box || 0) > 0 ? 1 : 0;
+      const e = m[q.kj] = m[q.kj] || { r: 0, w: 0, rq: null, wq: null };
+      if (q.wr) { e.w = v; e.wq = q; } else { e.r = v; e.rq = q; }
+    });
+    return m;
+  }
+  function kkHomeLine() {
+    const m = Object.values(kkMap()), n = m.length, r = m.filter(e => e.r === 2).length, w = m.filter(e => e.w === 2).length;
+    return n ? (r || w ? `4級 ${n}字 ・ 読み ${r} ・ 書き ${w} 習得` : `4級の${n}字。読みと書き取りの練習`) : "準備中";
+  }
+  const kkGateSvg = `<svg class="kn-mon" viewBox="0 0 120 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M10 20h100l-14-12H24z"/><path d="M60 8V3"/><path d="M18 34h84l-10-9H28z"/><path d="M26 34v28M94 34v28M46 34v28M74 34v28"/><path d="M20 62h80"/><path d="M30 25v-5M90 25v-5M60 25v-5"/></g></svg>`;
+  SCREENS.kanken = {
+    html() {
+      const m = kkMap(), all = Object.keys(m), us = kkUnits();
+      const rN = all.filter(k => m[k].r === 2).length, wN = all.filter(k => m[k].w === 2).length;
+      const due = Engine.dueList("kanken").length;
+      const pc = (a, b) => b ? Math.round(a / b * 100) : 0;
+      const gates = KK_GATES.map(g => `<button class="kn-gate${g.open ? " on" : ""}" data-gate="${g.id}" ${g.open ? 'aria-current="true"' : 'aria-disabled="true"'}>${kkGateSvg}<b>${g.name}</b><small>${g.open ? g.sub : "まだ閉じている"}</small></button>`).join("");
+      const jo = us.map(u => {
+        const ks = [...(u.kk || "")], rr = ks.filter(k => (m[k] || {}).r === 2).length, ww = ks.filter(k => (m[k] || {}).w === 2).length;
+        const [jn, rg] = u.name.split("　");
+        return `<div class="kn-jo${rr + ww === ks.length * 2 && ks.length ? " gold" : ""}">
+          <div class="row between"><div><div class="kn-jn">${jn}</div><div class="kn-rg">${rg || ""}</div></div><div class="kn-ct num"><span>読 ${rr}</span><span>書 ${ww}</span><small>/${ks.length}</small></div></div>
+          <div class="kn-pv">${ks.map(k => `<i class="r${(m[k] || {}).r || 0} w${(m[k] || {}).w || 0}">${k}</i>`).join("")}</div>
+          <div class="kn-bt"><button class="btn sm dark" data-kk="${u.id}" data-th="読み">読み</button><button class="btn sm" data-kk="${u.id}" data-th="書き取り"><span class="sheen"></span>書き取り</button></div></div>`;
+      }).join("");
+      const grid = us.map(u => [...(u.kk || "")].map(k => { const e = m[k] || {}; return `<button class="kn-c r${e.r || 0} w${e.w || 0}" data-kc="${k}" aria-label="${k}">${k}</button>`; }).join("")).join("");
+      return `<div class="hdr"><div><div class="k en sub" style="font-size:11px;letter-spacing:.2em">KANKEN ・ 漢字検定</div><div style="font-weight:900;font-size:22px">漢検の門</div></div>
+        <span class="pill">${IC.pt}<span>${fmt(Engine.wallet().balance)}</span></span></div>
+        <p class="sub" style="margin:-6px 0 0;font-size:13px">門をくぐるたびに、級がひとつ上がる</p>
+        <div class="kn-gates">${gates}</div>
+        <div class="card kn-sum">
+          <div class="k">4級 ・ 新しく習う字 ${all.length}字</div>
+          <div class="kn-mt"><span>読み</span><div class="meter"><i style="width:${pc(rN, all.length)}%"></i></div><b class="num">${rN}<small>/${all.length}</small></b></div>
+          <div class="kn-mt"><span>書き取り</span><div class="meter"><i style="width:${pc(wN, all.length)}%"></i></div><b class="num">${wN}<small>/${all.length}</small></b></div>
+          <p class="note" style="margin:10px 0 0">日をあけて3回正解すると「習得」。本番は200点満点・60分・140点前後で合格<br>部首・四字熟語などの分野と模試は、次のアップデートで入ります</p>
+          ${due ? `<button class="btn dark sm" id="kkRev" style="margin-top:12px">${IC.redo}出し直しの問題 ${due}問</button>` : ""}
+        </div>
+        <div class="sec-title"><b>JO</b><span>五十音順に、八つの条</span></div>
+        ${jo}
+        <div class="sec-title"><b>${all.length}</b><span>字の一覧（上の線が読み・下の線が書き）</span></div>
+        <div class="card flat kn-grid">${grid}</div>
+        <p class="note" style="text-align:center">配当漢字：日本漢字能力検定協会の級別漢字表（2020年度〜）</p>`;
+    },
+    bind(r) {
+      $$("[data-gate]", r).forEach(b => b.onclick = () => {
+        const g = KK_GATES.find(x => x.id === b.dataset.gate);
+        if (!g.open) { SFX.play("glitch"); toast(`${g.name}の門は、4級を通ったあとに開きます`); }
+      });
+      $$("[data-kk]", r).forEach(b => b.onclick = () => startLesson(b.dataset.kk, { theme: b.dataset.th }));
+      const rv = $("#kkRev", r); if (rv) rv.onclick = () => { const ru = Engine.reviewUnit("kanken"); if (ru) startLesson(ru, { reviewOnly: true }); };
+      $$("[data-kc]", r).forEach(b => b.onclick = () => kkCard(b.dataset.kc));
+    }
+  };
+  // 字をタップ：読みと書き取りの例、いまの状態
+  function kkCard(k) {
+    const e = kkMap()[k]; if (!e) return;
+    const st = v => v === 2 ? '<b class="kn-st s2">習得</b>' : v === 1 ? '<b class="kn-st s1">正解あり</b>' : '<b class="kn-st">まだ</b>';
+    const rq = e.rq, wq = e.wq, u = Engine.data.units.find(x => x.id === (rq || wq).unit);
+    const ex = q => q ? q.e.split("<br>")[0] : "";
+    SFX.play("pick");
+    openModal(`<div class="kn-big">${k}</div><p class="sub" style="text-align:center;margin:0 0 12px">${u ? u.name.split("　")[0] : ""}</p>
+      <div class="kn-ex"><div class="row between"><span>読み</span>${st(e.r)}</div><p>${ex(rq)}</p></div>
+      <div class="kn-ex"><div class="row between"><span>書き取り</span>${st(e.w)}</div><p>${ex(wq)}</p></div>
+      <div class="stack" style="margin-top:14px"><button class="btn dark" data-cancel>とじる</button></div>`, b => { $("[data-cancel]", b).onclick = closeModal; });
+  }
   /* ---------- 英検ボス戦の入口 ---------- */
   function bossCard() {
     const B = S.boss || {}, open = Engine.bossOpen(), won = Engine.bossWonToday();
@@ -861,7 +945,7 @@
         : `<div class="inps">${q.inp.map((x, k) => `<div class="inp">${x.l ? `<label>${x.l}</label>` : ""}<div class="field" data-f="${k}" role="textbox" tabindex="0" aria-label="${esc(x.l || "答え")}"></div>${x.u ? `<span class="u">${x.u}</span>` : ""}</div>`).join("")}</div>${piNote}`;
       const boss = sess.boss ? `<div class="boss-bar"><span class="hearts" aria-label="のこりハート">${hearts()}</span><div class="tbar"><i id="tbar"></i></div><b class="num" id="tsec">${C.BOSS.sec}</b></div>` : "";
       return `<div class="ltop"><button class="icon-btn" id="quit" aria-label="やめる">${IC.x}</button><div class="lbar"><i style="width:${prog}%"></i></div><div class="combo num" id="combo">${sess.combo >= 2 ? "×" + sess.combo : ""}</div></div>
-        ${boss}<div class="qtags">${sess.boss ? `<span class="qtag bosst">${I("oni")} ボス戦</span>` : ""}${sess.exam ? `<span class="qtag bosst">${I("phones")} 本番チャレンジ</span>` : ""}<span class="qtag lv">Lv${q.lv}</span><span class="qtag">${ANG[q.a]}${q.kind ? "（" + q.kind + "）" : ""}</span>${q.tag ? `<span class="qtag">${q.tag}</span>` : ""}${cur.review ? '<span class="qtag rv">出し直し</span>' : ""}${sess.theme ? '<span class="qtag">特訓</span>' : ""}${sess.boost ? `<span class="qtag boost">${IC.bolt.replace("<svg", '<svg width="11" height="11" style="vertical-align:-1px"')} ×${sess.boost}</span>` : ""}</div>
+        ${boss}<div class="qtags">${sess.boss ? `<span class="qtag bosst">${I("oni")} ボス戦</span>` : ""}${sess.exam ? `<span class="qtag bosst">${I("phones")} 本番チャレンジ</span>` : ""}<span class="qtag lv">Lv${q.lv}</span>${isKK(q.unit) ? `<span class="qtag">漢検4級 ・ ${q.k}</span>` : `<span class="qtag">${ANG[q.a]}${q.kind ? "（" + q.kind + "）" : ""}</span>`}${q.tag ? `<span class="qtag">${q.tag}</span>` : ""}${cur.review ? '<span class="qtag rv">出し直し</span>' : ""}${sess.theme && !isKK(q.unit) ? '<span class="qtag">特訓</span>' : ""}${sess.boost ? `<span class="qtag boost">${IC.bolt.replace("<svg", '<svg width="11" height="11" style="vertical-align:-1px"')} ×${sess.boost}</span>` : ""}</div>
         ${cur.review ? `<div class="rv-note"><b>${I("redo")} 前にまちがえた問題${cur.ngAt ? `（${Number(cur.ngAt.slice(5, 7))}/${Number(cur.ngAt.slice(8, 10))}）` : ""}</b><span>もう一度チャレンジ！ 正解すると次は3日後、まちがえたら明日また出ます</span></div>` : ""}
         <p class="qtext">${q.t}</p>${q.au ? `<div class="au"><button class="au-b" data-r="n">${I("speaker")}<span class="au-l">${isOnce() ? "1回だけ再生" : "ふつう"}</span></button><button class="au-b slow" data-r="s">${I("turtle")}ゆっくり</button></div><div class="au-sub"><span id="aumsg"></span><button class="au-txt" id="autxt">音が出ないときは：文字で見る</button></div>${sess.exam ? "" : `<label class="once-sw"><input type="checkbox" id="onceSw"${S.settings.once ? " checked" : ""}><span>${I("target")} 1回だけモード<small>英検の本番と同じ。音声は1回だけ・ゆっくりなし</small></span></label>`}` : ""}${q.ask ? `<div class="ask"><b>QUESTION</b><span class="ask-t">${q.ask}</span><span class="ask-h">質問は音声の最後に流れるよ（本番と同じ）</span></div>` : ""}${FIG(q.fig)}${body}
         <div class="hints${sess.boss || sess.exam ? " hide" : ""}"><button class="hint-btn" id="hint">${IC.bulb}${q.cj ? "ヒント（日本語にする）" : "ヒント"}</button><div id="hs" class="stack" style="gap:10px"></div></div>
@@ -871,7 +955,7 @@
       const q = cur.q, ls = lessonState;
       $("#quit", r).onclick = () => sess.boss
         ? confirmBox("ボスから逃げる？", "逃げると負けになります。ここまでの答えは記録されています。", "逃げる", () => { sess.boss.fled = true; endLesson(); }, true)
-        : confirmBox("レッスンをやめる？", "ここまでの答えは記録されています。", "やめる", () => { if (sess.results.length) endLesson(); else go("home", null, { back: true }); }, true);
+        : confirmBox("レッスンをやめる？", "ここまでの答えは記録されています。", "やめる", () => { if (sess.results.length) endLesson(); else go(isKK(sess.unit) ? "kanken" : "home", null, { back: true }); }, true);
       if (sess.boss) startTimer();
       if (q.ord) paintOrd();
       else if (q.pk) $$(".pk-w", r).forEach(b => b.onclick = () => {
@@ -1258,7 +1342,7 @@
     const rq = $("#reqq", sheet);
     rq.onclick = () => { const okR = Engine.request(q); SFX.play("pick"); rq.disabled = true; rq.innerHTML = IC.check.replace("<svg", '<svg width="14" height="14" style="vertical-align:-2px"') + (okR ? " おうちの人に伝えたよ" : " 今日はもう伝えてあるよ"); };
     setTimeout(() => nb.focus({ preventScroll: true }), 350);
-    if (res.lvChange > 0) setTimeout(() => { SFX.play("lvup"); toast(`LEVEL UP！ Lv${res.lv} ${lvn(res.lv, sess.unit)} へ`, 2600); }, 500);
+    if (res.lvChange > 0) { const lu = sess.unit; setTimeout(() => { SFX.play("lvup"); toast(`LEVEL UP！ Lv${res.lv} ${lvn(res.lv, lu)} へ`, 2600); }, 500); }
     if (res.lvChange < 0) setTimeout(() => toast(`Lv${res.lv} で足場をかためよう`, 2400), 500);
     if (res.charged) setTimeout(() => { SFX.play("lvup"); toast(`エナジー満タン！ 次のポイントつきレッスンでポイント ×${C.ENERGY.boost}`, 2800); }, 400);
     if (res.mastered) setTimeout(() => { SFX.play("combo"); toast(`${q.id} を習得！`); }, res.lvChange ? 2800 : 500);
@@ -1314,7 +1398,7 @@
       if (sess.bonus && !sess.boss && !sess.exam) chips.push(`${ico("pt", "gold")} 完了ボーナス <b class="num">+${sess.bonus}pt</b>`);
       if (sess.bonusNeed && !sess.boss && !sess.exam) chips.push(`完了ボーナスは ${sess.size}問中${sess.bonusNeed}問 正解から`);
       if (sess.boost) chips.push(`${ico("bolt", "ok")} エナジー ポイント×${sess.boost}`);
-      if (sess.theme) chips.push(`${ico("target")} ニガテ特訓：${sess.theme}`);
+      if (sess.theme) chips.push(isKK(sess.unit) ? `${ico("gate", "gold")} 漢検4級：${sess.theme}` : `${ico("target")} ニガテ特訓：${sess.theme}`);
       ev.filter(e => e.type === "streak").forEach(e => chips.push(`${ico("flame", "gold")} 連続 <b class="num">${e.n}日</b>`));
       if (!sess.reviewOnly && !sess.boss && !sess.exam && !Engine.isMet(Engine.today())) { const qt = Engine.quota(); chips.push(`${ico("flame")} あと ${qt.lessons - qt.done}レッスンで連続 +1日`); }
       ev.filter(e => e.type === "milestone").forEach(e => chips.push(`${e.n}日連続ボーナス <b class="num">+${e.pts}pt</b>`));
@@ -1335,7 +1419,7 @@
         </div>
         ${chips.length ? `<div class="clr-chips">${chips.map(c => `<span>${c}</span>`).join("")}</div>` : ""}
         ${wrong.length ? '<p class="note" style="text-align:center;margin:12px 0 0">まちがえた問題は、1日後・3日後・7日後にもう一度出ます</p>' : ""}
-        <div class="stack" style="margin-top:14px"><button class="btn" id="tomap"><span class="sheen"></span>マップへ（次の島へ）</button>
+        <div class="stack" style="margin-top:14px"><button class="btn" id="tomap"><span class="sheen"></span>${isKK(sess.unit) ? "漢検の門へ" : "マップへ（次の島へ）"}</button>
         ${wrong.length ? `<button class="btn dark" id="showWrong">まちがえた問題を見る（${wrong.length}問）</button><div id="wrongList" class="hide"></div>` : ""}
         <button class="link-btn" id="home" style="align-self:center">ホームへ</button></div></div>`;
     },
@@ -1347,8 +1431,9 @@
       if (mt) setTimeout(() => { const n2 = $(".n", mt); n2.style.width = mt.dataset.b + "%"; if (+mt.dataset.b > +mt.dataset.a) SFX.play("lvup"); }, 1500);
       if ((sess.boss ? sess.win : sess.exam ? sess.pass : ok === sess.results.length) && ok) setTimeout(() => { SFX.play("fanfare"); const rc = $(".clr-stage", r).getBoundingClientRect(); sparks(rc.left + rc.width / 2, rc.top + 60, "var(--gold)", 30); sparks(rc.left + rc.width / 2, rc.top + 60, "var(--ok)", 20); }, 900);
       else setTimeout(() => SFX.play("lvup"), 900);
-      const subj = () => { const uu = Engine.data.units.find(x => x.id === sess.unit); if (uu && uu.subject && S.settings.subj !== uu.subject) { S.settings.subj = uu.subject; Store.save(); } };
-      $("#tomap", r).onclick = () => { subj(); sess = null; go("map"); };
+      const kkU = isKK(sess.unit);
+      const subj = () => { if (kkU) return; const uu = Engine.data.units.find(x => x.id === sess.unit); if (uu && uu.subject && S.settings.subj !== uu.subject) { S.settings.subj = uu.subject; Store.save(); } };
+      $("#tomap", r).onclick = () => { subj(); sess = null; go(kkU ? "kanken" : "map"); };
       $("#home", r).onclick = () => { sess = null; go("home"); };
       const ms = (sess.ev || []).filter(e => e.type === "milestone").pop();
       if (ms) setTimeout(() => celebrate(ms.n, ms.pts), 1700);
