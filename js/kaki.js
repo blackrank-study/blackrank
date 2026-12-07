@@ -88,7 +88,7 @@
     fit();
     const later = (f, ms) => { const t = setTimeout(() => { if (alive) f(); }, ms); timers.push(t); return t; };
     const $$ = c => Array.from(c);
-    const lw = () => Math.max(4, W() * 0.045);
+    const lw = () => Math.max(2.5, W() * 0.027);  // v1.42.0 細く（画数の多い字も書けるように）
     function line(p, color) {
       // p は 0〜109 の座標。書いたとおりの点をそのままつなぐ（なめらかにしない）
       const k = W() / SIZE;

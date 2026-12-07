@@ -968,20 +968,19 @@
     };
   }
   /* ---------- v1.41.0 書き取りパッド：紙と同じように書く → 「できた」でまとめて判定 → お手本が後ろに重なる ---------- */
-  // 書き順データがある字だけ。はじめての問題は ① 書き順を見る → ② 何も見ずに書く（なぞりはなし）。2回目からは ② だけ
-  // 「つぎの1画」＝押したときだけ、つぎの画がうすく出る（ヒント1あつかい）／「書き順を見る」＝ヒント2あつかい（正解でも習得に数えない）
+  // v1.42.0 書く前に字の形は見せない（書き順アニメは、答え合わせのあとだけ）
+  // 「つぎの1画」＝押したときだけ、つぎの画がうすく出る（ヒント1あつかい）
   const kkOn = q => !!(window.Kaki && Kaki.has(q.wr));
-  const kkLearn = q => !(S.qs[q.id] && S.qs[q.id].seen) && !cur.review && !sess.exam && !sess.boss && !sess.kentei;
   function kkHTML(q, ls) {
-    ls.kk = { learn: kkLearn(q), k: 0, miss: 0, order: 0, rev: 0, short: 0, give: false, help: false, tip: 0, allow: 0, phase: "learn" };
+    ls.kk = { k: 0, miss: 0, order: 0, rev: 0, short: 0, give: false, tip: 0, allow: 0, phase: "write" };
     const chs = [...q.wr];
     return `<div class="kk" id="kk">
-      ${ls.kk.learn ? `<div class="kk-steps" id="kkSteps"><span data-s="1"><b>1</b>書き順を見る</span><i></i><span data-s="2"><b>2</b>何も見ずに書く</span></div>` : ""}
       ${chs.length > 1 ? `<div class="kk-slots">${chs.map((ch, k) => `<div class="kk-slot" data-k="${k}"><span class="kk-q">${k + 1}</span></div>`).join("")}</div>` : ""}
       <div class="kk-pad" id="kkPad"></div>
+      <div class="kk-demo hide" id="kkDemo"><div class="kk-demo-pad" id="kkDemoPad"></div><span class="kk-demo-l">書き順</span></div>
       <div class="kk-write"><button class="wr-clr" id="kkUndo" disabled>${I("back")}1画もどす</button><button class="wr-clr" id="kkClr" disabled>${I("redo")}全部消す</button><button class="btn kk-ok" id="kkOk" disabled>${I("ok")}できた</button></div>
       <p class="kk-msg" id="kkMsg"></p>
-      <div class="kk-tools"><button class="wr-clr" id="kkHint" disabled>${I("bulb")}つぎの1画</button><button class="wr-clr" id="kkShow">${I("play")}書き順を見る</button><button class="wr-clr" id="kkGive">${I("help")}わからない</button></div></div>`;
+      <div class="kk-tools"><button class="wr-clr" id="kkHint" disabled>${I("bulb")}つぎの1画</button><button class="wr-clr" id="kkShow" disabled>${I("play")}書き順を見る</button><button class="wr-clr" id="kkGive">${I("help")}わからない</button></div></div>`;
   }
   function bindKk(r) {
     const ls = lessonState, q = cur.q, kk = ls.kk, chs = [...q.wr], box = $("#kkPad", r), msg = $("#kkMsg", r);
@@ -990,32 +989,22 @@
     const bUndo = $("#kkUndo", r), bClr = $("#kkClr", r), bOk = $("#kkOk", r), bHint = $("#kkHint", r);
     let pad = null;
     kk.allow = chs.reduce((s, ch) => s + Math.max(1, Math.floor(Kaki._strokes(ch).length / 6)), 0);
-    const step = n => { const st = $("#kkSteps", r); if (st) $$("[data-s]", st).forEach(x => { x.classList.toggle("on", +x.dataset.s === n); x.classList.toggle("did", +x.dataset.s < n); }); };
     const slot = (k, cls, html) => { const s = $(`.kk-slot[data-k="${k}"]`, r); if (!s) return; s.className = "kk-slot" + (cls ? " " + cls : ""); if (html != null) s.innerHTML = html; };
     const blank = k => slot(k, "", `<span class="kk-q">${k + 1}</span>`);
     const say = t => { msg.innerHTML = t; };
-    const okLabel = t => { bOk.innerHTML = I(t === "next" ? "play" : "ok") + (t === "next" ? "つぎの字へ" : "できた"); };
-    const tools = n => { const w = kk.phase === "write"; bUndo.disabled = bClr.disabled = !w || !n; bOk.disabled = kk.phase === "rev" ? false : !w || !n; bHint.disabled = !w; };
+    const okLabel = t => { bOk.innerHTML = t === "next" ? I("play") + "つぎの字へ" : t === "end" ? I("play") + "結果へ" : I("ok") + "できた"; };
+    const bShow = $("#kkShow", r), demoBox = $("#kkDemo", r);
+    const tools = n => { const w = kk.phase === "write"; bUndo.disabled = bClr.disabled = !w || !n; bOk.disabled = kk.phase === "rev" ? false : !w || !n; bHint.disabled = !w; bShow.disabled = kk.phase !== "rev"; const gv = $("#kkGive", r); if (gv) gv.disabled = kk.phase === "rev"; };
     const mk = (k, o) => { if (pad) pad.destroy(); slot(k, "cur"); kk.k = k; return (pad = Kaki.pad(box, chs[k], Object.assign({ label: chs.length > 1 ? `${k + 1}文字目` : "漢字", onChange: tools }, o))); };
     const of = k => chs.length > 1 ? `（${k + 1}文字目）` : "";
-    const nextChar = k => (kk.learn ? learnChar : writeChar)(k);
-    // ① 書き順を見る → ② 書く
-    function learnChar(k) {
+    // 何も見ずに書く。線は書いたまま残る
+    function writeChar(k) {
       if (!live()) return;
-      kk.phase = "learn"; okLabel(); tools(0);
-      step(1); say(`${I("play")} <b>書き順を見よう</b>${of(k)}`);
-      chs.forEach((ch, j) => { if (j > k) blank(j); });
-      const p = mk(k);
-      p.demo().then(() => { if (!live() || pad !== p) return; writeChar(k, true); });
-    }
-    // ② 何も見ずに書く。線は書いたまま残る
-    function writeChar(k, keep) {
-      if (!live()) return;
-      kk.phase = "write"; okLabel(); step(2);
+      kk.phase = "write"; okLabel();
       say(`${I("pencil")} <b>何も見ないで書こう</b>${of(k)}　書けたら「できた」`);
       chs.forEach((ch, j) => { if (j > k) blank(j); });
-      const p = keep && pad && pad.strokes ? pad : mk(k);
-      p.start(); tools(0);
+      demoBox.classList.add("hide");
+      mk(k).start(); tools(0);
     }
     // 「できた」：まとめて判定して、お手本を後ろに重ねる
     function grade() {
@@ -1029,8 +1018,8 @@
       if (res.lack) bits.push(`<b>足りない画 ${res.lack}画</b>（オレンジのお手本）`);
       if (res.rev) bits.push("書く向きが逆の線があったかも");
       say(`${I("search")} 金色の細い線がお手本。` + (bits.length ? bits.join("／") : "<b>ぜんぶの画がお手本と合った</b>"));
-      if (k + 1 < chs.length) okLabel("next");
-      else { bOk.disabled = true; later(finish, 700); }
+      // 書き順は答え合わせのあとだけ見られる。見くらべてから、つぎへ
+      okLabel(k + 1 < chs.length ? "next" : "end");
     }
     function finish() { kk.phase = "fin"; ls.self = !kk.give && !kk.short && kk.miss <= kk.allow; check(); }  // 画数が足りないときは、ほかが合っていても不正解
     bUndo.onclick = () => { if (!live() || !pad) return; pad.undo(); SFX.play("key"); };
@@ -1038,7 +1027,7 @@
     bOk.onclick = () => {
       if (!live() || !pad) return;
       if (kk.phase === "write") grade();
-      else if (kk.phase === "rev" && kk.k + 1 < chs.length) nextChar(kk.k + 1);
+      else if (kk.phase === "rev") { if (kk.k + 1 < chs.length) writeChar(kk.k + 1); else { bOk.disabled = true; finish(); } }
     };
     bHint.onclick = () => {
       if (!live() || !pad || kk.phase !== "write") return;
@@ -1047,17 +1036,20 @@
       if (ls.hints < 1) { ls.hints = 1; paintHint(); }
       say(`${I("bulb")} 光った線がつぎの画`);
     };
-    $("#kkShow", r).onclick = () => {
-      if (!live() || !pad || kk.phase === "rev") return;
+    // 答え合わせのあと：書いた字は残したまま、となりの小さい枠で書き順アニメ
+    let demoPad = null;
+    bShow.onclick = () => {
+      if (!live() || kk.phase !== "rev") return;
       SFX.play("hint");
-      if (kk.phase === "write") {
-        if (!kk.help) { kk.help = true; ls.hints = Math.max(ls.hints, 2); const hb = $("#hint", r); if (hb) { hb.innerHTML = IC.bulb + "ヒントはここまで"; hb.disabled = true; } }
-      }
-      learnChar(kk.k);
+      demoBox.classList.remove("hide");
+      if (demoPad) demoPad.destroy();
+      demoPad = Kaki.pad($("#kkDemoPad", r), chs[kk.k], { label: "書き順" });
+      demoPad.demo(0.9);
+      kk.demo = demoPad;
     };
     $("#kkGive", r).onclick = () => { if (!live()) return; kk.give = true; ls.self = false; check(); };
     kk.pad = () => pad;
-    nextChar(0);
+    writeChar(0);
   }
   function kkFinish(ok) {
     const ls = lessonState, q = cur.q, kk = ls.kk, chs = [...q.wr];
@@ -1068,14 +1060,12 @@
     else pad.settle(ok);
     $("#kk").classList.add("done", ok ? "good" : "bad");
     $$("#kk .kk-tools button, #kk .kk-write button").forEach(b => b.disabled = true);
-    const st = $("#kkSteps"); if (st) st.classList.add("hide");
     const parts = [];
     if (kk.give) parts.push("「わからない」を選んだので、明日もう一度出ます");
     else {
       if (kk.short) parts.push(`画数が ${kk.short}画 足りない`);
       parts.push(kk.miss ? `書きまちがい ${kk.miss}画（${kk.allow}画までなら正解）` : "書きまちがい 0画");
       if (kk.order) parts.push(`書き順ちがい ${kk.order}画`);
-      if (kk.help) parts.push("書き順を見たので、ヒント2あつかい");
     }
     $("#kkMsg").innerHTML = parts.join("<br>");
   }

@@ -936,30 +936,32 @@ def main():
           p._wrong(); p._wrong(); p._wrong(); for (let k = 0; k < p.strokes; k++) p._auto(k);
           okB().click(); await wait(60);
           out.mark = p.mode === "rev" && p.res.extra === 3 && p.res.lack === 0 && document.querySelector("#kkMsg").textContent.includes("合わない線 3本");
-          await wait(900);
+          out.noAuto = !BR.ls.done && okB().textContent.includes("結果へ") && !document.querySelector("#kkShow").disabled; okB().click(); await wait(300);
           const r2 = BR.sess.results.slice(-1)[0]; out.ng = !!r2 && r2.ok === false && r2.pts === 0 && document.body.textContent.includes("正しい答え") && document.querySelector("#kkMsg").textContent.includes("書きまちがい 3画");
           // 足りない画もまちがいに数える（最後の2画を書かない）
           q = Q.find(x => x.unit === "jt-w1" && x.wr && x.wr.length === 1 && Kaki._strokes(x.wr).length >= 8) || Q.find(x => x.wr && x.wr.length === 1 && Kaki._strokes(x.wr).length >= 8); BR.show(q.id); await wait(300);
           p = KK(); for (let k = 0; k < p.strokes - 2; k++) p._auto(k); okB().click(); await wait(60);
           out.lack = p.res.lack === 2 && p.res.short === 2 && document.querySelectorAll("#kkPad .kp-model path.lack").length === 2;
-          await wait(900);
+          okB().click(); await wait(300);
           const r2b = BR.sess.results.slice(-1)[0]; out.short = !!r2b && r2b.id === q.id && r2b.ok === false && document.querySelector("#kkMsg").textContent.includes("足りない");
           // わからない → 不正解
           q = Q.find(x => x.unit === "jt-w2" && x.wr); BR.show(q.id); await wait(300);
           document.querySelector("#kkGive").click(); await wait(150);
           const r3 = BR.sess.results.slice(-1)[0]; out.give = !!r3 && r3.id === q.id && r3.ok === false && !!document.querySelector("#kkPad .kp-done path");
-          // 書き順を見る → ヒント2あつかい（見てから、何も見ずに書く）
+          // 書く前は書き順を見られない → 「できた」のあと、書いた字は残したまま小さい枠で書き順アニメ
           q = Q.find(x => x.unit === "jt-w2" && x.wr && x.lv === 1); BR.show(q.id); await wait(300);
+          p = KK(); out.showOff = document.querySelector("#kkShow").disabled && document.querySelector("#kkDemo").classList.contains("hide");
+          while (p.ink < p.strokes) p._auto(); okB().click(); await wait(60);
           document.querySelector("#kkShow").click(); await wait(80);
-          out.showH2 = BR.ls.hints === 2 && KK().mode === "demo";
-          await writeAll();
-          const r4 = BR.sess.results.slice(-1)[0]; out.h2 = !!r4 && r4.id === q.id && r4.ok === true && r4.hints === 2;
-          // はじめての問題：① 書き順を見る → ② 何も見ずに書く（なぞりはなし）
+          out.showAfter = !document.querySelector("#kkDemo").classList.contains("hide") && BR.ls.kk.demo && BR.ls.kk.demo.mode === "demo" && KK().mode === "rev" && KK().ink === KK().strokes && BR.ls.hints === 0;
+          okB().click(); await wait(300);
+          const r4 = BR.sess.results.slice(-1)[0]; out.h2 = !!r4 && r4.id === q.id && r4.ok === true && r4.hints === 0;
+          // はじめての問題でも、書き順アニメは出さずに、すぐ何も見ずに書く
           q = Q.find(x => x.unit === "jt-w1" && x.wr.length === 2 && !(Store.s.qs[x.id] && Store.s.qs[x.id].seen)); BR.showNew(q.id); await wait(250);
-          out.learn = BR.ls.kk.learn && document.querySelectorAll("#kkSteps [data-s]").length === 2 && document.querySelector('#kkSteps [data-s="1"]').classList.contains("on") && KK().mode === "demo";
+          out.learn = !document.querySelector("#kkSteps") && KK().mode === "write" && !document.querySelector("#kkPad .kp-done path");
           const modes = [];
           await writeAll(modes);
-          const r5 = BR.sess.results.slice(-1)[0]; out.learnFlow = modes.join(">"); out.learnOk = !!r5 && r5.id === q.id && r5.ok === true && r5.hints === 0 && /^demo>(idle>)?write>rev>demo>(idle>)?write>rev/.test(out.learnFlow) && !/trace/.test(out.learnFlow);
+          const r5 = BR.sess.results.slice(-1)[0]; out.learnFlow = modes.join(">"); out.learnOk = !!r5 && r5.id === q.id && r5.ok === true && r5.hints === 0 && /^write>rev>write>rev/.test(out.learnFlow) && !/demo|trace/.test(out.learnFlow);
           // 選択問題の文（――線部）が出る
           q = Q.find(x => x.unit === "j2-kanji" && x.c); BR.show(q.id); await wait(200);
           out.jsen = !!document.querySelector(".qtext .jsen u") && document.querySelectorAll(".ch").length === 4;
@@ -969,9 +971,9 @@ def main():
         rec("v1.41.0", "国語 漢字の書き（自動採点）：字数ぶんの枠・パッドに書く・チェックボタンなし（「できた」で判定）", jp.get("boxes") and jp.get("noInk") and jp.get("inked"), str(jp))
         rec("v1.41.0", "書き取り：お手本どおりに書くと正解／書いた線はそのまま残り、お手本が後ろに重なる", jp.get("ok") and jp.get("rev") and jp.get("sheet") and jp.get("raw"), str(jp))
         rec("v1.41.0", "書き取り：書いている間は判定しない／1画もどす・全部消す／「つぎの1画」はヒント1", jp.get("noLive") and jp.get("undo") and jp.get("clr") and jp.get("hint"), str(jp))
-        rec("v1.41.0", "書き取り：合わない線は赤・足りない画はお手本がオレンジ／まちがいが多い・画数が足りないと不正解・0pt・正しい答え", jp.get("mark") and jp.get("lack") and jp.get("short") and jp.get("ng"), str(jp))
-        rec("v1.40.0", "書き取り：「わからない」で不正解・お手本が出る／「書き順を見る」はヒント2あつかい（見てから書いて正解）", jp.get("give") and jp.get("showH2") and jp.get("h2"), str(jp))
-        rec("v1.41.0", "書き取り：はじめての問題は ① 書き順を見る → ② 何も見ずに書く（なぞりはなし。2文字なら1字ずつ）", jp.get("learn") and jp.get("learnOk"), str(jp))
+        rec("v1.41.0", "書き取り：合わない線は赤・足りない画はお手本がオレンジ／まちがいが多い・画数が足りないと不正解・0pt・正しい答え", jp.get("mark") and jp.get("lack") and jp.get("short") and jp.get("ng") and jp.get("noAuto"), str(jp))
+        rec("v1.42.0", "書き取り：「わからない」で不正解・お手本が出る／書き順は書く前は見られず、「できた」のあとだけ見られる（書いた字は残る）", jp.get("give") and jp.get("showOff") and jp.get("showAfter") and jp.get("h2"), str(jp))
+        rec("v1.42.0", "書き取り：はじめての問題でも書き順アニメは出さず、すぐ何も見ずに書く（2文字なら1字ずつ）", jp.get("learn") and jp.get("learnOk"), str(jp))
         # v1.40.0 採点のしくみ：全部の字で「お手本の線は合格」「ほかの字の線・逆向きの線は不合格」
         kj = pg.evaluate("""() => { const chs = [...new Set(Engine.data.questions.filter(q => q.wr).flatMap(q => [...q.wr]))], bad = [], loose = [];
           let pairs = 0, rej = 0, revN = 0, revRej = 0;
