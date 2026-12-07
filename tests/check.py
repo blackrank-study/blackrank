@@ -315,6 +315,7 @@ jt_r_bad = [q["id"] for q in jt_r if not (q.get("c") and len(q["c"]) == 4 and le
 jt_r_long = [q["id"] for q in jt_r if len(q["c"][q["ans"]]) > max(len(x) for i, x in enumerate(q["c"]) if i != q["ans"]) + 1]
 rec("v1.40.0", f"漢字特訓の読み{len(jt_r)}問：ひらがなの選択肢4つ（全部ちがう）・解説に正解の読み／答えだけが長くない／正解の位置がかたよらない", len(jt_r) == 80 and not jt_r_bad and not jt_r_long and min(sum(1 for q in jt_r if q["ans"] == k) for k in range(4)) >= 10, ", ".join(jt_r_bad + jt_r_long))
 SW = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read(); IX = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+rec("v1.45.0", "勉強ゲーム（js/games.js・css/games.css・フォント3つ）が sw.js と index.html に入っている（app.js のあと）", all(f'"{f}"' in SW for f in ["js/games.js", "css/games.css", "fonts/g-brush.woff2", "fonts/g-mincho.woff2", "fonts/g-serif.woff2"]) and IX.find("js/games.js") > IX.find("js/app.js") > 0 and "css/games.css" in IX)
 rec("v1.40.0", "書き取りパッド（js/kaki.js）と書き順データ（data/strokes.json）が sw.js と index.html に入っている", '"js/kaki.js"' in SW and '"data/strokes.json"' in SW and "js/kaki.js" in IX, "")
 CD = D.get("cards", []); uids = {u["id"] for u in D["units"]}
 cd_bad = [c.get("id") for c in CD if not (c.get("f") and c.get("b") and c.get("k") and c.get("unit") in uids)]
@@ -1145,6 +1146,59 @@ def main():
         rec("v1.44.0", "英検の門：長文は本文と空所の印が出る／その条だけ出る／結果から英検の門へもどる／教科の選択は変わらない", ek.get("ps") and ek.get("only") and ek.get("res") and ek.get("back"), str(ek))
         rec("v1.44.0", "英作文：お題の一覧→書く（語数を数える・書きかけを保存）→自動チェック・お手本・観点ごとの自己採点→記録（最高点）", ek.get("list") and ek.get("off") and ek.get("count") and ek.get("auto") and ek.get("total") and ek.get("saved"), str(ek))
         rec("v1.44.0", "英作文：紙に書いたときも採点できる／意見は4観点16点", ek.get("paper") and ek.get("op"), str(ek))
+        # v1.45.0 勉強ゲーム（活用一閃・時代絵巻）
+        gm = pg.evaluate("""async () => {
+          const wait = ms => new Promise(r => setTimeout(r, ms)), out = {}, S = Store.s;
+          const V = Games.VERBS, EV = Games.EV;
+          out.vdata = V.length >= 80 && V.every(v => v.length >= 4 && [0, 1, 2].every(i => /^[a-z]+$/.test(v[i]))) && new Set(V.map(v => v[0])).size === V.length;
+          out.edata = EV.length >= 100 && EV.every(e => Number.isInteger(e.y) && e.n && e.h && e.d && Array.isArray(e.w) && e.w.length && ["ko", "chu", "kin", "kn"].includes(e.e) && !String(e.h).match(/[0-9]{3,4}/))
+            && new Set(EV.map(e => e.n)).size === EV.length && ["ko", "chu", "kin", "kn"].every(k => new Set(EV.filter(e => e.e === k).map(e => e.y)).size >= 12);
+          BR.go("home"); await wait(100);
+          const b = document.querySelector("#gmGo"); out.home = !!b; b.click(); await wait(150);
+          out.hub = !!document.querySelector("#gVerb") && !!document.querySelector("#gEmaki") && document.querySelectorAll(".gm-item.lock").length === 3 && document.body.dataset.route === "games";
+          document.querySelector("#gVerb").click(); await wait(120);
+          out.world = document.body.dataset.route === "verb" && document.querySelector("#nav").classList.contains("off");
+          document.querySelector("#vStart").click(); await wait(2100);
+          const c = Games.V.cur, v = c.v;
+          out.first = c.t[0] === v[1][0] && c.t[1] === v[2][0] && !!document.querySelector(".vb-ch.h");
+          const wrong = "qzxjkvw".split("").find(ch => ch !== v[1][1]); Games.key(wrong);
+          out.wrong = c.t[0] === v[1][0] && Games.V.cur === c;
+          for (const ch of v[1].slice(1)) Games.key(ch);
+          for (const ch of v[2].slice(1)) Games.key(ch);
+          out.clear = Games.V.cleared === 1 && Games.V.score > 0; await wait(450);
+          out.next = Games.V.cur !== c;
+          const c2 = Games.V.cur; Games.hint(); out.hint = c2.t[0].length === 2 && c2.hint;
+          Games.pass(); await wait(1200);
+          Games.end(); await wait(300);
+          out.res = !!document.querySelector(".gm-res") && S.games.verb.plays === 1 && S.games.verb.best === Games.V.score && Object.keys(S.games.verb.miss).length >= 1 && S.queue.some(e => e.t === "game" && e.g === "verb");
+          document.querySelector("#vBack").click(); await wait(150);
+          out.stop = Games.V.over && document.body.dataset.route === "games";
+          document.querySelector("#gEmaki").click(); await wait(150);
+          out.eras = document.querySelectorAll("[data-era]").length === 5 && document.body.dataset.route === "emaki";
+          document.querySelector('[data-era="chu"]').click(); await wait(700);
+          let okR = true, years = true, era = true;
+          for (let r = 0; r < 5; r++) {
+            const E = Games.E, ys = E.cards.map(x => x.y);
+            if (E.cards.length !== 4 || new Set(ys).size !== 4) years = false;
+            if (!E.cards.every(x => x.e === "chu")) era = false;
+            if (!E.cards.some(x => document.querySelector(`.em-card[data-n="${x.n}"] .em-f`).textContent.includes(String(x.y)))) {} else years = false;
+            const idx = E.cards.map((x, i) => i).sort((a, b2) => E.cards[a].y - E.cards[b2].y);
+            if (r === 0) { const w = idx.slice(); [w[0], w[3]] = [w[3], w[0]]; Games.order(w); } else Games.order(idx);
+            Games.reveal(); await wait(2600);
+            if (r === 0) out.flip = document.querySelectorAll(".em-card.flip").length === 4 && document.querySelectorAll(".em-card.ng").length >= 2 && document.querySelectorAll(".em-gap").length === 3
+              && Games.E.cards.every((x, i, a) => !i || a[i - 1].y < x.y) && document.querySelector(".em-b .em-yr b").textContent.match(/^[0-9]+$/);
+            else if (document.querySelectorAll(".em-card.ok").length !== 4) okR = false;
+            document.querySelector("#eNext").click(); await wait(500);
+          }
+          out.rounds = okR && years && era;
+          out.eres = !!document.querySelector(".gm-res") && S.games.emaki.best.chu === Games.E.score && Games.E.score >= 16 && Games.E.score <= 18 && S.queue.some(e => e.t === "game" && e.g === "emaki");
+          BR.go("home"); await wait(100);
+          out.back = document.body.dataset.route === "home" && !document.querySelector("#nav").classList.contains("off");
+          return out; }""")
+        rec("v1.45.0", "勉強ゲームのデータ：不規則動詞80語以上（3つの形・意味）／年表カード100枚以上（年・ひとこと・だれの・説明。表に年を書かない・各時代12年以上）", gm.get("vdata") and gm.get("edata"), str(gm))
+        rec("v1.45.0", "勉強ゲーム：ホームの入口から開く・2つのゲーム＋準備中3つ／ゲームに入ると世界（背景）が変わり、下のメニューが消える／ホームで元にもどる", gm.get("home") and gm.get("hub") and gm.get("world") and gm.get("back"), str(gm))
+        rec("v1.45.0", "活用一閃：頭の1文字が見えている／ちがう字は入らない／正しく打つとクリアして次へ／もう1文字のヒント／パス／時間切れで結果・自己ベスト・まちがえた語を記録", gm.get("first") and gm.get("wrong") and gm.get("clear") and gm.get("next") and gm.get("hint") and gm.get("res") and gm.get("stop"), str(gm))
+        rec("v1.45.0", "時代絵巻：時代5つ／1巻に同じ時代の4枚（年がちがう・表に年なし）／裏返すと年・朱の印・正しい順へ動く・何年後／5巻で結果と自己ベスト", gm.get("eras") and gm.get("rounds") and gm.get("flip") and gm.get("eres"), str(gm))
         rec("画面", "画面でエラーが出ていない", not errs, " / ".join(errs[:3]))
         ctx.close()
         b.close()

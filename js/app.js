@@ -148,7 +148,8 @@
     if (r === "home" || r === "shop" || r === "rank") Engine.rollover();
     const back = opt.back;
     route = r; routeArg = arg;
-    const full = ["lesson", "result", "parent", "welcome", "cards", "dojo", "ekwr"].includes(r);
+    document.body.dataset.route = r; // v1.45.0 ゲームごとの世界（背景）
+    const full = ["lesson", "result", "parent", "welcome", "cards", "dojo", "ekwr", "verb", "emaki"].includes(r);
     nav.classList.toggle("off", full);
     app.classList.toggle("full", full);
     const fn = SCREENS[r] || SCREENS.home;
@@ -234,6 +235,7 @@
         <div class="sec-title"><b>MORE</b><span>ほかの練習</span></div>
         <div class="card flat more-list">
           <button class="more" id="weakGo"><i class="mi ng">${IC.target}</i><div class="grow"><div class="nm">ニガテ特訓</div><div class="ds">${weakN ? `ニガテが ${weakN}こ。選んで集中練習` : "テーマを選んで集中練習"}</div></div>${chev}</button>
+          <button class="more" id="gmGo"><i class="mi gm">${IC.sparkle}</i><div class="grow"><div class="nm">勉強ゲーム</div><div class="ds">活用一閃・時代絵巻。遊んで覚える</div></div>${chev}</button>
           <button class="more" id="ekGo"><i class="mi kk">${IC.gate}</i><div class="grow"><div class="nm">英検の門</div><div class="ds">${ekHomeLine()}</div></div>${chev}</button>
           <button class="more" id="kkGo"><i class="mi kk">${IC.gate}</i><div class="grow"><div class="nm">漢検の門</div><div class="ds">${kkHomeLine()}</div></div>${chev}</button>
           ${due ? `<button class="more" id="review"><i class="mi">${IC.redo}<b class="num">${due}</b></i><div class="grow"><div class="nm">出し直しの問題</div><div class="ds">前にまちがえた問題が ${due}問${(() => { const ru = Engine.reviewUnit(curSubj().id), uu = Engine.data.units.find(x => x.id === ru); return uu ? "。まずは「" + uu.name + "」から" : ""; })()}</div></div>${chev}</button>` : ""}
@@ -249,6 +251,7 @@
       $("#weakGo", r).onclick = () => go("weak");
       $("#kkGo", r).onclick = () => { SFX.play("pick"); go("kanken"); };
       $("#ekGo", r).onclick = () => { SFX.play("pick"); go("eiken"); };
+      $("#gmGo", r).onclick = () => { SFX.play("pick"); go("games"); };
       const rv = $("#review", r); if (rv) rv.onclick = () => startLesson(null, { reviewOnly: true });
       $$("[data-lock]", r).forEach(b => b.onclick = () => { SFX.play("glitch"); toast(b.dataset.lock + "は準備中です"); });
       bindTabs(r, "home");
@@ -2063,6 +2066,6 @@
     document.addEventListener("visibilitychange", () => { if (!document.hidden) { syncNow(); if (route === "home") { go("home"); decayIntro(true); } } });
     setInterval(() => { if (S.queue.length && route !== "lesson") syncNow(); }, 90 * 1000);
   }
-  window.BR = { show(id) { sess = Engine.newSession(); sess.reviews = [id]; sess.size = 1; nextQ(); }, showNew(id) { sess = Engine.newSession(); sess.reviews = []; sess.size = 1; nextQ(id); }, go, get sess() { return sess; }, get cur() { return cur; }, get ls() { return lessonState; }, press, check, start: startLesson, paintOnce };
+  window.BR = { show(id) { sess = Engine.newSession(); sess.reviews = [id]; sess.size = 1; nextQ(); }, showNew(id) { sess = Engine.newSession(); sess.reviews = []; sess.size = 1; nextQ(id); }, go, get sess() { return sess; }, get cur() { return cur; }, get ls() { return lessonState; }, press, check, start: startLesson, paintOnce, SCREENS, bindPress, toast, sparks, countUp, flash };
   document.addEventListener("DOMContentLoaded", boot);
 })();
