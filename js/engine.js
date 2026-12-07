@@ -511,7 +511,8 @@
   }
   function power() {
     let w = 0, got = 0;
-    openUnits().forEach(u => unitQs(u.id).forEach(q => { w += q.lv; const s = S().qs[q.id]; if (s) got += q.lv * (s.mastered ? 1 : Math.min(s.box, 2) / 3); }));
+    // v1.43.0 漢検はランク（偏差値の実力ゲージ）に入れない
+    openUnits().filter(u => u.subject !== "kanken").forEach(u => unitQs(u.id).forEach(q => { w += q.lv; const s = S().qs[q.id]; if (s) got += q.lv * (s.mastered ? 1 : Math.min(s.box, 2) / 3); }));
     return w ? got / w : 0;
   }
 
