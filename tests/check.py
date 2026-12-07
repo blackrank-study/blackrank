@@ -907,52 +907,71 @@ def main():
           out.subj = Store.s.settings.subj === "jpn";
           BR.go("map"); await wait(120); out.inMap = __inMap("j2-kanji");
           BR.go("unit", "j2-kanji"); await wait(120); out.entry = !!document.querySelector("#cards") && !!document.querySelector("#dojo");
-          // v1.40.0 書き取りパッド（自動採点）：お手本どおりに書く → 正解
+          // v1.41.0 書き取りパッド：紙と同じように書く → 「できた」でまとめて判定 → お手本が後ろに重なる
           const KK = () => BR.ls.kk && BR.ls.kk.pad && BR.ls.kk.pad();
-          const writeAll = async () => { for (let n = 0; n < 120 && !BR.ls.done; n++) { const p = KK(); if (p && p.mode === "test") { p._auto(); await wait(30); } else await wait(100); } await wait(150); };
+          const okB = () => document.querySelector("#kkOk");
+          // 書く画面になったら、お手本どおりに全部書いて「できた」→（つぎの字があれば）「つぎの字へ」
+          const writeAll = async (modes) => { for (let n = 0; n < 400 && !BR.ls.done; n++) { const p = KK();
+              if (modes && p && modes[modes.length - 1] !== p.mode) modes.push(p.mode);
+              if (p && p.mode === "write") { while (p.ink < p.strokes) p._auto(); await wait(20); okB().click(); await wait(60); }
+              else if (p && p.mode === "rev" && !okB().disabled) { okB().click(); await wait(60); }
+              else await wait(100); } await wait(900); };
           let q = Q.find(x => x.unit === "j2-kanji" && x.wr && x.wr.length === 2); BR.show(q.id); await wait(300);
           out.boxes = !!document.querySelector("#kk") && !!document.querySelector("#kkPad canvas") && document.querySelectorAll(".kk-slot").length === 2;
           out.noInk = document.querySelector(".lfoot").classList.contains("hide") && !BR.ls.kk.learn;
-          out.inked = KK().mode === "test";
+          out.inked = KK().mode === "write" && okB().disabled && document.querySelector("#kkHint") && !document.querySelector("#kkHint").disabled;
           await writeAll();
           const r1 = BR.sess.results.slice(-1)[0]; out.ok = !!r1 && r1.id === q.id && r1.ok === true && r1.hints === 0;
           out.rev = document.querySelectorAll(".kk-slot.good").length === 2;
-          out.notYet = true; out.cleared = true;
+          // 書いた線はそのまま（きれいな線に置きかえない）・お手本が後ろに重なっている
+          out.raw = document.querySelectorAll("#kkPad .kp-done path").length === 0 && document.querySelector("#kkPad").dataset.mode === "rev";
           out.sheet = document.querySelector("#sheet").classList.contains("show");
-          // まちがった線 → ミス／3回で光るヒント／書きあげても不正解・0pt
+          // 書いている間は判定しない／1画もどす・全部消す／つぎの1画（ヒント1）／合わない線が多いと不正解・0pt
           q = Q.find(x => x.unit === "j2-kanji" && x.wr && x.wr.length === 1); BR.show(q.id); await wait(300);
-          let p = KK(); p._wrong(); await wait(40); out.miss = p.res.miss === 1 && !BR.ls.done;
-          p._wrong(); p._wrong(); await wait(60); out.hint = p.res.hint === true && !!document.querySelector(".kp-hp");
-          await writeAll();
+          let p = KK(); p._wrong(); p._wrong(); p._wrong(); await wait(40);
+          out.noLive = p.res.miss === 0 && !BR.ls.done && p.ink === 3 && !okB().disabled;
+          document.querySelector("#kkUndo").click(); out.undo = p.ink === 2;
+          document.querySelector("#kkClr").click(); out.clr = p.ink === 0 && okB().disabled;
+          document.querySelector("#kkHint").click(); await wait(40); out.hint = !!document.querySelector(".kp-hp") && BR.ls.hints === 1;
+          p._wrong(); p._wrong(); p._wrong(); for (let k = 0; k < p.strokes; k++) p._auto(k);
+          okB().click(); await wait(60);
+          out.mark = p.mode === "rev" && p.res.extra === 3 && p.res.lack === 0 && document.querySelector("#kkMsg").textContent.includes("合わない線 3本");
+          await wait(900);
           const r2 = BR.sess.results.slice(-1)[0]; out.ng = !!r2 && r2.ok === false && r2.pts === 0 && document.body.textContent.includes("正しい答え") && document.querySelector("#kkMsg").textContent.includes("書きまちがい 3画");
+          // 足りない画もまちがいに数える（最後の2画を書かない）
+          q = Q.find(x => x.unit === "jt-w1" && x.wr && x.wr.length === 1 && Kaki._strokes(x.wr).length >= 8) || Q.find(x => x.wr && x.wr.length === 1 && Kaki._strokes(x.wr).length >= 8); BR.show(q.id); await wait(300);
+          p = KK(); for (let k = 0; k < p.strokes - 2; k++) p._auto(k); okB().click(); await wait(60);
+          out.lack = p.res.lack === 2 && p.res.short === 2 && document.querySelectorAll("#kkPad .kp-model path.lack").length === 2;
+          await wait(900);
+          const r2b = BR.sess.results.slice(-1)[0]; out.short = !!r2b && r2b.id === q.id && r2b.ok === false && document.querySelector("#kkMsg").textContent.includes("足りない");
           // わからない → 不正解
           q = Q.find(x => x.unit === "jt-w2" && x.wr); BR.show(q.id); await wait(300);
           document.querySelector("#kkGive").click(); await wait(150);
           const r3 = BR.sess.results.slice(-1)[0]; out.give = !!r3 && r3.id === q.id && r3.ok === false && !!document.querySelector("#kkPad .kp-done path");
-          // 書き順を見る → ヒント2あつかい（なぞってから、もう一度書く）
+          // 書き順を見る → ヒント2あつかい（見てから、何も見ずに書く）
           q = Q.find(x => x.unit === "jt-w2" && x.wr && x.lv === 1); BR.show(q.id); await wait(300);
           document.querySelector("#kkShow").click(); await wait(80);
           out.showH2 = BR.ls.hints === 2 && KK().mode === "demo";
-          for (let n = 0; n < 200 && !BR.ls.done; n++) { const pp = KK(); if (pp && (pp.mode === "trace" || pp.mode === "test")) { pp._auto(); await wait(30); } else await wait(100); }
-          await wait(150);
+          await writeAll();
           const r4 = BR.sess.results.slice(-1)[0]; out.h2 = !!r4 && r4.id === q.id && r4.ok === true && r4.hints === 2;
-          // はじめての問題：① 見る → ② なぞる → ③ 書く
+          // はじめての問題：① 書き順を見る → ② 何も見ずに書く（なぞりはなし）
           q = Q.find(x => x.unit === "jt-w1" && x.wr.length === 2 && !(Store.s.qs[x.id] && Store.s.qs[x.id].seen)); BR.showNew(q.id); await wait(250);
-          out.learn = BR.ls.kk.learn && document.querySelectorAll("#kkSteps [data-s]").length === 3 && document.querySelector('#kkSteps [data-s="1"]').classList.contains("on") && KK().mode === "demo";
+          out.learn = BR.ls.kk.learn && document.querySelectorAll("#kkSteps [data-s]").length === 2 && document.querySelector('#kkSteps [data-s="1"]').classList.contains("on") && KK().mode === "demo";
           const modes = [];
-          for (let n = 0; n < 300 && !BR.ls.done; n++) { const pp = KK(); if (pp && !modes.length || pp && modes[modes.length - 1] !== pp.mode) modes.push(pp.mode); if (pp && (pp.mode === "trace" || pp.mode === "test")) { pp._auto(); await wait(30); } else await wait(100); }
-          await wait(150);
-          const r5 = BR.sess.results.slice(-1)[0]; out.learnFlow = modes.join(">"); out.learnOk = !!r5 && r5.id === q.id && r5.ok === true && r5.hints === 0 && /demo>trace.*>test/.test(out.learnFlow) && modes.filter(m => m === "demo").length === 2;
+          await writeAll(modes);
+          const r5 = BR.sess.results.slice(-1)[0]; out.learnFlow = modes.join(">"); out.learnOk = !!r5 && r5.id === q.id && r5.ok === true && r5.hints === 0 && /^demo>(idle>)?write>rev>demo>(idle>)?write>rev/.test(out.learnFlow) && !/trace/.test(out.learnFlow);
           // 選択問題の文（――線部）が出る
           q = Q.find(x => x.unit === "j2-kanji" && x.c); BR.show(q.id); await wait(200);
           out.jsen = !!document.querySelector(".qtext .jsen u") && document.querySelectorAll(".ch").length === 4;
           Store.s.settings.subj = "math"; BR.go("home"); await wait(100);
           return out; }""")
         rec("v1.37.0", "国語：タブが開いて、マップに漢字・語句の島・島からカードと道場が開ける", jp.get("tab") and jp.get("subj") and jp.get("inMap") and jp.get("entry"), str(jp))
-        rec("v1.40.0", "国語 漢字の書き（自動採点）：字数ぶんの枠・パッドに書く・チェックボタンなし（書きおわると自動で判定）", jp.get("boxes") and jp.get("noInk") and jp.get("inked"), str(jp))
-        rec("v1.40.0", "書き取り：お手本どおりに書くと正解／まちがった線はミス・3回で光るヒント／ミスが多いと不正解・0pt・正しい答え", jp.get("ok") and jp.get("rev") and jp.get("sheet") and jp.get("miss") and jp.get("hint") and jp.get("ng"), str(jp))
-        rec("v1.40.0", "書き取り：「わからない」で不正解・お手本が出る／「書き順を見る」はヒント2あつかい（なぞってから書いて正解）", jp.get("give") and jp.get("showH2") and jp.get("h2"), str(jp))
-        rec("v1.40.0", "書き取り：はじめての問題は ① 見る → ② なぞる → ③ 書く（2文字なら2字とも見てなぞってから書く）", jp.get("learn") and jp.get("learnOk"), str(jp))
+        rec("v1.41.0", "国語 漢字の書き（自動採点）：字数ぶんの枠・パッドに書く・チェックボタンなし（「できた」で判定）", jp.get("boxes") and jp.get("noInk") and jp.get("inked"), str(jp))
+        rec("v1.41.0", "書き取り：お手本どおりに書くと正解／書いた線はそのまま残り、お手本が後ろに重なる", jp.get("ok") and jp.get("rev") and jp.get("sheet") and jp.get("raw"), str(jp))
+        rec("v1.41.0", "書き取り：書いている間は判定しない／1画もどす・全部消す／「つぎの1画」はヒント1", jp.get("noLive") and jp.get("undo") and jp.get("clr") and jp.get("hint"), str(jp))
+        rec("v1.41.0", "書き取り：合わない線は赤・足りない画はお手本がオレンジ／まちがいが多い・画数が足りないと不正解・0pt・正しい答え", jp.get("mark") and jp.get("lack") and jp.get("short") and jp.get("ng"), str(jp))
+        rec("v1.40.0", "書き取り：「わからない」で不正解・お手本が出る／「書き順を見る」はヒント2あつかい（見てから書いて正解）", jp.get("give") and jp.get("showH2") and jp.get("h2"), str(jp))
+        rec("v1.41.0", "書き取り：はじめての問題は ① 書き順を見る → ② 何も見ずに書く（なぞりはなし。2文字なら1字ずつ）", jp.get("learn") and jp.get("learnOk"), str(jp))
         # v1.40.0 採点のしくみ：全部の字で「お手本の線は合格」「ほかの字の線・逆向きの線は不合格」
         kj = pg.evaluate("""() => { const chs = [...new Set(Engine.data.questions.filter(q => q.wr).flatMap(q => [...q.wr]))], bad = [], loose = [];
           let pairs = 0, rej = 0, revN = 0, revRej = 0;
