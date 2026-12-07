@@ -1007,14 +1007,6 @@ button.stat:active{transform:translateY(4px);box-shadow:0 0 0 var(--edge)}
 
 /* ===== v1.40.0 書き取りパッド（自動採点） ===== */
 .kk{margin-top:12px;display:flex;flex-direction:column;align-items:center;gap:12px}
-.kk-steps{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line)}
-.kk-steps span{display:inline-flex;align-items:center;gap:6px;font:800 12px var(--jp);color:var(--mute);transition:color .25s}
-.kk-steps span b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--s2);font:700 11px var(--en);color:var(--sub);transition:all .25s var(--ease)}
-.kk-steps i{width:14px;height:2px;border-radius:2px;background:var(--s3)}
-.kk-steps span.on{color:var(--ink)}
-.kk-steps span.on b{background:var(--beni);color:#fff;box-shadow:0 0 0 4px rgba(255,79,123,.18),0 0 14px rgba(255,79,123,.45)}
-.kk-steps span.did{color:var(--sub)}
-.kk-steps span.did b{background:var(--goldbg);color:var(--gold)}
 .kk-slots{display:flex;gap:8px}
 .kk-slot{position:relative;width:54px;height:54px;border-radius:12px;background:var(--well);box-shadow:inset 0 1px 0 rgba(255,255,255,.03),inset 0 0 0 1px var(--line);display:grid;place-items:center;transition:transform .25s var(--spring),box-shadow .25s}
 .kk-slot .kk-q{font:700 13px var(--en);color:var(--mute)}
@@ -1054,6 +1046,11 @@ button.stat:active{transform:translateY(4px);box-shadow:0 0 0 var(--edge)}
 .kk-msg b{color:var(--ink)}
 .kk-msg svg{width:14px;height:14px;vertical-align:-2px;margin-right:2px}
 .kk-tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+/* v1.42.0 答え合わせのあとの書き順（小さい枠） */
+.kk-demo{display:flex;flex-direction:column;align-items:center;gap:4px}
+.kk-demo-pad{position:relative;width:120px;aspect-ratio:1;border-radius:14px;background:var(--well);box-shadow:inset 0 0 0 1px rgba(150,160,255,.12);overflow:hidden}
+.kk-demo-pad .kp-num{display:none}
+.kk-demo-l{font:700 11px var(--jp);color:var(--mute);letter-spacing:.1em}
 .kk-tools .wr-clr svg{width:15px;height:15px}
 @keyframes kkIn{from{opacity:0}to{opacity:1}}
 @keyframes kkHint{0%{opacity:0}15%,70%{opacity:1}100%{opacity:0}}
