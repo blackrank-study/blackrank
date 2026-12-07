@@ -1,8 +1,9 @@
 /* BLACK RANK service worker — 電波がなくても動くように保存する */
-const VERSION = "br-1.44.0";
+const VERSION = "br-1.45.0";
 const FILES = [
-  "./", "index.html", "manifest.webmanifest", "css/app.css",
-  "js/config.js", "js/sfx.js", "js/figs.js", "js/gems.js", "js/store.js", "js/engine.js", "js/globe.js", "js/kaki.js", "js/app.js",
+  "./", "index.html", "manifest.webmanifest", "css/app.css", "css/games.css", "fonts/g-brush.woff2", "fonts/g-mincho.woff2", "fonts/g-serif.woff2",
+  "img/games/ken_bg.webp", "img/games/emaki_bg.webp", "img/games/heijo.webp", "img/games/era_ko.webp", "img/games/era_chu.webp", "img/games/era_kn.webp", "img/games/washi.webp", "img/games/tsukimaru_ken.webp",
+  "js/config.js", "js/sfx.js", "js/figs.js", "js/gems.js", "js/store.js", "js/engine.js", "js/globe.js", "js/kaki.js", "js/app.js", "js/games.js",
   "data/questions.json", "data/strokes.json",
   "img/chara/cat_normal.webp", "img/chara/cat_happy.webp", "img/chara/cat_joy.webp", "img/chara/cat_sad.webp", "img/chara/cat_sleepy.webp", "img/chara/cat_sulk.webp", "img/chara/cat_surprised.webp", "img/chara/cat_think.webp",
   "audio/el-01_n.mp3", "audio/el-01_s.mp3", "audio/el-02_n.mp3", "audio/el-02_s.mp3",
