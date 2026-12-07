@@ -407,6 +407,25 @@ rec("v1.43.0", "漢検4級の読み：ひらがなの選択肢4つ（全部ち�
 kk_wbad = [q["id"] for q in kk_w if not (q.get("wr") and q["kj"] in q["wr"] and not q.get("c") and re.search(r"<u>[ァ-ヶー]+</u>", q["t"]) and q["wr"] in q["e"] and len(q["h"]) == 2)]
 rec("v1.43.0", "漢検4級の書き取り：答えにその字がある・――線部はカタカナ・選択肢なし・ヒント2つ・解説に答え", not kk_wbad, ", ".join(kk_wbad[:10]))
 
+# v1.44.0 英検の門：準2級の筆記（大問1〜4）と英作文（Eメール・意見）
+EKU = ["eiken-p2-vocab", "ek2-conv", "ek2-cloze", "ek2-read", "ek2-mail", "ek2-op"]
+ek_u = [u for u in D["units"] if u["id"] in EKU]
+ek_q = [q for q in D["questions"] if q["unit"] in EKU]
+rec("v1.44.0", f"英検の門：6つの条の単元がある（英語・ステージ「英検準2級」）・{len(ek_q)}問", len(ek_u) == 6 and all(u["subject"] == "eng" and u["stage"] == "英検準2級" and u["status"] == "open" for u in ek_u) and len(ek_q) >= 160, str(len(ek_u)))
+ek_lv = {u: {lv: sum(1 for q in ek_q if q["unit"] == u and q["lv"] == lv) for lv in (1, 2, 3, 4)} for u in EKU}
+rec("v1.44.0", "英検の門：どの条もLv1〜4に問題がある", all(all(v.values()) for v in ek_lv.values()), str(ek_lv))
+ek_cbad = [q["id"] for q in ek_q if q.get("c") and not (len(q["c"]) == 4 and len(set(q["c"])) == 4 and q["ans"] in range(4) and len(q.get("h", [])) == 2 and q.get("e"))]
+rec("v1.44.0", "英検の門：選択問題は選択肢4つ（全部ちがう）・ヒント2つ・解説あり", not ek_cbad, ", ".join(ek_cbad[:10]))
+ek_pbad = [q["id"] for q in ek_q if q["unit"] in ("ek2-cloze", "ek2-read") and not q.get("ps")] + [q["id"] for q in ek_q if q["unit"] == "ek2-cloze" and 'class="ps-on"' not in q["ps"]]
+rec("v1.44.0", "英検の門：長文の問題には本文がある／空所の問題は、いま答える空所に印がある", not ek_pbad, ", ".join(ek_pbad[:10]))
+ek_wd = [q["id"] for q in ek_q if q["unit"] == "eiken-p2-vocab" and not q.get("wd")]
+rec("v1.44.0", "英検の門：一条の全問に「でる語」がある（でる語の一覧）", not ek_wd, ", ".join(ek_wd[:10]))
+WR = D.get("writing", [])
+def wn(w): return len(" ".join(t for _, t in w["model"]).split())
+wr_bad = [w["id"] for w in WR if not ((w["kind"] == "mail" and 40 <= wn(w) <= 50 and "<u>" in "".join(w["body"]) and w["ask"] in "".join(w["body"]) and [r for r, _ in w["model"]] == ["反応", "質問1", "質問2", "答え", "理由"])
+    or (w["kind"] == "op" and 50 <= wn(w) <= 60 and w["q"].endswith("?") and [r for r, _ in w["model"]] == ["意見", "合図", "理由1", "理由2", "まとめ"])) or not w.get("ja")]
+rec("v1.44.0", f"英作文のお題{len(WR)}題：Eメール6・意見8／お手本は語数の目安どおり・型の順・日本語訳あり", sum(w["kind"] == "mail" for w in WR) >= 6 and sum(w["kind"] == "op" for w in WR) >= 8 and not wr_bad, ", ".join(wr_bad))
+
 
 # ---------- サーバー ----------
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -1090,6 +1109,42 @@ def main():
         rec("v1.43.0", "漢検の門：ホームの入口から開く・門4つ（4級だけ開く）・8つの条・313字の一覧・字をタップで例が出る", kk.get("home") and kk.get("screen") and kk.get("lock") and kk.get("card"), str(kk))
         rec("v1.43.0", "漢検の門：条の「読み」はその条の読みだけ出る／結果から漢検の門へもどる／教科の選択は変わらない／一覧に印がつく", kk.get("only") and kk.get("res") and kk.get("back") and kk.get("subj") and kk.get("mark"), str(kk))
         rec("v1.43.0", "漢検の門：書き取りは手書きパッド／漢検はランクの実力ゲージに入らない", kk.get("wr") and kk.get("power"), str(kk))
+        # v1.44.0 英検の門
+        ek = pg.evaluate("""async () => {
+          const wait = ms => new Promise(r => setTimeout(r, ms)), out = {}, S = Store.s;
+          S.settings.subj = "math"; Store.save(true);
+          BR.go("home"); await wait(100);
+          const b = document.querySelector("#ekGo"); out.home = !!b; b.click(); await wait(150);
+          out.screen = document.querySelectorAll(".ek-jo").length === 8 && document.querySelectorAll(".ek-jo.ek-later").length === 2 && document.querySelectorAll(".kn-gate").length === 4 && document.querySelectorAll(".ek-w").length >= 70 && document.querySelectorAll(".ek-jo.rec").length === 1;
+          document.querySelector(".ek-w").click(); await wait(80); out.card = !!document.querySelector(".ek-big"); document.querySelector("[data-cancel]").click();
+          document.querySelector('[data-ek="ek2-cloze"]').click(); await wait(250);
+          out.ps = !!document.querySelector("#ekPs .ps-on") && document.querySelector(".qtag") && document.body.textContent.includes("英検 三条");
+          const qs = []; for (let i = 0; i < 12 && BR.cur; i++) { const q = BR.cur.q; qs.push(q); BR.ls.sel = q.ans; BR.check(); await wait(30); document.querySelector("#next") && document.querySelector("#next").click(); await wait(120); if (document.querySelector("#tomap")) break; }
+          out.only = qs.length > 0 && qs.every(q => q.unit === "ek2-cloze");
+          const tm = document.querySelector("#tomap"); out.res = !!tm && tm.textContent.includes("英検の門");
+          if (tm) { tm.click(); await wait(150); }
+          out.back = document.querySelectorAll(".ek-jo").length === 8 && S.settings.subj === "math";
+          document.querySelector('[data-ekw="mail"]').click(); await wait(150);
+          out.list = document.querySelectorAll("[data-wid]").length === 6;
+          document.querySelector('[data-wid="wm1"]').click(); await wait(150);
+          const tx = document.querySelector("#ekTx"); out.off = document.querySelector("#ekDone").disabled;
+          tx.value = "Thank you for your e-mail. That sounds fun! What kind of bread did you bake? How long does it take to make it? As for your question, I don't think so. Most people are busy, and buying bread at stores is easier for them."; tx.dispatchEvent(new Event("input"));
+          out.count = /^4[0-9]語$/.test(document.querySelector("#ekN").textContent) && document.querySelector("#ekN").classList.contains("in") && !document.querySelector("#ekDone").disabled && (S.ekw.wm1 || {}).draft === tx.value;
+          document.querySelector("#ekDone").click(); await wait(150);
+          out.auto = document.querySelectorAll(".ek-auto > .ok").length === 3 && document.querySelectorAll(".ek-model .ek-role").length === 5 && document.querySelectorAll(".ek-ci input").length === 12;
+          ["0-0", "0-1", "1-0"].forEach(k => { const c = document.querySelector(`[data-ck="${k}"]`); c.checked = true; c.dispatchEvent(new Event("change")); });
+          out.total = document.querySelector("#ekT").textContent.trim() === "3 / 12";
+          document.querySelector("#ekSave").click(); await wait(150);
+          out.saved = S.ekw.wm1.best === 3 && S.ekw.wm1.n === 1 && !S.ekw.wm1.draft && !!document.querySelector('[data-wid="wm1"] .badge');
+          document.querySelector('[data-wid="wm2"]').click(); await wait(150); document.querySelector("#ekPaper").click(); await wait(150);
+          out.paper = !document.querySelector(".ek-mine") && document.querySelectorAll(".ek-ci input").length === 12;
+          BR.go("ekw", "op"); await wait(150); document.querySelector('[data-wid="wo1"]').click(); await wait(150); out.op = !!document.querySelector(".ek-q"); document.querySelector("#ekPaper").click(); await wait(150); out.op = out.op && document.querySelectorAll(".ek-ci input").length === 16;
+          BR.go("home"); await wait(100);
+          return out; }""")
+        rec("v1.44.0", "英検の門：ホームの入口から開く・門4つ・六つの条＋準備中2つ・でる語の一覧・つぎはここ・語をタップで例", ek.get("home") and ek.get("screen") and ek.get("card"), str(ek))
+        rec("v1.44.0", "英検の門：長文は本文と空所の印が出る／その条だけ出る／結果から英検の門へもどる／教科の選択は変わらない", ek.get("ps") and ek.get("only") and ek.get("res") and ek.get("back"), str(ek))
+        rec("v1.44.0", "英作文：お題の一覧→書く（語数を数える・書きかけを保存）→自動チェック・お手本・観点ごとの自己採点→記録（最高点）", ek.get("list") and ek.get("off") and ek.get("count") and ek.get("auto") and ek.get("total") and ek.get("saved"), str(ek))
+        rec("v1.44.0", "英作文：紙に書いたときも採点できる／意見は4観点16点", ek.get("paper") and ek.get("op"), str(ek))
         rec("画面", "画面でエラーが出ていない", not errs, " / ".join(errs[:3]))
         ctx.close()
         b.close()

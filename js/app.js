@@ -148,7 +148,7 @@
     if (r === "home" || r === "shop" || r === "rank") Engine.rollover();
     const back = opt.back;
     route = r; routeArg = arg;
-    const full = ["lesson", "result", "parent", "welcome", "cards", "dojo"].includes(r);
+    const full = ["lesson", "result", "parent", "welcome", "cards", "dojo", "ekwr"].includes(r);
     nav.classList.toggle("off", full);
     app.classList.toggle("full", full);
     const fn = SCREENS[r] || SCREENS.home;
@@ -234,6 +234,7 @@
         <div class="sec-title"><b>MORE</b><span>ほかの練習</span></div>
         <div class="card flat more-list">
           <button class="more" id="weakGo"><i class="mi ng">${IC.target}</i><div class="grow"><div class="nm">ニガテ特訓</div><div class="ds">${weakN ? `ニガテが ${weakN}こ。選んで集中練習` : "テーマを選んで集中練習"}</div></div>${chev}</button>
+          <button class="more" id="ekGo"><i class="mi kk">${IC.gate}</i><div class="grow"><div class="nm">英検の門</div><div class="ds">${ekHomeLine()}</div></div>${chev}</button>
           <button class="more" id="kkGo"><i class="mi kk">${IC.gate}</i><div class="grow"><div class="nm">漢検の門</div><div class="ds">${kkHomeLine()}</div></div>${chev}</button>
           ${due ? `<button class="more" id="review"><i class="mi">${IC.redo}<b class="num">${due}</b></i><div class="grow"><div class="nm">出し直しの問題</div><div class="ds">前にまちがえた問題が ${due}問${(() => { const ru = Engine.reviewUnit(curSubj().id), uu = Engine.data.units.find(x => x.id === ru); return uu ? "。まずは「" + uu.name + "」から" : ""; })()}</div></div>${chev}</button>` : ""}
         </div>
@@ -247,6 +248,7 @@
       $("#start", r).onclick = () => startLesson();
       $("#weakGo", r).onclick = () => go("weak");
       $("#kkGo", r).onclick = () => { SFX.play("pick"); go("kanken"); };
+      $("#ekGo", r).onclick = () => { SFX.play("pick"); go("eiken"); };
       const rv = $("#review", r); if (rv) rv.onclick = () => startLesson(null, { reviewOnly: true });
       $$("[data-lock]", r).forEach(b => b.onclick = () => { SFX.play("glitch"); toast(b.dataset.lock + "は準備中です"); });
       bindTabs(r, "home");
@@ -628,6 +630,233 @@
       <div class="kn-ex"><div class="row between"><span>書き取り</span>${st(e.w)}</div><p>${ex(wq)}</p></div>
       <div class="stack" style="margin-top:14px"><button class="btn dark" data-cancel>とじる</button></div>`, b => { $("[data-cancel]", b).onclick = closeModal; });
   }
+  /* ---------- v1.44.0 英検の門（準2級。大問ごとの条） ---------- */
+  const EK_GATES = [
+    { id: "3", name: "3級", sub: "合格ずみ", done: true },
+    { id: "p2", name: "準2級", sub: "高校中級程度", open: true },
+    { id: "p2p", name: "準2級プラス", sub: "" },
+    { id: "2", name: "2級", sub: "" }
+  ];
+  const EK_JO = [
+    { jo: "一条", unit: "eiken-p2-vocab", nm: "単語・熟語", ds: "大問1 ・ 本番15問", tip: "長文や会話も、知っている語がふえると楽になる" },
+    { jo: "二条", unit: "ek2-conv", nm: "会話文", ds: "大問2 ・ 本番5問", tip: "（　）のすぐあとの返事がいちばんのヒント" },
+    { jo: "三条", unit: "ek2-cloze", nm: "長文の空所", ds: "大問3 ・ 本番2問", tip: "空所の前後の文と、つなぎの言葉に注目" },
+    { jo: "四条", unit: "ek2-read", nm: "長文の内容", ds: "大問4 ・ 本番7問", tip: "答えは本文の「言いかえ」になっていることが多い" },
+    { jo: "五条", unit: "ek2-mail", nm: "英作文 Eメール", ds: "40〜50語 ・ 本番1題", w: "mail", tip: "下線部について質問2つ＋友だちの質問に答える" },
+    { jo: "六条", unit: "ek2-op", nm: "英作文 意見", ds: "50〜60語 ・ 本番1題", w: "op", tip: "意見 → 理由2つ → もう一度意見" }
+  ];
+  const EK_LATER = [{ jo: "七条", nm: "リスニング", ds: "本番30問 ・ 約25分" }, { jo: "八条", nm: "面接", ds: "二次試験 ・ 約6分" }];
+  const ekJo = uid => EK_JO.find(j => j.unit === uid);
+  const ekW = () => (S.ekw = S.ekw || {});
+  const EKW_MAX = { mail: 12, op: 16 };
+  const ekWBest = kind => {
+    const ws = (Engine.data.writing || []).filter(w => w.kind === kind), m = ekW();
+    const sc = ws.map(w => (m[w.id] || {}).best).filter(v => v !== undefined && v !== null);
+    return { n: ws.length, done: sc.length, best: sc.length ? Math.max(...sc) : null };
+  };
+  // でる語：語ごとに 0 まだ／1 正解あり／2 習得
+  function ekWords() {
+    const m = {};
+    Engine.data.questions.forEach(q => {
+      if (!q.wd || q.unit !== "eiken-p2-vocab") return;
+      const s = S.qs[q.id] || {}, v = s.mastered ? 2 : (s.box || 0) > 0 ? 1 : 0;
+      const e = m[q.wd] = m[q.wd] || { v: 0, qs: [] };
+      e.v = Math.max(e.v, v); e.qs.push(q);
+    });
+    return m;
+  }
+  function ekHomeLine() {
+    const u = EK_JO.slice(0, 4).map(j => Engine.unitStats(j.unit)), m = u.reduce((a, b) => a + b.mastered, 0), t = u.reduce((a, b) => a + b.total, 0);
+    const wb = ekW(), wn = Object.keys(wb).filter(k => wb[k].n).length;
+    return m || wn ? `準2級 ・ 筆記 ${m}/${t} 習得 ・ 英作文 ${wn}題` : "準2級の筆記と英作文を、大問ごとに";
+  }
+  SCREENS.eiken = {
+    html() {
+      const due = EK_JO.reduce((a, j) => a + Engine.dueList().filter(q => q.unit === j.unit).length, 0);
+      const st = EK_JO.slice(0, 4).map(j => Engine.unitStats(j.unit));
+      const rM = st.reduce((a, b) => a + b.mastered, 0), rT = st.reduce((a, b) => a + b.total, 0);
+      const pc = (a, b) => b ? Math.round(a / b * 100) : 0;
+      const bm = ekWBest("mail"), bo = ekWBest("op");
+      const gates = EK_GATES.map(g => `<button class="kn-gate${g.open ? " on" : ""}${g.done ? " done" : ""}" data-egate="${g.id}" ${g.open ? 'aria-current="true"' : g.done ? "" : 'aria-disabled="true"'}>${kkGateSvg}<b>${g.name}</b><small>${g.open || g.done ? g.sub : "まだ閉じている"}</small></button>`).join("");
+      // つぎはここ：習得の割合がいちばん低い条（同じなら前の条）
+      const rate = j => { const u = Engine.unitStats(j.unit); return u.total ? u.mastered / u.total : 1; };
+      const rec = EK_JO.reduce((a, j) => rate(j) < rate(a) ? j : a, EK_JO[0]).unit;
+      const jo = EK_JO.map(j => {
+        const us = Engine.unitStats(j.unit), wb = j.w ? ekWBest(j.w) : null, on = j.unit === rec;
+        const full = us.total && us.mastered === us.total;
+        return `<div class="kn-jo ek-jo${full ? " gold" : ""}${on ? " rec" : ""}">
+          <div class="row between"><div><div class="kn-jn">${j.jo}<span class="ek-nm">${j.nm}</span></div><div class="kn-rg">${j.ds}</div></div><div class="kn-ct num">${on ? '<b class="ek-next">つぎはここ</b>' : ""}<span>習得 ${us.mastered}</span><small>/${us.total}</small></div></div>
+          <div class="meter ek-mt"><i style="width:${pc(us.mastered, us.total)}%"></i></div>
+          <p class="ek-tip">${j.tip}</p>
+          ${j.w ? `<div class="kn-bt"><button class="btn sm${on ? "" : " dark"}" data-ek="${j.unit}">${on ? '<span class="sheen"></span>' : ""}型の練習</button><button class="btn sm${on ? " dark" : ""}" data-ekw="${j.w}">${on ? "" : '<span class="sheen"></span>'}書く${wb.best !== null ? `<small class="ek-best num">最高 ${wb.best}/${EKW_MAX[j.w]}</small>` : ""}</button></div>`
+            : `<div class="ek-bt1"><button class="btn sm${on ? "" : " dark"}" data-ek="${j.unit}">${on ? '<span class="sheen"></span>' : ""}練習する</button></div>`}
+        </div>`;
+      }).join("");
+      const later = EK_LATER.map(j => `<div class="kn-jo ek-jo ek-later"><div class="row between"><div><div class="kn-jn">${j.jo}<span class="ek-nm">${j.nm}</span></div><div class="kn-rg">${j.ds}</div></div>${IC.lock.replace("<svg", '<svg width="20" height="20" style="color:var(--mute)"')}</div><p class="ek-tip">次のアップデートで開きます</p></div>`).join("");
+      const wm = ekWords(), wl = Object.keys(wm), wg = wl.filter(k => wm[k].v === 2).length;
+      const words = wl.map(k => `<button class="ek-w v${wm[k].v}" data-wd="${esc(k)}">${esc(k)}</button>`).join("");
+      return `<div class="hdr"><div><div class="k en sub" style="font-size:11px;letter-spacing:.2em">EIKEN ・ 実用英語技能検定</div><div style="font-weight:900;font-size:22px">英検の門</div></div>
+        <span class="pill">${IC.pt}<span>${fmt(Engine.wallet().balance)}</span></span></div>
+        <p class="sub" style="margin:-6px 0 0;font-size:13px">門をくぐるたびに、級がひとつ上がる</p>
+        <div class="kn-gates">${gates}</div>
+        <div class="card kn-sum">
+          <div class="k">準2級 ・ 一次試験</div>
+          <div class="kn-mt"><span>筆記</span><div class="meter"><i style="width:${pc(rM, rT)}%"></i></div><b class="num">${rM}<small>/${rT}</small></b></div>
+          <div class="kn-mt"><span>Eメール</span><div class="meter"><i style="width:${pc(bm.best || 0, 12)}%"></i></div><b class="num">${bm.best === null ? "−" : bm.best}<small>/12</small></b></div>
+          <div class="kn-mt"><span>意見</span><div class="meter"><i style="width:${pc(bo.best || 0, 16)}%"></i></div><b class="num">${bo.best === null ? "−" : bo.best}<small>/16</small></b></div>
+          <div class="ek-key">${I("bulb", "gold")}<span>点数は<b>リーディング・ライティング・リスニング</b>が同じ重さ。英作文2題で、筆記29問と同じだけ点が動く</span></div>
+          <p class="note" style="margin:10px 0 0">本番：筆記29問と英作文2題で80分、リスニング30問、合格は約6割。英作文は自分で採点した最高点</p>
+          ${due ? `<button class="btn dark sm" id="ekRev" style="margin-top:12px">${IC.redo}出し直しの問題 ${due}問</button>` : ""}
+        </div>
+        <div class="sec-title"><b>JO</b><span>大問ごとに、六つの条</span></div>
+        ${jo}${later}
+        <div class="sec-title"><b>${wl.length}</b><span>でる語の一覧（金は習得 ${wg}）</span></div>
+        <div class="card flat ek-words">${words}</div>
+        <p class="note" style="text-align:center">形式：日本英語検定協会の準2級（2024年度〜）</p>`;
+    },
+    bind(r) {
+      $$("[data-egate]", r).forEach(b => b.onclick = () => {
+        const g = EK_GATES.find(x => x.id === b.dataset.egate);
+        if (g.done) { SFX.play("pick"); toast("3級はもう通った門"); }
+        else if (!g.open) { SFX.play("glitch"); toast(`${g.name}の門は、準2級を通ったあとに開きます`); }
+      });
+      $$("[data-ek]", r).forEach(b => b.onclick = () => startLesson(b.dataset.ek, { gate: "eiken" }));
+      $$("[data-ekw]", r).forEach(b => b.onclick = () => { SFX.play("pick"); go("ekw", b.dataset.ekw); });
+      $$("[data-wd]", r).forEach(b => b.onclick = () => ekWordCard(b.dataset.wd));
+      const rv = $("#ekRev", r); if (rv) rv.onclick = () => {
+        const n = {}; Engine.dueList().forEach(q => { if (ekJo(q.unit)) n[q.unit] = (n[q.unit] || 0) + 1; });
+        const u = Object.keys(n).sort((a, b) => n[b] - n[a])[0]; if (u) startLesson(u, { reviewOnly: true, gate: "eiken" });
+      };
+    }
+  };
+  function ekWordCard(wd) {
+    const e = ekWords()[wd]; if (!e) return;
+    const st = e.v === 2 ? '<b class="kn-st s2">習得</b>' : e.v === 1 ? '<b class="kn-st s1">正解あり</b>' : '<b class="kn-st">まだ</b>';
+    const q = e.qs[e.qs.length - 1];
+    SFX.play("pick");
+    openModal(`<div class="ek-big">${esc(wd)}</div>
+      <div class="kn-ex"><div class="row between"><span>${q.k}</span>${st}</div><p>${q.e.split("<br>")[0]}</p></div>
+      <div class="stack" style="margin-top:14px"><button class="btn dark" data-cancel>とじる</button></div>`, b => { $("[data-cancel]", b).onclick = closeModal; });
+  }
+  /* ----- 英作文：お題の一覧 ----- */
+  const EKW_FORM = {
+    mail: [["反応", "That sounds fun! / That's great news!"], ["質問1", "下線部について What / How 〜?"], ["質問2", "下線部について、もう1つ"], ["答え", "As for your question, I think so."], ["理由", "答えの理由を1文"]],
+    op: [["意見", "I think (that) 〜. / I don't think so."], ["合図", "I have two reasons."], ["理由1", "First, 〜. ＋説明や例"], ["理由2", "Second, 〜. ＋説明や例"], ["まとめ", "For these reasons, I think 〜."]]
+  };
+  const ekForm = kind => `<div class="ek-form">${EKW_FORM[kind].map(([r, t]) => `<div><b class="ek-role">${r}</b><span>${t}</span></div>`).join("")}</div>`;
+  SCREENS.ekw = {
+    html(kind) {
+      const j = EK_JO.find(x => x.w === kind), ws = (Engine.data.writing || []).filter(w => w.kind === kind), m = ekW();
+      const list = ws.map((w, i) => {
+        const s = m[w.id] || {};
+        const ttl = kind === "mail" ? `${w.frm} からのメール` : w.q, sub = kind === "mail" ? `下線部：${w.ul}` : w.qja;
+        return `<button class="unit ek-wrow" data-wid="${w.id}"><div class="ring ek-no num">${i + 1}</div><div class="grow"><div class="nm">${esc(ttl)}</div><div class="ds">${esc(sub)}</div></div>${s.best !== undefined && s.best !== null ? `<span class="badge${s.best >= EKW_MAX[kind] * 0.75 ? " o" : ""} num">${s.best}/${EKW_MAX[kind]}</span>` : s.draft ? '<span class="badge">書きかけ</span>' : ""}</button>`;
+      }).join("");
+      return `<div class="hdr"><button class="icon-btn" id="back" aria-label="もどる">${IC.back}</button><div style="font-weight:900;font-size:18px">${j.jo} ${j.nm}</div><span style="width:44px"></span></div>
+        <div class="card"><div class="k">${kind === "mail" ? "Eメール ・ 40〜50語 ・ 内容・語い・文法 12点" : "意見 ・ 50〜60語 ・ 内容・構成・語い・文法 16点"}</div>
+        <h2 style="margin:6px 0 4px">この型で書く</h2>${ekForm(kind)}
+        <p class="note" style="margin:10px 0 0">書いたら、お手本とチェック項目で自分で採点。紙に書いてもOK</p></div>
+        <div class="sec-title"><b>${ws.length}</b><span>お題</span></div>
+        <div class="stack" style="gap:10px">${list}</div>`;
+    },
+    bind(r) {
+      $("#back", r).onclick = () => go("eiken", null, { back: true });
+      $$("[data-wid]", r).forEach(b => b.onclick = () => { SFX.play("pick"); ekwr = { id: b.dataset.wid, phase: "write", paper: false, t0: Date.now(), checks: {} }; go("ekwr", b.dataset.wid); });
+    }
+  };
+  /* ----- 英作文：書く → お手本と自己採点 ----- */
+  let ekwr = null;
+  const EKW_CHECK = {
+    mail: [["内容", ["友だちの質問に答えた（I think so. など）", "答えに理由を1文つけた", "下線部について質問を2つした", "メールに書いてあることは聞いていない"]],
+      ["語い", ["話題に合った語を使った", "つづりを見直した", "同じ語ばかりくり返していない", "質問の形を変えた（What と How など）"]],
+      ["文法", ["どの文にも主語と動詞がある", "疑問文の語順が正しい（did / does のあとは元の形）", "過去・現在の形が合っている", "3単現の s・複数の s を見直した"]]],
+    op: [["内容", ["最初に意見をはっきり書いた", "理由が2つある", "理由に説明や具体例がある", "QUESTIONからずれていない"]],
+      ["構成", ["I have two reasons. など、理由の数を示した", "First, / Second, で理由を分けた", "最後にもう一度意見を書いた", "because / so / For example で文をつないだ"]],
+      ["語い", ["話題に合った語を使った", "つづりを見直した", "同じ語ばかりくり返していない", "QUESTIONの文を丸写ししていない"]],
+      ["文法", ["どの文にも主語と動詞がある（Because 〜. だけの文がない）", "should / can のあとは元の形", "3単現の s・複数の s を見直した", "文の終わりにピリオドがある"]]]
+  };
+  const EKW_RANGE = { mail: [40, 50], op: [50, 60] }, EKW_MIN = { mail: 15, op: 20 };
+  const wcount = s => (s.trim().match(/[A-Za-z0-9][A-Za-z0-9'’\-]*/g) || []).length;
+  function ekAuto(w, txt) {
+    const n = wcount(txt), [lo, hi] = EKW_RANGE[w.kind], out = [[n >= lo && n <= hi, `語数 ${n}語（目安 ${lo}〜${hi}語）`]];
+    if (w.kind === "mail") {
+      const qn = (txt.match(/\?/g) || []).length;
+      out.push([qn >= 2, `質問（? で終わる文）が ${qn}つ`]);
+      out.push([/\b(I (don't |do not )?think|As for)\b/i.test(txt), "友だちの質問への答え（I think 〜 / As for 〜）"]);
+    } else {
+      out.push([/\bI (don't |do not )?think\b/i.test(txt), "意見の文（I think 〜 / I don't think 〜）"]);
+      out.push([/\b(First|Second|Also)\b/i.test(txt), "理由の合図（First, / Second, / Also,）"]);
+      out.push([/\b(For these reasons|That is why|This is why)\b/i.test(txt), "まとめの文（For these reasons, 〜）"]);
+    }
+    return out;
+  }
+  function ekPrompt(w) {
+    if (w.kind === "mail") return `<p class="ek-ins">外国人の友だち ${esc(w.frm)} からメールが来た。<b>下線部について質問を2つ</b>書き、<b>友だちの質問にも答えて</b>返信しよう（40〜50語）</p>
+      <div class="ek-mail"><div class="ps-m"><span>From: ${esc(w.frm)}</span><span>Subject: Hello!</span></div><p>Hi!</p>${w.body.map(p => `<p>${p}</p>`).join("")}<p>Your friend,<br>${esc(w.frm)}</p></div>`;
+    return `<p class="ek-ins">QUESTIONについて、<b>あなたの意見と理由を2つ</b>書こう（50〜60語）</p>
+      <div class="ek-q"><b>QUESTION</b><span>${esc(w.q)}</span><button class="au-txt" id="qja">日本語にする</button><small id="qjat" class="hide">${esc(w.qja)}</small></div>`;
+  }
+  const ekModel = w => `<div class="ek-model">${w.model.map(([r, t]) => `<div><b class="ek-role">${r}</b><span>${esc(t)}</span></div>`).join("")}</div>`;
+  SCREENS.ekwr = {
+    html(id) {
+      const w = (Engine.data.writing || []).find(x => x.id === id), j = EK_JO.find(x => x.w === w.kind), s = ekW()[id] || {};
+      const st = ekwr && ekwr.id === id ? ekwr : (ekwr = { id, phase: "write", paper: false, t0: Date.now(), checks: {} });
+      const top = `<div class="ltop"><button class="icon-btn" id="ekBack" aria-label="もどる">${IC.back}</button><div class="ek-ttl">${j.jo} ${j.nm}</div><div class="ek-tm num" id="ekTm"></div></div>`;
+      if (st.phase === "write") {
+        const draft = s.draft || "";
+        return `${top}${ekPrompt(w)}
+          <details class="ek-det"><summary>${I("bulb", "gold")}型を見る</summary>${ekForm(w.kind)}</details>
+          <div class="ek-pad">${w.kind === "mail" ? `<div class="ek-hi">Hi, ${esc(w.frm)}!</div>` : ""}
+          <textarea id="ekTx" rows="9" autocapitalize="sentences" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="ここに英語で書こう（紙に書くなら下の「紙に書いた」）">${esc(draft)}</textarea>
+          ${w.kind === "mail" ? '<div class="ek-hi">Best wishes,</div>' : ""}
+          <div class="ek-cnt"><span id="ekN" class="num"></span><span class="note">目安 ${EKW_RANGE[w.kind].join("〜")}語 ・ ${EKW_MIN[w.kind]}分</span></div></div>
+          <div class="lfoot ek-foot"><button class="btn dark" id="ekPaper">紙に書いた</button><button class="btn" id="ekDone" disabled><span class="sheen"></span>書けた・答え合わせ</button></div>`;
+      }
+      const txt = st.paper ? "" : (s.draft || ""), auto = st.paper ? [] : ekAuto(w, txt);
+      const cks = EKW_CHECK[w.kind].map(([v, items], a) => `<div class="ek-ck"><div class="row between"><b>${v}</b><span class="num ek-sc" data-sc="${a}"></span></div>${items.map((t, b) => `<label class="ek-ci"><input type="checkbox" data-ck="${a}-${b}"${st.checks[a + "-" + b] ? " checked" : ""}><span>${t}</span></label>`).join("")}</div>`).join("");
+      return `${top}
+        ${txt ? `<div class="k" style="margin-top:6px">あなたの英文</div><div class="ek-mine">${esc(txt).replace(/\n/g, "<br>")}</div>
+        <div class="ek-auto">${auto.map(([ok, t]) => `<div class="${ok ? "ok" : "ng"}">${ok ? I("ok", "ok") : I("ng", "beni")}<span>${t}</span></div>`).join("")}${(() => { const n = wcount(txt), [lo, hi] = EKW_RANGE[w.kind]; return n < lo ? '<p class="note ek-adv">語数が足りないときは、答えの理由や具体例を1文足そう</p>' : n > hi ? '<p class="note ek-adv">多すぎると内容がぼやける。くり返しをけずろう</p>' : ""; })()}</div>` : `<p class="note" style="margin-top:8px">紙に書いた英文を、お手本と見くらべよう。語数も数えてみて</p>`}
+        <div class="k" style="margin-top:14px">お手本（${wcount(w.model.map(x => x[1]).join(" "))}語）</div>${ekModel(w)}
+        <button class="au-txt" id="mja">日本語訳を見る</button><p class="ek-ja hide" id="mjat">${esc(w.ja)}</p>
+        <div class="k" style="margin-top:14px">自分で採点（本番と同じ観点）</div>
+        ${cks}
+        <div class="ek-total"><span>合計</span><b class="num" id="ekT"></b></div>
+        <div class="lfoot ek-foot"><button class="btn dark" id="ekRe">書きなおす</button><button class="btn" id="ekSave"><span class="sheen"></span>記録する</button></div>`;
+    },
+    bind(r, id) {
+      const w = (Engine.data.writing || []).find(x => x.id === id), st = ekwr, m = ekW();
+      const tm = $("#ekTm", r), tick = () => { if (!tm.isConnected) return clearInterval(st.iv); const sec = Math.floor((Date.now() - st.t0) / 1000); tm.textContent = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`; tm.classList.toggle("over", sec > EKW_MIN[w.kind] * 60); };
+      clearInterval(st.iv); tick(); st.iv = setInterval(tick, 1000);
+      $("#ekBack", r).onclick = () => { clearInterval(st.iv); go("ekw", w.kind, { back: true }); };
+      const qj = $("#qja", r); if (qj) qj.onclick = () => { $("#qjat", r).classList.toggle("hide"); qj.remove(); };
+      if (st.phase === "write") {
+        const tx = $("#ekTx", r), nEl = $("#ekN", r), done = $("#ekDone", r), [lo, hi] = EKW_RANGE[w.kind];
+        const upd = () => { const n = wcount(tx.value); nEl.textContent = `${n}語`; nEl.className = "num " + (n >= lo && n <= hi ? "in" : n > hi ? "over" : ""); done.disabled = n < 5; };
+        tx.oninput = () => { (m[id] = m[id] || {}).draft = tx.value; Store.save(); upd(); };
+        upd();
+        done.onclick = () => { SFX.play("pick"); st.phase = "check"; st.paper = false; go("ekwr", id); };
+        $("#ekPaper", r).onclick = () => { SFX.play("pick"); st.phase = "check"; st.paper = true; go("ekwr", id); };
+        return;
+      }
+      const mj = $("#mja", r); mj.onclick = () => { $("#mjat", r).classList.remove("hide"); mj.remove(); };
+      const tot = () => {
+        let t = 0;
+        EKW_CHECK[w.kind].forEach((_, a) => { const n = $$(`[data-ck^="${a}-"]`, r).filter(x => x.checked).length; t += n; $(`[data-sc="${a}"]`, r).textContent = `${n}/4`; });
+        $("#ekT", r).textContent = `${t} / ${EKW_MAX[w.kind]}`; return t;
+      };
+      $$("[data-ck]", r).forEach(c => c.onchange = () => { st.checks[c.dataset.ck] = c.checked; SFX.play("pick"); tot(); });
+      tot();
+      $("#ekRe", r).onclick = () => { st.phase = "write"; st.checks = {}; go("ekwr", id, { back: true }); };
+      $("#ekSave", r).onclick = () => {
+        const t = tot(), e = m[id] = m[id] || {}, words = st.paper ? null : wcount(e.draft || "");
+        e.n = (e.n || 0) + 1; e.last = t; e.best = Math.max(e.best || 0, t); e.at = Engine.today(); e.text = e.draft || ""; e.draft = "";
+        Store.save(); Store.log("write", { id, score: t, max: EKW_MAX[w.kind], words, paper: st.paper, sec: Math.round((Date.now() - st.t0) / 1000) });
+        clearInterval(st.iv); SFX.play("ok"); toast(`${t}/${EKW_MAX[w.kind]} を記録した${t === e.best && e.n > 1 ? "（自己ベスト）" : ""}`);
+        ekwr = null; go("ekw", w.kind, { back: true });
+      };
+    }
+  };
   /* ---------- 英検ボス戦の入口 ---------- */
   function bossCard() {
     const B = S.boss || {}, open = Engine.bossOpen(), won = Engine.bossWonToday();
@@ -887,6 +1116,7 @@
   function startLesson(unit, opts) {
     SFX.unlock();
     sess = Engine.startBoost(Engine.newSession(unit, opts));
+    if (opts && opts.gate) sess.gate = opts.gate; // v1.44.0 英検の門から始めたら、終わったら門へもどる
     sess.mStart = sess.unit && Engine.data.units.some(u => u.id === sess.unit) ? Engine.unitStats(sess.unit).mastered : null; // v1.16.0 クリア画面の島メーター
     if (opts && opts.reviewOnly && !sess.reviews.length) { toast("出し直しの問題はありません"); return; }
     SFX.play("whoosh");
@@ -945,9 +1175,9 @@
         : `<div class="inps">${q.inp.map((x, k) => `<div class="inp">${x.l ? `<label>${x.l}</label>` : ""}<div class="field" data-f="${k}" role="textbox" tabindex="0" aria-label="${esc(x.l || "答え")}"></div>${x.u ? `<span class="u">${x.u}</span>` : ""}</div>`).join("")}</div>${piNote}`;
       const boss = sess.boss ? `<div class="boss-bar"><span class="hearts" aria-label="のこりハート">${hearts()}</span><div class="tbar"><i id="tbar"></i></div><b class="num" id="tsec">${C.BOSS.sec}</b></div>` : "";
       return `<div class="ltop"><button class="icon-btn" id="quit" aria-label="やめる">${IC.x}</button><div class="lbar"><i style="width:${prog}%"></i></div><div class="combo num" id="combo">${sess.combo >= 2 ? "×" + sess.combo : ""}</div></div>
-        ${boss}<div class="qtags">${sess.boss ? `<span class="qtag bosst">${I("oni")} ボス戦</span>` : ""}${sess.exam ? `<span class="qtag bosst">${I("phones")} 本番チャレンジ</span>` : ""}<span class="qtag lv">Lv${q.lv}</span>${isKK(q.unit) ? `<span class="qtag">漢検4級 ・ ${q.k}</span>` : `<span class="qtag">${ANG[q.a]}${q.kind ? "（" + q.kind + "）" : ""}</span>`}${q.tag ? `<span class="qtag">${q.tag}</span>` : ""}${cur.review ? '<span class="qtag rv">出し直し</span>' : ""}${sess.theme && !isKK(q.unit) ? '<span class="qtag">特訓</span>' : ""}${sess.boost ? `<span class="qtag boost">${IC.bolt.replace("<svg", '<svg width="11" height="11" style="vertical-align:-1px"')} ×${sess.boost}</span>` : ""}</div>
+        ${boss}<div class="qtags">${sess.boss ? `<span class="qtag bosst">${I("oni")} ボス戦</span>` : ""}${sess.exam ? `<span class="qtag bosst">${I("phones")} 本番チャレンジ</span>` : ""}<span class="qtag lv">Lv${q.lv}</span>${isKK(q.unit) ? `<span class="qtag">漢検4級 ・ ${q.k}</span>` : `<span class="qtag">${ANG[q.a]}${q.kind ? "（" + q.kind + "）" : ""}</span>`}${q.tag ? `<span class="qtag">${q.tag}</span>` : ""}${ekJo(q.unit) ? `<span class="qtag">英検 ${ekJo(q.unit).jo}</span>` : ""}${cur.review ? '<span class="qtag rv">出し直し</span>' : ""}${sess.theme && !isKK(q.unit) ? '<span class="qtag">特訓</span>' : ""}${sess.boost ? `<span class="qtag boost">${IC.bolt.replace("<svg", '<svg width="11" height="11" style="vertical-align:-1px"')} ×${sess.boost}</span>` : ""}</div>
         ${cur.review ? `<div class="rv-note"><b>${I("redo")} 前にまちがえた問題${cur.ngAt ? `（${Number(cur.ngAt.slice(5, 7))}/${Number(cur.ngAt.slice(8, 10))}）` : ""}</b><span>もう一度チャレンジ！ 正解すると次は3日後、まちがえたら明日また出ます</span></div>` : ""}
-        <p class="qtext">${q.t}</p>${q.au ? `<div class="au"><button class="au-b" data-r="n">${I("speaker")}<span class="au-l">${isOnce() ? "1回だけ再生" : "ふつう"}</span></button><button class="au-b slow" data-r="s">${I("turtle")}ゆっくり</button></div><div class="au-sub"><span id="aumsg"></span><button class="au-txt" id="autxt">音が出ないときは：文字で見る</button></div>${sess.exam ? "" : `<label class="once-sw"><input type="checkbox" id="onceSw"${S.settings.once ? " checked" : ""}><span>${I("target")} 1回だけモード<small>英検の本番と同じ。音声は1回だけ・ゆっくりなし</small></span></label>`}` : ""}${q.ask ? `<div class="ask"><b>QUESTION</b><span class="ask-t">${q.ask}</span><span class="ask-h">質問は音声の最後に流れるよ（本番と同じ）</span></div>` : ""}${FIG(q.fig)}${body}
+        ${q.ps ? `<div class="ek-ps" id="ekPs">${q.ps}</div>` : ""}<p class="qtext">${q.t}</p>${q.au ? `<div class="au"><button class="au-b" data-r="n">${I("speaker")}<span class="au-l">${isOnce() ? "1回だけ再生" : "ふつう"}</span></button><button class="au-b slow" data-r="s">${I("turtle")}ゆっくり</button></div><div class="au-sub"><span id="aumsg"></span><button class="au-txt" id="autxt">音が出ないときは：文字で見る</button></div>${sess.exam ? "" : `<label class="once-sw"><input type="checkbox" id="onceSw"${S.settings.once ? " checked" : ""}><span>${I("target")} 1回だけモード<small>英検の本番と同じ。音声は1回だけ・ゆっくりなし</small></span></label>`}` : ""}${q.ask ? `<div class="ask"><b>QUESTION</b><span class="ask-t">${q.ask}</span><span class="ask-h">質問は音声の最後に流れるよ（本番と同じ）</span></div>` : ""}${FIG(q.fig)}${body}
         <div class="hints${sess.boss || sess.exam ? " hide" : ""}"><button class="hint-btn" id="hint">${IC.bulb}${q.cj ? "ヒント（日本語にする）" : "ヒント"}</button><div id="hs" class="stack" style="gap:10px"></div></div>
         <div class="lfoot${q.wr && kkOn(q) ? " hide" : ""}"><button class="btn" id="chk" disabled>チェック</button></div>`;
     },
@@ -955,9 +1185,10 @@
       const q = cur.q, ls = lessonState;
       $("#quit", r).onclick = () => sess.boss
         ? confirmBox("ボスから逃げる？", "逃げると負けになります。ここまでの答えは記録されています。", "逃げる", () => { sess.boss.fled = true; endLesson(); }, true)
-        : confirmBox("レッスンをやめる？", "ここまでの答えは記録されています。", "やめる", () => { if (sess.results.length) endLesson(); else go(isKK(sess.unit) ? "kanken" : "home", null, { back: true }); }, true);
+        : confirmBox("レッスンをやめる？", "ここまでの答えは記録されています。", "やめる", () => { if (sess.results.length) endLesson(); else go(isKK(sess.unit) ? "kanken" : sess.gate || "home", null, { back: true }); }, true);
       if (sess.boss) startTimer();
       if (q.ord) paintOrd();
+      const eps = $("#ekPs", r), eon = eps && $(".ps-on", eps); if (eon) eps.scrollTop = Math.max(0, eon.offsetTop - 70);
       else if (q.pk) $$(".pk-w", r).forEach(b => b.onclick = () => {
         if (ls.done) return;
         const k = +b.dataset.k, n = q.ans.length;
@@ -1419,21 +1650,21 @@
         </div>
         ${chips.length ? `<div class="clr-chips">${chips.map(c => `<span>${c}</span>`).join("")}</div>` : ""}
         ${wrong.length ? '<p class="note" style="text-align:center;margin:12px 0 0">まちがえた問題は、1日後・3日後・7日後にもう一度出ます</p>' : ""}
-        <div class="stack" style="margin-top:14px"><button class="btn" id="tomap"><span class="sheen"></span>${isKK(sess.unit) ? "漢検の門へ" : "マップへ（次の島へ）"}</button>
+        <div class="stack" style="margin-top:14px"><button class="btn" id="tomap"><span class="sheen"></span>${isKK(sess.unit) ? "漢検の門へ" : sess.gate === "eiken" ? "英検の門へ" : "マップへ（次の島へ）"}</button>
         ${wrong.length ? `<button class="btn dark" id="showWrong">まちがえた問題を見る（${wrong.length}問）</button><div id="wrongList" class="hide"></div>` : ""}
         <button class="link-btn" id="home" style="align-self:center">ホームへ</button></div></div>`;
     },
     bind(r) {
       const ok = sess.results.filter(x => x.ok).length;
       setTimeout(() => { countUp($("#rs", r), ok, 700); }, 500);
-      setTimeout(() => { countUp($("#rp", r), sess.pts + (sess.bonus || 0), 1100, true); }, 800);
+      const rpv = sess.pts + (sess.bonus || 0); setTimeout(() => { countUp($("#rp", r), rpv, 1100, true); }, 800);
       const mt = $(".clr-isl .mt", r);
       if (mt) setTimeout(() => { const n2 = $(".n", mt); n2.style.width = mt.dataset.b + "%"; if (+mt.dataset.b > +mt.dataset.a) SFX.play("lvup"); }, 1500);
       if ((sess.boss ? sess.win : sess.exam ? sess.pass : ok === sess.results.length) && ok) setTimeout(() => { SFX.play("fanfare"); const rc = $(".clr-stage", r).getBoundingClientRect(); sparks(rc.left + rc.width / 2, rc.top + 60, "var(--gold)", 30); sparks(rc.left + rc.width / 2, rc.top + 60, "var(--ok)", 20); }, 900);
       else setTimeout(() => SFX.play("lvup"), 900);
       const kkU = isKK(sess.unit);
       const subj = () => { if (kkU) return; const uu = Engine.data.units.find(x => x.id === sess.unit); if (uu && uu.subject && S.settings.subj !== uu.subject) { S.settings.subj = uu.subject; Store.save(); } };
-      $("#tomap", r).onclick = () => { subj(); sess = null; go(kkU ? "kanken" : "map"); };
+      $("#tomap", r).onclick = () => { const eg = sess.gate === "eiken"; if (!eg) subj(); sess = null; go(kkU ? "kanken" : eg ? "eiken" : "map"); };
       $("#home", r).onclick = () => { sess = null; go("home"); };
       const ms = (sess.ev || []).filter(e => e.type === "milestone").pop();
       if (ms) setTimeout(() => celebrate(ms.n, ms.pts), 1700);
