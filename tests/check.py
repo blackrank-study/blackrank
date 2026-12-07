@@ -1154,7 +1154,7 @@ def main():
           out.edata = EV.length >= 100 && EV.every(e => Number.isInteger(e.y) && e.n && e.h && e.d && Array.isArray(e.w) && e.w.length && ["ko", "chu", "kin", "kn"].includes(e.e) && !String(e.h).match(/[0-9]{3,4}/))
             && new Set(EV.map(e => e.n)).size === EV.length && ["ko", "chu", "kin", "kn"].every(k => new Set(EV.filter(e => e.e === k).map(e => e.y)).size >= 12);
           BR.go("home"); await wait(100);
-          const b = document.querySelector("#gmGo"); out.home = !!b; b.click(); await wait(150);
+          const b = document.querySelector("#gmGo"); out.home = !!b && b.getBoundingClientRect().height < 110 && b.querySelector(".mi").getBoundingClientRect().height <= 48; b.click(); await wait(150);
           out.hub = !!document.querySelector("#gVerb") && !!document.querySelector("#gEmaki") && document.querySelectorAll(".gm-item.lock").length === 3 && document.body.dataset.route === "games";
           document.querySelector("#gVerb").click(); await wait(120);
           out.world = document.body.dataset.route === "verb" && document.querySelector("#nav").classList.contains("off");
@@ -1196,7 +1196,7 @@ def main():
           out.back = document.body.dataset.route === "home" && !document.querySelector("#nav").classList.contains("off");
           return out; }""")
         rec("v1.45.0", "勉強ゲームのデータ：不規則動詞80語以上（3つの形・意味）／年表カード100枚以上（年・ひとこと・だれの・説明。表に年を書かない・各時代12年以上）", gm.get("vdata") and gm.get("edata"), str(gm))
-        rec("v1.45.0", "勉強ゲーム：ホームの入口から開く・2つのゲーム＋準備中3つ／ゲームに入ると世界（背景）が変わり、下のメニューが消える／ホームで元にもどる", gm.get("home") and gm.get("hub") and gm.get("world") and gm.get("back"), str(gm))
+        rec("v1.45.0", "勉強ゲーム：ホームの入口（ほかの行と同じ高さ）から開く・2つのゲーム＋準備中3つ／ゲームに入ると世界（背景）が変わり、下のメニューが消える／ホームで元にもどる", gm.get("home") and gm.get("hub") and gm.get("world") and gm.get("back"), str(gm))
         rec("v1.45.0", "活用一閃：頭の1文字が見えている／ちがう字は入らない／正しく打つとクリアして次へ／もう1文字のヒント／パス／時間切れで結果・自己ベスト・まちがえた語を記録", gm.get("first") and gm.get("wrong") and gm.get("clear") and gm.get("next") and gm.get("hint") and gm.get("res") and gm.get("stop"), str(gm))
         rec("v1.45.0", "時代絵巻：時代5つ／1巻に同じ時代の4枚（年がちがう・表に年なし）／裏返すと年・朱の印・正しい順へ動く・何年後／5巻で結果と自己ベスト", gm.get("eras") and gm.get("rounds") and gm.get("flip") and gm.get("eres"), str(gm))
         rec("画面", "画面でエラーが出ていない", not errs, " / ".join(errs[:3]))
