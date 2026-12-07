@@ -1,5 +1,5 @@
 /* BLACK RANK service worker — 電波がなくても動くように保存する */
-const VERSION = "br-1.45.0";
+const VERSION = "br-1.45.1";
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "css/app.css", "css/games.css", "fonts/g-brush.woff2", "fonts/g-mincho.woff2", "fonts/g-serif.woff2",
   "img/games/ken_bg.webp", "img/games/emaki_bg.webp", "img/games/heijo.webp", "img/games/era_ko.webp", "img/games/era_chu.webp", "img/games/era_kn.webp", "img/games/washi.webp", "img/games/tsukimaru_ken.webp",
