@@ -235,7 +235,7 @@
         <div class="sec-title"><b>MORE</b><span>ほかの練習</span></div>
         <div class="card flat more-list">
           <button class="more" id="weakGo"><i class="mi ng">${IC.target}</i><div class="grow"><div class="nm">ニガテ特訓</div><div class="ds">${weakN ? `ニガテが ${weakN}こ。選んで集中練習` : "テーマを選んで集中練習"}</div></div>${chev}</button>
-          <button class="more" id="gmGo"><i class="mi gm">${IC.sparkle}</i><div class="grow"><div class="nm">勉強ゲーム</div><div class="ds">活用一閃・時代絵巻。遊んで覚える</div></div>${chev}</button>
+          <button class="more" id="gmGo"><i class="mi gm">${IC.sparkle}</i><div class="grow"><div class="nm">勉強ゲーム</div><div class="ds">不規則動詞の活用練習・年表ならべ。遊びながら覚える</div></div>${chev}</button>
           <button class="more" id="ekGo"><i class="mi kk">${IC.gate}</i><div class="grow"><div class="nm">英検の門</div><div class="ds">${ekHomeLine()}</div></div>${chev}</button>
           <button class="more" id="kkGo"><i class="mi kk">${IC.gate}</i><div class="grow"><div class="nm">漢検の門</div><div class="ds">${kkHomeLine()}</div></div>${chev}</button>
           ${due ? `<button class="more" id="review"><i class="mi">${IC.redo}<b class="num">${due}</b></i><div class="grow"><div class="nm">出し直しの問題</div><div class="ds">前にまちがえた問題が ${due}問${(() => { const ru = Engine.reviewUnit(curSubj().id), uu = Engine.data.units.find(x => x.id === ru); return uu ? "。まずは「" + uu.name + "」から" : ""; })()}</div></div>${chev}</button>` : ""}

@@ -1,6 +1,6 @@
 /* BLACK RANK 勉強ゲーム（v1.45.0）
-   活用一閃：不規則動詞を60秒で。頭の1文字は最初から見えている
-   時代絵巻：出来事カードを古い順に並べて、裏返すと年・だれの・説明 */
+   不規則動詞の活用練習（中では「活用一閃」）：過去形・過去分詞を60秒で
+   年表ならべ（中では「時代絵巻」）：出来事カードを古い順に並べて、裏返すと年・だれの・説明 */
 (function () {
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
@@ -45,7 +45,7 @@
     ["set", "set", "set", "置く・決める"], ["shut", "shut", "shut", "閉める"], ["cost", "cost", "cost", "（お金が）かかる"]
   ];
   const vType = v => v[1] === v[0] && v[2] === v[0] ? "AAA" : v[2] === v[0] ? "ABA" : v[1] === v[2] ? "ABB" : "ABC";
-  const TYPE_NM = { ABC: "A-B-C 型　3つともちがう", ABB: "A-B-B 型　過去形と過去分詞が同じ", ABA: "A-B-A 型　過去分詞が原形にもどる", AAA: "A-A-A 型　3つとも同じ" };
+  const TYPE_NM = { ABC: "A-B-C 型：原形・過去形・過去分詞が3つともちがう形", ABB: "A-B-B 型：過去形と過去分詞が同じ形", ABA: "A-B-A 型：過去分詞が原形と同じ形にもどる", AAA: "A-A-A 型：3つとも同じ形" };
 
   /* ---------- データ：年表カード ---------- */
   // y:年 n:出来事 h:表のひとこと（年は書かない） w:だれの（vs で対立） d:裏の説明 e:巻
@@ -170,8 +170,8 @@
     const g = G(), eb = Math.max(0, ...Object.values(g.emaki.best));
     const lock = (nm, ds) => `<div class="gm-item lock"><div class="gm-ico">${LK}</div><div class="grow"><div class="nm">${nm}</div><div class="ds">${ds}</div></div><span class="gm-soon">つぎのアップデート</span></div>`;
     return `<div class="gm-banner"><div class="k en">GAMES ・ 遊んで覚える</div><div class="gm-banner-t">勉強ゲーム</div><div class="gm-banner-s">真夜中の平城京で、遊びながら覚える</div></div>
-      <button class="gm-item" id="gVerb"><div class="gm-ico eng">${SW}</div><div class="grow"><div class="nm">活用一閃</div><div class="ds">不規則動詞 ${VERBS.length}語を60秒で。頭の1文字が見えている</div></div><div class="gm-best"><span>最高</span><b class="num">${fmt(g.verb.best)}</b></div></button>
-      <button class="gm-item" id="gEmaki"><div class="gm-ico soc">${SC}</div><div class="grow"><div class="nm">時代絵巻</div><div class="ds">出来事を古い順に。裏返すと年とだれの戦いか</div></div><div class="gm-best"><span>最高</span><b class="num">${eb}<small>/${ROUNDS * PER}</small></b></div></button>
+      <button class="gm-item" id="gVerb"><div class="gm-ico eng">${SW}</div><div class="grow"><div class="nm">不規則動詞の活用練習</div><div class="ds">go → went → gone のような、不規則に変わる動詞の過去形と過去分詞を覚えるゲーム。中学で習う${VERBS.length}語</div></div><div class="gm-best"><span>最高</span><b class="num">${fmt(g.verb.best)}</b></div></button>
+      <button class="gm-item" id="gEmaki"><div class="gm-ico soc">${SC}</div><div class="grow"><div class="nm">年表ならべ</div><div class="ds">歴史の出来事を古い順に並べて、時代の流れを覚えるゲーム。カードの裏に年号と、だれの出来事かが書いてある</div></div><div class="gm-best"><span>最高</span><b class="num">${eb}<small>/${ROUNDS * PER}</small></b></div></button>
       <div class="sec-title"><b>SOON</b><span>準備中</span></div>
       ${lock("五重塔のぼり", "全教科の問題で塔をのぼる")}${lock("書き取りタイムアタック", "漢検4級の字を時間内に")}${lock("無礼者を探せ", "まちがった敬語を見つけて直す")}`;
   }
@@ -184,13 +184,16 @@
   function verbIntro() {
     const g = G();
     return `<div class="gm vb-intro">
-      <div class="gm-top"><button class="gm-x" id="gx" aria-label="もどる">${BACK}</button><div><div class="k en sub gm-kick">IRREGULAR VERBS</div><div class="gm-ttl">活用一閃</div></div></div>
+      <div class="gm-top"><button class="gm-x" id="gx" aria-label="もどる">${BACK}</button><div><div class="k en sub gm-kick">IRREGULAR VERBS</div><div class="gm-ttl">不規則動詞の活用練習</div></div></div>
       <div class="gm-hero"><img class="vb-hero-mm" src="img/games/tsukimaru_ken.webp" alt="" width="560" height="512"><div class="gm-hero-k en">60</div><div class="gm-hero-s">秒で、いくつ言えるか</div></div>
       <div class="card gm-rules">
-        <div><b>頭の1文字</b>は金色で見えている。続きを打つ</div>
-        <div>合っている字だけ入る。ちがう字は<b class="ng">ふるえて</b>入らない</div>
-        <div>ミスなしで続けると<b class="gold">コンボ</b>。点が上がる</div>
-        <div><b>もう1文字</b>を見るとコンボが半分</div>
+        <div class="gm-rules-h">遊び方</div>
+        <div>動詞の原形と意味が出ます（例：go 行く）。その<b>過去形</b>と<b>過去分詞</b>を、下のキーで打ちこみます。</div>
+        <div>どちらも<b>最初の1文字</b>は、はじめから金色で見えています。2文字目から打ちます。</div>
+        <div>正しい文字だけがマスに入ります。まちがった文字は入らず、マスが<b class="ng">朱色にふるえます</b>。</div>
+        <div>ヒントを使わず、まちがえずに続けて答えると<b class="gold">「連」</b>がふえて、1語の点が多くなります。</div>
+        <div>わからないときは<b>「もう1文字」</b>で次の文字が見えます（連は半分になります）。<b>「パス」</b>なら答えを見て次の語へ進みます。</div>
+        <div>終わると、まちがえた語の一覧が出ます。まちがえた語は、次に遊ぶとき多めに出ます。</div>
       </div>
       <div class="gm-bestline">自己ベスト <b class="num">${fmt(g.verb.best)}</b>　・　${g.verb.plays}回あそんだ</div>
       <button class="btn" id="vStart"><span class="sheen"></span>はじめる</button>
@@ -208,7 +211,7 @@
       <div class="gm-top"><button class="gm-x" id="gx" aria-label="やめる">${X}</button><div class="vb-bar" aria-hidden="true"><i><b class="vb-ember"></b></i></div><span class="vb-sec">60</span></div>
       <div class="vb-head"><div><div class="k en gm-kick">SCORE</div><div class="num vb-score">0</div></div><img class="vb-mm" src="img/games/tsukimaru_ken.webp" alt="" width="560" height="512"><div class="vb-combo"><div class="n">0</div><div class="k">連</div></div></div>
       <div class="vb-card" id="vCard"></div>
-      <div class="vb-hints"><button class="vb-hb" id="vHint">もう1文字<small>コンボ半分</small></button><button class="vb-hb" id="vType">型を見る<small id="vTypeS">A-B-B など</small></button></div>
+      <div class="vb-hints"><button class="vb-hb" id="vHint">もう1文字<small>連が半分</small></button><button class="vb-hb" id="vType">変わり方を見る<small id="vTypeS">A-B-C など</small></button></div>
       <div class="vb-log" id="vLog"></div>
       <div class="vb-kb" id="vKb">${["qwertyuiop", "asdfghjkl", "_zxcvbnm<"].map(r => `<div class="vb-kr">${[...r].map(c => c === "_" ? '<button class="vb-k w" data-k="pass">パス</button>' : c === "<" ? '<button class="vb-k w" data-k="bs" aria-label="1文字もどす">もどす</button>' : `<button class="vb-k" data-k="${c}">${c}</button>`).join("")}</div>`).join("")}</div>
       <div class="vb-count" id="vCount"></div>
@@ -232,7 +235,7 @@
   function vNext() {
     const v = V.list[V.idx++ % V.list.length];
     V.cur = { v, slot: 0, t: [v[1][0], v[2][0]], src: [["g"], ["g"]], done: [false, false], miss: false, hint: false, showType: false, passed: false };
-    $("#vTypeS", V.root).textContent = "A-B-B など";
+    $("#vTypeS", V.root).textContent = "A-B-C など";
     vPaint();
     const cd = $("#vCard", V.root); cd.classList.remove("in"); void cd.offsetWidth; cd.classList.add("in");
   }
@@ -383,8 +386,8 @@
   function emakiPick() {
     const g = G();
     return `<div class="gm em-pick">
-      <div class="gm-top"><button class="gm-x" id="gx" aria-label="もどる">${BACK}</button><div><div class="k en sub gm-kick">TIMELINE</div><div class="gm-ttl">時代絵巻</div></div></div>
-      <p class="sub" style="margin:4px 2px 16px;font-size:14px;line-height:1.7">4枚のカードを古い順に並べて、裏返す。${ROUNDS}巻で1回。年号はカードの表には書いていない。</p>
+      <div class="gm-top"><button class="gm-x" id="gx" aria-label="もどる">${BACK}</button><div><div class="k en sub gm-kick">TIMELINE</div><div class="gm-ttl">年表ならべ</div></div></div>
+      <div class="em-how"><div class="gm-rules-h">遊び方</div><div>歴史の出来事が書かれたカードが4枚出ます。古い出来事が上になるように、カードを指で動かして並べかえます。</div><div>並べたら「確定して裏返す」を押します。カードの裏には年号と、だれの出来事か（だれとだれの戦いか）が書いてあります。合っていれば緑の「正」、位置がちがえば朱の「逆」が押され、正しい順に並びなおします。</div><div>これを${ROUNDS}回くり返して1回の遊びです（全部で${ROUNDS * PER}枚）。まず時代を選んでください。</div></div>
       <div class="em-eras">${ERAS.map(e => { const n = e.id === "all" ? EV.length : EV.filter(x => x.e === e.id).length, b = g.emaki.best[e.id];
         return `<button class="em-era" data-era="${e.id}">${e.img ? `<i class="em-era-img" style="background-image:url(img/games/${e.img}.webp)"></i>` : ""}<div class="grow"><div class="nm">${e.nm}</div><div class="ds">${e.ds} ・ ${n}枚</div></div><div class="gm-best"><span>最高</span><b class="num">${b == null ? "-" : b}<small>/${ROUNDS * PER}</small></b></div></button>`; }).join("")}</div>
     </div>`;
@@ -408,8 +411,8 @@
   const whoHTML = w => w.map(x => x === "vs" ? '<span class="em-vs">vs</span>' : `<span class="em-who">${esc(x)}</span>`).join("");
   function emakiPlayHTML() {
     return `<div class="gm em">
-      <div class="gm-top"><button class="gm-x" id="gx" aria-label="やめる">${X}</button><div><div class="k en sub gm-kick">TIMELINE ・ ${ERAS.find(e => e.id === E.era).nm}</div><div class="gm-ttl">時代絵巻</div></div><span class="em-prog" id="eProg"></span></div>
-      <div class="em-inst" id="eInst">古いものを上に。カードをつかんで動かす</div>
+      <div class="gm-top"><button class="gm-x" id="gx" aria-label="やめる">${X}</button><div><div class="k en sub gm-kick">TIMELINE ・ ${ERAS.find(e => e.id === E.era).nm}</div><div class="gm-ttl">年表ならべ</div></div><span class="em-prog" id="eProg"></span></div>
+      <div class="em-inst" id="eInst">古い出来事が上になるように、カードを指で動かして並べかえる</div>
       <div class="em-stage" id="eStage" style="height:${PER * (CH + GAP) - GAP}px"><div class="em-axis"><span class="o">古い</span><span class="n">新しい</span></div></div>
       <div class="em-foot" id="eFoot"><button class="btn" id="eGo"><span class="sheen"></span>確定して裏返す</button></div>
     </div>`;
@@ -417,7 +420,7 @@
   function emRound() {
     E.cards = emPickRound(E.era); E.phase = "order";
     $("#eProg", E.root).innerHTML = `第${KN[E.round + 1]}巻<small> / ${KN[ROUNDS]}</small>`;
-    $("#eInst", E.root).textContent = "古いものを上に。カードをつかんで動かす";
+    $("#eInst", E.root).textContent = "古い出来事が上になるように、カードを指で動かして並べかえる";
     const st = $("#eStage", E.root);
     $$(".em-card,.em-gap,.em-dot", st).forEach(x => x.remove());
     E.cards.forEach((c, i) => {
@@ -483,7 +486,7 @@
         if (perfect) { SFX.play("ordDone"); const r = $("#eStage", E.root).getBoundingClientRect(); BR.sparks && BR.sparks(r.left + r.width / 2, r.top + 40, "var(--gold)", 22); }
         $("#eInst", E.root).innerHTML = perfect ? '<b class="gold">4枚とも正しい</b>　年と「だれの」を読んでおこう' : `<b>${ok} / ${E.cards.length}</b>　朱色のカードが正しい場所へ動いた`;
         const last = E.round + 1 >= ROUNDS;
-        $("#eFoot", E.root).innerHTML = `<button class="btn" id="eNext"><span class="sheen"></span>${last ? "結果を見る" : "つぎの巻"}</button>`;
+        $("#eFoot", E.root).innerHTML = `<button class="btn" id="eNext"><span class="sheen"></span>${last ? "結果を見る" : "つぎの4枚"}</button>`;
         $("#eNext", E.root).onclick = () => { if (last) emOver(); else { E.round++; emRound(); } };
         BR.bindPress && BR.bindPress(E.root);
       }, perfect ? 100 : 520);
