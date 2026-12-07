@@ -113,6 +113,56 @@
    "focus": "2027-01-31"
   },
   {
+   "id": "ek2-conv",
+   "subject": "eng",
+   "stage": "英検準2級",
+   "name": "会話文",
+   "sub": "大問2の形・会話の流れをつかむ",
+   "weak": false,
+   "status": "open",
+   "focus": "2027-01-31"
+  },
+  {
+   "id": "ek2-cloze",
+   "subject": "eng",
+   "stage": "英検準2級",
+   "name": "長文の空所",
+   "sub": "大問3の形・話の流れとつなぎの言葉",
+   "weak": false,
+   "status": "open",
+   "focus": "2027-01-31"
+  },
+  {
+   "id": "ek2-read",
+   "subject": "eng",
+   "stage": "英検準2級",
+   "name": "長文の内容",
+   "sub": "大問4の形・Eメールと説明文",
+   "weak": false,
+   "status": "open",
+   "focus": "2027-01-31"
+  },
+  {
+   "id": "ek2-mail",
+   "subject": "eng",
+   "stage": "英検準2級",
+   "name": "英作文 Eメール",
+   "sub": "返信メールの型・質問の作り方",
+   "weak": false,
+   "status": "open",
+   "focus": "2027-01-31"
+  },
+  {
+   "id": "ek2-op",
+   "subject": "eng",
+   "stage": "英検準2級",
+   "name": "英作文 意見",
+   "sub": "意見と理由2つの型",
+   "weak": false,
+   "status": "open",
+   "focus": "2027-01-31"
+  },
+  {
    "id": "s2-weather",
    "subject": "sci",
    "stage": "中2いまの学年",
@@ -9536,7 +9586,8 @@
    "e": "advice ＝「助言・アドバイス」。数えられない名詞なので an advice とは言わず、some advice / a piece of advice と言う。経験は experience、機会は chance、理由は reason。",
    "steps": 1,
    "novel": 0,
-   "unit": "eiken-p2-vocab"
+   "unit": "eiken-p2-vocab",
+   "wd": "advice"
   },
   {
    "id": "EV1-02",
@@ -9558,7 +9609,8 @@
    "e": "environment ＝「環境」。protect the environment（環境を守る）でよく出る。政府は government、道具は tool、天気は weather。",
    "steps": 1,
    "novel": 0,
-   "unit": "eiken-p2-vocab"
+   "unit": "eiken-p2-vocab",
+   "wd": "environment"
   },
   {
    "id": "EV1-03",
@@ -9580,7 +9632,8 @@
    "e": "reduce ＝「減らす」。reduce garbage（ごみを減らす）。集めるは collect、守るは protect、比べるは compare。",
    "steps": 1,
    "novel": 0,
-   "unit": "eiken-p2-vocab"
+   "unit": "eiken-p2-vocab",
+   "wd": "reduce"
   },
   {
    "id": "EV1-04",
@@ -9602,7 +9655,8 @@
    "e": "prepare ＝「準備する」。prepare for 〜 ＝「〜の準備をする」。修理するは repair、説明するは explain、予約するは reserve。",
    "steps": 1,
    "novel": 0,
-   "unit": "eiken-p2-vocab"
+   "unit": "eiken-p2-vocab",
+   "wd": "prepare"
   },
   {
    "id": "EV1-05",
@@ -9624,7 +9678,8 @@
    "e": "necessary ＝「必要な」。It is necessary to sleep well.（よく眠ることが必要だ）。便利なは convenient、危険なは dangerous、有名なは famous。",
    "steps": 1,
    "novel": 0,
-   "unit": "eiken-p2-vocab"
+   "unit": "eiken-p2-vocab",
+   "wd": "necessary"
   },
   {
    "id": "EV1-06",
@@ -9646,7 +9701,8 @@
    "e": "suddenly ＝「突然、急に」。Suddenly it began to rain.（突然雨がふりだした）。ついには finally、ふつうは usually、たぶんは maybe / probably。",
    "steps": 1,
    "novel": 0,
-   "unit": "eiken-p2-vocab"
+   "unit": "eiken-p2-vocab",
+   "wd": "suddenly"
   },
   {
    "id": "EV1-07",
@@ -9668,7 +9724,8 @@
    "e": "look for 〜 ＝「〜をさがす」。〜の世話をするは look after 〜、〜を楽しみに待つは look forward to 〜、〜を見上げるは look up at 〜。look の熟語はセットで覚えよう。",
    "steps": 1,
    "novel": 0,
-   "unit": "eiken-p2-vocab"
+   "unit": "eiken-p2-vocab",
+   "wd": "look for"
   },
   {
    "id": "EV1-08",
@@ -9690,7 +9747,8 @@
    "e": "be proud of 〜 ＝「〜をほこりに思う」。〜を心配するは be worried about 〜、〜にあきるは be tired of 〜、〜でいっぱいだは be full of 〜。",
    "steps": 1,
    "novel": 0,
-   "unit": "eiken-p2-vocab"
+   "unit": "eiken-p2-vocab",
+   "wd": "be proud of"
   },
   {
    "id": "EV1-09",
@@ -9712,7 +9770,8 @@
    "e": "as soon as 〜 ＝「〜するとすぐに」。〜するまでは until 〜、〜する前には before 〜、〜だけれどもは though 〜。",
    "steps": 1,
    "novel": 0,
-   "unit": "eiken-p2-vocab"
+   "unit": "eiken-p2-vocab",
+   "wd": "as soon as"
   },
   {
    "id": "EV1-10",
@@ -9734,7 +9793,8 @@
    "e": "give up 〜 ＝「〜をあきらめる、やめる」。Don't give up!（あきらめないで！）。〜を配るは hand out 〜、〜をつかまえるは catch。",
    "steps": 1,
    "novel": 0,
-   "unit": "eiken-p2-vocab"
+   "unit": "eiken-p2-vocab",
+   "wd": "give up"
   },
   {
    "id": "EV2-01",
@@ -9756,7 +9816,8 @@
    "e": "destination ＝「目的地、行き先」。a popular destination for tourists ＝「観光客に人気の行き先」。direction は「方向」、decision は「決定」、distance は「きょり」。d で始まる似た単語にまどわされないように。",
    "steps": 1,
    "novel": 0,
-   "unit": "eiken-p2-vocab"
+   "unit": "eiken-p2-vocab",
+   "wd": "destination"
   },
   {
    "id": "EV2-02",
@@ -9778,7 +9839,8 @@
    "e": "price ＝「値段」。The price is high.（値段が高い）。値段には expensive より high / low を使うことが多い。rule は「規則」、sign は「標識・合図」、voice は「声」。",
    "steps": 1,
    "novel": 0,
-   "unit": "eiken-p2-vocab"
+   "unit": "eiken-p2-vocab",
+   "wd": "price"
   },
   {
    "id": "EV2-03",
@@ -9800,7 +9862,8 @@
    "e": "explain ＝「説明する」。explain how to 〜 ＝「〜のしかたを説明する」。invent は「発明する」、collect は「集める」、protect は「守る」。",
    "steps": 1,
    "novel": 0,
-   "unit": "eiken-p2-vocab"
+   "unit": "eiken-p2-vocab",
+   "wd": "explain"
   },
   {
    "id": "EV2-04",
@@ -9822,7 +9885,8 @@
    "e": "save ＝「節約する、たくわえる」。save water ＝「水を節約する」。waste は「むだにする」で反対の意味。spend は（お金・時間を）「使う」、borrow は「借りる」。",
    "steps": 1,
    "novel": 0,
-   "unit": "eiken-p2-vocab"
+   "unit": "eiken-p2-vocab",
+   "wd": "save"
   },
   {
    "id": "EV2-05",
@@ -9844,7 +9908,8 @@
    "e": "difficult ＝「難しい」。too difficult for me ＝「私には難しすぎる」。delicious は「おいしい」、polite は「礼儀正しい」、crowded は「混んでいる」。",
    "steps": 1,
    "novel": 0,
-   "unit": "eiken-p2-vocab"
+   "unit": "eiken-p2-vocab",
+   "wd": "difficult"
   },
   {
    "id": "EV2-06",
@@ -9866,7 +9931,8 @@
    "e": "crowded ＝「混雑した」。so I couldn't sit down（だからすわれなかった）の理由になる。empty は「からっぽの」で反対の意味。quiet は「静かな」、cheap は「安い」。",
    "steps": 1,
    "novel": 0,
-   "unit": "eiken-p2-vocab"
+   "unit": "eiken-p2-vocab",
+   "wd": "crowded"
   },
   {
    "id": "EV2-07",
@@ -9888,7 +9954,8 @@
    "e": "as a result ＝「その結果」。前の文が原因、後ろの文が結果になる。for example（たとえば）、in fact（実は）、on time（時間どおりに）とまぜないように。",
    "steps": 1,
    "novel": 0,
-   "unit": "eiken-p2-vocab"
+   "unit": "eiken-p2-vocab",
+   "wd": "as a result"
   },
   {
    "id": "EV2-08",
@@ -9910,7 +9977,8 @@
    "e": "take care of 〜 ＝「〜の世話をする」。look after 〜 と同じ意味。Take care.（気をつけてね）も同じ take care。",
    "steps": 1,
    "novel": 0,
-   "unit": "eiken-p2-vocab"
+   "unit": "eiken-p2-vocab",
+   "wd": "take care of"
   },
   {
    "id": "EV2-09",
@@ -9932,7 +10000,8 @@
    "e": "be good at 〜 ＝「〜が得意だ」。at のあとに動詞を置くときは動名詞（playing）。反対は be poor at 〜（〜が苦手だ）。",
    "steps": 1,
    "novel": 0,
-   "unit": "eiken-p2-vocab"
+   "unit": "eiken-p2-vocab",
+   "wd": "be good at"
   },
   {
    "id": "EV2-10",
@@ -9954,7 +10023,8 @@
    "e": "first of all ＝「まず最初に」。話の順番を表すときに使う。Then（それから）、Finally（最後に）と組で使うことが多い。at first は「最初は（でも後で変わった）」で、意味がちがう。",
    "steps": 1,
    "novel": 0,
-   "unit": "eiken-p2-vocab"
+   "unit": "eiken-p2-vocab",
+   "wd": "first of all"
   },
   {
    "id": "EV3-01",
@@ -9976,7 +10046,8 @@
    "e": "experience ＝「経験」。It was a great experience.（すばらしい経験だった）。exercise は「運動」、example は「例」、exam は「試験」。ex- の単語はまちがえやすい。",
    "steps": 1,
    "novel": 0,
-   "unit": "eiken-p2-vocab"
+   "unit": "eiken-p2-vocab",
+   "wd": "experience"
   },
   {
    "id": "EV3-02",
@@ -9998,7 +10069,8 @@
    "e": "borrow ＝「借りる」。Can I borrow 〜? ＝「〜を借りてもいい？」。lend は「貸す」で、Can you lend me 〜?（〜を貸してくれる？）の形になる。主語がだれかを見て決めよう。",
    "steps": 1,
    "novel": 0,
-   "unit": "eiken-p2-vocab"
+   "unit": "eiken-p2-vocab",
+   "wd": "borrow"
   },
   {
    "id": "EV3-03",
@@ -10020,7 +10092,8 @@
    "e": "free ＝「ひまな、自由な」。Are you free 〜? ＝「〜はひま？」。B の I have no plans.（予定がない）に合う。busy（いそがしい）は反対の意味。",
    "steps": 1,
    "novel": 0,
-   "unit": "eiken-p2-vocab"
+   "unit": "eiken-p2-vocab",
+   "wd": "free"
   },
   {
    "id": "EV3-04",
@@ -10042,7 +10115,8 @@
    "e": "look for 〜 ＝「〜をさがす」。look after 〜 は「〜の世話をする」、look at 〜 は「〜を見る」、look like 〜 は「〜に似ている」。",
    "steps": 1,
    "novel": 0,
-   "unit": "eiken-p2-vocab"
+   "unit": "eiken-p2-vocab",
+   "wd": "look for"
   },
   {
    "id": "EV3-05",
@@ -10064,7 +10138,8 @@
    "e": "be worried about 〜 ＝「〜を心配している」。Don't worry about it.（気にしないで）の about と同じ。",
    "steps": 1,
    "novel": 0,
-   "unit": "eiken-p2-vocab"
+   "unit": "eiken-p2-vocab",
+   "wd": "be worried about"
   },
   {
    "id": "EV3-06",
@@ -10086,7 +10161,8 @@
    "e": "and so on ＝「〜など」。例をならべた最後につける。and so forth も同じ意味。",
    "steps": 1,
    "novel": 0,
-   "unit": "eiken-p2-vocab"
+   "unit": "eiken-p2-vocab",
+   "wd": "and so on"
   },
   {
    "id": "EV3-07",
@@ -10137,7 +10213,8 @@
    "e": "I am interested in Japanese history. be interested in 〜 ＝「〜に興味がある」。interesting（おもしろい）ではなく interested を使う。",
    "steps": 2,
    "novel": 0,
-   "unit": "eiken-p2-vocab"
+   "unit": "eiken-p2-vocab",
+   "wd": "be interested in"
   },
   {
    "id": "EV3-08",
@@ -10193,7 +10270,8 @@
    "e": "I am looking forward to seeing you. look forward to 〜 ＝「〜を楽しみに待つ」。この to は前置詞なので、あとの動詞は 〜ing（seeing）になる。to see にしないように注意。",
    "steps": 3,
    "novel": 0,
-   "unit": "eiken-p2-vocab"
+   "unit": "eiken-p2-vocab",
+   "wd": "look forward to"
   },
   {
    "id": "EV3-09",
@@ -10215,7 +10293,8 @@
    "e": "miss ＝「（乗り物に）乗りおくれる、のがす」。I don't want to miss the train.（電車に乗りおくれたくない）。catch the train は「電車に間に合う」で反対の意味になる。",
    "steps": 1,
    "novel": 0,
-   "unit": "eiken-p2-vocab"
+   "unit": "eiken-p2-vocab",
+   "wd": "miss"
   },
   {
    "id": "EV3-10",
@@ -10237,7 +10316,8 @@
    "e": "cool ＝「冷めた、すずしい」。It will be cool soon.（すぐに冷めるよ）。spicy は「からい」、sweet は「あまい」、heavy は「重い」。",
    "steps": 1,
    "novel": 0,
-   "unit": "eiken-p2-vocab"
+   "unit": "eiken-p2-vocab",
+   "wd": "cool"
   },
   {
    "id": "EV4-01",
@@ -10259,7 +10339,8 @@
    "e": "advice ＝「助言」（名詞）。advise ＝「助言する」（動詞）。つづりが1文字ちがいで、名詞は c、動詞は s。advance は「前進」、adventure は「冒険」。",
    "steps": 2,
    "novel": 1,
-   "unit": "eiken-p2-vocab"
+   "unit": "eiken-p2-vocab",
+   "wd": "advice"
   },
   {
    "id": "EV4-02",
@@ -10285,7 +10366,8 @@
    "e": "borrow は「借りる」なので合わない。「（人に）〜を貸す」は lend（人）（物）。正しくは Could you lend me your pen?（ペンを貸してくれませんか）。自分が主語なら Could I borrow your pen? でも OK。",
    "steps": 2,
    "novel": 1,
-   "unit": "eiken-p2-vocab"
+   "unit": "eiken-p2-vocab",
+   "wd": "lend"
   },
   {
    "id": "EV4-03",
@@ -10307,7 +10389,8 @@
    "e": "raise ＝「〜を上げる」（あとに目的語が来る）。rise ＝「（太陽などが）上がる」（目的語なし）。The sun rises. / Raise your hand. rose は rise の過去形。",
    "steps": 2,
    "novel": 1,
-   "unit": "eiken-p2-vocab"
+   "unit": "eiken-p2-vocab",
+   "wd": "raise"
   },
   {
    "id": "EV4-04",
@@ -10329,7 +10412,8 @@
    "e": "boring ＝「（物が）たいくつな」。bored ＝「（人が）たいくつしている」。主語が映画なので boring。so 〜 that … ＝「とても〜なので…」。",
    "steps": 2,
    "novel": 1,
-   "unit": "eiken-p2-vocab"
+   "unit": "eiken-p2-vocab",
+   "wd": "boring"
   },
   {
    "id": "EV4-05",
@@ -10358,7 +10442,8 @@
    "e": "人が「わくわくしている」は excited。exciting は「（物事が）わくわくさせる」。正しくは I was very excited when I heard the news.（その知らせを聞いてとてもわくわくした）。",
    "steps": 2,
    "novel": 1,
-   "unit": "eiken-p2-vocab"
+   "unit": "eiken-p2-vocab",
+   "wd": "excited"
   },
   {
    "id": "EV4-06",
@@ -10380,7 +10465,8 @@
    "e": "hard ＝「一生けんめいに」（副詞）。study hard ＝「一生けんめい勉強する」。hardly は「ほとんど〜ない」で、He hardly studied. は「ほとんど勉強しなかった」。difficult、strong は形容詞なので study のあとに置けない。",
    "steps": 2,
    "novel": 1,
-   "unit": "eiken-p2-vocab"
+   "unit": "eiken-p2-vocab",
+   "wd": "hard"
   },
   {
    "id": "EV4-07",
@@ -10402,7 +10488,8 @@
    "e": "look after 〜 ＝「〜の世話をする」。take after 〜 は「（親など）に似ている」、run after 〜 は「〜を追いかける」。after がつく熟語は意味がちがうので注意。",
    "steps": 2,
    "novel": 1,
-   "unit": "eiken-p2-vocab"
+   "unit": "eiken-p2-vocab",
+   "wd": "look after"
   },
   {
    "id": "EV4-08",
@@ -10429,7 +10516,8 @@
    "e": "be famous for 〜 ＝「〜で有名だ」。正しくは Japan is famous for its beautiful mountains.（日本は美しい山で有名だ）。be full of 〜（〜でいっぱい）とまぜないように。",
    "steps": 2,
    "novel": 1,
-   "unit": "eiken-p2-vocab"
+   "unit": "eiken-p2-vocab",
+   "wd": "be famous for"
   },
   {
    "id": "EV4-09",
@@ -10451,7 +10539,8 @@
    "e": "be made of 〜 ＝「〜（見てわかる材料）でできている」。Cheese is made from milk.（チーズは牛乳から作られる）のように、材料の形が変わるときは from。by は「〜によって（人）」。",
    "steps": 2,
    "novel": 1,
-   "unit": "eiken-p2-vocab"
+   "unit": "eiken-p2-vocab",
+   "wd": "be made of"
   },
   {
    "id": "EV4-10",
@@ -10473,7 +10562,8 @@
    "e": "according to 〜 ＝「〜によると」。情報の出どころを言うときに使う。thanks to 〜 は「〜のおかげで」、instead of 〜 は「〜のかわりに」、because of 〜 は「〜のせいで」。",
    "steps": 2,
    "novel": 1,
-   "unit": "eiken-p2-vocab"
+   "unit": "eiken-p2-vocab",
+   "wd": "according to"
   },
   {
    "id": "W1-01",
@@ -53951,6 +54041,3001 @@
     "字の形：腕＝月＋宛"
    ],
    "e": "<b>腕力</b>が強い<br><b>腕力</b>（わんりょく）＝うでの力。<br><b>形</b>：腕＝月＋宛"
+  },
+  {
+   "id": "EW-01",
+   "lv": 1,
+   "a": "b",
+   "k": "名詞",
+   "t": "（　）に入るものは？<span class=\"e\">I want to have an (　　) to study abroad someday.</span>",
+   "c": [
+    "ingredient",
+    "audience",
+    "opportunity",
+    "population"
+   ],
+   "ans": 2,
+   "wd": "opportunity",
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "外国で勉強する「何」がほしい？",
+    "chance と同じ意味の、少し長い単語。"
+   ],
+   "e": "opportunity ＝「機会」。an opportunity to 〜 ＝「〜する機会」。訳：いつか留学する機会がほしい。ingredient は「材料」、audience は「観客」、population は「人口」。",
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EW-02",
+   "lv": 1,
+   "a": "b",
+   "k": "動詞",
+   "t": "（　）に入るものは？<span class=\"e\">Wearing a helmet can (　　) serious injuries.</span>",
+   "c": [
+    "attend",
+    "invent",
+    "describe",
+    "prevent"
+   ],
+   "ans": 3,
+   "wd": "prevent",
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "ヘルメットは、大けがを「どうする」？",
+    "「起こらないようにする」という動詞。"
+   ],
+   "e": "prevent ＝「防ぐ」。訳：ヘルメットをかぶると大けがを防げる。invent は「発明する」、attend は「出席する」、describe は「説明する・描写する」。",
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EW-03",
+   "lv": 1,
+   "a": "b",
+   "k": "形容詞・副詞",
+   "t": "（　）に入るものは？<span class=\"e\">Excuse me. Is this seat (　　)? I'd like to sit here.</span>",
+   "c": [
+    "nervous",
+    "available",
+    "local",
+    "ancient"
+   ],
+   "ans": 1,
+   "wd": "available",
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "座りたい人が、席について聞いている。",
+    "「使える・空いている」という意味の形容詞。"
+   ],
+   "e": "available ＝「利用できる・空いている」。訳：すみません、この席は空いていますか。ancient は「古代の」、nervous は「緊張して」、local は「地元の」。",
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EW-04",
+   "lv": 1,
+   "a": "b",
+   "k": "形容詞・副詞",
+   "t": "（　）に入るものは？<span class=\"e\">I love fruit, (　　) strawberries. I eat them every day.</span>",
+   "c": [
+    "unfortunately",
+    "especially",
+    "recently",
+    "instead"
+   ],
+   "ans": 1,
+   "wd": "especially",
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "果物が好き。その中でもイチゴは？",
+    "「とくに」という意味の副詞。"
+   ],
+   "e": "especially ＝「とくに」。訳：果物が好きで、とくにイチゴが好き。unfortunately は「残念ながら」、instead は「その代わりに」、recently は「最近」。",
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EW-05",
+   "lv": 1,
+   "a": "b",
+   "k": "熟語（動詞＋前置詞など）",
+   "t": "（　）に入るものは？<span class=\"e\">Many students will (　　) part in the speech contest.</span>",
+   "c": [
+    "have",
+    "take",
+    "get",
+    "make"
+   ],
+   "ans": 1,
+   "wd": "take part in",
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "「〜に参加する」という熟語。",
+    "(　) part in 〜 の形。"
+   ],
+   "e": "take part in 〜 ＝「〜に参加する」。join とほぼ同じ意味。訳：多くの生徒がスピーチコンテストに参加する。",
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EW-06",
+   "lv": 1,
+   "a": "b",
+   "k": "熟語（動詞＋前置詞など）",
+   "t": "（　）に入るものは？<span class=\"e\">Ken (　　) up with a great idea for the school festival.</span>",
+   "c": [
+    "gave",
+    "came",
+    "went",
+    "got"
+   ],
+   "ans": 1,
+   "wd": "come up with",
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "いいアイデアを「思いついた」。",
+    "(　) up with 〜 ＝「〜を思いつく」。"
+   ],
+   "e": "come up with 〜 ＝「（考えなど）を思いつく」。訳：ケンは文化祭のためのすばらしいアイデアを思いついた。give up は「あきらめる」。",
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EW-07",
+   "lv": 1,
+   "a": "b",
+   "k": "名詞",
+   "t": "（　）に入るものは？<span class=\"e\">The (　　) of this city is about 50,000.</span>",
+   "c": [
+    "purpose",
+    "solution",
+    "temperature",
+    "population"
+   ],
+   "ans": 3,
+   "wd": "population",
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "この市の「何」が約5万？",
+    "住んでいる人の数のこと。"
+   ],
+   "e": "population ＝「人口」。訳：この市の人口は約5万人だ。temperature は「温度」、purpose は「目的」、solution は「解決策」。",
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EW-08",
+   "lv": 1,
+   "a": "b",
+   "k": "動詞",
+   "t": "（　）に入るものは？<span class=\"e\">I (　　) this book to you. It's very interesting.</span>",
+   "c": [
+    "remind",
+    "repair",
+    "receive",
+    "recommend"
+   ],
+   "ans": 3,
+   "wd": "recommend",
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "おもしろい本を、相手に「どうする」？",
+    "「すすめる」という動詞。"
+   ],
+   "e": "recommend ＝「すすめる」。recommend A to B ＝「AをBにすすめる」。訳：この本をあなたにすすめるよ。receive は「受け取る」、remind は「思い出させる」、repair は「修理する」。",
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EW-09",
+   "lv": 1,
+   "a": "b",
+   "k": "形容詞・副詞",
+   "t": "（　）に入るものは？<span class=\"e\">This store is open 24 hours, so it is very (　　).</span>",
+   "c": [
+    "convenient",
+    "honest",
+    "ancient",
+    "silent"
+   ],
+   "ans": 0,
+   "wd": "convenient",
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "24時間開いている店は？",
+    "「便利な」という形容詞。"
+   ],
+   "e": "convenient ＝「便利な」。訳：この店は24時間開いているので、とても便利だ。honest は「正直な」、silent は「静かな」。",
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EW-10",
+   "lv": 1,
+   "a": "b",
+   "k": "熟語（be＋形容詞＋前置詞）",
+   "t": "（　）に入るものは？<span class=\"e\">Kyoto is famous (　　) its old temples.</span>",
+   "c": [
+    "at",
+    "for",
+    "to",
+    "with"
+   ],
+   "ans": 1,
+   "wd": "be famous for",
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "「〜で有名だ」という熟語。",
+    "be famous (　) 〜。"
+   ],
+   "e": "be famous for 〜 ＝「〜で有名だ」。訳：京都は古いお寺で有名だ。",
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EW-11",
+   "lv": 2,
+   "a": "o",
+   "k": "名詞",
+   "t": "（　）に入るものは？<span class=\"e\">Please read the (　　) carefully before you use this machine.</span>",
+   "c": [
+    "ingredients",
+    "instructions",
+    "audiences",
+    "invitations"
+   ],
+   "ans": 1,
+   "wd": "instruction",
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "機械を使う前に、注意して読むものは？",
+    "使い方が書いてあるもの。"
+   ],
+   "e": "instructions ＝「説明書・指示」。訳：この機械を使う前に、説明書をよく読んでください。invitation は「招待（状）」、ingredient は「材料」。",
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EW-12",
+   "lv": 2,
+   "a": "o",
+   "k": "動詞",
+   "t": "（　）に入るものは？<span class=\"e\">The teacher asked us to (　　) our favorite place in English.</span>",
+   "c": [
+    "decide",
+    "deliver",
+    "describe",
+    "delay"
+   ],
+   "ans": 2,
+   "wd": "describe",
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "好きな場所を英語で「どうする」？",
+    "どんな場所か、ことばで伝える動詞。"
+   ],
+   "e": "describe ＝「説明する・描写する」。訳：先生は、好きな場所を英語で説明するように言った。decide は「決める」、deliver は「配達する」、delay は「遅らせる」。",
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EW-13",
+   "lv": 2,
+   "a": "o",
+   "k": "形容詞・副詞",
+   "t": "（　）に入るものは？<span class=\"e\">My grandfather is very (　　). He still swims every morning at 80.</span>",
+   "c": [
+    "absent",
+    "afraid",
+    "active",
+    "awake"
+   ],
+   "ans": 2,
+   "wd": "active",
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "80才でも毎朝泳ぐ人は？",
+    "「活動的な・元気に動く」。"
+   ],
+   "e": "active ＝「活動的な」。訳：祖父はとても活動的で、80才でも毎朝泳いでいる。absent は「欠席の」、awake は「目が覚めて」、afraid は「こわがって」。",
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EW-14",
+   "lv": 2,
+   "a": "o",
+   "k": "形容詞・副詞",
+   "t": "（　）に入るものは？<span class=\"e\">I didn't go to the party. (　　), I stayed home and read a book.</span>",
+   "c": [
+    "Instead",
+    "Especially",
+    "Recently",
+    "Finally"
+   ],
+   "ans": 0,
+   "wd": "instead",
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "パーティーに行かず、そのかわりに？",
+    "「その代わりに」という副詞。"
+   ],
+   "e": "instead ＝「その代わりに」。訳：パーティーには行かなかった。その代わりに家で本を読んだ。finally は「ついに」。",
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EW-15",
+   "lv": 2,
+   "a": "o",
+   "k": "熟語（動詞＋前置詞など）",
+   "t": "（　）に入るものは？<span class=\"e\">We (　　) out of milk, so I went to the store.</span>",
+   "c": [
+    "came",
+    "ran",
+    "gave",
+    "fell"
+   ],
+   "ans": 1,
+   "wd": "run out of",
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "牛乳が「なくなった」から買いに行った。",
+    "(　) out of 〜 ＝「〜を切らす」。"
+   ],
+   "e": "run out of 〜 ＝「〜を使い切る・切らす」（ran は run の過去形）。訳：牛乳を切らしたので、店に行った。",
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EW-16",
+   "lv": 2,
+   "a": "o",
+   "k": "熟語（動詞＋前置詞など）",
+   "t": "（　）に入るものは？<span class=\"e\">Please (　　) off your shoes before you enter the room.</span>",
+   "c": [
+    "turn",
+    "get",
+    "put",
+    "take"
+   ],
+   "ans": 3,
+   "wd": "take off",
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "部屋に入る前に、くつを？",
+    "「ぬぐ」は (　) off。"
+   ],
+   "e": "take off ＝「（服・くつを）ぬぐ」。反対は put on（着る・はく）。訳：部屋に入る前にくつをぬいでください。",
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EW-17",
+   "lv": 2,
+   "a": "o",
+   "k": "名詞",
+   "t": "（　）に入るものは？<span class=\"e\">The (　　) was very excited at the end of the concert.</span>",
+   "c": [
+    "experience",
+    "audience",
+    "population",
+    "environment"
+   ],
+   "ans": 1,
+   "wd": "audience",
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "コンサートの最後に盛り上がったのは？",
+    "コンサートを見に来た人たちをまとめて言う語。"
+   ],
+   "e": "audience ＝「観客・聴衆」。訳：コンサートの最後、観客はとても盛り上がった。",
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EW-18",
+   "lv": 2,
+   "a": "o",
+   "k": "動詞",
+   "t": "（　）に入るものは？<span class=\"e\">Did you (　　) the meeting yesterday?</span>",
+   "c": [
+    "agree",
+    "arrive",
+    "attend",
+    "appear"
+   ],
+   "ans": 2,
+   "wd": "attend",
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "会議に「出席した」？",
+    "あとにすぐ the meeting が来る（前置詞なし）。"
+   ],
+   "e": "attend ＝「出席する」。attend the meeting のように前置詞はいらない。arrive は arrive at 〜、agree は agree with 〜 の形になる。",
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EW-19",
+   "lv": 2,
+   "a": "o",
+   "k": "形容詞・副詞",
+   "t": "（　）に入るものは？<span class=\"e\">This bag is (　　) to mine. They look almost the same.</span>",
+   "c": [
+    "regular",
+    "popular",
+    "familiar",
+    "similar"
+   ],
+   "ans": 3,
+   "wd": "similar",
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "ほとんど同じに見える＝？",
+    "be (　) to 〜 ＝「〜に似ている」。"
+   ],
+   "e": "be similar to 〜 ＝「〜に似ている」。訳：このかばんは私のに似ている。ほとんど同じに見える。familiar は「よく知っている」。",
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EW-20",
+   "lv": 2,
+   "a": "o",
+   "k": "熟語（動詞＋前置詞など）",
+   "t": "（　）に入るものは？<span class=\"e\">Please turn (　　) the TV. I can't sleep.</span>",
+   "c": [
+    "over",
+    "off",
+    "up",
+    "on"
+   ],
+   "ans": 1,
+   "wd": "turn off",
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "眠れないから、テレビを？",
+    "「消す」は turn (　)。"
+   ],
+   "e": "turn off ＝「（電気・テレビなどを）消す」。turn on は「つける」、turn up は「音を大きくする」。",
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EW-21",
+   "lv": 3,
+   "a": "h",
+   "k": "名詞",
+   "t": "（　）に入るものは？<span class=\"e\">A: What's the (　　) today?<br>B: It's 30 degrees. Very hot!</span>",
+   "c": [
+    "population",
+    "audience",
+    "temperature",
+    "opportunity"
+   ],
+   "ans": 2,
+   "wd": "temperature",
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "答えは「30度」。",
+    "気温のこと。"
+   ],
+   "e": "temperature ＝「温度・気温」。訳：A 今日の気温は？ B 30度。とても暑い！",
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EW-22",
+   "lv": 3,
+   "a": "h",
+   "k": "動詞",
+   "t": "（　）に入るものは？<span class=\"e\">A: Your English has (　　) a lot.<br>B: Thanks. I practice every day.</span>",
+   "c": [
+    "improved",
+    "imagined",
+    "invented",
+    "introduced"
+   ],
+   "ans": 0,
+   "wd": "improve",
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "毎日練習したから、英語が？",
+    "「よくなる・上達する」。"
+   ],
+   "e": "improve ＝「上達する・よくする」。訳：A 英語がすごく上達したね。B ありがとう。毎日練習しているんだ。",
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EW-23",
+   "lv": 3,
+   "a": "h",
+   "k": "形容詞・副詞",
+   "t": "（　）に入るものは？<span class=\"e\">A: Are you (　　) about the test tomorrow?<br>B: Yes, a little. I haven't studied enough.</span>",
+   "c": [
+    "famous",
+    "careful",
+    "nervous",
+    "curious"
+   ],
+   "ans": 2,
+   "wd": "nervous",
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "勉強が足りなくて、テストが？",
+    "「緊張して・不安で」。"
+   ],
+   "e": "nervous ＝「緊張して・不安で」。訳：A 明日のテスト、緊張してる？ B うん、少し。勉強が足りないんだ。curious は「好奇心の強い」。",
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EW-24",
+   "lv": 3,
+   "a": "h",
+   "k": "形容詞・副詞",
+   "t": "（　）に入るものは？<span class=\"e\">A: Have you seen Tom (　　)?<br>B: No, I haven't seen him for a month.</span>",
+   "c": [
+    "instead",
+    "especially",
+    "recently",
+    "suddenly"
+   ],
+   "ans": 2,
+   "wd": "recently",
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "1か月会っていない、と答えている。",
+    "「最近」という副詞。"
+   ],
+   "e": "recently ＝「最近」。訳：A 最近トムに会った？ B いや、1か月会っていない。",
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EW-25",
+   "lv": 3,
+   "a": "h",
+   "k": "熟語（動詞＋前置詞など）",
+   "t": "（　）に入るものは？<span class=\"e\">A: The concert was (　　) off.<br>B: Really? Why?<br>A: Because the singer got sick.</span>",
+   "c": [
+    "turned",
+    "given",
+    "called",
+    "taken"
+   ],
+   "ans": 2,
+   "wd": "call off",
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "歌手が病気になって、コンサートが？",
+    "「中止する」は (　) off。"
+   ],
+   "e": "call off ＝「中止する」。was called off ＝「中止された」。訳：A コンサートが中止になった。B 本当？なんで？ A 歌手が病気になったから。",
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EW-26",
+   "lv": 3,
+   "a": "h",
+   "k": "熟語（動詞＋前置詞など）",
+   "t": "（　）に入るものは？<span class=\"e\">A: Can you help me (　　) my homework?<br>B: Sure. Which question?</span>",
+   "c": [
+    "about",
+    "for",
+    "with",
+    "to"
+   ],
+   "ans": 2,
+   "wd": "help ~ with",
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "help 人 (　) 〜 ＝「人の〜を手伝う」。",
+    "「宿題を手伝う」の決まった形。"
+   ],
+   "e": "help 人 with 〜 ＝「人の〜を手伝う」。help me with my homework ＝「宿題を手伝う」。",
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EW-27",
+   "lv": 3,
+   "a": "h",
+   "k": "名詞",
+   "t": "（　）に入るものは？<span class=\"e\">A: How can we stop this problem?<br>B: I have a good (　　).</span>",
+   "c": [
+    "pollution",
+    "position",
+    "solution",
+    "population"
+   ],
+   "ans": 2,
+   "wd": "solution",
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "問題を止める方法がある＝？",
+    "solve（解く）の名詞。"
+   ],
+   "e": "solution ＝「解決策」。訳：A この問題をどうやって止める？ B いい解決策があるよ。pollution は「汚染」、position は「位置」。",
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EW-28",
+   "lv": 3,
+   "a": "h",
+   "k": "動詞",
+   "t": "（　）に入るものは？<span class=\"e\">A: Who (　　) the telephone?<br>B: Alexander Graham Bell.</span>",
+   "c": [
+    "invented",
+    "discovered",
+    "decided",
+    "delivered"
+   ],
+   "ans": 0,
+   "wd": "invent",
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "電話を「発明した」のは？",
+    "discover は「もともとあるものを見つける」。"
+   ],
+   "e": "invent ＝「（新しいものを）発明する」。discover ＝「（もともとあったものを）発見する」。電話は人が作ったものなので invented。",
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EW-29",
+   "lv": 3,
+   "a": "h",
+   "k": "形容詞・副詞",
+   "t": "（　）に入るものは？<span class=\"e\">A: This temple is very old.<br>B: Yes, it's one of the most (　　) buildings in Japan.</span>",
+   "c": [
+    "ancient",
+    "active",
+    "anxious",
+    "available"
+   ],
+   "ans": 0,
+   "wd": "ancient",
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "とても古いお寺＝？",
+    "「古代の・大昔の」。"
+   ],
+   "e": "ancient ＝「古代の・とても古い」。訳：日本でもっとも古い建物の一つだ。anxious は「心配して」。",
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EW-30",
+   "lv": 3,
+   "a": "h",
+   "k": "熟語（その他）",
+   "t": "（　）に入るものは？<span class=\"e\">A: I'm sorry I broke your cup.<br>B: That's OK. You didn't do it (　　) purpose.</span>",
+   "c": [
+    "at",
+    "on",
+    "in",
+    "by"
+   ],
+   "ans": 1,
+   "wd": "on purpose",
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "「わざと」は (　) purpose。",
+    "by mistake（まちがえて）と反対の意味。"
+   ],
+   "e": "on purpose ＝「わざと」。訳：A カップを割ってごめん。B いいよ、わざとじゃないんだから。",
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EW-31",
+   "lv": 4,
+   "a": "k",
+   "k": "名詞",
+   "t": "（　）に入るものは？<span class=\"e\">Thank you for your kind (　　).</span>",
+   "c": [
+    "invited",
+    "invitation",
+    "invite",
+    "inviting"
+   ],
+   "ans": 1,
+   "wd": "invitation",
+   "steps": 2,
+   "novel": 1,
+   "h": [
+    "your kind のあとは、どの品詞？",
+    "形容詞 kind のあとは「名詞」。"
+   ],
+   "e": "invitation ＝「招待」（名詞）。your kind のあとには名詞が来る。invite は動詞。訳：ご招待ありがとうございます。",
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EW-32",
+   "lv": 4,
+   "a": "k",
+   "k": "動詞",
+   "t": "（　）に入るものは？<span class=\"e\">I'm sorry to have (　　) you waiting.</span>",
+   "c": [
+    "let",
+    "took",
+    "made",
+    "kept"
+   ],
+   "ans": 3,
+   "wd": "keep ~ waiting",
+   "steps": 2,
+   "novel": 1,
+   "h": [
+    "「〜を待たせておく」の形。",
+    "(　) 人 〜ing ＝「人を〜のままにしておく」。"
+   ],
+   "e": "keep 人 〜ing ＝「人を〜したままにしておく」。I'm sorry to have kept you waiting. ＝「お待たせしてすみません」。make や let なら make you wait（〜ing ではない）。",
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EW-33",
+   "lv": 4,
+   "a": "k",
+   "k": "形容詞・副詞",
+   "t": "（　）に入るものは？<span class=\"e\">I was (　　) at the news. I couldn't believe it.</span>",
+   "c": [
+    "surprising",
+    "surprise",
+    "to surprise",
+    "surprised"
+   ],
+   "ans": 3,
+   "wd": "surprised",
+   "steps": 2,
+   "novel": 1,
+   "h": [
+    "主語は I。私が「おどろいた」。",
+    "人が感じるときは -ed、ものが感じさせるときは -ing。"
+   ],
+   "e": "be surprised at 〜 ＝「〜におどろく」。人が主語のときは surprised。The news was surprising.（ニュースはおどろくべきものだった）なら -ing。",
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EW-34",
+   "lv": 4,
+   "a": "k",
+   "k": "形容詞・副詞",
+   "t": "（　）に入るものは？<span class=\"e\">He is (　　) busy to watch TV these days.</span>",
+   "c": [
+    "too",
+    "so",
+    "such",
+    "very"
+   ],
+   "ans": 0,
+   "wd": "too ~ to",
+   "steps": 2,
+   "novel": 1,
+   "h": [
+    "あとに to watch がある。",
+    "(　) 〜 to … ＝「…するには〜すぎる」。"
+   ],
+   "e": "too 〜 to … ＝「…するには〜すぎる（＝忙しすぎてテレビを見られない）」。so なら so busy that he can't 〜 の形になる。",
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EW-35",
+   "lv": 4,
+   "a": "k",
+   "k": "熟語（be＋形容詞＋前置詞）",
+   "t": "この英文には、まちがいが1か所あります。",
+   "kind": "見破り",
+   "sp": [
+    "I",
+    "am",
+    "very",
+    "different",
+    "with",
+    "my",
+    "sister."
+   ],
+   "ans": 4,
+   "fix": "from",
+   "wd": "be different from",
+   "steps": 2,
+   "novel": 1,
+   "h": [
+    "「〜とちがう」の形を思い出そう。",
+    "be different (　) 〜。"
+   ],
+   "e": "be different from 〜 ＝「〜とちがう」。正しくは I am very different from my sister.（私は姉とまったくちがう）。",
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EW-36",
+   "lv": 4,
+   "a": "k",
+   "k": "熟語（その他）",
+   "t": "（　）に入るものは？<span class=\"e\">Ken spent all his money (　　) video games.</span>",
+   "c": [
+    "on",
+    "for",
+    "with",
+    "in"
+   ],
+   "ans": 0,
+   "wd": "spend ~ on",
+   "steps": 2,
+   "novel": 1,
+   "h": [
+    "spend お金 (　) もの ＝「〜にお金を使う」。",
+    "時間でもお金でも同じ前置詞。"
+   ],
+   "e": "spend A on B ＝「BにAを使う」。訳：ケンはお金を全部テレビゲームに使った。spend time on 〜 も同じ形。",
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EW-37",
+   "lv": 4,
+   "a": "k",
+   "k": "名詞",
+   "t": "この英文には、まちがいが1か所あります。",
+   "kind": "見破り",
+   "sp": [
+    "Can",
+    "you",
+    "give",
+    "me",
+    "some",
+    "informations?"
+   ],
+   "ans": 5,
+   "fix": "information?",
+   "wd": "information",
+   "steps": 2,
+   "novel": 1,
+   "h": [
+    "数えられない名詞に気をつけよう。",
+    "information に s はつく？"
+   ],
+   "e": "information（情報）は数えられない名詞なので s をつけない。正しくは Can you give me some information? advice や homework も同じ。",
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EW-38",
+   "lv": 4,
+   "a": "k",
+   "k": "動詞",
+   "t": "（　）に入るものは？<span class=\"e\">My mother made me (　　) my room.</span>",
+   "c": [
+    "cleaned",
+    "cleaning",
+    "to clean",
+    "clean"
+   ],
+   "ans": 3,
+   "wd": "make ~ do",
+   "steps": 2,
+   "novel": 1,
+   "h": [
+    "make 人 (　) ＝「人に〜させる」。",
+    "make のあとの動詞は「元の形」。"
+   ],
+   "e": "make 人 動詞の元の形 ＝「人に〜させる」。to はつけない。訳：母は私に部屋をそうじさせた。",
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EW-39",
+   "lv": 4,
+   "a": "k",
+   "k": "形容詞・副詞",
+   "t": "この英文には、まちがいが1か所あります。",
+   "kind": "見破り",
+   "sp": [
+    "I",
+    "have",
+    "few",
+    "money",
+    "today."
+   ],
+   "ans": 2,
+   "fix": "little",
+   "wd": "little / few",
+   "steps": 2,
+   "novel": 1,
+   "h": [
+    "money は数えられる？",
+    "数えられない名詞に使う「少ししかない」は？"
+   ],
+   "e": "money は数えられない名詞なので few ではなく little を使う。few は few books のように数えられる名詞に使う。訳：今日はお金が少ししかない。",
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EW-40",
+   "lv": 4,
+   "a": "k",
+   "k": "熟語（その他）",
+   "t": "（　）に入るものは？<span class=\"e\">It is important (　　) us to protect nature.</span>",
+   "c": [
+    "to",
+    "for",
+    "of",
+    "with"
+   ],
+   "ans": 1,
+   "wd": "It is ~ for 人 to",
+   "steps": 2,
+   "novel": 1,
+   "h": [
+    "It is 〜 (　) 人 to … の形。",
+    "「人にとって…することは〜だ」。"
+   ],
+   "e": "It is 〜 for 人 to … ＝「人にとって…することは〜だ」。訳：自然を守ることは私たちにとって大切だ。of を使うのは kind や nice など人の性格を言うとき。",
+   "unit": "eiken-p2-vocab"
+  },
+  {
+   "id": "EC-01",
+   "lv": 1,
+   "a": "b",
+   "k": "返事を選ぶ",
+   "t": "会話の（　）に入るものは？<span class=\"e\">A: Mom, can I go to the park with Ken?<br>B: (　　) Your homework isn't finished yet.<br>A: OK. I'll do it now.</span>",
+   "c": [
+    "It's next to the school.",
+    "He's my friend.",
+    "Sure, have fun.",
+    "Not now."
+   ],
+   "ans": 3,
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "お母さんのあとの言葉「宿題がまだ終わっていない」に注目。",
+    "行っていい？ → だめ、の答え。"
+   ],
+   "e": "Not now.（今はだめ）。すぐあとに「宿題がまだでしょ」と言い、Aも「今やる」と答えているので、行くのを止めている。",
+   "unit": "ek2-conv"
+  },
+  {
+   "id": "EC-02",
+   "lv": 1,
+   "a": "b",
+   "k": "返事を選ぶ",
+   "t": "会話の（　）に入るものは？<span class=\"e\">A: Excuse me. How can I get to the city museum?<br>B: (　　) It's about ten minutes from here.<br>A: Thank you.</span>",
+   "c": [
+    "Take your time.",
+    "I've never been there.",
+    "Go straight and turn left at the bank.",
+    "It opens at nine."
+   ],
+   "ans": 2,
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "How can I get to 〜? は何をたずねている？",
+    "道を聞かれたら、行き方を答える。"
+   ],
+   "e": "How can I get to 〜? ＝「〜へはどう行けばいいですか」。行き方を答える Go straight and turn left at the bank.（まっすぐ行って銀行を左）が合う。",
+   "unit": "ek2-conv"
+  },
+  {
+   "id": "EC-03",
+   "lv": 1,
+   "a": "b",
+   "k": "返事を選ぶ",
+   "t": "会話の（　）に入るものは？<span class=\"e\">A: This cake is delicious! Did you make it?<br>B: (　　) I made it with my sister.<br>A: You're a good cook.</span>",
+   "c": [
+    "No, she didn't.",
+    "Yes, I do.",
+    "Yes, I did.",
+    "No, I bought it."
+   ],
+   "ans": 2,
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "Did you 〜? には何で答える？",
+    "あとで「姉と作った」と言っている。"
+   ],
+   "e": "Did you 〜? には Yes, I did. / No, I didn't. で答える。「姉と作った」と続くので Yes, I did.",
+   "unit": "ek2-conv"
+  },
+  {
+   "id": "EC-04",
+   "lv": 1,
+   "a": "b",
+   "k": "話の流れ",
+   "t": "会話の（　）に入るものは？<span class=\"e\">A: Hi, Lisa. You look tired.<br>B: (　　) I studied until two in the morning.<br>A: You should go to bed early tonight.</span>",
+   "c": [
+    "I had a great weekend.",
+    "I didn't sleep much last night.",
+    "I got up late today.",
+    "I'm not hungry now."
+   ],
+   "ans": 1,
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "「つかれてるね」と言われた理由は？",
+    "夜中の2時まで勉強していた。"
+   ],
+   "e": "I didn't sleep much last night.（昨日の夜はあまり寝ていない）。夜中の2時まで勉強→つかれている、で話がつながる。",
+   "unit": "ek2-conv"
+  },
+  {
+   "id": "EC-05",
+   "lv": 1,
+   "a": "b",
+   "k": "質問・お願いを選ぶ",
+   "t": "会話の（　）に入るものは？<span class=\"e\">A: Can I help you?<br>B: Yes. (　　)<br>A: Sure. What size do you need?</span>",
+   "c": [
+    "I'll pay by card.",
+    "I'm just looking.",
+    "I'm looking for a T-shirt.",
+    "Where is the station?"
+   ],
+   "ans": 2,
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "店員さんは、次にサイズを聞いている。",
+    "サイズがあるものをさがしている。"
+   ],
+   "e": "I'm looking for 〜.（〜をさがしています）。店員がサイズを聞いているので、服をさがしている。I'm just looking.（見ているだけ）は Yes. のあとに合わない。",
+   "unit": "ek2-conv"
+  },
+  {
+   "id": "EC-06",
+   "lv": 1,
+   "a": "b",
+   "k": "話の流れ",
+   "t": "会話の（　）に入るものは？<span class=\"e\">A: Do you want to see a movie this weekend?<br>B: (　　) I have a piano lesson on Saturday. How about Sunday?<br>A: OK. Let's go on Sunday.</span>",
+   "c": [
+    "I'll go alone.",
+    "I can't go on Saturday.",
+    "I don't like movies.",
+    "I saw it last week."
+   ],
+   "ans": 1,
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "Bは日曜日を提案している。",
+    "土曜日はピアノのレッスン。"
+   ],
+   "e": "I can't go on Saturday.（土曜は行けない）。土曜はピアノなので日曜にしよう、という流れ。",
+   "unit": "ek2-conv"
+  },
+  {
+   "id": "EC-07",
+   "lv": 2,
+   "a": "o",
+   "k": "質問・お願いを選ぶ",
+   "t": "会話の（　）に入るものは？<span class=\"e\">A: Dad, (　　)?<br>B: It's on the table in the kitchen.<br>A: Thanks. I need it for my science class.</span>",
+   "c": [
+    "what are you cooking",
+    "who called you",
+    "when did you buy it",
+    "where is my notebook"
+   ],
+   "ans": 3,
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "答えは「台所のテーブルの上」。",
+    "場所をたずねる疑問詞は？"
+   ],
+   "e": "where is my notebook（ぼくのノートはどこ）。答えが場所なので where。",
+   "unit": "ek2-conv"
+  },
+  {
+   "id": "EC-08",
+   "lv": 2,
+   "a": "o",
+   "k": "返事を選ぶ",
+   "t": "会話の（　）に入るものは？<span class=\"e\">A: Hello. This is Mike. May I speak to Emma?<br>B: Sorry, (　　). Can I take a message?<br>A: Yes. Please tell her to call me back.</span>",
+   "c": [
+    "she's out right now",
+    "I'm Emma",
+    "you have the wrong number",
+    "she called you yesterday"
+   ],
+   "ans": 0,
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "伝言を受けようとしている。",
+    "エマは電話に出られない。"
+   ],
+   "e": "she's out right now（今出かけています）。Can I take a message?（伝言を受けましょうか）は、本人がいないときの決まり文句。",
+   "unit": "ek2-conv"
+  },
+  {
+   "id": "EC-09",
+   "lv": 2,
+   "a": "o",
+   "k": "質問・お願いを選ぶ",
+   "t": "会話の（　）に入るものは？<span class=\"e\">A: I'm going to the store. Do you need anything?<br>B: (　　) We don't have any eggs.<br>A: OK. I'll buy a pack.</span>",
+   "c": [
+    "I already went there.",
+    "I don't need anything.",
+    "Could you get some eggs?",
+    "The store is closed today."
+   ],
+   "ans": 2,
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "Aは「1パック買うね」と答えている。",
+    "たのみごとをしている。"
+   ],
+   "e": "Could you get some eggs?（卵を買ってきてくれる？）。卵がない→1パック買う、とつながる。",
+   "unit": "ek2-conv"
+  },
+  {
+   "id": "EC-10",
+   "lv": 2,
+   "a": "o",
+   "k": "話の流れ",
+   "t": "会話の（　）に入るものは？<span class=\"e\">A: How was your trip to Hokkaido?<br>B: Wonderful! (　　)<br>A: That sounds delicious.</span>",
+   "c": [
+    "It was very cold.",
+    "I went there by plane.",
+    "I stayed for three days.",
+    "I ate a lot of fresh seafood."
+   ],
+   "ans": 3,
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "Aの返事「おいしそう」に注目。",
+    "食べ物の話をしている。"
+   ],
+   "e": "I ate a lot of fresh seafood.（新鮮な海産物をたくさん食べた）。That sounds delicious.（おいしそう）につながるのは食べ物の話だけ。",
+   "unit": "ek2-conv"
+  },
+  {
+   "id": "EC-11",
+   "lv": 2,
+   "a": "o",
+   "k": "質問・お願いを選ぶ",
+   "t": "会話の（　）に入るものは？<span class=\"e\">A: Your bag looks heavy. (　　)<br>B: Thanks. That's very kind of you.</span>",
+   "c": [
+    "Shall I carry it for you?",
+    "Can you carry mine?",
+    "Where did you buy it?",
+    "Is it new?"
+   ],
+   "ans": 0,
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "Bは「ご親切に」とお礼を言っている。",
+    "手伝いを申し出る言い方。"
+   ],
+   "e": "Shall I 〜?（〜しましょうか）。重そうなかばんを持とうと申し出たので、Bがお礼を言っている。",
+   "unit": "ek2-conv"
+  },
+  {
+   "id": "EC-12",
+   "lv": 2,
+   "a": "o",
+   "k": "質問・お願いを選ぶ",
+   "t": "会話の（　）に入るものは？<span class=\"e\">A: I've lost my ticket for the concert.<br>B: Oh no! (　　)<br>A: I've checked everywhere, but I can't find it.</span>",
+   "c": [
+    "I don't like that band.",
+    "When does the concert start?",
+    "I bought mine yesterday.",
+    "Did you look in your bag?"
+   ],
+   "ans": 3,
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "Aは「全部さがした」と答えている。",
+    "さがした場所を聞いている。"
+   ],
+   "e": "Did you look in your bag?（かばんの中は見た？）。それに「どこもさがしたけど見つからない」と答えている。",
+   "unit": "ek2-conv"
+  },
+  {
+   "id": "EC-13",
+   "lv": 3,
+   "a": "h",
+   "k": "話の流れ",
+   "t": "会話の（　）に入るものは？<span class=\"e\">A: Excuse me. Does this bus go to Green Park?<br>B: No, it doesn't. (　　)<br>A: I see. Thank you.</span>",
+   "c": [
+    "The park is beautiful in spring.",
+    "You need to take the No. 5 bus.",
+    "It goes to Green Park.",
+    "I take this bus every day."
+   ],
+   "ans": 1,
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "このバスは行かない。じゃあどうする？",
+    "行くための方法を教えている。"
+   ],
+   "e": "You need to take the No. 5 bus.（5番のバスに乗る必要がある）。このバスは行かないので、別のバスを教えている。It goes to Green Park. は No と合わない。",
+   "unit": "ek2-conv"
+  },
+  {
+   "id": "EC-14",
+   "lv": 3,
+   "a": "h",
+   "k": "返事を選ぶ",
+   "t": "会話の（　）に入るものは？<span class=\"e\">A: Are you going to join the volunteer activity on Sunday?<br>B: I'd like to, but (　　).<br>A: That's too bad. Maybe next time.</span>",
+   "c": [
+    "it starts at nine",
+    "I'm free all day",
+    "I joined it last year",
+    "I have to visit my grandmother"
+   ],
+   "ans": 3,
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "I'd like to, but 〜. は「行きたいけど〜」。",
+    "Aは「残念。また次に」と言っている。"
+   ],
+   "e": "I have to visit my grandmother（祖母の家に行かないといけない）。行けない理由が入る。That's too bad.（残念）につながる。",
+   "unit": "ek2-conv"
+  },
+  {
+   "id": "EC-15",
+   "lv": 3,
+   "a": "h",
+   "k": "話の流れ",
+   "t": "会話の（　）に入るものは？<span class=\"e\">A: Shall we eat at the new Italian restaurant tonight?<br>B: (　　) It's always crowded.<br>A: Then let's call them now.</span>",
+   "c": [
+    "It's far from here.",
+    "I don't like Italian food.",
+    "I ate there yesterday.",
+    "We should make a reservation first."
+   ],
+   "ans": 3,
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "Aは「じゃあ今電話しよう」と言っている。",
+    "いつも混んでいる店に行く前にすること。"
+   ],
+   "e": "We should make a reservation first.（先に予約したほうがいい）。混んでいる→予約→電話しよう、とつながる。",
+   "unit": "ek2-conv"
+  },
+  {
+   "id": "EC-16",
+   "lv": 3,
+   "a": "h",
+   "k": "質問・お願いを選ぶ",
+   "t": "会話の（　）に入るものは？<span class=\"e\">A: I can't decide which bag to buy.<br>B: (　　)<br>A: Good idea. Blue is my favorite color.</span>",
+   "c": [
+    "Why don't you get the blue one?",
+    "How much is the red one?",
+    "Do you have a bag?",
+    "I'll buy this one."
+   ],
+   "ans": 0,
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "Aは「いい考え。青が好き」と言っている。",
+    "Why don't you 〜? ＝「〜したらどう？」"
+   ],
+   "e": "Why don't you get the blue one?（青いのにしたら？）。提案に Good idea. と答えている。",
+   "unit": "ek2-conv"
+  },
+  {
+   "id": "EC-17",
+   "lv": 3,
+   "a": "h",
+   "k": "返事を選ぶ",
+   "t": "会話の（　）に入るものは？<span class=\"e\">A: Mr. Smith, I'm sorry I'm late. (　　)<br>B: I see. Make sure you leave home earlier next time.</span>",
+   "c": [
+    "The train stopped because of the snow.",
+    "I'll be there soon.",
+    "I came here early today.",
+    "I finished my homework."
+   ],
+   "ans": 0,
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "おくれた理由を言っている。",
+    "先生は「次はもっと早く家を出て」と言った。"
+   ],
+   "e": "The train stopped because of the snow.（雪で電車が止まった）。遅刻の理由を言い、先生が「次は早く出なさい」と答えている。",
+   "unit": "ek2-conv"
+  },
+  {
+   "id": "EC-18",
+   "lv": 3,
+   "a": "h",
+   "k": "質問・お願いを選ぶ",
+   "t": "会話の（　）に入るものは？<span class=\"e\">A: Have you finished the book I lent you?<br>B: Not yet. (　　)<br>A: No problem. Take your time.</span>",
+   "c": [
+    "I didn't like it.",
+    "Can I keep it a little longer?",
+    "Where did you buy it?",
+    "I'll give it back today."
+   ],
+   "ans": 1,
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "Aは「いいよ。ゆっくりでいい」と言っている。",
+    "まだ読み終わっていない人のお願い。"
+   ],
+   "e": "Can I keep it a little longer?（もう少し借りていていい？）。Take your time.（ゆっくりどうぞ）につながる。",
+   "unit": "ek2-conv"
+  },
+  {
+   "id": "EC-19",
+   "lv": 4,
+   "a": "k",
+   "k": "質問・お願いを選ぶ",
+   "t": "会話の（　）に入るものは？<span class=\"e\">A: Welcome to Sunny Hotel. How can I help you?<br>B: I'd like to check in. My name is Kate Brown.<br>A: Thank you, Ms. Brown. (　　)<br>B: Yes. I'd like breakfast at seven.</span>",
+   "c": [
+    "Where are you from?",
+    "How long will you stay?",
+    "Is there anything else you need?",
+    "Do you have a reservation?"
+   ],
+   "ans": 2,
+   "steps": 2,
+   "novel": 1,
+   "h": [
+    "Bの答えは Yes. のあとに「朝食を7時に」。",
+    "Yes / No で答えられて、朝食の話になる質問。"
+   ],
+   "e": "Is there anything else you need?（ほかに何かご要望は？）。Yes. 朝食を7時に、とつながる。How long 〜? や Where 〜? には Yes で答えない。",
+   "unit": "ek2-conv"
+  },
+  {
+   "id": "EC-20",
+   "lv": 4,
+   "a": "k",
+   "k": "話の流れ",
+   "t": "会話の（　）に入るものは？<span class=\"e\">A: Jim, you're good at math, right?<br>B: Well, I'm not bad. Why?<br>A: (　　)<br>B: Sure. Show me which one.</span>",
+   "c": [
+    "Math is my favorite subject.",
+    "There's a problem I can't solve.",
+    "I don't like math.",
+    "I got a perfect score."
+   ],
+   "ans": 1,
+   "steps": 2,
+   "novel": 1,
+   "h": [
+    "Bは「いいよ。どれか見せて」と言っている。",
+    "which one が何を指すか考えよう。"
+   ],
+   "e": "There's a problem I can't solve.（解けない問題があるの）。which one は「どの問題」のこと。",
+   "unit": "ek2-conv"
+  },
+  {
+   "id": "EC-21",
+   "lv": 4,
+   "a": "k",
+   "k": "話の流れ",
+   "t": "会話の（　）に入るものは？<span class=\"e\">A: Grandma, I'm going out to play soccer.<br>B: OK, but it's going to rain this afternoon.<br>A: Really? (　　)<br>B: Good idea. You don't want to get wet.</span>",
+   "c": [
+    "I like rainy days.",
+    "Then I'll take my umbrella.",
+    "Then I'll play longer.",
+    "The sky is clear now."
+   ],
+   "ans": 1,
+   "steps": 2,
+   "novel": 1,
+   "h": [
+    "おばあさんは「いい考え。ぬれたくないでしょ」と言っている。",
+    "雨にそなえること。"
+   ],
+   "e": "Then I'll take my umbrella.（じゃあかさを持っていく）。Good idea. と「ぬれたくない」につながる。",
+   "unit": "ek2-conv"
+  },
+  {
+   "id": "EC-22",
+   "lv": 4,
+   "a": "k",
+   "k": "返事を選ぶ",
+   "t": "会話の（　）に入るものは？<span class=\"e\">A: How often do you practice the guitar?<br>B: (　　)<br>A: Wow, that's a lot. No wonder you're so good.</span>",
+   "c": [
+    "Every day for two hours.",
+    "For three years.",
+    "With my brother.",
+    "Once a month."
+   ],
+   "ans": 0,
+   "steps": 2,
+   "novel": 1,
+   "h": [
+    "How often 〜? は「どのくらいの回数？」",
+    "Aは「多いね」と言っている。"
+   ],
+   "e": "How often 〜? には回数で答える。「多い」と言っているので Every day for two hours.（毎日2時間）。For three years. は「どのくらいの期間」（How long）への答え。",
+   "unit": "ek2-conv"
+  },
+  {
+   "id": "EC-23",
+   "lv": 4,
+   "a": "k",
+   "k": "話の流れ",
+   "t": "会話の（　）に入るものは？<span class=\"e\">A: I'm thinking of getting a dog.<br>B: That's nice, but (　　).<br>A: I know. I'm ready to walk it every day.</span>",
+   "c": [
+    "my dog is three years old",
+    "I have two cats",
+    "dogs are very cute",
+    "taking care of a pet is a lot of work"
+   ],
+   "ans": 3,
+   "steps": 2,
+   "novel": 1,
+   "h": [
+    "but のあとは、注意すること。",
+    "Aは「毎日散歩する覚悟はある」と答えた。"
+   ],
+   "e": "taking care of a pet is a lot of work（ペットの世話は大変）。but のあとに注意が来て、Aが「わかってる。毎日散歩させる」と答えている。",
+   "unit": "ek2-conv"
+  },
+  {
+   "id": "EC-24",
+   "lv": 4,
+   "a": "k",
+   "k": "質問・お願いを選ぶ",
+   "t": "会話の（　）に入るものは？<span class=\"e\">A: Excuse me. I bought this shirt here yesterday, but it's too small.<br>B: I'm sorry. (　　)<br>A: Yes. A large one, please.</span>",
+   "c": [
+    "Would you like to change it for a bigger size?",
+    "Would you like your money back?",
+    "Did you wear it?",
+    "How much was it?"
+   ],
+   "ans": 0,
+   "steps": 2,
+   "novel": 1,
+   "h": [
+    "Aは「はい。Lサイズを」と答えた。",
+    "サイズを変える話。"
+   ],
+   "e": "Would you like to change it for a bigger size?（大きいサイズに交換しますか）。Yes. A large one（Lサイズを）とつながる。お金を返す話なら A large one とは言わない。",
+   "unit": "ek2-conv"
+  },
+  {
+   "id": "ECL-01",
+   "lv": 1,
+   "a": "b",
+   "k": "話の流れ",
+   "t": "文章の<b>（1）</b>に入るものは？",
+   "c": [
+    "small bookstores",
+    "online shops",
+    "fast trains",
+    "mobile libraries"
+   ],
+   "ans": 3,
+   "ps": "<div class=\"ps-t\">Libraries on Wheels</div><p>In some towns, there are no libraries near people's homes. To help these people, some cities use <b class=\"ps-on\">（1）</b>. These are large cars full of books. They visit different places, such as parks and schools, on different days of the week. People can borrow books and return them the next time the car comes.</p><p>These cars are especially useful for older people who cannot travel far. They are also popular with children. Library workers sometimes read picture books aloud to the children. Recently, some of these cars have started lending tablets, too. （2）, people can enjoy e-books and learn how to use the Internet.</p>",
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "すぐあとの文「これらは本でいっぱいの大きな車だ」。",
+    "車で回る図書館のこと。"
+   ],
+   "e": "mobile libraries（移動図書館）。直後の These are large cars full of books.（本でいっぱいの大きな車）が説明になっている。",
+   "unit": "ek2-cloze"
+  },
+  {
+   "id": "ECL-02",
+   "lv": 1,
+   "a": "b",
+   "k": "つなぎの言葉",
+   "t": "文章の<b>（2）</b>に入るものは？",
+   "c": [
+    "With them",
+    "Without them",
+    "Before that",
+    "Instead"
+   ],
+   "ans": 0,
+   "ps": "<div class=\"ps-t\">Libraries on Wheels</div><p>In some towns, there are no libraries near people's homes. To help these people, some cities use （1）. These are large cars full of books. They visit different places, such as parks and schools, on different days of the week. People can borrow books and return them the next time the car comes.</p><p>These cars are especially useful for older people who cannot travel far. They are also popular with children. Library workers sometimes read picture books aloud to the children. Recently, some of these cars have started lending tablets, too. <b class=\"ps-on\">（2）</b>, people can enjoy e-books and learn how to use the Internet.</p>",
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "前の文は「タブレットも貸し出し始めた」。",
+    "タブレット「を使って」何ができる？"
+   ],
+   "e": "With them（それらを使って）。them は tablets。タブレットで電子書籍を読んだり、インターネットの使い方を学べる。",
+   "unit": "ek2-cloze"
+  },
+  {
+   "id": "ECL-03",
+   "lv": 1,
+   "a": "b",
+   "k": "話の流れ",
+   "t": "文章の<b>（1）</b>に入るものは？",
+   "c": [
+    "asked her grandfather for help",
+    "put it in her room",
+    "gave it to her friend",
+    "sold it at a shop"
+   ],
+   "ans": 0,
+   "ps": "<div class=\"ps-t\">A New Hobby</div><p>Mika is a junior high school student. Last spring, her grandfather gave her an old camera. At first, she did not know how to use it, so she <b class=\"ps-on\">（1）</b>. He taught her many things, and soon she started taking pictures of flowers and birds in the park near her house.</p><p>One day, her teacher told the class about a photo contest in their city. Mika wanted to enter it, but she was worried because many of the other people in the contest were adults. Her grandfather said, \"Don't worry. Just take pictures of things you love.\" Mika took a picture of a small bird drinking water. To her surprise, （2）. Now she wants to become a professional photographer in the future.</p>",
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "すぐあとに「彼はたくさんのことを教えた」。",
+    "使い方がわからないので、だれかにたのんだ。"
+   ],
+   "e": "asked her grandfather for help（祖父に助けを求めた）。次の文の He taught her many things. の He は祖父。",
+   "unit": "ek2-cloze"
+  },
+  {
+   "id": "ECL-04",
+   "lv": 2,
+   "a": "o",
+   "k": "話の流れ",
+   "t": "文章の<b>（2）</b>に入るものは？",
+   "c": [
+    "she lost her camera",
+    "the contest was canceled",
+    "the bird flew away",
+    "her picture won a prize"
+   ],
+   "ans": 3,
+   "ps": "<div class=\"ps-t\">A New Hobby</div><p>Mika is a junior high school student. Last spring, her grandfather gave her an old camera. At first, she did not know how to use it, so she （1）. He taught her many things, and soon she started taking pictures of flowers and birds in the park near her house.</p><p>One day, her teacher told the class about a photo contest in their city. Mika wanted to enter it, but she was worried because many of the other people in the contest were adults. Her grandfather said, \"Don't worry. Just take pictures of things you love.\" Mika took a picture of a small bird drinking water. To her surprise, <b class=\"ps-on\">（2）</b>. Now she wants to become a professional photographer in the future.</p>",
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "To her surprise ＝「おどろいたことに」。",
+    "最後の文「今はプロの写真家になりたい」。"
+   ],
+   "e": "her picture won a prize（写真が賞をとった）。おどろいた＋プロになりたくなった、という流れに合う。",
+   "unit": "ek2-cloze"
+  },
+  {
+   "id": "ECL-05",
+   "lv": 2,
+   "a": "o",
+   "k": "話の流れ",
+   "t": "文章の<b>（1）</b>に入るものは？",
+   "c": [
+    "cooked meals for people",
+    "played games with children",
+    "put cans and boxes on shelves",
+    "sang songs on a stage"
+   ],
+   "ans": 2,
+   "ps": "<div class=\"ps-t\">Sam's Volunteer Work</div><p>Sam lives in Canada. Every Saturday, he helps at a food bank in his town. A food bank collects food from stores and families and gives it to people who need it. At first, Sam joined because his mother worked there. He thought the work was boring because he just <b class=\"ps-on\">（1）</b> all day.</p><p>But one day, a little girl came to the food bank with her father. She smiled and said \"Thank you!\" to Sam. After that, Sam understood that his work was really helping people. Now he enjoys his volunteer work very much. He even （2）. Ten of his classmates have joined him.</p>",
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "Sam は仕事を「たいくつ」だと思っていた。",
+    "フードバンクは食べ物を集めて配るところ。"
+   ],
+   "e": "put cans and boxes on shelves（一日じゅう缶や箱をたなに並べていた）。たいくつな作業で、フードバンクの仕事にも合う。",
+   "unit": "ek2-cloze"
+  },
+  {
+   "id": "ECL-06",
+   "lv": 2,
+   "a": "o",
+   "k": "話の流れ",
+   "t": "文章の<b>（2）</b>に入るものは？",
+   "c": [
+    "asked his friends to help, too",
+    "moved to another town",
+    "wants to open a store",
+    "stopped going there"
+   ],
+   "ans": 0,
+   "ps": "<div class=\"ps-t\">Sam's Volunteer Work</div><p>Sam lives in Canada. Every Saturday, he helps at a food bank in his town. A food bank collects food from stores and families and gives it to people who need it. At first, Sam joined because his mother worked there. He thought the work was boring because he just （1） all day.</p><p>But one day, a little girl came to the food bank with her father. She smiled and said \"Thank you!\" to Sam. After that, Sam understood that his work was really helping people. Now he enjoys his volunteer work very much. He even <b class=\"ps-on\">（2）</b>. Ten of his classmates have joined him.</p>",
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "すぐあとの文「クラスメート10人が加わった」。",
+    "He even 〜.＝「〜までした」。"
+   ],
+   "e": "asked his friends to help, too（友だちにも手伝いをたのんだ）。その結果クラスメート10人が加わった。",
+   "unit": "ek2-cloze"
+  },
+  {
+   "id": "ECL-07",
+   "lv": 2,
+   "a": "o",
+   "k": "話の流れ",
+   "t": "文章の<b>（1）</b>に入るものは？",
+   "c": [
+    "sell it to their friends",
+    "paint it a new color",
+    "take it home and keep it",
+    "leave it at a parking area near the place"
+   ],
+   "ans": 3,
+   "ps": "<div class=\"ps-t\">Shared Bicycles</div><p>In many cities around the world, people can use shared bicycles. Users find a bicycle on the street, unlock it with their smartphone, and ride it to another place. When they finish, they can <b class=\"ps-on\">（1）</b>. This system is popular because it is cheap and easy.</p><p>Shared bicycles are also good for the environment. If more people use bicycles instead of cars, there will be less air pollution. However, there are some problems. For example, some users leave bicycles in the middle of sidewalks, and this can be dangerous for people walking. （2）, some cities have made special parking areas for shared bicycles.</p>",
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "シェア自転車は、みんなで使う自転車。",
+    "乗り終わったら、どこに置く？"
+   ],
+   "e": "leave it at a parking area near the place（行った場所の近くの駐輪場に置ける）。みんなで使うので、持ち帰ったり売ったりはしない。",
+   "unit": "ek2-cloze"
+  },
+  {
+   "id": "ECL-08",
+   "lv": 3,
+   "a": "h",
+   "k": "つなぎの言葉",
+   "t": "文章の<b>（2）</b>に入るものは？",
+   "c": [
+    "In the past",
+    "Instead of this",
+    "By the way",
+    "To solve this problem"
+   ],
+   "ans": 3,
+   "ps": "<div class=\"ps-t\">Shared Bicycles</div><p>In many cities around the world, people can use shared bicycles. Users find a bicycle on the street, unlock it with their smartphone, and ride it to another place. When they finish, they can （1）. This system is popular because it is cheap and easy.</p><p>Shared bicycles are also good for the environment. If more people use bicycles instead of cars, there will be less air pollution. However, there are some problems. For example, some users leave bicycles in the middle of sidewalks, and this can be dangerous for people walking. <b class=\"ps-on\">（2）</b>, some cities have made special parking areas for shared bicycles.</p>",
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "前の文は「歩道の真ん中に置く人がいて危ない」という問題。",
+    "そのあと「専用の駐輪場を作った」。"
+   ],
+   "e": "To solve this problem（この問題を解決するために）。問題→解決策、の流れのときに使うつなぎ言葉。",
+   "unit": "ek2-cloze"
+  },
+  {
+   "id": "ECL-09",
+   "lv": 3,
+   "a": "h",
+   "k": "話の流れ",
+   "t": "文章の<b>（1）</b>に入るものは？",
+   "c": [
+    "selling them at school",
+    "throwing them away",
+    "eating them in parks at lunchtime",
+    "making them in factories"
+   ],
+   "ans": 2,
+   "ps": "<div class=\"ps-t\">Bento Around the World</div><p>Bento, Japanese lunch boxes, are becoming popular in other countries. In some cities abroad, shops sell bento, and people enjoy <b class=\"ps-on\">（1）</b>. Many people like bento because they look beautiful and have many kinds of food in a small box.</p><p>Some parents in other countries have also started making bento for their children. They watch videos on the Internet to learn how to make rice balls and cute food shaped like animals. However, making bento every morning takes a lot of time. （2）, some parents make the food the night before and put it in the box in the morning.</p>",
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "people enjoy 〜ing ＝「〜して楽しむ」。",
+    "お店で買ったお弁当をどうして楽しむ？"
+   ],
+   "e": "eating them in parks at lunchtime（昼に公園で食べる）。買ったお弁当を食べて楽しむ。",
+   "unit": "ek2-cloze"
+  },
+  {
+   "id": "ECL-10",
+   "lv": 4,
+   "a": "k",
+   "k": "つなぎの言葉",
+   "t": "文章の<b>（2）</b>に入るものは？",
+   "c": [
+    "In the past",
+    "On the other hand",
+    "Because of this",
+    "At last"
+   ],
+   "ans": 2,
+   "ps": "<div class=\"ps-t\">Bento Around the World</div><p>Bento, Japanese lunch boxes, are becoming popular in other countries. In some cities abroad, shops sell bento, and people enjoy （1）. Many people like bento because they look beautiful and have many kinds of food in a small box.</p><p>Some parents in other countries have also started making bento for their children. They watch videos on the Internet to learn how to make rice balls and cute food shaped like animals. However, making bento every morning takes a lot of time. <b class=\"ps-on\">（2）</b>, some parents make the food the night before and put it in the box in the morning.</p>",
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "前の文「毎朝お弁当を作るのは時間がかかる」。",
+    "それが原因で、前の晩に作る。"
+   ],
+   "e": "Because of this（このため）。時間がかかる（原因）→前の晩に作る（結果）。On the other hand は反対のことを言うとき。",
+   "unit": "ek2-cloze"
+  },
+  {
+   "id": "ECL-11",
+   "lv": 3,
+   "a": "h",
+   "k": "話の流れ",
+   "t": "文章の<b>（1）</b>に入るものは？",
+   "c": [
+    "read it quickly",
+    "practice hard",
+    "stay home that day",
+    "speak in Japanese"
+   ],
+   "ans": 1,
+   "ps": "<div class=\"ps-t\">Kenta's Speech</div><p>Kenta was a shy boy. He did not like speaking in front of many people. In October, his English teacher chose him to give a speech at the school's English speech contest. Kenta wanted to say no, but his teacher said, \"You can do it if you <b class=\"ps-on\">（1）</b>.\"</p><p>Every day after school, Kenta practiced his speech in the music room. He also asked his family to listen to it at home. On the day of the contest, he was very nervous. When he started to speak, his voice was shaking. But he remembered his practice and kept going. After the contest, many students came to him and said his speech was great. Kenta learned that （2）.</p>",
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "次の段落でケンタは何をした？",
+    "毎日放課後に練習した。"
+   ],
+   "e": "practice hard（一生けんめい練習すれば、できる）。次の段落で毎日練習しているので、先生のアドバイスだとわかる。",
+   "unit": "ek2-cloze"
+  },
+  {
+   "id": "ECL-12",
+   "lv": 4,
+   "a": "k",
+   "k": "話の流れ",
+   "t": "文章の<b>（2）</b>に入るものは？",
+   "c": [
+    "the music room was too small",
+    "hard work can give people confidence",
+    "he should not try new things",
+    "speeches are always boring"
+   ],
+   "ans": 1,
+   "ps": "<div class=\"ps-t\">Kenta's Speech</div><p>Kenta was a shy boy. He did not like speaking in front of many people. In October, his English teacher chose him to give a speech at the school's English speech contest. Kenta wanted to say no, but his teacher said, \"You can do it if you （1）.\"</p><p>Every day after school, Kenta practiced his speech in the music room. He also asked his family to listen to it at home. On the day of the contest, he was very nervous. When he started to speak, his voice was shaking. But he remembered his practice and kept going. After the contest, many students came to him and said his speech was great. Kenta learned that <b class=\"ps-on\">（2）</b>.</p>",
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "はずかしがりだったケンタが、練習して成功した。",
+    "最後の文は、この話で学んだこと（教訓）。"
+   ],
+   "e": "hard work can give people confidence（努力は自信をくれる）。物語の最後は、主人公が学んだことでまとめることが多い。",
+   "unit": "ek2-cloze"
+  },
+  {
+   "id": "ER-01",
+   "lv": 1,
+   "a": "b",
+   "k": "Eメール",
+   "t": "What has Emily's mother done?",
+   "c": [
+    "She has called Sakura's family.",
+    "She has got a room ready for Sakura.",
+    "She has climbed a famous mountain.",
+    "She has bought a canoe."
+   ],
+   "ans": 1,
+   "ps": "<div class=\"ps-m\"><span>From: Emily Clark</span><span>To: Sakura Tanaka</span><span>Subject: Your summer visit</span></div><p>Hi Sakura,</p><p>Thank you for your e-mail. I'm so happy that you are coming to Vancouver this summer! My family is excited to meet you. You will stay at our house for two weeks. My mother has already prepared a room for you.</p><p>You said that you want to try outdoor activities. Near my house, there is a big lake. We can go canoeing there. My father is good at canoeing, so he will teach us. Also, there is a famous mountain about one hour from here by car. If the weather is good, we can hike to the top. From there, you can see the whole city.</p><p>By the way, it sometimes gets cold here at night, even in summer. So please bring a jacket. Also, my little brother Max wants to learn some Japanese words. Could you teach him a few?</p><p>See you soon,<br>Emily</p>",
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "第1段落の最後の文を見よう。",
+    "prepared a room ＝「部屋を用意した」。"
+   ],
+   "e": "第1段落 My mother has already prepared a room for you.（母はもうあなたの部屋を用意した）。prepared が got ... ready に言いかえられている。本番でも言いかえがよく出る。",
+   "unit": "ek2-read"
+  },
+  {
+   "id": "ER-02",
+   "lv": 1,
+   "a": "b",
+   "k": "Eメール",
+   "t": "What does Emily say about her father?",
+   "c": [
+    "He likes cold weather.",
+    "He works at a famous mountain.",
+    "He will drive them to the airport.",
+    "He can teach them how to canoe."
+   ],
+   "ans": 3,
+   "ps": "<div class=\"ps-m\"><span>From: Emily Clark</span><span>To: Sakura Tanaka</span><span>Subject: Your summer visit</span></div><p>Hi Sakura,</p><p>Thank you for your e-mail. I'm so happy that you are coming to Vancouver this summer! My family is excited to meet you. You will stay at our house for two weeks. My mother has already prepared a room for you.</p><p>You said that you want to try outdoor activities. Near my house, there is a big lake. We can go canoeing there. My father is good at canoeing, so he will teach us. Also, there is a famous mountain about one hour from here by car. If the weather is good, we can hike to the top. From there, you can see the whole city.</p><p>By the way, it sometimes gets cold here at night, even in summer. So please bring a jacket. Also, my little brother Max wants to learn some Japanese words. Could you teach him a few?</p><p>See you soon,<br>Emily</p>",
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "第2段落で father が出てくる文。",
+    "is good at canoeing, so he will teach us。"
+   ],
+   "e": "第2段落 My father is good at canoeing, so he will teach us.（父はカヌーが得意なので、教えてくれる）。",
+   "unit": "ek2-read"
+  },
+  {
+   "id": "ER-03",
+   "lv": 2,
+   "a": "o",
+   "k": "Eメール",
+   "t": "What does Emily ask Sakura to do?",
+   "c": [
+    "Buy a jacket in Vancouver.",
+    "Teach her brother some Japanese words.",
+    "Send her some pictures of Japan.",
+    "Climb the mountain by herself."
+   ],
+   "ans": 1,
+   "ps": "<div class=\"ps-m\"><span>From: Emily Clark</span><span>To: Sakura Tanaka</span><span>Subject: Your summer visit</span></div><p>Hi Sakura,</p><p>Thank you for your e-mail. I'm so happy that you are coming to Vancouver this summer! My family is excited to meet you. You will stay at our house for two weeks. My mother has already prepared a room for you.</p><p>You said that you want to try outdoor activities. Near my house, there is a big lake. We can go canoeing there. My father is good at canoeing, so he will teach us. Also, there is a famous mountain about one hour from here by car. If the weather is good, we can hike to the top. From there, you can see the whole city.</p><p>By the way, it sometimes gets cold here at night, even in summer. So please bring a jacket. Also, my little brother Max wants to learn some Japanese words. Could you teach him a few?</p><p>See you soon,<br>Emily</p>",
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "最後の段落の Could you 〜? はお願い。",
+    "Max はだれ？何を学びたい？"
+   ],
+   "e": "第3段落 Could you teach him a few?（彼にいくつか教えてくれない？）。him は弟の Max。ジャケットは「持ってきて」で、「現地で買って」ではない。",
+   "unit": "ek2-read"
+  },
+  {
+   "id": "ER-04",
+   "lv": 2,
+   "a": "o",
+   "k": "Eメール",
+   "t": "Who will visit the school on International Day?",
+   "c": [
+    "Junior high school students from Canada.",
+    "Parents of the club members.",
+    "Teachers from five countries.",
+    "University students from other countries."
+   ],
+   "ans": 3,
+   "ps": "<div class=\"ps-m\"><span>From: Mr. Green</span><span>To: English Club members</span><span>Subject: International Day</span></div><p>Dear members of the English Club,</p><p>Our school will hold International Day on Saturday, November 15. Students from five countries will visit our school that day. They are studying at a university in our city. They will talk about their countries, and we will show them Japanese culture.</p><p>Our club is going to do a short play in English about a Japanese folk tale. We need people to act in the play and people to make the costumes. If you want to act, please come to Room 204 next Tuesday after school. We will choose the roles then.</p><p>After the event, there will be a party in the cafeteria. Each club member should bring one Japanese snack to share. Please do not bring homemade food because some guests have food allergies.</p><p>Mr. Green</p>",
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "第1段落の Students from five countries のあと。",
+    "They are studying at a university ＝ 大学で勉強している。"
+   ],
+   "e": "第1段落「5か国の学生が来る。彼らは市内の大学で勉強している」。→ 外国から来た大学生。",
+   "unit": "ek2-read"
+  },
+  {
+   "id": "ER-05",
+   "lv": 2,
+   "a": "o",
+   "k": "Eメール",
+   "t": "What should students do if they want to act in the play?",
+   "c": [
+    "Make costumes at home.",
+    "Write a new folk tale.",
+    "Talk to the guests at the party.",
+    "Go to Room 204 next Tuesday."
+   ],
+   "ans": 3,
+   "ps": "<div class=\"ps-m\"><span>From: Mr. Green</span><span>To: English Club members</span><span>Subject: International Day</span></div><p>Dear members of the English Club,</p><p>Our school will hold International Day on Saturday, November 15. Students from five countries will visit our school that day. They are studying at a university in our city. They will talk about their countries, and we will show them Japanese culture.</p><p>Our club is going to do a short play in English about a Japanese folk tale. We need people to act in the play and people to make the costumes. If you want to act, please come to Room 204 next Tuesday after school. We will choose the roles then.</p><p>After the event, there will be a party in the cafeteria. Each club member should bring one Japanese snack to share. Please do not bring homemade food because some guests have food allergies.</p><p>Mr. Green</p>",
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "第2段落の If you want to act のあと。",
+    "どこに、いつ行く？"
+   ],
+   "e": "第2段落 If you want to act, please come to Room 204 next Tuesday after school.（演じたい人は来週火曜の放課後204号室へ）。",
+   "unit": "ek2-read"
+  },
+  {
+   "id": "ER-06",
+   "lv": 3,
+   "a": "h",
+   "k": "Eメール",
+   "t": "Why should club members not bring homemade food?",
+   "c": [
+    "The cafeteria will sell snacks.",
+    "Mr. Green will cook for everyone.",
+    "Some guests cannot eat certain foods.",
+    "The guests do not like Japanese food."
+   ],
+   "ans": 2,
+   "ps": "<div class=\"ps-m\"><span>From: Mr. Green</span><span>To: English Club members</span><span>Subject: International Day</span></div><p>Dear members of the English Club,</p><p>Our school will hold International Day on Saturday, November 15. Students from five countries will visit our school that day. They are studying at a university in our city. They will talk about their countries, and we will show them Japanese culture.</p><p>Our club is going to do a short play in English about a Japanese folk tale. We need people to act in the play and people to make the costumes. If you want to act, please come to Room 204 next Tuesday after school. We will choose the roles then.</p><p>After the event, there will be a party in the cafeteria. Each club member should bring one Japanese snack to share. Please do not bring homemade food because some guests have food allergies.</p><p>Mr. Green</p>",
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "第3段落の because のあと。",
+    "food allergies ＝ 食物アレルギー。"
+   ],
+   "e": "because some guests have food allergies（アレルギーがある客がいるから）を「食べられないものがある」と言いかえている。",
+   "unit": "ek2-read"
+  },
+  {
+   "id": "ER-07",
+   "lv": 2,
+   "a": "o",
+   "k": "説明文",
+   "t": "Why are bees important for people?",
+   "c": [
+    "They help plants produce fruits and seeds.",
+    "They keep cities clean.",
+    "They make flowers grow taller.",
+    "They eat insects that hurt vegetables."
+   ],
+   "ans": 0,
+   "ps": "<div class=\"ps-t\">Bees in the City</div><p>Bees are small insects, but they are very important for people. When bees fly from flower to flower, they carry pollen. This helps plants make fruits and seeds. Without bees, it would be difficult to grow many kinds of fruits and vegetables, such as apples and pumpkins.</p><p>However, in some parts of the world, the number of bees is becoming smaller. There are several reasons for this. One reason is that there are fewer places with flowers because of new roads and buildings. Some chemicals used on farms are also harmful to bees.</p><p>To help bees, some people have started keeping them in cities. They put bee boxes on the roofs of tall buildings. Surprisingly, city bees can find many flowers in parks, gardens, and along streets. The honey they make is sold at local shops and is popular with people who live nearby.</p><p>Keeping bees in cities has another good point. People who see the bee boxes often become interested in nature. Some schools now visit these rooftops to learn about bees and the environment.</p>",
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "第1段落。花から花へ飛ぶと何が起こる？",
+    "This helps plants make fruits and seeds."
+   ],
+   "e": "第1段落 This helps plants make fruits and seeds.（植物が実や種を作るのを助ける）。make が produce に言いかえられている。",
+   "unit": "ek2-read"
+  },
+  {
+   "id": "ER-08",
+   "lv": 3,
+   "a": "h",
+   "k": "説明文",
+   "t": "One reason that the number of bees is becoming smaller is that",
+   "c": [
+    "people eat too much honey.",
+    "there are too many farms.",
+    "bees cannot live in cold places.",
+    "there are fewer places with flowers."
+   ],
+   "ans": 3,
+   "ps": "<div class=\"ps-t\">Bees in the City</div><p>Bees are small insects, but they are very important for people. When bees fly from flower to flower, they carry pollen. This helps plants make fruits and seeds. Without bees, it would be difficult to grow many kinds of fruits and vegetables, such as apples and pumpkins.</p><p>However, in some parts of the world, the number of bees is becoming smaller. There are several reasons for this. One reason is that there are fewer places with flowers because of new roads and buildings. Some chemicals used on farms are also harmful to bees.</p><p>To help bees, some people have started keeping them in cities. They put bee boxes on the roofs of tall buildings. Surprisingly, city bees can find many flowers in parks, gardens, and along streets. The honey they make is sold at local shops and is popular with people who live nearby.</p><p>Keeping bees in cities has another good point. People who see the bee boxes often become interested in nature. Some schools now visit these rooftops to learn about bees and the environment.</p>",
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "第2段落 One reason is that 〜。",
+    "道路や建物が増えて、何が減った？"
+   ],
+   "e": "第2段落 there are fewer places with flowers because of new roads and buildings（新しい道路や建物のせいで、花のある場所が減った）。",
+   "unit": "ek2-read"
+  },
+  {
+   "id": "ER-09",
+   "lv": 3,
+   "a": "h",
+   "k": "説明文",
+   "t": "What have some people in cities done?",
+   "c": [
+    "They have put bee boxes on the roofs of buildings.",
+    "They have planted flowers on train platforms.",
+    "They have moved bees to the countryside.",
+    "They have stopped selling honey."
+   ],
+   "ans": 0,
+   "ps": "<div class=\"ps-t\">Bees in the City</div><p>Bees are small insects, but they are very important for people. When bees fly from flower to flower, they carry pollen. This helps plants make fruits and seeds. Without bees, it would be difficult to grow many kinds of fruits and vegetables, such as apples and pumpkins.</p><p>However, in some parts of the world, the number of bees is becoming smaller. There are several reasons for this. One reason is that there are fewer places with flowers because of new roads and buildings. Some chemicals used on farms are also harmful to bees.</p><p>To help bees, some people have started keeping them in cities. They put bee boxes on the roofs of tall buildings. Surprisingly, city bees can find many flowers in parks, gardens, and along streets. The honey they make is sold at local shops and is popular with people who live nearby.</p><p>Keeping bees in cities has another good point. People who see the bee boxes often become interested in nature. Some schools now visit these rooftops to learn about bees and the environment.</p>",
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "第3段落 To help bees, のあと。",
+    "bee boxes をどこに置いた？"
+   ],
+   "e": "第3段落 They put bee boxes on the roofs of tall buildings.（高いビルの屋上にハチの箱を置いた）。",
+   "unit": "ek2-read"
+  },
+  {
+   "id": "ER-10",
+   "lv": 4,
+   "a": "k",
+   "k": "説明文",
+   "t": "What is one good point of keeping bees in cities?",
+   "c": [
+    "It makes honey cheaper in other countries.",
+    "It stops people from using chemicals.",
+    "It helps schools build new rooftops.",
+    "It makes people more interested in nature."
+   ],
+   "ans": 3,
+   "ps": "<div class=\"ps-t\">Bees in the City</div><p>Bees are small insects, but they are very important for people. When bees fly from flower to flower, they carry pollen. This helps plants make fruits and seeds. Without bees, it would be difficult to grow many kinds of fruits and vegetables, such as apples and pumpkins.</p><p>However, in some parts of the world, the number of bees is becoming smaller. There are several reasons for this. One reason is that there are fewer places with flowers because of new roads and buildings. Some chemicals used on farms are also harmful to bees.</p><p>To help bees, some people have started keeping them in cities. They put bee boxes on the roofs of tall buildings. Surprisingly, city bees can find many flowers in parks, gardens, and along streets. The honey they make is sold at local shops and is popular with people who live nearby.</p><p>Keeping bees in cities has another good point. People who see the bee boxes often become interested in nature. Some schools now visit these rooftops to learn about bees and the environment.</p>",
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "第4段落 has another good point のあと。",
+    "ハチの箱を見た人は、どうなる？"
+   ],
+   "e": "第4段落 People who see the bee boxes often become interested in nature.（ハチの箱を見た人は自然に興味を持つ）。",
+   "unit": "ek2-read"
+  },
+  {
+   "id": "ER-11",
+   "lv": 3,
+   "a": "h",
+   "k": "説明文",
+   "t": "What do the yellow blocks do?",
+   "c": [
+    "They tell trains when to stop.",
+    "They help people who cannot see well walk safely.",
+    "They make the ground warmer in winter.",
+    "They show people where the toilets are."
+   ],
+   "ans": 1,
+   "ps": "<div class=\"ps-t\">Yellow Blocks on the Street</div><p>If you walk around a station in Japan, you will often see yellow blocks on the ground. These blocks have small raised lines or dots on them. They help people who cannot see well walk safely. By feeling the blocks with their feet or a white cane, these people can know where to go and where to stop.</p><p>These blocks were invented by a Japanese man named Seiichi Miyake. He wanted to help a friend who was losing his sight. In 1967, the first blocks were put on a street in Okayama City. After that, they spread all over Japan.</p><p>Today, these blocks are used in many countries around the world. There are two main types. Blocks with lines show people the direction to walk. Blocks with dots tell people to stop and be careful, for example, at the edge of a train platform.</p><p>However, there are still problems. Sometimes people leave bicycles or bags on the blocks. This can be dangerous for the people who need them. It is important for everyone to keep the blocks clear.</p>",
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "第1段落の3文目。",
+    "They help people who cannot see well 〜。"
+   ],
+   "e": "第1段落 They help people who cannot see well walk safely.（目がよく見えない人が安全に歩くのを助ける）。",
+   "unit": "ek2-read"
+  },
+  {
+   "id": "ER-12",
+   "lv": 3,
+   "a": "h",
+   "k": "説明文",
+   "t": "Why did Seiichi Miyake invent the blocks?",
+   "c": [
+    "He wanted to help a friend who was losing his sight.",
+    "He wanted to make Okayama City famous.",
+    "He worked at a train station.",
+    "He could not see well himself."
+   ],
+   "ans": 0,
+   "ps": "<div class=\"ps-t\">Yellow Blocks on the Street</div><p>If you walk around a station in Japan, you will often see yellow blocks on the ground. These blocks have small raised lines or dots on them. They help people who cannot see well walk safely. By feeling the blocks with their feet or a white cane, these people can know where to go and where to stop.</p><p>These blocks were invented by a Japanese man named Seiichi Miyake. He wanted to help a friend who was losing his sight. In 1967, the first blocks were put on a street in Okayama City. After that, they spread all over Japan.</p><p>Today, these blocks are used in many countries around the world. There are two main types. Blocks with lines show people the direction to walk. Blocks with dots tell people to stop and be careful, for example, at the edge of a train platform.</p><p>However, there are still problems. Sometimes people leave bicycles or bags on the blocks. This can be dangerous for the people who need them. It is important for everyone to keep the blocks clear.</p>",
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "第2段落の2文目。",
+    "He wanted to 〜。"
+   ],
+   "e": "第2段落 He wanted to help a friend who was losing his sight.（視力を失いかけていた友人を助けたかった）。",
+   "unit": "ek2-read"
+  },
+  {
+   "id": "ER-13",
+   "lv": 4,
+   "a": "k",
+   "k": "説明文",
+   "t": "Blocks with dots",
+   "c": [
+    "were made before blocks with lines.",
+    "tell people to stop and be careful.",
+    "are used only in Okayama City.",
+    "show people the direction to walk."
+   ],
+   "ans": 1,
+   "ps": "<div class=\"ps-t\">Yellow Blocks on the Street</div><p>If you walk around a station in Japan, you will often see yellow blocks on the ground. These blocks have small raised lines or dots on them. They help people who cannot see well walk safely. By feeling the blocks with their feet or a white cane, these people can know where to go and where to stop.</p><p>These blocks were invented by a Japanese man named Seiichi Miyake. He wanted to help a friend who was losing his sight. In 1967, the first blocks were put on a street in Okayama City. After that, they spread all over Japan.</p><p>Today, these blocks are used in many countries around the world. There are two main types. Blocks with lines show people the direction to walk. Blocks with dots tell people to stop and be careful, for example, at the edge of a train platform.</p><p>However, there are still problems. Sometimes people leave bicycles or bags on the blocks. This can be dangerous for the people who need them. It is important for everyone to keep the blocks clear.</p>",
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "第3段落。2つの種類が書いてある。",
+    "lines（線）と dots（点）を区別しよう。"
+   ],
+   "e": "第3段落 Blocks with dots tell people to stop and be careful（点のブロックは止まって注意するように伝える）。進む方向を示すのは線のブロック。",
+   "unit": "ek2-read"
+  },
+  {
+   "id": "ER-14",
+   "lv": 4,
+   "a": "k",
+   "k": "説明文",
+   "t": "What problem does the passage talk about?",
+   "c": [
+    "The blocks break easily in the rain.",
+    "Some people leave things on the blocks.",
+    "The blocks are too expensive to make.",
+    "Few countries use the blocks."
+   ],
+   "ans": 1,
+   "ps": "<div class=\"ps-t\">Yellow Blocks on the Street</div><p>If you walk around a station in Japan, you will often see yellow blocks on the ground. These blocks have small raised lines or dots on them. They help people who cannot see well walk safely. By feeling the blocks with their feet or a white cane, these people can know where to go and where to stop.</p><p>These blocks were invented by a Japanese man named Seiichi Miyake. He wanted to help a friend who was losing his sight. In 1967, the first blocks were put on a street in Okayama City. After that, they spread all over Japan.</p><p>Today, these blocks are used in many countries around the world. There are two main types. Blocks with lines show people the direction to walk. Blocks with dots tell people to stop and be careful, for example, at the edge of a train platform.</p><p>However, there are still problems. Sometimes people leave bicycles or bags on the blocks. This can be dangerous for the people who need them. It is important for everyone to keep the blocks clear.</p>",
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "最後の段落 However, there are still problems.",
+    "何がブロックの上に置かれる？"
+   ],
+   "e": "第4段落 Sometimes people leave bicycles or bags on the blocks.（自転車やかばんをブロックの上に置く人がいる）。",
+   "unit": "ek2-read"
+  },
+  {
+   "id": "EM-01",
+   "lv": 1,
+   "a": "b",
+   "k": "質問を作る",
+   "t": "友だちのメールの<b>下線部</b>について質問します。合う質問は？<span class=\"e\">I started taking <u>dance lessons</u> last month.</span>",
+   "c": [
+    "What did you eat for lunch?",
+    "Where do you live?",
+    "How often do you take the lessons?",
+    "Do you like dogs?"
+   ],
+   "ans": 2,
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "下線部は「ダンスのレッスン」。",
+    "レッスンについて聞いている質問はどれ？"
+   ],
+   "e": "How often do you take the lessons?（どのくらいの回数レッスンを受けているの？）。下線部と関係のない質問は0点になることもある。",
+   "unit": "ek2-mail"
+  },
+  {
+   "id": "EM-02",
+   "lv": 1,
+   "a": "b",
+   "k": "質問を作る",
+   "t": "友だちのメールの<b>下線部</b>について質問します。合う質問は？<span class=\"e\">My family went to <u>a new aquarium</u> last Sunday.</span>",
+   "c": [
+    "Do you have any brothers?",
+    "Can you play the piano?",
+    "What time do you get up?",
+    "What animals did you see there?"
+   ],
+   "ans": 3,
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "aquarium ＝ 水族館。",
+    "水族館についての質問は？"
+   ],
+   "e": "What animals did you see there?（そこでどんな動物を見たの？）。there ＝ 新しい水族館。",
+   "unit": "ek2-mail"
+  },
+  {
+   "id": "EM-03",
+   "lv": 1,
+   "a": "b",
+   "k": "質問を作る",
+   "t": "日本語に合うように、単語を正しい順にならべよう。<br>「それはいくらでしたか。」",
+   "kind": "並べかえ",
+   "ord": [
+    [
+     "How",
+     0
+    ],
+    [
+     "much",
+     1
+    ],
+    [
+     "was",
+     2
+    ],
+    [
+     "it",
+     3
+    ]
+   ],
+   "w": 1,
+   "end": "?",
+   "ans": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "値段をたずねるのは How much 〜?",
+    "How much のあとは was it。"
+   ],
+   "e": "How much was it? 値段を聞く定番の質問。買ったもの（自転車・かばんなど）が下線部のときに使える。",
+   "unit": "ek2-mail"
+  },
+  {
+   "id": "EM-04",
+   "lv": 1,
+   "a": "b",
+   "k": "質問を作る",
+   "t": "日本語に合うように、単語を正しい順にならべよう。<br>「だれといっしょに行ったのですか。」",
+   "kind": "並べかえ",
+   "ord": [
+    [
+     "Who",
+     0
+    ],
+    [
+     "did",
+     1
+    ],
+    [
+     "you",
+     2
+    ],
+    [
+     "go",
+     3
+    ],
+    [
+     "with",
+     4
+    ]
+   ],
+   "w": 1,
+   "end": "?",
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "Who のあとに did you 〜。",
+    "「〜といっしょに」は最後に with。"
+   ],
+   "e": "Who did you go with? 「だれと」は Who 〜 with? の形。with を最後に置くのがポイント。",
+   "unit": "ek2-mail"
+  },
+  {
+   "id": "EM-05",
+   "lv": 2,
+   "a": "o",
+   "k": "質問を作る",
+   "t": "日本語に合うように、単語を正しい順にならべよう。<br>「どこでそれを買ったのですか。」",
+   "kind": "並べかえ",
+   "ord": [
+    [
+     "Where",
+     0
+    ],
+    [
+     "did",
+     1
+    ],
+    [
+     "you",
+     2
+    ],
+    [
+     "buy",
+     3
+    ],
+    [
+     "it",
+     4
+    ]
+   ],
+   "w": 1,
+   "end": "?",
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "過去のことなので did を使う。",
+    "did のあとの動詞は元の形（buy）。"
+   ],
+   "e": "Where did you buy it? did を使うので bought ではなく buy。",
+   "unit": "ek2-mail"
+  },
+  {
+   "id": "EM-06",
+   "lv": 2,
+   "a": "o",
+   "k": "返事の形",
+   "t": "友だちのメール<span class=\"e\">I got <u>a puppy</u> last week!</span>返信の書き出しとして合うのは？",
+   "c": [
+    "That's great news! I love dogs, too.",
+    "I'm sorry to hear that.",
+    "See you tomorrow.",
+    "You're welcome."
+   ],
+   "ans": 0,
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "puppy ＝ 子犬。うれしい知らせ。",
+    "最初に、メールの内容への反応を書く。"
+   ],
+   "e": "That's great news!（すごいね！）。最初に気持ちや反応を一言書くと、自然な返信になる。I'm sorry to hear that. は悪い知らせへの返事。",
+   "unit": "ek2-mail"
+  },
+  {
+   "id": "EM-07",
+   "lv": 2,
+   "a": "o",
+   "k": "返事の形",
+   "t": "友だちの質問<span class=\"e\">Do you think it is good for students to have part-time jobs?</span>への答えとして合うのは？",
+   "c": [
+    "Because I am very busy.",
+    "I think so. They can learn how to work with others.",
+    "I like my school very much.",
+    "Yes, I have a part-time job."
+   ],
+   "ans": 1,
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "Do you think 〜? には I think so. / I don't think so. で答える。",
+    "答えのあとに理由を1文。"
+   ],
+   "e": "I think so. They can learn how to work with others.（そう思う。人といっしょに働く方法を学べる）。意見＋理由の形。Because 〜. だけの文は不完全。",
+   "unit": "ek2-mail"
+  },
+  {
+   "id": "EM-08",
+   "lv": 2,
+   "a": "o",
+   "k": "文法チェック",
+   "t": "この英文には、まちがいが1か所あります。",
+   "kind": "見破り",
+   "sp": [
+    "When",
+    "did",
+    "you",
+    "went",
+    "there?"
+   ],
+   "ans": 3,
+   "fix": "go",
+   "steps": 2,
+   "novel": 1,
+   "h": [
+    "did のあとの動詞の形は？",
+    "did があれば、動詞は元の形。"
+   ],
+   "e": "did のあとは動詞の元の形。正しくは When did you go there?（いつそこへ行ったの？）。",
+   "unit": "ek2-mail"
+  },
+  {
+   "id": "EM-09",
+   "lv": 2,
+   "a": "o",
+   "k": "返事の形",
+   "t": "（　）に入るものは？<span class=\"e\">(　　) your question, I think reading books is better than watching TV.</span>",
+   "c": [
+    "Instead of",
+    "As for",
+    "In front of",
+    "Because of"
+   ],
+   "ans": 1,
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "友だちの質問に答えはじめるときの言葉。",
+    "「〜について言えば」。"
+   ],
+   "e": "As for 〜 ＝「〜について言えば」。As for your question, 〜.（質問についてだけど、〜）は、Eメール問題で答えに入るときに便利な型。",
+   "unit": "ek2-mail"
+  },
+  {
+   "id": "EM-10",
+   "lv": 3,
+   "a": "h",
+   "k": "質問を作る",
+   "t": "友だちのメール<span class=\"e\">I bought <u>a new bag</u> yesterday. It is black and very big.</span>下線部についての質問で、<b>よくない</b>ものは？",
+   "c": [
+    "What will you put in it?",
+    "Where did you buy it?",
+    "What color is it?",
+    "How much was it?"
+   ],
+   "ans": 2,
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "もうメールに書いてあることは聞かない。",
+    "色は何と書いてある？"
+   ],
+   "e": "What color is it? はよくない。メールに It is black（黒）と書いてある。もう書いてあることを聞くと「読んでいない」と思われ、内容の点が下がる。",
+   "unit": "ek2-mail"
+  },
+  {
+   "id": "EM-11",
+   "lv": 3,
+   "a": "h",
+   "k": "質問を作る",
+   "t": "友だちのメール<span class=\"e\">I went to <u>a summer festival</u> with my sister last weekend.</span>下線部についての質問で、<b>よくない</b>ものは？",
+   "c": [
+    "What did you eat there?",
+    "Was it crowded?",
+    "Did you wear a yukata?",
+    "Who did you go with?"
+   ],
+   "ans": 3,
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "だれと行ったかは書いてある？",
+    "with my sister。"
+   ],
+   "e": "Who did you go with? はよくない。with my sister（姉と）と書いてある。",
+   "unit": "ek2-mail"
+  },
+  {
+   "id": "EM-12",
+   "lv": 3,
+   "a": "h",
+   "k": "文法チェック",
+   "t": "この英文には、まちがいが1か所あります。",
+   "kind": "見破り",
+   "sp": [
+    "Does",
+    "your",
+    "brother",
+    "likes",
+    "it?"
+   ],
+   "ans": 3,
+   "fix": "like",
+   "steps": 2,
+   "novel": 1,
+   "h": [
+    "Does のあとの動詞の形は？",
+    "Does を使ったら、動詞に s はつけない。"
+   ],
+   "e": "Does のあとは動詞の元の形。正しくは Does your brother like it?（お兄さんはそれが好き？）。",
+   "unit": "ek2-mail"
+  },
+  {
+   "id": "EM-13",
+   "lv": 3,
+   "a": "h",
+   "k": "質問を作る",
+   "t": "日本語に合うように、単語を正しい順にならべよう。<br>「その公園に行くのにどのくらい時間がかかりましたか。」",
+   "kind": "並べかえ",
+   "ord": [
+    [
+     "How",
+     0
+    ],
+    [
+     "long",
+     1
+    ],
+    [
+     "did",
+     2
+    ],
+    [
+     "it",
+     3
+    ],
+    [
+     "take",
+     4
+    ],
+    [
+     "to",
+     5
+    ],
+    [
+     "get",
+     6
+    ],
+    [
+     "to",
+     7
+    ],
+    [
+     "the",
+     8
+    ],
+    [
+     "park",
+     9
+    ]
+   ],
+   "w": 1,
+   "end": "?",
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "時間をたずねるのは How long 〜?",
+    "it takes 〜 to get to …（…に行くのに〜かかる）の疑問文。"
+   ],
+   "e": "How long did it take to get to the park? 「どのくらい時間がかかった？」は How long did it take 〜? の形。",
+   "unit": "ek2-mail"
+  },
+  {
+   "id": "EM-14",
+   "lv": 4,
+   "a": "k",
+   "k": "返事の形",
+   "t": "友だちのメールの最後は<span class=\"e\">Do you think more people will use bikes in the future?</span>返信<span class=\"e\">That's nice! How much was your new bike? Where did you buy it?</span>この返信に足りないものは？",
+   "c": [
+    "最初の反応（あいさつ）",
+    "下線部についての2つめの質問",
+    "質問の形（? で終わる文）",
+    "友だちの質問への答え"
+   ],
+   "ans": 3,
+   "steps": 2,
+   "novel": 1,
+   "h": [
+    "質問2つと反応はもう書いてある。",
+    "友だちの Do you think 〜? に答えた？"
+   ],
+   "e": "友だちの質問（自転車を使う人は増えると思う？）への答えがない。I think so. 〜 のように答えて理由を足すと、40〜50語に近づく。",
+   "unit": "ek2-mail"
+  },
+  {
+   "id": "EM-15",
+   "lv": 4,
+   "a": "k",
+   "k": "返事の形",
+   "t": "答えのあとにつける理由として、いちばんよいのは？<span class=\"e\">I think students should walk to school. (　　)</span>",
+   "c": [
+    "I walk to school.",
+    "This is because walking is good for their health.",
+    "This is because I think so.",
+    "Because walking."
+   ],
+   "ans": 1,
+   "steps": 2,
+   "novel": 1,
+   "h": [
+    "理由は「なぜそう思うか」がわかる文。",
+    "Because 〜. だけ、同じことのくり返しはだめ。"
+   ],
+   "e": "This is because walking is good for their health.（歩くことは健康によいから）。Because walking. は文になっていない。I think so をくり返しても理由にならない。",
+   "unit": "ek2-mail"
+  },
+  {
+   "id": "EM-16",
+   "lv": 4,
+   "a": "k",
+   "k": "文法チェック",
+   "t": "この英文には、まちがいが1か所あります。",
+   "kind": "見破り",
+   "sp": [
+    "How",
+    "many",
+    "did",
+    "it",
+    "cost?"
+   ],
+   "ans": 1,
+   "fix": "much",
+   "steps": 2,
+   "novel": 1,
+   "h": [
+    "値段は数えられる？",
+    "お金の量をたずねるのは How (　)。"
+   ],
+   "e": "値段は How much。正しくは How much did it cost?（いくらだった？）。How many は数をたずねる。",
+   "unit": "ek2-mail"
+  },
+  {
+   "id": "EO-01",
+   "lv": 1,
+   "a": "b",
+   "k": "意見の型",
+   "t": "日本語に合うように、単語を正しい順にならべよう。<br>「私は、生徒は制服を着るべきだと思います。」",
+   "kind": "並べかえ",
+   "ord": [
+    [
+     "I",
+     0
+    ],
+    [
+     "think",
+     1
+    ],
+    [
+     "students",
+     2
+    ],
+    [
+     "should",
+     3
+    ],
+    [
+     "wear",
+     4
+    ],
+    [
+     "uniforms",
+     5
+    ]
+   ],
+   "w": 1,
+   "end": ".",
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "最初に I think。",
+    "should のあとは動詞の元の形。"
+   ],
+   "e": "I think students should wear uniforms. 意見文は I think (that) 〜. の形で最初にはっきり書く。",
+   "unit": "ek2-op"
+  },
+  {
+   "id": "EO-02",
+   "lv": 1,
+   "a": "b",
+   "k": "意見の型",
+   "t": "意見を書いたあと、理由が2つあることを伝える文は？",
+   "c": [
+    "Two reasons is.",
+    "I have two reasons.",
+    "I am two reasons.",
+    "I have two reason."
+   ],
+   "ans": 1,
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "reason は数えられる名詞。",
+    "2つなら reasons。"
+   ],
+   "e": "I have two reasons.（理由は2つある）。このあとに First, 〜. Second, 〜. と続けるのが基本の型。",
+   "unit": "ek2-op"
+  },
+  {
+   "id": "EO-03",
+   "lv": 1,
+   "a": "b",
+   "k": "意見の型",
+   "t": "1つめの理由の書き出しは？",
+   "c": [
+    "Finally,",
+    "First,",
+    "However,",
+    "For example,"
+   ],
+   "ans": 1,
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "「1つめに」。",
+    "Second,（2つめに）と組みで使う。"
+   ],
+   "e": "First,（1つめに）→ Second,（2つめに）。理由を分けて書くと「構成」の点につながる。",
+   "unit": "ek2-op"
+  },
+  {
+   "id": "EO-04",
+   "lv": 1,
+   "a": "b",
+   "k": "意見の型",
+   "t": "最後に意見をもう一度書くときの書き出しは？",
+   "c": [
+    "On the other hand,",
+    "For these reasons,",
+    "First of all,",
+    "By the way,"
+   ],
+   "ans": 1,
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "「これらの理由から」。",
+    "まとめの合図。"
+   ],
+   "e": "For these reasons, I think 〜.（これらの理由から、〜と思う）。最初の意見を最後にもう一度書いてしめくくる。",
+   "unit": "ek2-op"
+  },
+  {
+   "id": "EO-05",
+   "lv": 2,
+   "a": "o",
+   "k": "意見の型",
+   "t": "日本語に合うように、単語を正しい順にならべよう。<br>「1つめに、スマートフォンは便利です。」",
+   "kind": "並べかえ",
+   "ord": [
+    [
+     "First,",
+     0
+    ],
+    [
+     "smartphones",
+     1
+    ],
+    [
+     "are",
+     2
+    ],
+    [
+     "useful",
+     3
+    ]
+   ],
+   "w": 1,
+   "end": ".",
+   "ans": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "最初は First,。",
+    "smartphones は複数なので are。"
+   ],
+   "e": "First, smartphones are useful. 「〜は」が複数のときは are。",
+   "unit": "ek2-op"
+  },
+  {
+   "id": "EO-06",
+   "lv": 2,
+   "a": "o",
+   "k": "理由と説明",
+   "t": "QUESTION<span class=\"e\">Do you think people should eat breakfast every day?</span>I think so. の理由として合うのは？",
+   "c": [
+    "It gives us energy for the morning.",
+    "I like dinner the best.",
+    "My mother is a good cook.",
+    "Breakfast is an English word."
+   ],
+   "ans": 0,
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "朝ごはんを毎日食べるべき、の理由。",
+    "朝ごはんのよいところ。"
+   ],
+   "e": "It gives us energy for the morning.（朝のエネルギーになる）。ほかは朝ごはんを食べるべき理由になっていない。",
+   "unit": "ek2-op"
+  },
+  {
+   "id": "EO-07",
+   "lv": 2,
+   "a": "o",
+   "k": "理由と説明",
+   "t": "（　）に入るものは？<span class=\"e\">Reading books is good for students. (　　), they can learn new words.</span>",
+   "c": [
+    "Instead",
+    "However",
+    "For example",
+    "But"
+   ],
+   "ans": 2,
+   "steps": 1,
+   "novel": 0,
+   "h": [
+    "前の文をくわしく説明している。",
+    "「たとえば」。"
+   ],
+   "e": "For example,（たとえば）。理由のあとに具体例を1文足すと、内容の点が上がりやすい。",
+   "unit": "ek2-op"
+  },
+  {
+   "id": "EO-08",
+   "lv": 2,
+   "a": "o",
+   "k": "文法チェック",
+   "t": "この英文には、まちがいが1か所あります。",
+   "kind": "見破り",
+   "sp": [
+    "Students",
+    "should",
+    "studies",
+    "English",
+    "every",
+    "day."
+   ],
+   "ans": 2,
+   "fix": "study",
+   "steps": 2,
+   "novel": 1,
+   "h": [
+    "should のあとの動詞の形は？",
+    "should のあとは元の形。"
+   ],
+   "e": "should のあとは動詞の元の形。正しくは Students should study English every day.",
+   "unit": "ek2-op"
+  },
+  {
+   "id": "EO-09",
+   "lv": 2,
+   "a": "o",
+   "k": "文法チェック",
+   "t": "この英文には、まちがいが1か所あります。",
+   "kind": "見破り",
+   "sp": [
+    "Second,",
+    "smartphone",
+    "are",
+    "expensive."
+   ],
+   "ans": 1,
+   "fix": "smartphones",
+   "steps": 2,
+   "novel": 1,
+   "h": [
+    "are に合う主語は？",
+    "数えられる名詞を一般的に言うときは複数形。"
+   ],
+   "e": "are を使うので主語は複数。正しくは Second, smartphones are expensive.（2つめに、スマートフォンは高い）。",
+   "unit": "ek2-op"
+  },
+  {
+   "id": "EO-10",
+   "lv": 3,
+   "a": "h",
+   "k": "理由と説明",
+   "t": "理由のあとにつける説明として、いちばん合うのは？<span class=\"e\">First, pets can make people happy. (　　)</span>",
+   "c": [
+    "Second, pets are cute.",
+    "I have no pets.",
+    "Pets are animals.",
+    "When I play with my dog, I feel relaxed."
+   ],
+   "ans": 3,
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "理由をくわしくする文。",
+    "自分の体験は、よい具体例になる。"
+   ],
+   "e": "When I play with my dog, I feel relaxed.（犬と遊ぶとリラックスできる）。理由（ペットは人を幸せにする）の具体例になっている。",
+   "unit": "ek2-op"
+  },
+  {
+   "id": "EO-11",
+   "lv": 3,
+   "a": "h",
+   "k": "理由と説明",
+   "t": "QUESTION<span class=\"e\">Do you think students should do volunteer work?</span>理由として<b>使えない</b>もの（QUESTIONとずれている）は？",
+   "c": [
+    "They can learn many things outside school.",
+    "They can make new friends.",
+    "I like watching movies on weekends.",
+    "They can help people in their town."
+   ],
+   "ans": 2,
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "ボランティアと関係がある？",
+    "関係ない文は減点される。"
+   ],
+   "e": "I like watching movies on weekends.（週末に映画を見るのが好き）はボランティアと関係がない。QUESTIONからずれた文は内容の点が下がる。",
+   "unit": "ek2-op"
+  },
+  {
+   "id": "EO-12",
+   "lv": 3,
+   "a": "h",
+   "k": "意見の型",
+   "t": "「私はそう思いません」と意見を書くとき、正しいのは？",
+   "c": [
+    "I am not think so.",
+    "I think not so.",
+    "I don't think so.",
+    "I don't think."
+   ],
+   "ans": 2,
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "I think so. の否定。",
+    "don't は think の前。"
+   ],
+   "e": "I don't think so.（そうは思わない）。反対の意見でも、型（意見→理由2つ→まとめ）は同じ。",
+   "unit": "ek2-op"
+  },
+  {
+   "id": "EO-13",
+   "lv": 3,
+   "a": "h",
+   "k": "意見の型",
+   "t": "日本語に合うように、単語を正しい順にならべよう。<br>「これらの理由から、私は図書館は大切だと思います。」",
+   "kind": "並べかえ",
+   "ord": [
+    [
+     "For",
+     0
+    ],
+    [
+     "these",
+     1
+    ],
+    [
+     "reasons,",
+     2
+    ],
+    [
+     "I",
+     3
+    ],
+    [
+     "think",
+     4
+    ],
+    [
+     "libraries",
+     5
+    ],
+    [
+     "are",
+     6
+    ],
+    [
+     "important",
+     7
+    ]
+   ],
+   "w": 1,
+   "end": ".",
+   "ans": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "steps": 2,
+   "novel": 0,
+   "h": [
+    "まとめの合図から。",
+    "For these reasons, のあとに I think 〜。"
+   ],
+   "e": "For these reasons, I think libraries are important. 最後の文は最初の意見と同じ内容になる。",
+   "unit": "ek2-op"
+  },
+  {
+   "id": "EO-14",
+   "lv": 4,
+   "a": "k",
+   "k": "理由と説明",
+   "t": "書き終わったら42語だった（目安は50〜60語）。いちばんよい足し方は？",
+   "c": [
+    "理由のあとに具体例を1文足す",
+    "同じ理由をもう一度書く",
+    "QUESTIONの文をそのまま写す",
+    "関係のない話を書く"
+   ],
+   "ans": 0,
+   "steps": 2,
+   "novel": 1,
+   "h": [
+    "内容の点が上がる足し方。",
+    "具体例は理由を強くする。"
+   ],
+   "e": "具体例を足すのがいちばん。同じ理由のくり返しや QUESTION の丸写しは語数がふえても点はふえない。関係ない話は減点。",
+   "unit": "ek2-op"
+  },
+  {
+   "id": "EO-15",
+   "lv": 4,
+   "a": "k",
+   "k": "文法チェック",
+   "t": "この英文には、まちがいが1か所あります。",
+   "kind": "見破り",
+   "sp": [
+    "Smartphones",
+    "are",
+    "useful,",
+    "so",
+    "students",
+    "can",
+    "use",
+    "it",
+    "at",
+    "school."
+   ],
+   "ans": 7,
+   "fix": "them",
+   "steps": 2,
+   "novel": 1,
+   "h": [
+    "it は何を指している？",
+    "Smartphones は複数。"
+   ],
+   "e": "Smartphones（複数）を指すので it ではなく them。正しくは 〜, so students can use them at school.",
+   "unit": "ek2-op"
+  },
+  {
+   "id": "EO-16",
+   "lv": 4,
+   "a": "k",
+   "k": "理由と説明",
+   "t": "（　）に入るものは？<span class=\"e\">First, reading is fun. (　　) it helps us learn new words.</span>",
+   "c": [
+    "Also,",
+    "Because",
+    "But,",
+    "Or,"
+   ],
+   "ans": 0,
+   "steps": 2,
+   "novel": 1,
+   "h": [
+    "2つめの理由を足している。",
+    "Second, のかわりに使える語。"
+   ],
+   "e": "Also,（また）。2つめの理由を足すときに使える。Second, ばかりでなく言いかえると、文に変化が出る。",
+   "unit": "ek2-op"
   }
  ],
  "cards": [
@@ -62591,6 +65676,444 @@
     "応韻",
     "押員"
    ]
+  }
+ ],
+ "writing": [
+  {
+   "id": "wm1",
+   "kind": "mail",
+   "frm": "Alex",
+   "body": [
+    "Guess what? Last weekend, I started <u>a new hobby</u>. I'm learning how to bake bread with my grandmother. It's difficult, but fun.",
+    "By the way, many people buy bread at stores. Do you think more people will make bread at home in the future?"
+   ],
+   "ul": "a new hobby",
+   "ask": "Do you think more people will make bread at home in the future?",
+   "model": [
+    [
+     "反応",
+     "Thank you for your e-mail. That sounds fun!"
+    ],
+    [
+     "質問1",
+     "What kind of bread did you bake first? Was it delicious?"
+    ],
+    [
+     "質問2",
+     "How long does it take to make it?"
+    ],
+    [
+     "答え",
+     "As for your question, I don't think so."
+    ],
+    [
+     "理由",
+     "Most people are busy, and buying bread at stores is easier."
+    ]
+   ],
+   "ja": "メールありがとう。楽しそう！最初にどんなパンを焼いたの？おいしかった？作るのにどのくらい時間がかかる？質問については、そうは思わない。ほとんどの人は忙しいし、店でパンを買うほうが楽だから。"
+  },
+  {
+   "id": "wm2",
+   "kind": "mail",
+   "frm": "Emma",
+   "body": [
+    "Last week, my class went on <u>a school trip</u>. We visited a big science museum and learned about space. It was really exciting.",
+    "By the way, some schools take their students abroad on school trips. Do you think students should go on school trips to other countries?"
+   ],
+   "ul": "a school trip",
+   "ask": "Do you think students should go on school trips to other countries?",
+   "model": [
+    [
+     "反応",
+     "Thank you for your e-mail. Your trip sounds exciting!"
+    ],
+    [
+     "質問1",
+     "What was the most interesting thing at the museum?"
+    ],
+    [
+     "質問2",
+     "How did you get there?"
+    ],
+    [
+     "答え",
+     "As for your question, I think so."
+    ],
+    [
+     "理由",
+     "Students can learn about different cultures and practice English with people from other countries."
+    ]
+   ],
+   "ja": "メールありがとう。旅行、楽しそう！博物館で一番おもしろかったものは何？どうやってそこへ行ったの？質問については、そう思う。生徒はちがう文化を学べるし、外国の人と英語の練習もできるから。"
+  },
+  {
+   "id": "wm3",
+   "kind": "mail",
+   "frm": "Ben",
+   "body": [
+    "I have some news! I joined <u>a volunteer club</u> at my school. Last Saturday, we cleaned a beach near our town.",
+    "By the way, my teacher says that young people should do more volunteer work. Do you think young people should do more volunteer work?"
+   ],
+   "ul": "a volunteer club",
+   "ask": "Do you think young people should do more volunteer work?",
+   "model": [
+    [
+     "反応",
+     "Thank you for your e-mail. That's great news!"
+    ],
+    [
+     "質問1",
+     "How many members are there in the club?"
+    ],
+    [
+     "質問2",
+     "What will you do next?"
+    ],
+    [
+     "答え",
+     "As for your question, I think so."
+    ],
+    [
+     "理由",
+     "By helping others, young people can learn many important things that they cannot learn at school."
+    ]
+   ],
+   "ja": "メールありがとう。すごいね！クラブには何人いるの？次は何をするの？質問については、そう思う。人を助けることで、若い人は学校では学べない大切なことをたくさん学べるから。"
+  },
+  {
+   "id": "wm4",
+   "kind": "mail",
+   "frm": "Lily",
+   "body": [
+    "My family bought <u>a robot vacuum cleaner</u> last month. It cleans our house while we are out. My mother loves it.",
+    "By the way, robots are becoming popular. Do you think robots will do most housework in the future?"
+   ],
+   "ul": "a robot vacuum cleaner",
+   "ask": "Do you think robots will do most housework in the future?",
+   "model": [
+    [
+     "反応",
+     "Thank you for your e-mail. That sounds useful!"
+    ],
+    [
+     "質問1",
+     "How long does it take to clean your house?"
+    ],
+    [
+     "質問2",
+     "Is it noisy when it is working?"
+    ],
+    [
+     "答え",
+     "As for your question, I think so."
+    ],
+    [
+     "理由",
+     "Robots are getting better every year, and people will have more free time for their hobbies."
+    ]
+   ],
+   "ja": "メールありがとう。便利そう！家をそうじするのにどのくらいかかる？動いているときはうるさい？質問については、そう思う。ロボットは毎年よくなっているし、人は趣味の時間がふえるから。"
+  },
+  {
+   "id": "wm5",
+   "kind": "mail",
+   "frm": "Tom",
+   "body": [
+    "Last Sunday, I went to <u>a concert</u> of my favorite band. The music was amazing, and I bought a T-shirt there.",
+    "By the way, many people listen to music on the Internet now. Do you think people will buy fewer CDs in the future?"
+   ],
+   "ul": "a concert",
+   "ask": "Do you think people will buy fewer CDs in the future?",
+   "model": [
+    [
+     "反応",
+     "Thank you for your e-mail. I'm glad you had a great time."
+    ],
+    [
+     "質問1",
+     "Where was the concert held?"
+    ],
+    [
+     "質問2",
+     "How many people came to see it?"
+    ],
+    [
+     "答え",
+     "As for your question, I think so."
+    ],
+    [
+     "理由",
+     "It is easier and cheaper to listen to music online, and we can listen anywhere."
+    ]
+   ],
+   "ja": "メールありがとう。楽しかったみたいでよかった。コンサートはどこであったの？何人くらい見に来た？質問については、そう思う。ネットで音楽を聞くほうが簡単で安いし、どこでも聞けるから。"
+  },
+  {
+   "id": "wm6",
+   "kind": "mail",
+   "frm": "Nina",
+   "body": [
+    "These days, I enjoy <u>running in the morning</u>. I get up at six and run in the park near my house.",
+    "By the way, some people say that students do not exercise enough. Do you think students should exercise every day?"
+   ],
+   "ul": "running in the morning",
+   "ask": "Do you think students should exercise every day?",
+   "model": [
+    [
+     "反応",
+     "Thank you for your e-mail. That's wonderful!"
+    ],
+    [
+     "質問1",
+     "How far do you run every morning?"
+    ],
+    [
+     "質問2",
+     "Do you run with anyone, or do you run alone?"
+    ],
+    [
+     "答え",
+     "As for your question, I think so."
+    ],
+    [
+     "理由",
+     "Exercise is good for our health, and it also helps us sleep well at night."
+    ]
+   ],
+   "ja": "メールありがとう。すばらしいね！毎朝どのくらいの距離を走るの？だれかと走るの？それとも一人？質問については、そう思う。運動は健康によいし、夜よく眠れるようにもなるから。"
+  },
+  {
+   "id": "wo1",
+   "kind": "op",
+   "q": "Do you think students should wear school uniforms?",
+   "qja": "生徒は制服を着るべきだと思いますか。",
+   "model": [
+    [
+     "意見",
+     "I think students should wear school uniforms."
+    ],
+    [
+     "合図",
+     "I have two reasons."
+    ],
+    [
+     "理由1",
+     "First, students do not have to choose clothes every morning, so they can save a lot of time before school."
+    ],
+    [
+     "理由2",
+     "Second, uniforms help students feel like part of their school, and they can feel proud of it."
+    ],
+    [
+     "まとめ",
+     "For these reasons, I think uniforms are a good idea."
+    ]
+   ],
+   "ja": "生徒は制服を着るべきだと思う。理由は2つある。1つめに、毎朝服を選ばなくてよいので、登校前の時間をたくさん節約できる。2つめに、制服は生徒が学校の一員だと感じる助けになり、学校をほこりに思える。これらの理由から、制服はよい考えだと思う。"
+  },
+  {
+   "id": "wo2",
+   "kind": "op",
+   "q": "Do you think it is a good idea for families to have pets?",
+   "qja": "家族でペットを飼うのはよい考えだと思いますか。",
+   "model": [
+    [
+     "意見",
+     "I think it is a good idea for families to have pets."
+    ],
+    [
+     "合図",
+     "I have two reasons."
+    ],
+    [
+     "理由1",
+     "First, pets make people happy. For example, when I play with my dog, I feel relaxed."
+    ],
+    [
+     "理由2",
+     "Second, children can learn to be responsible by taking care of pets every day."
+    ],
+    [
+     "まとめ",
+     "For these reasons, I think having pets is good for families."
+    ]
+   ],
+   "ja": "家族でペットを飼うのはよい考えだと思う。理由は2つある。1つめに、ペットは人を幸せにする。たとえば、犬と遊ぶとリラックスできる。2つめに、子どもは毎日ペットの世話をすることで責任感を身につけられる。これらの理由から、ペットを飼うのは家族にとってよいと思う。"
+  },
+  {
+   "id": "wo3",
+   "kind": "op",
+   "q": "Do you think students should do volunteer work?",
+   "qja": "生徒はボランティア活動をするべきだと思いますか。",
+   "model": [
+    [
+     "意見",
+     "I think students should do volunteer work."
+    ],
+    [
+     "合図",
+     "I have two reasons."
+    ],
+    [
+     "理由1",
+     "First, they can help people in their town, such as older people and small children."
+    ],
+    [
+     "理由2",
+     "Second, they can learn many things that they cannot learn at school, such as how to work with adults."
+    ],
+    [
+     "まとめ",
+     "For these reasons, I think volunteer work is good for students."
+    ]
+   ],
+   "ja": "生徒はボランティア活動をするべきだと思う。理由は2つある。1つめに、お年寄りや小さい子どもなど、町の人を助けることができる。2つめに、大人といっしょに働く方法など、学校では学べないことをたくさん学べる。これらの理由から、ボランティアは生徒にとってよいと思う。"
+  },
+  {
+   "id": "wo4",
+   "kind": "op",
+   "q": "Do you think people should use less plastic?",
+   "qja": "人々はプラスチックを使う量を減らすべきだと思いますか。",
+   "model": [
+    [
+     "意見",
+     "I think people should use less plastic."
+    ],
+    [
+     "合図",
+     "I have two reasons."
+    ],
+    [
+     "理由1",
+     "First, a lot of plastic goes into the sea, and it hurts sea animals."
+    ],
+    [
+     "理由2",
+     "Second, it is not difficult to use less plastic. For example, we can bring our own bags when we go shopping."
+    ],
+    [
+     "まとめ",
+     "For these reasons, I think we should all try to use less plastic."
+    ]
+   ],
+   "ja": "人々はプラスチックを使う量を減らすべきだと思う。理由は2つある。1つめに、たくさんのプラスチックが海に流れこみ、海の動物を傷つけている。2つめに、プラスチックを減らすのはむずかしくない。たとえば、買い物のときにマイバッグを持っていける。これらの理由から、みんなでプラスチックを減らすようにするべきだと思う。"
+  },
+  {
+   "id": "wo5",
+   "kind": "op",
+   "q": "Do you think it is better to live in a city than in the countryside?",
+   "qja": "いなかより都会に住むほうがよいと思いますか。",
+   "model": [
+    [
+     "意見",
+     "I don't think so."
+    ],
+    [
+     "合図",
+     "I have two reasons."
+    ],
+    [
+     "理由1",
+     "First, the countryside has a lot of nature, so people can enjoy fresh air and quiet places every day."
+    ],
+    [
+     "理由2",
+     "Second, houses in the countryside are usually bigger and cheaper than houses in cities."
+    ],
+    [
+     "まとめ",
+     "For these reasons, I think living in the countryside is better."
+    ]
+   ],
+   "ja": "そうは思わない。理由は2つある。1つめに、いなかには自然がたくさんあるので、きれいな空気や静かな場所を毎日楽しめる。2つめに、いなかの家はふつう都会より大きくて安い。これらの理由から、いなかに住むほうがよいと思う。"
+  },
+  {
+   "id": "wo6",
+   "kind": "op",
+   "q": "Do you think students should study English from a young age?",
+   "qja": "生徒は小さいころから英語を勉強するべきだと思いますか。",
+   "model": [
+    [
+     "意見",
+     "I think students should study English from a young age."
+    ],
+    [
+     "合図",
+     "I have two reasons."
+    ],
+    [
+     "理由1",
+     "First, young children can learn new sounds and words very quickly, just like they learn their first language."
+    ],
+    [
+     "理由2",
+     "Second, if they start early, they will not be afraid of speaking English with people from other countries."
+    ],
+    [
+     "まとめ",
+     "For these reasons, I think so."
+    ]
+   ],
+   "ja": "生徒は小さいころから英語を勉強するべきだと思う。理由は2つある。1つめに、小さい子どもは、最初のことば（母語）を覚えるのと同じように、新しい音やことばをとても早く覚えられる。2つめに、早く始めれば、外国の人と英語で話すのをこわがらなくなる。これらの理由から、そう思う。"
+  },
+  {
+   "id": "wo7",
+   "kind": "op",
+   "q": "Do you think libraries are still important today?",
+   "qja": "図書館は今でも大切だと思いますか。",
+   "model": [
+    [
+     "意見",
+     "I think libraries are still important today."
+    ],
+    [
+     "合図",
+     "I have two reasons."
+    ],
+    [
+     "理由1",
+     "First, people can read many kinds of books for free. This is helpful for students who do not have much money."
+    ],
+    [
+     "理由2",
+     "Second, libraries are quiet places to study, and there are librarians who can help us find information."
+    ],
+    [
+     "まとめ",
+     "For these reasons, I think so."
+    ]
+   ],
+   "ja": "図書館は今でも大切だと思う。理由は2つある。1つめに、いろいろな本を無料で読める。これはお金があまりない生徒の助けになる。2つめに、図書館は勉強するのに静かな場所で、情報をさがすのを手伝ってくれる司書もいる。これらの理由から、そう思う。"
+  },
+  {
+   "id": "wo8",
+   "kind": "op",
+   "q": "Do you think it is good for students to use smartphones at school?",
+   "qja": "生徒が学校でスマートフォンを使うのはよいことだと思いますか。",
+   "model": [
+    [
+     "意見",
+     "I don't think so."
+    ],
+    [
+     "合図",
+     "I have two reasons."
+    ],
+    [
+     "理由1",
+     "First, students may play games or watch videos during class, and they cannot focus on studying."
+    ],
+    [
+     "理由2",
+     "Second, students should talk with their friends face to face during breaks instead of looking at screens."
+    ],
+    [
+     "まとめ",
+     "For these reasons, I don't think students should use smartphones at school."
+    ]
+   ],
+   "ja": "そうは思わない。理由は2つある。1つめに、授業中にゲームをしたり動画を見たりして、勉強に集中できなくなるかもしれない。2つめに、休み時間は画面を見るかわりに、友だちと顔を合わせて話すべきだ。これらの理由から、生徒は学校でスマートフォンを使うべきではないと思う。"
   }
  ]
 }
