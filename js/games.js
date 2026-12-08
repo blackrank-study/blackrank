@@ -541,8 +541,8 @@
     let ok = 0;
     E.cards.forEach((c, i) => {
       c.ok = right[i] === c; if (c.ok) ok++;
-      // v1.48.5 動いたあとでも「どこに置いていたか」が分かるように書く（正しい順に並んだ札に「逆」だけ出て、まちがいに見えていた）
-      if (!c.ok) { const w = document.createElement("div"); w.className = "em-was"; w.textContent = `あなたは${KN[i + 1]}番目に置いた　正しくは${KN[right.indexOf(c) + 1]}番目`; c.el.appendChild(w); }
+      // v1.53.1 裏返したあとも、自分が置いた順のまま見せる（年を見くらべればまちがいが分かる）。勝手に動かすと「正しく並んでいるのに誤」に見えていた
+      if (!c.ok) { const w = document.createElement("div"); w.className = "em-was"; w.textContent = `正しくは${KN[right.indexOf(c) + 1]}番目`; c.el.appendChild(w); }
       setTimeout(() => {
         if (!alive(E.root)) return;
         c.el.classList.add("flip", c.ok ? "ok" : "ng");
@@ -554,19 +554,30 @@
     setTimeout(() => {
       if (!alive(E.root)) return;
       const perfect = ok === E.cards.length;
-      if (!perfect) { E.cards = right; emPlace(); SFX.play("whoosh"); }
-      setTimeout(() => {
-        if (!alive(E.root)) return;
-        emGaps();
-        E.score += ok; E.log.push({ cards: right, ok });
-        right.forEach(c => { const m = G().emaki.miss; if (!c.ok) m[c.n] = (m[c.n] || 0) + 1; else if (m[c.n]) { m[c.n]--; if (!m[c.n]) delete m[c.n]; } });
-        if (perfect) { SFX.play("ordDone"); const r = $("#eStage", E.root).getBoundingClientRect(); BR.sparks && BR.sparks(r.left + r.width / 2, r.top + 40, "var(--gold)", 22); }
-        $("#eInst", E.root).innerHTML = perfect ? '<b class="gold">4枚とも正しい</b>　年と「だれの」を読んでおこう' : `<b>${ok} / ${E.cards.length}</b>　置く場所がちがった札（朱色）を、正しい場所へ動かした`;
-        const last = E.round + 1 >= ROUNDS;
-        $("#eFoot", E.root).innerHTML = `<button class="btn" id="eNext"><span class="sheen"></span>${last ? "結果を見る" : "つぎの4枚"}</button>`;
-        $("#eNext", E.root).onclick = () => { if (last) emOver(); else { E.round++; emRound(); } };
-        BR.bindPress && BR.bindPress(E.root);
-      }, perfect ? 100 : 520);
+      E.score += ok; E.log.push({ cards: right, ok });
+      right.forEach(c => { const m = G().emaki.miss; if (!c.ok) m[c.n] = (m[c.n] || 0) + 1; else if (m[c.n]) { m[c.n]--; if (!m[c.n]) delete m[c.n]; } });
+      const last = E.round + 1 >= ROUNDS;
+      const next = () => { if (last) emOver(); else { E.round++; emRound(); } };
+      const nextBtn = `<button class="btn" id="eNext"><span class="sheen"></span>${last ? "結果を見る" : "つぎの4枚"}</button>`;
+      if (perfect) {
+        emGaps(); SFX.play("ordDone"); const r = $("#eStage", E.root).getBoundingClientRect(); BR.sparks && BR.sparks(r.left + r.width / 2, r.top + 40, "var(--gold)", 22);
+        $("#eInst", E.root).innerHTML = '<b class="gold">4枚とも正しい</b>　年と「だれの」を読んでおこう';
+        $("#eFoot", E.root).innerHTML = nextBtn;
+      } else {
+        // まずは自分が置いた順のまま。年を見くらべてから「正しい順に並べる」で動かす
+        $("#eInst", E.root).innerHTML = `<b>${ok} / ${E.cards.length}</b>　あなたが置いた順のまま。朱色の札は場所がちがう。年を見くらべよう`;
+        $("#eFoot", E.root).innerHTML = `<div class="em-btns"><button class="btn dark" id="eFix">正しい順にする</button>${nextBtn}</div>`;
+        $("#eFix", E.root).onclick = () => {
+          E.cards = right; emPlace(); SFX.play("whoosh");
+          $$(".em-was", E.root).forEach(x => x.parentNode.removeChild(x));
+          right.forEach(c => { if (!c.ok) { c.el.classList.add("fixed"); $(".em-mk", c.el).textContent = "直"; } });
+          setTimeout(() => { if (alive(E.root)) emGaps(); }, 450);
+          $("#eInst", E.root).innerHTML = `<b>${ok} / ${E.cards.length}</b>　正しい順に並べなおした。朱色の札の年をもう一度見ておこう`;
+          const f = $("#eFix", E.root); if (f) f.style.display = "none";
+        };
+      }
+      $("#eNext", E.root).onclick = next;
+      BR.bindPress && BR.bindPress(E.root);
     }, tEnd);
   }
   function emGaps() {
