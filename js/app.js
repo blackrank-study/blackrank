@@ -87,9 +87,9 @@
     onBind && onBind(modal.firstElementChild);
   }
   function closeModal() { modal.classList.remove("show"); modal.innerHTML = ""; }
-  function confirmBox(title, text, okLabel, onOk, danger) {
+  function confirmBox(title, text, okLabel, onOk, danger, cancelLabel) {
     openModal(`<h3>${title}</h3><p class="sub" style="margin:0 0 18px;font-size:15px">${text}</p>
-      <div class="stack"><button class="btn ${danger ? "ng" : ""}" data-ok>${okLabel}</button><button class="btn dark" data-cancel>やめる</button></div>`, b => {
+      <div class="stack"><button class="btn ${danger ? "ng" : ""}" data-ok>${okLabel}</button><button class="btn dark" data-cancel>${cancelLabel || "やめる"}</button></div>`, b => {
       $("[data-ok]", b).onclick = () => { closeModal(); onOk(); };
       $("[data-cancel]", b).onclick = closeModal;
     });
@@ -1188,7 +1188,7 @@
       const q = cur.q, ls = lessonState;
       $("#quit", r).onclick = () => sess.boss
         ? confirmBox("ボスから逃げる？", "逃げると負けになります。ここまでの答えは記録されています。", "逃げる", () => { sess.boss.fled = true; endLesson(); }, true)
-        : confirmBox("レッスンをやめる？", "ここまでの答えは記録されています。", "やめる", () => { if (sess.results.length) endLesson(); else go(isKK(sess.unit) ? "kanken" : sess.gate || "home", null, { back: true }); }, true);
+        : confirmBox("レッスンをやめる？", "ここまでの答えは記録されています。", "やめる", () => { if (sess.results.length) endLesson(); else go(isKK(sess.unit) ? "kanken" : sess.gate || "home", null, { back: true }); }, true, "つづける");
       if (sess.boss) startTimer();
       if (q.ord) paintOrd();
       const eps = $("#ekPs", r), eon = eps && $(".ps-on", eps); if (eon) eps.scrollTop = Math.max(0, eon.offsetTop - 70);

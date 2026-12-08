@@ -29,7 +29,8 @@ div.gm{position:relative;min-height:calc(100dvh - var(--sat) - 40px);display:fle
 .gm-x:active{transform:scale(.92)}
 .gm-kick{font-size:10.5px;letter-spacing:.24em;color:var(--mute)}
 .gm-ttl{font-weight:900;font-size:21px;letter-spacing:.06em;line-height:1.3}
-.gold{color:var(--gold)}.ng{color:var(--ng)}
+/* v1.48.2 ゲームの中だけ（外の .btn.ng の字が消えていた） */
+.gm .gold,.gm-res .gold{color:var(--gold)}.gm .ng:not(.btn),.gm-res .ng:not(.btn){color:var(--ng)}
 
 /* ハブ */
 .gm-hub .gm-item{display:flex;align-items:center;gap:14px;width:100%;padding:16px 14px;margin-bottom:12px;border:0;border-radius:var(--r);background:linear-gradient(180deg,var(--s1),#0a0e24);color:var(--ink);font:inherit;text-align:left;cursor:pointer;box-shadow:0 4px 0 var(--edge);position:relative;overflow:hidden}
