@@ -148,10 +148,12 @@
   }
   // 遠近：z=0 が自分、z=ZF が地平線。HY＝地平線の高さ、BY＝自分の足もと
   // v1.51: 高いところから見下ろす。道はほぼまっすぐ奥へ（左右の寄りを弱く）。HY＝地平線、BY＝自分の足もと、LW＝門の左右の間かく
-  const ZF = 1500, ZG = 1150, D = 520, HY = .24, BY = .80, LW = .2, KC = .7, RW = .46;
+  const ZF = 1900, ZG = 1500, D = 800, HY = .24, BY = .80, LW = .2, KC = 1, RW = .36;
+  // 大きさは遠くでも小さくなりすぎず、近くで急に大きくならないように（酔わないように）
+  const SZ = sc => sc <= 1 ? .45 + .55 * sc : 1;
   function proj(W, H, z, lane) {
     const hy = H * HY, by = H * BY - (M && M.sab || 0) * .5, sc = D / (D + z);
-    return { y: hy + (by - hy) * sc, x: W / 2 + lane * W * LW * (KC + (1 - KC) * sc), s: sc };
+    return { y: hy + (by - hy) * sc, x: W / 2 + lane * W * LW * (KC + (1 - KC) * sc), s: SZ(sc) };
   }
   const GAP = 760, FIRST = 1050, V0 = 215;
   function start(screen, ch, st) {
@@ -301,7 +303,7 @@
     // 自分の軍勢
     drawArmy(c, W, H, 0, M.px, M.x, false);
     // くぐった門は手前へ流れて消える（軍が門を通りぬける感じ）
-    M.S.gates.forEach((g, i) => { if (i < M.gi && g.z > -140) { c.globalAlpha = Math.max(0, Math.min(.9, (g.z + 140) / 140)); [-1, 1].forEach(ln => drawGate(c, W, H, g.z, ln, ln < 0 ? g.L : g.R, false)); c.globalAlpha = 1; } });
+    M.S.gates.forEach((g, i) => { if (i < M.gi && g.z > -70) { c.globalAlpha = Math.max(0, Math.min(.8, (g.z + 70) / 90)); [-1, 1].forEach(ln => drawGate(c, W, H, 0, ln, ln < 0 ? g.L : g.R, false)); c.globalAlpha = 1; } });
     // 門をくぐったときの数の変化（まん中に大きく）
     M.pops = M.pops.filter(o => now - o.t < (o.big ? 1400 : 700));
     M.pops.forEach(o => {
@@ -337,9 +339,25 @@
   }
   // 左右の門のあいだの柱（どちらか一方しか通れない）
   function drawPost(c, W, H, z) {
-    const o = proj(W, H, z, 0), s = o.s * W / 390, w = 10 * s, h = 120 * s;
-    if (o.y < 0) return;
-    c.fillStyle = "#7a1f14"; c.fillRect(o.x - w / 2, o.y - h, w, h); c.fillStyle = "#2a1610"; c.fillRect(o.x - w, o.y - h - 6 * s, w * 2, 8 * s);
+    // 朱塗りの柱に金の擬宝珠（橋の欄干の親柱のような形）
+    const o = proj(W, H, z, 0), s = o.s * W / 390, x = o.x, y = o.y, w = 12 * s, h = 92 * s;
+    if (y < 0) return;
+    c.save();
+    c.fillStyle = "rgba(0,0,0,.35)"; c.beginPath(); c.ellipse(x, y, w * 1.6, w * .45, 0, 0, 7); c.fill();
+    // 石の台
+    c.fillStyle = "#6d6a66"; c.beginPath(); c.moveTo(x - w * 1.05, y); c.lineTo(x + w * 1.05, y); c.lineTo(x + w * .8, y - 10 * s); c.lineTo(x - w * .8, y - 10 * s); c.fill();
+    c.fillStyle = "#8c8883"; c.fillRect(x - w * .8, y - 12 * s, w * 1.6, 2.5 * s);
+    // 柱（左が明るい朱、右が暗い朱）
+    const cg = c.createLinearGradient(x - w / 2, 0, x + w / 2, 0); cg.addColorStop(0, "#d2452c"); cg.addColorStop(.45, "#b3321f"); cg.addColorStop(1, "#6e1a10");
+    c.fillStyle = cg; c.fillRect(x - w / 2, y - h, w, h - 12 * s);
+    // 金の帯（上と下）
+    c.fillStyle = "#d9a441"; c.fillRect(x - w * .58, y - h + 2 * s, w * 1.16, 3.5 * s); c.fillRect(x - w * .58, y - 22 * s, w * 1.16, 3 * s);
+    // 擬宝珠
+    const ty = y - h; c.fillStyle = "#e6b550";
+    c.beginPath(); c.moveTo(x - w * .62, ty); c.quadraticCurveTo(x - w * .9, ty - 9 * s, x, ty - 17 * s); c.quadraticCurveTo(x + w * .9, ty - 9 * s, x + w * .62, ty); c.closePath(); c.fill();
+    c.fillStyle = "#fff0c0"; c.beginPath(); c.arc(x - w * .2, ty - 8 * s, 1.6 * s, 0, 7); c.fill();
+    c.fillStyle = "#e6b550"; c.beginPath(); c.arc(x, ty - 19 * s, 2.2 * s, 0, 7); c.fill();
+    c.restore();
   }
   // 鬼の大将（大将戦）：大きな1体。数が体力
   function drawBoss(c, W, H, z, n) {
@@ -354,7 +372,7 @@
   function drawGate(c, W, H, z, ln, op, sel) {
     const o = proj(W, H, z, ln), s = o.s, x = o.x, y = o.y;
     if (y < 0 || s <= 0) return;
-    const gw = W * .37 * s;
+    const gw = W * .34 * s;
     let gh, py, pw, ph;
     c.save();
     if (sel) { c.shadowColor = "rgba(255,210,120,.95)"; c.shadowBlur = 30 * s; }
@@ -381,6 +399,8 @@
     if (enemy && M.S.st === STAGES) return drawBoss(c, W, H, z, n);
     const o = proj(W, H, z, ln), s = o.s * (W / 390), now = performance.now();
     const cnt = enemy ? Math.min(MAXU, Math.max(0, n)) : M.units.length, negA = !enemy && n < 0;
+    // 自分の軍は画面からはみ出さないように
+    if (!enemy) { const hw = Math.sqrt(Math.max(1, cnt)) * 6.5 * s * 2.2 + 18 * s; o.x = Math.max(hw, Math.min(W - hw, o.x)); }
     const L = [];
     for (let i = cnt - 1; i >= 0; i--) {
       const u = enemy ? { ox: Math.cos(i * 2.399) * Math.sqrt(i) * 6.5, oy: Math.sin(i * 2.399) * Math.sqrt(i) * 3, ph: i } : M.units[i];
