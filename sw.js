@@ -2,7 +2,7 @@
 const VERSION = "br-1.46.0";
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "css/app.css", "css/games.css", "fonts/g-brush.woff2", "fonts/g-mincho.woff2", "fonts/g-serif.woff2",
-  "img/games/ken_bg.webp", "img/games/emaki_bg.webp", "img/games/heijo.webp", "img/games/era_ko.webp", "img/games/era_chu.webp", "img/games/era_kn.webp", "img/games/era_kin.webp", "img/games/pagoda_bg.webp", "img/games/kaki_bg.webp", "img/games/keigo_bg.webp", "img/games/hakase.webp", "img/games/tsukimaru_jump.webp", "img/games/washi.webp", "img/games/tsukimaru_ken.webp",
+  "img/games/ken_bg.webp", "img/games/emaki_bg.webp", "img/games/heijo.webp", "img/games/era_ko.webp", "img/games/era_chu.webp", "img/games/era_kn.webp", "img/games/era_kin.webp", "img/games/pagoda_bg.webp", "img/games/kaki_bg.webp", "img/games/keigo_bg.webp", "img/games/hakase.webp", "img/games/hakase_angry.webp", "img/games/tsukimaru_jump.webp", "img/games/washi.webp", "img/games/tsukimaru_ken.webp",
   "js/config.js", "js/sfx.js", "js/figs.js", "js/gems.js", "js/store.js", "js/engine.js", "js/globe.js", "js/kaki.js", "js/app.js", "js/games.js",
   "data/questions.json", "data/strokes.json",
   "img/chara/cat_normal.webp", "img/chara/cat_happy.webp", "img/chara/cat_joy.webp", "img/chara/cat_sad.webp", "img/chara/cat_sleepy.webp", "img/chara/cat_sulk.webp", "img/chara/cat_surprised.webp", "img/chara/cat_think.webp",
