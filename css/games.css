@@ -618,7 +618,7 @@ div.gm.sk{padding:0}
 .sk-wg{display:flex;gap:14px;flex-wrap:wrap;font-family:var(--serif);font-weight:700;font-size:17px;margin:2px 0}.sk-wg .ng{color:#ff9d84;text-decoration:line-through}.sk-wg .ok{color:var(--ok)}
 .sk-w p{margin:0;font-size:12.5px;line-height:1.6;color:#d8ccbc}
 #gSushiki{background:linear-gradient(90deg,rgba(14,10,20,.96) 35%,rgba(14,10,20,.4)),url(../img/games/sk_hub.webp) 70% 50%/cover}
-body[data-route=sushiki] #gmBg{opacity:1;background:linear-gradient(180deg,rgba(6,8,20,.25) 0,rgba(6,8,20,.55) 25%,rgba(6,8,20,.92) 45%,#06081a 60%),url(../img/games/sk_hub.webp) 60% 0/auto 42% no-repeat,#06081a}
+body[data-route=sushiki] #gmBg{opacity:1;background:linear-gradient(180deg,rgba(6,8,20,.25) 0,rgba(6,8,20,.55) 25%,rgba(6,8,20,.92) 45%,#06081a 60%),url(../img/games/sk_palace.webp) 55% 0/auto 42% no-repeat,#06081a}
 body[data-route=sushiki]::before{opacity:0}
 /* v1.49.1 数式ファイターズ：遊ぶ画面は画面いっぱい（下の黒い余白をなくす）・見出しは暗い帯の上 */
 body[data-route=sushiki] .app.full{padding-bottom:0}
@@ -636,3 +636,4 @@ div.gm.sk{min-height:0;margin:0 -18px}
 .sk-dm-g em{font-style:normal;font-family:"BRMincho",serif;font-weight:800;font-size:16px;color:#d9cbb0}.sk-dm-g.on em{color:#ffd98a}
 .sk-steps{margin:0;padding-left:1.3em;line-height:1.75}.sk-steps li{margin:2px 0}.sk-steps b{color:#ffd98a}
 .sk-note{margin-top:8px;font-size:12.5px;color:var(--mute);line-height:1.6}
+body[data-route=sushiki]:has(div.gm.sk) #gmBg{background:#06081a}
