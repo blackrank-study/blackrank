@@ -130,7 +130,7 @@
         <div class="sk-demo"><div class="sk-dm-me"><img src="img/games/sk_hei.webp" alt=""><b class="num">兵 10</b></div>
           <div class="sk-dm-gs"><div class="sk-dm-g on"><span class="sk-dm-p">×2</span><em>→ 兵 20</em></div><div class="sk-dm-g"><span class="sk-dm-p">−3</span><em>→ 兵 7</em></div></div></div>
         <ol class="sk-steps"><li>兵が大路を進むと、左右に門が出てくる。</li><li>指を左右にすべらせて、<b>兵が多くなる方</b>の門をくぐる。</li><li>最後に鬼とぶつかる。兵が多ければ勝ち。</li></ol>
-        <div class="sk-note">全部よい方の門なら星3つ。四の巻からは、兵の数を x と書いた式が出る。</div></div>
+        <div class="sk-note">早めに得な門へ寄せると「見切り」、3回続けて当てると「勢い」で兵が増える。全部よい方の門なら星3つ。四の巻からは、兵の数を x と書いた式が出る。</div></div>
       <div class="sk-chs">${[0, 1, 2, 3, 4, 5].map(c => `<div class="sk-ch${open(c, 1) ? "" : " lock"}"><div class="sk-ch-h"><b>${CN(c)}</b><span>${RULE[c].nm}</span></div>
         <div class="sk-ch-r">${esc(RULE[c].rule)}</div>
         <div class="sk-sts">${Array.from({ length: STAGES }, (_, i) => i + 1).map(s => `<button class="sk-sb${s === STAGES ? " boss" : ""}" data-c="${c}" data-s="${s}" ${open(c, s) ? "" : "disabled"}><b class="num">${s === STAGES ? "将" : s}</b>${starHTML(starsOf(c, s))}</button>`).join("")}</div></div>`).join("")}</div>
@@ -148,17 +148,18 @@
   }
   // 遠近：z=0 が自分、z=ZF が地平線。HY＝地平線の高さ、BY＝自分の足もと
   // v1.51: 高いところから見下ろす。道はほぼまっすぐ奥へ（左右の寄りを弱く）。HY＝地平線、BY＝自分の足もと、LW＝門の左右の間かく
-  const ZF = 1900, ZG = 1500, D = 800, HY = .24, BY = .80, LW = .2, KC = 1, RW = .36;
+  const ZF = 2600, ZG = 2000, D = 800, HY = .24, BY = .80, LW = .21, KC = 1, RW = .36;
   // 大きさは遠くでも小さくなりすぎず、近くで急に大きくならないように（酔わないように）
   const SZ = sc => sc <= 1 ? .45 + .55 * sc : 1;
   function proj(W, H, z, lane) {
     const hy = H * HY, by = H * BY - (M && M.sab || 0) * .5, sc = D / (D + z);
     return { y: hy + (by - hy) * sc, x: W / 2 + lane * W * LW * (KC + (1 - KC) * sc), s: SZ(sc) };
   }
-  const GAP = 760, FIRST = 1050, V0 = 215;
+  // 門は1組ずつ：次の門は前の門をくぐるころに遠くに現れる
+  const GAP = 1500, FIRST = 1500, V0 = 360;
   function start(screen, ch, st) {
     const S = makeStage(ch, st); loadImgs();
-    M = { S, x: S.start, px: 0, tx: 0, side: 0, gi: 0, over: false, picks: [], phase: "march", t0: 0, pops: [], units: [], last: 0, enemyZ: 0, battle: null, bump: 0, flash: null, msg: null };
+    M = { S, x: S.start, px: 0, tx: 0, side: 0, gi: 0, over: false, picks: [], phase: "march", t0: 0, pops: [], units: [], last: 0, enemyZ: 0, battle: null, bump: 0, flash: null, msg: null, dist: 0, disp: S.start, parts: [], banner: null, streak: 0, bonus: null, boost: 1, bonusN: 0 };
     screen.innerHTML = playHTML(); window.scrollTo(0, 0); M.root = screen.firstElementChild;
     $("#gx", M.root).onclick = () => { M.over = true; BR.go("sushiki"); };
     const cv = $("#kCv", M.root), cw = $("#kCw", M.root);
@@ -175,7 +176,8 @@
     M.onKey = e => { if (M.phase !== "march") return; if (e.key === "ArrowLeft") setT(-1); if (e.key === "ArrowRight") setT(1); };
     document.addEventListener("keydown", M.onKey);
     M.S.gates.forEach((g, i) => g.z = FIRST + i * GAP);
-    M.enemyZ = FIRST + M.S.gates.length * GAP + 300;
+    M.enemyZ = FIRST + M.S.gates.length * GAP + 300; M.total = M.enemyZ - 280;
+    M.banner = { t: performance.now() + 150, txt: "出陣", col: "#f2e9d8" };
     syncUnits(true);
     M.t0 = performance.now(); M.last = M.t0;
     const loop = t => { if (M.over || !alive(M.root)) { cleanup(); return; } step(Math.min(50, t - M.last) / 1000); M.last = t; draw(); M.raf = requestAnimationFrame(loop); };
@@ -191,18 +193,25 @@
     while (u.length > n) { const d = u.pop(); M.pops.push({ x: d.ox, y: d.oy, t: now, dead: true }); }
   }
   function step(dt) {
-    const S = M.S, v = V0 * S.speed;
+    const S = M.S, ng0 = M.phase === "march" ? S.gates[M.gi] : null;
+    // テンポ：門と門のあいだは速く進み、門が近づくと落ち着く
+    const want = ng0 && ng0.z > 1150 ? 1.8 : (!ng0 && M.phase === "march" ? 1.5 : 1); M.boost += (want - M.boost) * Math.min(1, dt * 3);
+    const v = V0 * S.speed * M.boost;
+    // 見切り：門がまだ遠い（z 700）ときに、もう得な方へ寄せていたか
+    if (ng0 && !ng0.chk && ng0.z <= 700) { ng0.chk = true; const gs = ng0.L.f(M.x) >= ng0.R.f(M.x) ? -1 : 1, sn = M.px < -.02 ? -1 : M.px > .02 ? 1 : 0; ng0.early = sn === gs; }
     M.px += (M.tx - M.px) * Math.min(1, dt * 10);
+    M.disp += (M.x - M.disp) * Math.min(1, dt * 7); if (Math.abs(M.x - M.disp) < .5) M.disp = M.x;
+    stepParts(dt);
     if (M.phase === "march") {
-      S.gates.forEach(g => g.z -= v * dt); M.enemyZ -= v * dt;
+      S.gates.forEach(g => g.z -= v * dt); M.enemyZ -= v * dt; M.dist += v * dt;
       const g = S.gates[M.gi];
       if (g && g.z <= 0) passGate(g);
       $("#kPr", M.root).textContent = `門 ${Math.min(M.gi + 1, S.gates.length)} / ${S.gates.length}`;
       if (M.gi >= S.gates.length && M.enemyZ <= 280) startBattle();
     } else if (M.phase === "battle") {
-      const b = M.battle; b.acc += dt * Math.max(6, Math.min(45, (Math.abs(M.x) + b.e) / 2));
+      const b = M.battle; b.acc += dt * Math.max(8, Math.min(60, (Math.abs(M.x) + b.e) / 1.6));
       while (b.acc >= 1 && M.x > 0 && b.e > 0) { b.acc--; M.x--; b.e--; syncUnits(); if (Math.random() < .25) SFX.play("tap"); }
-      if (M.x <= 0 || b.e <= 0) { M.phase = "end"; setTimeout(() => finish(), 900); }
+      if (M.x <= 0 || b.e <= 0) { M.phase = "end"; const w = M.x > 0; M.banner = { t: performance.now(), txt: w ? "勝鬨" : "敗走", col: w ? "#ffd98a" : "#ff8a74" }; setTimeout(() => finish(), 1500); }
     }
   }
   function passGate(g) {
@@ -214,9 +223,17 @@
     M.picks.push({ x: before, take, other, after, alt, good });
     const now = performance.now();
     M.bump = now; M.flash = { t: now, good, sd };
+    burst(sd, good);
     M.pops.push({ big: true, from: before, to: after, op: take.s, t: now, good });
-    if (!good) M.msg = { t: now, txt: `${other.s} なら ${num(alt)} だった` };
-    else M.msg = null;
+    if (!good) { M.msg = { t: now, txt: `${other.s} なら ${num(alt)} だった` }; M.streak = 0; }
+    else {
+      M.msg = null; M.streak++;
+      // ごほうび：見切り（早く決めた）と勢い（3回続けて）。兵が正のときだけ
+      const tags = []; let add = 0;
+      if (M.x > 0 && g.early) { const b = Math.max(1, Math.ceil(M.x * .05)); add += b; tags.push(`見切り ＋${b}`); }
+      if (M.x > 0 && M.streak % 3 === 0) { const b = Math.max(2, Math.ceil(M.x * .1)); add += b; tags.push(`勢い ＋${b}`); }
+      if (add) { M.x += add; M.bonusN += add; M.bonus = { t: now + 350, txt: tags.join("　") }; setTimeout(() => { if (M && !M.over) { syncUnits(); SFX.play("coinUp"); } }, 350); }
+    }
     syncUnits();
     if (good) SFX.play(after > before ? "coinUp" : "ok"); else { SFX.play("ng"); M.shake = now; }
     if (!good) { const m = G().miss; m[take.t + ">" + other.t] = (m[take.t + ">" + other.t] || 0) + 1; }
@@ -225,7 +242,7 @@
   function startBattle() {
     M.phase = "battle"; M.battle = { e: M.S.enemy, acc: 0 }; M.tx = 0;
     SFX.play("lvup");
-    const ft = $("#kFt", M.root); if (ft) ft.style.opacity = "0"; M.msg = { t: performance.now(), txt: M.S.st === STAGES ? "大将戦" : "合戦" };
+    const ft = $("#kFt", M.root); if (ft) ft.style.opacity = "0"; M.banner = { t: performance.now(), txt: M.S.st === STAGES ? "大将戦" : "合戦", col: "#ffb4a2" };
   }
   function finish() {
     if (M.over) return; M.over = true; cleanup();
@@ -255,7 +272,7 @@
   function loadImgs() {
     if (IMG.ready) return;
     IMG.ready = true;
-    ["sk_far", "sk_road", "sk_mon", "sk_hei", "sk_oni", "sk_boss"].forEach(n => { const im = new Image(); im.onload = () => { IMG[n] = im; if (n === "sk_hei") IMG.heiR = tint(im, "rgba(200,40,40,.62)"); }; im.src = `img/games/${n}.webp`; });
+    ["sk_far", "sk_road", "sk_gate", "sk_mon", "sk_hei", "sk_oni", "sk_boss"].forEach(n => { const im = new Image(); im.onload = () => { IMG[n] = im; if (n === "sk_hei") IMG.heiR = tint(im, "rgba(200,40,40,.62)"); }; im.src = `img/games/${n}.webp`; });
   }
   // 負の軍勢は赤く染めた兵
   function tint(im, col) { const c = document.createElement("canvas"); c.width = im.width; c.height = im.height; const x = c.getContext("2d"); x.drawImage(im, 0, 0); x.globalCompositeOperation = "source-atop"; x.fillStyle = col; x.fillRect(0, 0, c.width, c.height); return c; }
@@ -271,7 +288,8 @@
     const hy = H * HY;
     if (IMG.sk_far) {
       // 遠景（空と朱雀門）：絵の地平線（縦0.806）を画面の地平線にそろえる
-      const im = IMG.sk_far, vy = .806, k = Math.max(W / im.width, hy / (vy * im.height)), iw = im.width * k, ih = im.height * k;
+      // 進むほど朱雀門が近づく（少しずつ大きく）
+      const prog = Math.min(1, M.dist / M.total), im = IMG.sk_far, vy = .806, k = Math.max(W / im.width, hy / (vy * im.height)) * (1 + .45 * prog * prog), iw = im.width * k, ih = im.height * k;
       c.drawImage(im, W / 2 - iw / 2, hy - ih * vy, iw, ih);
     } else if (IMG.sk_bg) {
       const im = IMG.sk_bg, vy = .553, k = Math.max(W * 1.25 / im.width, hy / (vy * im.height)), iw = im.width * k, ih = im.height * k;
@@ -295,11 +313,13 @@
     // 門（遠い順に）
     const sdNow = M.px < -.02 ? -1 : M.px > .02 ? 1 : 0;
     const gs = M.S.gates.filter((g, i) => i >= M.gi && g.z < ZG).sort((u, v) => v.z - u.z);
-    gs.forEach(g => { c.globalAlpha = Math.max(0, Math.min(1, (ZG - g.z) / 220)); drawPost(c, W, H, g.z); [-1, 1].forEach(ln => drawGate(c, W, H, g.z, ln, ln < 0 ? g.L : g.R, g === ng && sdNow === ln)); c.globalAlpha = 1; });
+    gs.forEach(g => { const a = Math.max(0, Math.min(1, (ZG - g.z) / 300)); c.globalAlpha = a; GE = easeBack(a); drawPost(c, W, H, g.z); [-1, 1].forEach(ln => drawGate(c, W, H, g.z, ln, ln < 0 ? g.L : g.R, g === ng && sdNow === ln)); GE = 1; c.globalAlpha = 1; });
     // 鬼の軍勢
     if (M.enemyZ < ZF) drawArmy(c, W, H, Math.max(90, M.enemyZ), 0, M.phase === "battle" || M.phase === "end" ? M.battle.e : M.S.enemy, true);
     // くぐった門の側が光る
     if (M.flash && now - M.flash.t < 500) { const k = 1 - (now - M.flash.t) / 500; const gr = c.createLinearGradient(M.flash.sd < 0 ? 0 : W, 0, W / 2, 0); gr.addColorStop(0, M.flash.good ? `rgba(255,205,110,${.45 * k})` : `rgba(230,40,40,${.55 * k})`); gr.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = gr; c.fillRect(0, 0, W, H); }
+    // 勢いがあるときは軍の足もとが金に光る
+    if (M.streak >= 2 && M.phase !== "end") { const o = proj(W, H, 0, M.px), r = W * .3, gl = c.createRadialGradient(o.x, o.y, 0, o.x, o.y, r); const a = Math.min(.45, .15 * M.streak) * (.8 + .2 * Math.sin(now / 160)); gl.addColorStop(0, `rgba(255,205,110,${a})`); gl.addColorStop(1, "rgba(255,205,110,0)"); c.fillStyle = gl; c.fillRect(o.x - r, o.y - r * .6, r * 2, r * 1.2); }
     // 自分の軍勢
     drawArmy(c, W, H, 0, M.px, M.x, false);
     // くぐった門は手前へ流れて消える（軍が門を通りぬける感じ）
@@ -317,6 +337,10 @@
     });
     // まちがえたら一言
     if (M.msg && now - M.msg.t < 2200) { const k = (now - M.msg.t) / 2200; c.globalAlpha = k > .8 ? (1 - k) / .2 : 1; c.font = `700 ${Math.round(W * .048)}px ${FONT}`; c.textAlign = "center"; c.textBaseline = "middle"; const tw = c.measureText(M.msg.txt).width + 28, y = H * .2 + W * .1; c.fillStyle = "rgba(60,8,10,.88)"; rr(c, W / 2 - tw / 2, y - 17, tw, 34, 17); c.fill(); c.fillStyle = "#ffd0c4"; c.fillText(M.msg.txt, W / 2, y + 1); c.globalAlpha = 1; }
+    if (M.bonus && now > M.bonus.t && now - M.bonus.t < 1400) { const k = (now - M.bonus.t) / 1400; c.globalAlpha = k > .75 ? (1 - k) / .25 : Math.min(1, k * 6); c.font = `800 ${Math.round(W * .055)}px ${FONT}`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = "#ffe39a"; c.shadowColor = "rgba(255,200,90,.9)"; c.shadowBlur = 12; outline(c, M.bonus.txt, W / 2, H * .2 + W * .1 - 10 * k, 4); c.shadowBlur = 0; c.globalAlpha = 1; }
+    drawParts(c);
+    drawProgress(c, W, H);
+    drawBanner(c, W, H, now);
     c.restore();
   }
   function rr(c, x, y, w, h, r) { c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, r) : c.rect(x, y, w, h); }
@@ -327,7 +351,7 @@
     const im = IMG.sk_road, by = H * BY - (M.sab || 0) * .5, tw = im.width, th = im.height;
     // 手前で正方形に見えるよう、絵の1px が何 z か
     const near = 2 * W * RW / (2 * RF) / tw, zpp = near * D / (by - hy);
-    const dist = M.phase === "march" ? (now - M.t0) / 1000 * V0 * M.S.speed : (M.dist || 0); if (M.phase === "march") M.dist = dist;
+    const dist = M.dist;
     const step = 2;
     for (let y = Math.ceil(hy + 1); y < H; y += step) {
       const sc = (y - hy) / (by - hy); if (sc <= 0) continue;
@@ -369,30 +393,87 @@
     c.font = `800 ${fs}px ${FONT}`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = "#ffb4a2"; outline(c, `鬼の大将 ${Math.max(0, n)}`, o.x, ly, 5);
     c.fillStyle = "rgba(20,4,6,.85)"; rr(c, o.x - bw / 2, ly + fs * .75, bw, 9, 4); c.fill(); c.fillStyle = "#e0402e"; rr(c, o.x - bw / 2, ly + fs * .75, bw * k, 9, 4); c.fill();
   }
+  // 門：sk_gate（朱塗りの楼門・黒漆の額）。額は 横0.5・縦0.41、内側の幅0.32。くぐる所は 横0.29〜0.71・縦0.55〜1
+  let GE = 1;
+  const easeBack = t => { const c1 = 1.5; return t >= 1 ? 1 : 1 + (c1 + 1) * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
   function drawGate(c, W, H, z, ln, op, sel) {
-    const o = proj(W, H, z, ln), s = o.s, x = o.x, y = o.y;
+    const o = proj(W, H, z, ln), s = o.s * GE, x = o.x, y = o.y, now = performance.now();
     if (y < 0 || s <= 0) return;
-    const gw = W * .34 * s;
-    let gh, py, pw, ph;
+    const im = IMG.sk_gate || IMG.sk_mon, gw = W * (IMG.sk_gate ? .4 : .34) * s, gh = im ? gw * im.height / im.width : gw * .7;
     c.save();
-    if (sel) { c.shadowColor = "rgba(255,210,120,.95)"; c.shadowBlur = 30 * s; }
-    if (IMG.sk_mon) {
-      const im = IMG.sk_mon; gh = gw * im.height / im.width;
-      c.drawImage(im, x - gw / 2, y - gh, gw, gh);
-      pw = gw * .66; ph = gh * .3; py = y - gh + gh * .36;
-    } else {
-      gh = gw * .7;
-      c.fillStyle = "#a52a1c"; c.fillRect(x - gw * .42, y - gh, gw * .08, gh); c.fillRect(x + gw * .34, y - gh, gw * .08, gh);
-      c.fillStyle = "#c2412a"; c.fillRect(x - gw / 2, y - gh - gh * .1, gw, gh * .12);
-      pw = gw * .66; ph = gh * .32; py = y - gh * .62;
-    }
+    // 結界の膜（柱のあいだ）：選んでいる方は金、もう一方は青白く
+    const fx = x - gw * .21, fw = gw * .42, fy = y - gh * .45, fh = gh * .45;
+    const fg = c.createLinearGradient(0, fy, 0, y); fg.addColorStop(0, sel ? "rgba(255,214,120,.42)" : "rgba(170,200,255,.22)"); fg.addColorStop(1, sel ? "rgba(255,190,90,.12)" : "rgba(150,180,255,.06)");
+    c.fillStyle = fg; c.fillRect(fx, fy, fw, fh);
+    c.save(); c.beginPath(); c.rect(fx, fy, fw, fh); c.clip();
+    c.strokeStyle = sel ? "rgba(255,236,180,.35)" : "rgba(220,235,255,.18)"; c.lineWidth = Math.max(1, 2 * s);
+    const sh = (now / 18) % (24 * s + 1);
+    for (let k = -fh; k < fw + fh; k += 24 * s) { c.beginPath(); c.moveTo(fx + k + sh, fy + fh); c.lineTo(fx + k + sh + fh * .6, fy); c.stroke(); }
+    c.restore();
+    if (sel) { c.shadowColor = "rgba(255,200,100,.9)"; c.shadowBlur = 28 * s; }
+    if (im) c.drawImage(im, x - gw / 2, y - gh, gw, gh);
     c.shadowBlur = 0;
-    // 額：遠くても読めるように白い札に大きく
-    c.fillStyle = sel ? "#fff6dc" : "#efe4c8"; c.fillRect(x - pw / 2, py - ph / 2, pw, ph);
-    c.strokeStyle = sel ? "#ffcf5a" : "#9a7444"; c.lineWidth = Math.max(1.2, (sel ? 5 : 3) * s); c.strokeRect(x - pw / 2, py - ph / 2, pw, ph);
-    c.fillStyle = "#1c120c"; c.textAlign = "center"; c.textBaseline = "middle";
-    const fs = Math.max(9, Math.min(ph * .8, pw / Math.max(2.2, op.s.length) * 1.7));
-    c.font = `800 ${fs}px ${FONT}`; c.fillText(op.s, x, py + fs * .04);
+    // 額：黒漆に金の字
+    const pw = gw * (IMG.sk_gate ? .4 : .5), ph = gh * (IMG.sk_gate ? .16 : .2), py = y - gh + gh * (IMG.sk_gate ? .41 : .34);
+    if (IMG.sk_gate) { const qw = gw * .44, qh = gh * .18; c.fillStyle = "#0d0908"; c.fillRect(x - qw / 2, py - qh / 2, qw, qh); c.strokeStyle = "#d8b25a"; c.lineWidth = Math.max(1, 2.2 * s); c.strokeRect(x - qw / 2, py - qh / 2, qw, qh); c.strokeStyle = "rgba(216,178,90,.45)"; c.lineWidth = Math.max(.6, 1 * s); c.strokeRect(x - qw / 2 + 3 * s, py - qh / 2 + 3 * s, qw - 6 * s, qh - 6 * s); }
+    if (!IMG.sk_gate) { c.fillStyle = "#120c0a"; c.fillRect(x - pw / 2, py - ph / 2, pw, ph); c.strokeStyle = "#c9a24a"; c.lineWidth = Math.max(1, 2 * s); c.strokeRect(x - pw / 2, py - ph / 2, pw, ph); }
+    const fs = Math.max(8, Math.min(ph * .95, pw / Math.max(2.2, op.s.length) * 1.75));
+    c.font = `800 ${fs}px ${FONT}`; c.textAlign = "center"; c.textBaseline = "middle";
+    const tg = c.createLinearGradient(0, py - fs / 2, 0, py + fs / 2); tg.addColorStop(0, sel ? "#fff4cf" : "#ffe4a0"); tg.addColorStop(1, sel ? "#ffcf5a" : "#c99a3e");
+    if (sel) { c.shadowColor = "rgba(255,210,120,.9)"; c.shadowBlur = 10 * s; }
+    c.fillStyle = tg; c.fillText(op.s, x, py + fs * .05);
+    c.restore();
+  }
+  /* ---------- 演出：粒・道のり・大きな文字 ---------- */
+  function burst(sd, good) {
+    const o = proj(M.W, M.H, 0, sd), s = o.s * M.W / 390, gh = M.W * .4 * .665, cy = o.y - gh * .35;
+    const n = good ? 46 : 22;
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2, sp = (good ? 120 + Math.random() * 260 : 60 + Math.random() * 160) * s;
+      M.parts.push(good
+        ? { x: o.x + (Math.random() - .5) * M.W * .16, y: cy + (Math.random() - .5) * gh * .4, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 120 * s, g: 380 * s, life: .9 + Math.random() * .5, t: 0, r: (2.5 + Math.random() * 3.5) * s, col: Math.random() < .6 ? "#ffc955" : "#fff0b8", rot: Math.random() * 6, leaf: true }
+        : { x: o.x + (Math.random() - .5) * M.W * .12, y: cy + (Math.random() - .5) * gh * .3, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, g: 520 * s, life: .7 + Math.random() * .4, t: 0, r: (3 + Math.random() * 7) * s, col: "#a3170f", ink: true });
+    }
+  }
+  function stepParts(dt) {
+    for (const p of M.parts) { p.t += dt; p.vx *= (1 - dt * 1.6); p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; if (p.rot != null) p.rot += dt * 8; }
+    M.parts = M.parts.filter(p => p.t < p.life);
+  }
+  function drawParts(c) {
+    c.save(); c.globalCompositeOperation = "lighter";
+    for (const p of M.parts) {
+      const k = 1 - p.t / p.life; c.globalAlpha = Math.max(0, Math.min(1, k * 1.4)); c.fillStyle = p.col;
+      if (p.leaf) { c.save(); c.translate(p.x, p.y); c.rotate(p.rot); c.fillRect(-p.r, -p.r * .55, p.r * 2, p.r * 1.1); c.restore(); }
+      else { c.globalCompositeOperation = "source-over"; c.beginPath(); c.arc(p.x, p.y, p.r * (1 + (1 - k) * .4), 0, 7); c.fill(); c.globalCompositeOperation = "lighter"; }
+    }
+    c.restore(); c.globalAlpha = 1;
+  }
+  // 道のり：上に細い金の線。門の印と、最後に鬼の印
+  function drawProgress(c, W, H) {
+    const tb = c.createLinearGradient(0, 0, 0, 40); tb.addColorStop(0, "rgba(6,8,20,.75)"); tb.addColorStop(1, "rgba(6,8,20,0)"); c.fillStyle = tb; c.fillRect(0, 0, W, 40);
+    const x0 = 28, x1 = W - 28, y = 16, n = M.S.gates.length, prog = Math.min(1, M.dist / M.total), boss = M.S.st === STAGES;
+    c.strokeStyle = "rgba(233,196,126,.28)"; c.lineWidth = 2; c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke();
+    c.strokeStyle = "#e9c47e"; c.beginPath(); c.moveTo(x0, y); c.lineTo(x0 + (x1 - x0) * prog, y); c.stroke();
+    M.S.gates.forEach((g, i) => {
+      const gx = x0 + (x1 - x0) * Math.min(1, (FIRST + i * GAP) / M.total), done = i < M.gi, pk = M.picks[i];
+      c.save(); c.translate(gx, y); c.rotate(Math.PI / 4);
+      c.fillStyle = done ? (pk && pk.good ? "#ffcf5a" : "#c8402a") : "rgba(20,16,24,.9)"; c.fillRect(-4, -4, 8, 8);
+      c.strokeStyle = done ? "rgba(0,0,0,.4)" : "rgba(233,196,126,.6)"; c.lineWidth = 1.2; c.strokeRect(-4, -4, 8, 8); c.restore();
+    });
+    c.fillStyle = "#8f1d14"; rr(c, x1 - 9, y - 9, 18, 18, 3); c.fill();
+    c.fillStyle = "#f6e3c8"; c.font = `800 12px ${FONT}`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(boss ? "将" : "鬼", x1, y + 1);
+    const px = x0 + (x1 - x0) * prog; c.fillStyle = "#fff4cf"; c.shadowColor = "rgba(255,210,120,.9)"; c.shadowBlur = 8; c.beginPath(); c.arc(px, y, 4.5, 0, 7); c.fill(); c.shadowBlur = 0;
+  }
+  // 大きな筆文字（出陣・合戦・勝鬨・敗走）
+  function drawBanner(c, W, H, now) {
+    const b = M.banner; if (!b) return; const k = (now - b.t) / 1300; if (k < 0) return; if (k > 1) { M.banner = null; return; }
+    const ein = Math.min(1, k / .18), sc = 1.5 - .5 * (1 - Math.pow(1 - ein, 3)), a = k < .75 ? ein : (1 - k) / .25, cy = H * .36;
+    c.save(); c.globalAlpha = a;
+    const band = c.createLinearGradient(0, 0, W, 0); band.addColorStop(0, "rgba(6,6,12,0)"); band.addColorStop(.2, "rgba(6,6,12,.78)"); band.addColorStop(.8, "rgba(6,6,12,.78)"); band.addColorStop(1, "rgba(6,6,12,0)");
+    c.fillStyle = band; c.fillRect(0, cy - W * .13, W, W * .26);
+    c.strokeStyle = "rgba(201,162,74,.7)"; c.lineWidth = 1.5; [-1, 1].forEach(d => { c.beginPath(); c.moveTo(W * .15, cy + d * W * .13); c.lineTo(W * .85, cy + d * W * .13); c.stroke(); });
+    c.translate(W / 2, cy); c.scale(sc, sc); c.font = `900 ${Math.round(W * .17)}px ${FONT}`; c.textAlign = "center"; c.textBaseline = "middle";
+    c.fillStyle = b.col; c.shadowColor = "rgba(0,0,0,.8)"; c.shadowBlur = 16; c.fillText(b.txt, 0, W * .01);
     c.restore();
   }
   function drawArmy(c, W, H, z, ln, n, enemy) {
@@ -424,13 +505,24 @@
     // 自分の数は軍の足もと（門の額と重ならないように）、鬼の数は頭の上
     const ly = enemy ? top - fs * .8 : o.y + spread + 17 * s * 1.2 + fs * .75;
     c.textAlign = "center"; c.textBaseline = "middle";
-    const label = enemy ? `鬼 ${Math.max(0, n)}` : (M.S.ch >= 4 ? "x = " : "兵 ") + num(n);
-    c.font = `800 ${fs}px ${FONT}`;
-    const tw = c.measureText(label).width + fs * .9, rad = fs * .62;
-    c.fillStyle = enemy ? "rgba(60,8,10,.88)" : negA ? "rgba(90,14,18,.92)" : "rgba(10,9,18,.88)";
-    rr(c, o.x - tw / 2, ly - rad, tw, rad * 2, rad); c.fill();
-    c.strokeStyle = enemy ? "rgba(255,110,90,.7)" : bump ? "#ffcf5a" : "rgba(233,196,126,.8)"; c.lineWidth = bump ? 3 : 1.5; c.stroke();
-    c.fillStyle = enemy ? "#ffb4a2" : negA ? "#ff9d8a" : "#fff3d6"; c.fillText(label, o.x, ly + 1);
+    if (enemy) {
+      const label = `鬼 ${Math.max(0, n)}`; c.font = `800 ${fs}px ${FONT}`;
+      const tw = c.measureText(label).width + fs * .9, rad = fs * .62;
+      c.fillStyle = "rgba(60,8,10,.88)"; rr(c, o.x - tw / 2, ly - rad, tw, rad * 2, rad); c.fill();
+      c.strokeStyle = "rgba(255,110,90,.7)"; c.lineWidth = 1.5; c.stroke(); c.fillStyle = "#ffb4a2"; c.fillText(label, o.x, ly + 1);
+      return;
+    }
+    // 自分の数：黒漆の札に金の数字、左に朱印（兵 か x）
+    const dv = Math.round(M.disp), txt = num(dv), seal = M.S.ch >= 4 ? "x" : "兵";
+    c.font = `800 ${fs}px ${FONT}`; const nw = c.measureText(txt).width, sw = fs * 1.05, pad = fs * .4, tw = sw + pad + nw + pad * 1.6, hgt = fs * 1.3, lx = o.x - tw / 2;
+    const pg = c.createLinearGradient(0, ly - hgt / 2, 0, ly + hgt / 2); pg.addColorStop(0, negA ? "#2a0c0e" : "#17110f"); pg.addColorStop(1, negA ? "#170506" : "#0a0807");
+    c.fillStyle = pg; rr(c, lx, ly - hgt / 2, tw, hgt, 4); c.fill();
+    c.strokeStyle = bump ? "#ffe39a" : "#c9a24a"; c.lineWidth = bump ? 2.5 : 1.5; c.stroke();
+    c.strokeStyle = "rgba(201,162,74,.35)"; c.lineWidth = 1; rr(c, lx + 3, ly - hgt / 2 + 3, tw - 6, hgt - 6, 2); c.stroke();
+    c.fillStyle = "#b3321f"; rr(c, lx + pad * .7, ly - sw / 2, sw, sw, 3); c.fill();
+    c.fillStyle = "#f6e3c8"; c.font = `800 ${fs * .62}px ${FONT}`; c.fillText(seal, lx + pad * .7 + sw / 2, ly + 1);
+    const ng2 = c.createLinearGradient(0, ly - fs / 2, 0, ly + fs / 2); ng2.addColorStop(0, negA ? "#ffc2b4" : "#fff4cf"); ng2.addColorStop(1, negA ? "#ff7d66" : "#e9b44c");
+    c.fillStyle = ng2; c.font = `800 ${fs}px ${FONT}`; c.textAlign = "left"; c.fillText(txt, lx + pad * .7 + sw + pad, ly + fs * .05);
   }
 
   /* ---------- つなぐ ---------- */
