@@ -149,7 +149,7 @@
     const back = opt.back;
     route = r; routeArg = arg;
     document.body.dataset.route = r; // v1.45.0 ゲームごとの世界（背景）
-    const full = ["lesson", "result", "parent", "welcome", "cards", "dojo", "ekwr", "verb", "emaki", "pagoda", "kakita", "keigo", "bridge", "p24", "genso", "chizu"].includes(r);
+    const full = ["lesson", "result", "parent", "welcome", "cards", "dojo", "ekwr", "verb", "emaki", "pagoda", "kakita", "keigo", "bridge", "p24", "genso", "chizu", "sushiki"].includes(r);
     nav.classList.toggle("off", full);
     app.classList.toggle("full", full);
     const fn = SCREENS[r] || SCREENS.home;

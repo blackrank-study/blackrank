@@ -1,0 +1,321 @@
+/* BLACK RANK 勉強ゲーム その3
+   数式ファイターズ（中では「数式の行軍」）：自分の軍勢の数を x として大路を進み、左右の門の式から得な方を一瞬で選ぶ。
+   最後に鬼の軍勢とぶつかり、多ければ勝ち。全部を計算させず「決まりを知っていれば比べて分かる」門を出す。
+   巻：一 正負の数／二 累乗／三 分数とわり算／四 文字式の値／五 まぜる（ボス） */
+(function () {
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const alive = el => el && document.body.contains(el);
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M15 5l-7 7 7 7"/></svg>';
+  const X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" width="22" height="22"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  const KN = ["〇", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十"];
+  const G = () => { const s = Store.s; s.games = s.games || {}; const g = s.games; g.sushiki = g.sushiki || { stars: {}, plays: 0, miss: {} }; return g.sushiki; };
+  const neg = n => n < 0 ? `(−${-n})` : `${n}`;
+  const num = n => n < 0 ? `−${-n}` : `${n}`;
+
+  /* ---------- 門（式）---------- */
+  // t: 種類（ふり返りの説明に使う） s: 門に書く式 f: x→結果 ok: 使えるか（大きすぎ・割り切れない等を出さない）
+  const OP = {
+    add: a => ({ t: "add", s: `＋${a}`, f: x => x + a }),
+    sub: a => ({ t: "sub", s: `−${a}`, f: x => x - a }),
+    addN: a => ({ t: "addN", s: `＋(−${a})`, f: x => x - a }),
+    subN: a => ({ t: "subN", s: `−(−${a})`, f: x => x + a }),
+    mul: a => ({ t: "mul", s: `×${a}`, f: x => x * a }),
+    mulN: a => ({ t: "mulN", s: `×(−${a})`, f: x => -x * a }),
+    flip: () => ({ t: "flip", s: "×(−1)", f: x => -x }),
+    sq: () => ({ t: "sq", s: "x²", f: x => x * x, ok: x => Math.abs(x) <= 12 }),
+    nsq: () => ({ t: "nsq", s: "−x²", f: x => -x * x, ok: x => Math.abs(x) <= 12 }),
+    psq: () => ({ t: "psq", s: "(−x)²", f: x => x * x, ok: x => Math.abs(x) <= 12 }),
+    cube: () => ({ t: "cube", s: "x³", f: x => x * x * x, ok: x => Math.abs(x) <= 5 }),
+    div: a => ({ t: "div", s: `÷${a}`, f: x => x / a, ok: x => x % a === 0 }),
+    divN: a => ({ t: "divN", s: `÷(−${a})`, f: x => -x / a, ok: x => x % a === 0 }),
+    half: () => ({ t: "half", s: "×½", f: x => x / 2, ok: x => x % 2 === 0 }),
+    frac: (p, q) => ({ t: "frac", s: `×${p}/${q}`, f: x => x * p / q, ok: x => x % q === 0 }),
+    zero: () => ({ t: "zero", s: "×0", f: () => 0 }),
+    ex: (s, f, t) => ({ t: t || "ex", s, f })
+  };
+  // 文字式の門（四の巻）
+  const EXPR = [
+    () => { const a = rnd(2, 4), b = rnd(1, 9); return OP.ex(`${a}x−${b}`, x => a * x - b, "lin"); },
+    () => { const a = rnd(2, 4), b = rnd(1, 9); return OP.ex(`${a}x＋${b}`, x => a * x + b, "lin"); },
+    () => { const a = rnd(2, 3), b = rnd(1, 6); return OP.ex(`${a}(x＋${b})`, x => a * (x + b), "dist"); },
+    () => { const a = rnd(2, 3), b = rnd(1, 6); return OP.ex(`${a}(x−${b})`, x => a * (x - b), "dist"); },
+    () => { const b = rnd(10, 40); return OP.ex(`−x＋${b}`, x => -x + b, "negx"); },
+    () => OP.ex("x＋x", x => 2 * x, "like"),
+    () => { const a = rnd(3, 5); return OP.ex(`${a}x−x`, x => (a - 1) * x, "like"); },
+    () => { const b = rnd(5, 20); return OP.ex(`x/2＋${b}`, x => x / 2 + b, "half2"); }
+  ];
+  EXPR.forEach(g => { const o = g(); if (o.t === "half2") o.ok = x => x % 2 === 0; });
+  const exprGate = () => { const o = pick(EXPR)(); if (o.t === "half2") o.ok = x => x % 2 === 0; return o; };
+  const POOL = {
+    1: () => pick([() => OP.add(rnd(3, 20)), () => OP.sub(rnd(3, 20)), () => OP.addN(rnd(3, 20)), () => OP.subN(rnd(3, 20)), () => OP.flip(), () => OP.mul(2), () => OP.mulN(2)])(),
+    2: () => pick([() => OP.sq(), () => OP.nsq(), () => OP.psq(), () => OP.cube(), () => OP.flip(), () => OP.mulN(rnd(2, 3)), () => OP.add(rnd(5, 30)), () => OP.mul(rnd(2, 3))])(),
+    3: () => pick([() => OP.div(rnd(2, 4)), () => OP.divN(rnd(2, 3)), () => OP.half(), () => OP.frac(3, 2), () => OP.frac(2, 3), () => OP.zero(), () => OP.mul(2), () => OP.add(rnd(5, 20)), () => OP.sub(rnd(5, 20))])(),
+    4: () => Math.random() < .8 ? exprGate() : pick([() => OP.mul(2), () => OP.add(rnd(5, 20))])(),
+    5: () => POOL[rnd(1, 4)]()
+  };
+  // 決まり（巻のはじめに見せる・まちがえたときの説明）
+  const WHY = {
+    add: "たし算はそのまま増える。", sub: "ひき算はそのまま減る。",
+    addN: "＋(−a) は −a と同じ。負の数をたすと減る。", subN: "−(−a) は ＋a と同じ。負の数をひくと増える。",
+    mul: "正の数をかけると、正なら増え、負ならもっと小さくなる。", mulN: "負の数をかけると、正と負が入れかわる。",
+    flip: "×(−1) は符号だけが入れかわる。負の軍勢を正にもどせる。",
+    sq: "x² は x×x。負×負は正なので、x が負でも正になる。", psq: "(−x)² も x² と同じ。負×負は正。",
+    nsq: "−x² は x² に − をつけたもの。x が何でも 0 以下になる。", cube: "x³ は x×x×x。負の数を3回かけると負のまま。",
+    div: "正の数でわると、0 に近づく。", divN: "負の数でわると、0 に近づいて正と負が入れかわる。",
+    half: "×½ は ÷2 と同じ。", frac: "×3/2 は 1.5倍で増え、×2/3 は 3分の2 で減る（x が正のとき）。",
+    zero: "0 をかけると、何でも 0 になる。", lin: "式に x の値を入れて計算する。かけ算が先。",
+    dist: "a(x＋b) は ax＋ab。かっこの中を先に計算してもよい。", negx: "−x＋b は、x が大きいほど小さくなる。",
+    like: "x＋x＝2x、3x−x＝2x のように、x の項はまとめられる。", half2: "x/2 は x の半分。", ex: ""
+  };
+  const RULE = {
+    1: { nm: "正負の数", rule: "負の数をひくと増える（−(−a)＝＋a）。×(−1) で正と負が入れかわる。" },
+    2: { nm: "累乗", rule: "負×負は正。x² と (−x)² は同じで、−x² はいつも 0 以下。" },
+    3: { nm: "分数とわり算", rule: "÷2 と ×½ は同じ。×0 はわな。負の数でわると正と負が入れかわる。" },
+    4: { nm: "文字式の値", rule: "式に x を入れる。かけ算が先。a(x＋b)＝ax＋ab。" },
+    5: { nm: "まぜる", rule: "これまでの決まりを全部使う。迷ったら差の大きい方を見る。" }
+  };
+  const STAGES = 6; // 各巻のステージ数（6番目が巻の大将戦）
+
+  /* ---------- ステージを作る ---------- */
+  // 2つの門の結果に、はっきり差があり、数が大きくなりすぎない組だけを出す
+  function makeStage(ch, st) {
+    const nG = 5 + Math.min(3, Math.floor(st / 2)) + (st === STAGES ? 1 : 0);
+    const minGap = st <= 2 ? 6 : st <= 4 ? 4 : 2;
+    for (let tries = 0; tries < 400; tries++) {
+      let x = ch === 2 || ch === 5 ? (Math.random() < .35 ? -rnd(3, 6) : rnd(4, 9)) : rnd(6, 14); if (ch === 1 && Math.random() < .25) x = -rnd(4, 9);
+      const start = x, gates = []; let fail = false;
+      for (let i = 0; i < nG && !fail; i++) {
+        let ok = false;
+        for (let k = 0; k < 60; k++) {
+          const a = POOL[ch](), b = POOL[ch]();
+          if (a.s === b.s) continue;
+          if ((a.ok && !a.ok(x)) || (b.ok && !b.ok(x))) continue;
+          const ra = a.f(x), rb = b.f(x);
+          if (!Number.isInteger(ra) || !Number.isInteger(rb) || Math.abs(ra) > 150 || Math.abs(rb) > 150) continue;
+          const gap = Math.abs(ra - rb); if (gap < minGap) continue;
+          if (i === 0 && Math.max(ra, rb) <= 0) continue;
+          const L = Math.random() < .5;
+          gates.push({ L: L ? a : b, R: L ? b : a, x }); x = Math.max(ra, rb); ok = true; break;
+        }
+        if (!ok) fail = true;
+      }
+      if (fail || x < 8) continue;
+      const enemy = Math.max(3, Math.round(x * (st === STAGES ? .72 : .5 + st * .03)));
+      return { ch, st, start, gates, best: x, enemy, speed: (st === STAGES ? 1.25 : 1 + st * .04) * (ch === 5 ? 1.1 : 1) };
+    }
+    return makeStage(ch, st);
+  }
+
+  /* ---------- 画面：巻とステージをえらぶ ---------- */
+  const key = (c, s) => `${c}-${s}`;
+  const starsOf = (c, s) => G().stars[key(c, s)] || 0;
+  const open = (c, s) => (c === 1 && s === 1) || (s > 1 ? starsOf(c, s - 1) > 0 : starsOf(c - 1, STAGES) > 0);
+  const starHTML = n => `<span class="sk-st">${[1, 2, 3].map(i => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}</span>`;
+  function intro() {
+    let tot = 0; Object.values(G().stars).forEach(v => tot += v);
+    return `<div class="gm sk-intro">
+      <div class="gm-top"><button class="gm-x" id="gx" aria-label="もどる">${BACK}</button><div><div class="k en sub gm-kick">FORMULA MARCH</div><div class="gm-ttl">数式ファイターズ</div></div><div class="gm-qn num">★ ${tot}</div></div>
+      <div class="card gm-rules"><div class="gm-rules-h">遊び方</div>
+        <div>自分の軍勢の数が <b>x</b> です。大路を進むと、左右に式の書かれた門が出てきます。画面の左か右をタップして、得な方（x が大きくなる方）の門をくぐってください。</div>
+        <div>全部を計算しなくても、決まりを知っていれば比べるだけで分かる門が出ます。最後に鬼の軍勢とぶつかり、こちらが多ければ勝ちです。</div>
+        <div>星は3つ。勝つと1つ、損な門が1回以下なら2つ、全部得な門を選べば3つです。終わったあと、損した門は「なぜこっちが得か」を見られます。</div></div>
+      <div class="sk-chs">${[1, 2, 3, 4, 5].map(c => `<div class="sk-ch${open(c, 1) ? "" : " lock"}"><div class="sk-ch-h"><b>${KN[c]}の巻</b><span>${RULE[c].nm}</span></div>
+        <div class="sk-ch-r">${esc(RULE[c].rule)}</div>
+        <div class="sk-sts">${Array.from({ length: STAGES }, (_, i) => i + 1).map(s => `<button class="sk-sb${s === STAGES ? " boss" : ""}" data-c="${c}" data-s="${s}" ${open(c, s) ? "" : "disabled"}><b class="num">${s === STAGES ? "将" : s}</b>${starHTML(starsOf(c, s))}</button>`).join("")}</div></div>`).join("")}</div>
+    </div>`;
+  }
+
+  /* ---------- 遊ぶ ---------- */
+  let M = null;
+  function playHTML() {
+    return `<div class="gm sk">
+      <div class="gm-top"><button class="gm-x" id="gx" aria-label="やめる">${X}</button><div class="sk-hd"><div class="k en sub gm-kick">${KN[M.S.ch]}の巻 ・ ${M.S.st === STAGES ? "大将戦" : "第" + KN[M.S.st] + "陣"}</div><div class="sk-en">鬼の軍勢 <b class="num">${M.S.enemy}</b></div></div><div class="sk-pr num" id="kPr"></div></div>
+      <div class="sk-cw" id="kCw"><canvas id="kCv"></canvas><div class="sk-tap l"></div><div class="sk-tap r"></div></div>
+      <div class="sk-ft" id="kFt"><span>左右をタップして門をえらぶ</span></div>
+    </div>`;
+  }
+  // 遠近：z=0 が自分、z=ZF が地平線
+  const ZF = 1000, D = 260;
+  function proj(W, H, z, lane) {
+    const hy = H * .16, by = H * .86, sc = D / (D + z);
+    return { y: hy + (by - hy) * sc, x: W / 2 + lane * W * .26 * sc, s: sc };
+  }
+  function start(screen, ch, st) {
+    const S = makeStage(ch, st);
+    M = { S, x: S.start, lane: -1, laneX: -1, gi: 0, gz: 0, over: false, picks: [], phase: "march", t0: 0, pops: [], units: [], last: 0, enemyZ: 0, battle: null };
+    screen.innerHTML = playHTML(); window.scrollTo(0, 0); M.root = screen.firstElementChild;
+    $("#gx", M.root).onclick = () => { M.over = true; BR.go("sushiki"); };
+    const cv = $("#kCv", M.root), cw = $("#kCw", M.root);
+    const fit = () => { const r = cw.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); cv.width = r.width * dpr; cv.height = r.height * dpr; cv.style.width = r.width + "px"; cv.style.height = r.height + "px"; M.dpr = dpr; M.W = r.width; M.H = r.height; };
+    fit(); M.fit = fit; addEventListener("resize", fit);
+    M.ctx = cv.getContext("2d");
+    const choose = lane => { if (M.phase !== "march") return; if (M.lane !== lane) { M.lane = lane; SFX.play("key"); } };
+    $(".sk-tap.l", M.root).addEventListener("pointerdown", e => { e.preventDefault(); choose(-1); });
+    $(".sk-tap.r", M.root).addEventListener("pointerdown", e => { e.preventDefault(); choose(1); });
+    M.onKey = e => { if (e.key === "ArrowLeft") choose(-1); if (e.key === "ArrowRight") choose(1); };
+    document.addEventListener("keydown", M.onKey);
+    // 門の間かく：最初の門は少し遠くから
+    M.S.gates.forEach((g, i) => g.z = 700 + i * 620);
+    M.enemyZ = 700 + M.S.gates.length * 620 + 200;
+    syncUnits(true);
+    M.t0 = performance.now(); M.last = M.t0;
+    const loop = t => { if (M.over || !alive(M.root)) { cleanup(); return; } step(Math.min(50, t - M.last) / 1000); M.last = t; draw(); M.raf = requestAnimationFrame(loop); };
+    M.raf = requestAnimationFrame(loop);
+    SFX.play("whoosh");
+  }
+  function cleanup() { if (!M) return; cancelAnimationFrame(M.raf); removeEventListener("resize", M.fit); document.removeEventListener("keydown", M.onKey); }
+  // 画面に出す兵の数（最大 80 人。それ以上は数字で）
+  function syncUnits(init) {
+    const n = Math.min(80, Math.abs(M.x)), u = M.units;
+    while (u.length < n) { const k = u.length, a = k * 2.399, r = Math.sqrt(k) * 9; u.push({ ox: Math.cos(a) * r, oy: Math.sin(a) * r * .32 - r * .5, born: init ? 0 : performance.now(), ph: Math.random() * 6 }); }
+    while (u.length > n) { const d = u.pop(); M.pops.push({ x: d.ox, y: d.oy, t: performance.now(), dead: true }); }
+  }
+  function step(dt) {
+    const S = M.S, v = 330 * S.speed;
+    M.laneX += (M.lane - M.laneX) * Math.min(1, dt * 12);
+    if (M.phase === "march") {
+      S.gates.forEach(g => g.z -= v * dt); M.enemyZ -= v * dt;
+      const g = S.gates[M.gi];
+      if (g && g.z <= 0) passGate(g);
+      $("#kPr", M.root).textContent = `${Math.min(M.gi + 1, S.gates.length)} / ${S.gates.length}`;
+      if (M.gi >= S.gates.length && M.enemyZ <= 120) startBattle();
+    } else if (M.phase === "battle") {
+      const b = M.battle; b.acc += dt * Math.max(8, Math.min(60, (Math.abs(M.x) + b.e) / 1.6));
+      while (b.acc >= 1 && M.x > 0 && b.e > 0) { b.acc--; M.x--; b.e--; syncUnits(); if (Math.random() < .25) SFX.play("tap"); }
+      if (M.x <= 0 || b.e <= 0) { M.phase = "end"; setTimeout(() => finish(), 700); }
+    }
+  }
+  function passGate(g) {
+    const take = M.lane < 0 ? g.L : g.R, other = M.lane < 0 ? g.R : g.L;
+    const before = M.x, after = take.f(before), alt = other.f(before), good = after >= alt;
+    M.x = after; M.gi++;
+    M.picks.push({ x: before, take, other, after, alt, good });
+    M.pops.push({ big: true, txt: `${take.s}`, val: after, t: performance.now(), good });
+    syncUnits();
+    if (good) SFX.play(after > before ? "coinUp" : "ok"); else { SFX.play("ng"); M.shake = performance.now(); }
+    if (!good) { const m = G().miss; m[take.t + ">" + other.t] = (m[take.t + ">" + other.t] || 0) + 1; }
+  }
+  function startBattle() {
+    M.phase = "battle"; M.battle = { e: M.S.enemy, acc: 0 };
+    SFX.play("lvup");
+    $("#kFt", M.root).innerHTML = "<span>合戦</span>";
+  }
+  function finish() {
+    if (M.over) return; M.over = true; cleanup();
+    const S = M.S, win = M.x > 0 && M.battle.e <= 0 && M.x > 0, bad = M.picks.filter(p => !p.good).length;
+    const stars = !win ? 0 : bad === 0 ? 3 : bad <= 1 ? 2 : 1;
+    const g = G(), k = key(S.ch, S.st), prev = g.stars[k] || 0; g.plays++;
+    if (stars > prev) g.stars[k] = stars;
+    Store.save(); Store.log("game", { g: "sushiki", ch: S.ch, st: S.st, win, stars, bad, n: S.gates.length });
+    const res = document.createElement("div"); res.className = "gm-res";
+    const wrong = M.picks.filter(p => !p.good);
+    res.innerHTML = `<div class="gm-res-in"><div class="k en gm-kick">${win ? "VICTORY" : "DEFEAT"}</div>
+      <div class="gm-res-score">${win ? "勝利" : "敗走"}</div>
+      <div class="sk-rst">${starHTML(stars)}</div>
+      ${stars > prev && win ? '<div class="gm-newbest">星を更新</div>' : ""}
+      <div class="gm-res-row"><div><b class="num">${M.picks.length - bad}</b><span>得な門</span></div><div><b class="num">${bad}</b><span>損な門</span></div><div><b class="num">${Math.max(0, M.x)}</b><span>残った兵</span></div></div>
+      ${wrong.length ? `<div class="gm-res-list sk-wl"><div class="k">損した門（なぜこっちが得か）</div>${wrong.map(p => `<div class="sk-w"><div class="sk-wx">x ＝ ${num(p.x)} のとき</div><div class="sk-wg"><span class="ng">${esc(p.take.s)} → ${num(p.after)}</span><span class="ok">${esc(p.other.s)} → ${num(p.alt)}</span></div><p>${esc(WHY[p.other.t] || WHY[p.take.t] || "")}</p></div>`).join("")}</div>` : ""}
+      <div class="gm-res-btns"><button class="btn dark" id="rBack">もどる</button><button class="btn" id="rAgain"><span class="sheen"></span>${win && S.st < STAGES ? "つぎの陣へ" : "もう一度"}</button></div></div>`;
+    M.root.classList.add("over"); M.root.appendChild(res);
+    $("#rBack", res).onclick = () => BR.go("sushiki");
+    $("#rAgain", res).onclick = () => { const nx = win && S.st < STAGES ? S.st + 1 : S.st; start(M.root.parentElement, S.ch, nx); };
+    SFX.play(win ? "fanfare" : "chord"); BR.bindPress && BR.bindPress(res);
+  }
+
+  /* ---------- 描く（絵が届くまでは図形で） ---------- */
+  function draw() {
+    const c = M.ctx, W = M.W, H = M.H, now = performance.now();
+    c.setTransform(M.dpr, 0, 0, M.dpr, 0, 0);
+    let sx = 0; if (M.shake && now - M.shake < 260) sx = Math.sin(now / 18) * 6 * (1 - (now - M.shake) / 260);
+    c.save(); c.translate(sx, 0);
+    // 空と道
+    const sky = c.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, "#0b1030"); sky.addColorStop(.16, "#16163a"); sky.addColorStop(.17, "#0d0b18"); sky.addColorStop(1, "#06060c");
+    c.fillStyle = sky; c.fillRect(-10, 0, W + 20, H);
+    c.fillStyle = "rgba(255,236,190,.9)"; c.beginPath(); c.arc(W * .78, H * .07, 14, 0, 7); c.fill();
+    const a = proj(W, H, ZF, -1.9), b = proj(W, H, ZF, 1.9), p = proj(W, H, -60, -1.9), q = proj(W, H, -60, 1.9);
+    const rd = c.createLinearGradient(0, a.y, 0, H); rd.addColorStop(0, "#1b1712"); rd.addColorStop(1, "#3a2f22");
+    c.fillStyle = rd; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(q.x, q.y); c.lineTo(p.x, p.y); c.fill();
+    // 道の筋（進んでいる感じ）
+    const off = M.phase === "march" ? ((now - M.t0) * .33 * M.S.speed) % 160 : 0;
+    c.strokeStyle = "rgba(233,196,126,.12)"; c.lineWidth = 2;
+    for (let z = 160 - off; z < ZF; z += 160) { const l = proj(W, H, z, -1.9), r = proj(W, H, z, 1.9); c.beginPath(); c.moveTo(l.x, l.y); c.lineTo(r.x, r.y); c.stroke(); }
+    // 灯籠
+    for (let z = 80 - (off % 320); z < ZF; z += 160) [-2.25, 2.25].forEach(ln => { const o = proj(W, H, z, ln), r = 5 * o.s + 1.2; const gl = c.createRadialGradient(o.x, o.y - 28 * o.s, 0, o.x, o.y - 28 * o.s, 30 * o.s + 4); gl.addColorStop(0, "rgba(255,190,110,.55)"); gl.addColorStop(1, "rgba(255,190,110,0)"); c.fillStyle = gl; c.fillRect(o.x - 40, o.y - 70, 80, 90); c.fillStyle = "#ffcf86"; c.fillRect(o.x - r / 2, o.y - 30 * o.s, r, r * 1.3); c.fillStyle = "rgba(60,48,36,.9)"; c.fillRect(o.x - r * .25, o.y - 22 * o.s, r * .5, 22 * o.s); });
+    // 門（遠い順に）
+    const gs = M.S.gates.filter((g, i) => i >= M.gi && g.z < ZF).sort((u, v) => v.z - u.z);
+    gs.forEach(g => [-1, 1].forEach(ln => drawGate(c, W, H, g.z, ln, ln < 0 ? g.L : g.R, M.gi === M.S.gates.indexOf(g) && M.lane === ln)));
+    // 鬼の軍勢
+    if (M.enemyZ < ZF) drawArmy(c, W, H, Math.max(60, M.enemyZ), 0, M.phase === "battle" || M.phase === "end" ? M.battle.e : M.S.enemy, true);
+    // 自分の軍勢
+    drawArmy(c, W, H, 0, M.laneX, M.x, false);
+    // 門をくぐったときの数字
+    M.pops = M.pops.filter(o => now - o.t < 900);
+    M.pops.forEach(o => {
+      const k = (now - o.t) / 900, base = proj(W, H, 0, M.laneX);
+      if (o.big) { c.globalAlpha = 1 - k; c.font = `900 ${26 + 10 * (1 - k)}px ${getComputedStyle(document.body).getPropertyValue("--mincho") || "serif"}`; c.textAlign = "center"; c.fillStyle = o.good ? "#ffe3a0" : "#ff8a6a"; c.fillText(o.txt, base.x, base.y - 120 - 40 * k); c.globalAlpha = 1; }
+      else if (o.dead) { c.globalAlpha = 1 - k; c.fillStyle = "#c33"; c.fillRect(base.x + o.x - 2, base.y + o.y - 6 - 20 * k, 4, 4); c.globalAlpha = 1; }
+    });
+    c.restore();
+  }
+  function drawGate(c, W, H, z, ln, op, sel) {
+    const o = proj(W, H, z, ln), s = o.s, w = 150 * s * (W / 390), h = 130 * s * (W / 390), x = o.x, y = o.y;
+    if (y < 0) return;
+    c.save();
+    if (sel) { c.shadowColor = "rgba(255,210,120,.9)"; c.shadowBlur = 24 * s; }
+    c.fillStyle = "#a52a1c"; c.fillRect(x - w / 2, y - h, w * .1, h); c.fillRect(x + w / 2 - w * .1, y - h, w * .1, h);
+    c.fillStyle = "#c2412a"; c.fillRect(x - w * .62, y - h - h * .1, w * 1.24, h * .12);
+    c.fillStyle = "#2a1610"; c.fillRect(x - w * .66, y - h - h * .17, w * 1.32, h * .07);
+    c.shadowBlur = 0;
+    // 額
+    c.fillStyle = sel ? "#fff6dc" : "#efe2c4"; const pw = w * .78, ph = h * .36; c.fillRect(x - pw / 2, y - h * .9, pw, ph);
+    c.strokeStyle = sel ? "#ffcf5a" : "#8a6a3a"; c.lineWidth = Math.max(1, 3 * s); c.strokeRect(x - pw / 2, y - h * .9, pw, ph);
+    c.fillStyle = "#1c120c"; c.textAlign = "center"; c.textBaseline = "middle";
+    const fs = Math.max(9, Math.min(ph * .7, pw / Math.max(3, op.s.length) * 1.55));
+    c.font = `800 ${fs}px "BRSerif","BRMincho",serif`; c.fillText(op.s, x, y - h * .9 + ph / 2 + 1);
+    c.restore();
+  }
+  function drawArmy(c, W, H, z, ln, n, enemy) {
+    const o = proj(W, H, z, ln), s = o.s * (W / 390), now = performance.now();
+    const cnt = enemy ? Math.min(80, Math.max(0, n)) : M.units.length, negA = !enemy && n < 0;
+    for (let i = cnt - 1; i >= 0; i--) {
+      const u = enemy ? { ox: Math.cos(i * 2.399) * Math.sqrt(i) * 9, oy: Math.sin(i * 2.399) * Math.sqrt(i) * 5 - Math.sqrt(i) * 2, ph: i } : M.units[i];
+      const bob = Math.sin(now / 110 + u.ph) * 1.6, px = o.x + u.ox * s * 1.7, py = o.y + (enemy ? -u.oy : u.oy) * s * 1.7 + bob * s;
+      const born = u.born ? Math.min(1, (now - u.born) / 220) : 1, r = 8 * s * (0.6 + .4 * born);
+      c.fillStyle = enemy ? "#2a0d10" : negA ? "#4a1418" : "#1c2550"; c.beginPath(); c.moveTo(px - r * 1.1, py + r * 2.2); c.lineTo(px + r * 1.1, py + r * 2.2); c.lineTo(px + r * .7, py); c.lineTo(px - r * .7, py); c.fill();
+      c.fillStyle = enemy ? "#c8463c" : negA ? "#e0675a" : "#e9c47e"; c.beginPath(); c.arc(px, py - r * .5, r * .72, 0, 7); c.fill();
+      if (!enemy) { c.strokeStyle = negA ? "rgba(255,120,110,.8)" : "rgba(233,196,126,.75)"; c.lineWidth = Math.max(.8, s); c.beginPath(); c.moveTo(px + r, py + r * 2); c.lineTo(px + r * 1.5, py - r * 2.2); c.stroke(); }
+      else { c.fillStyle = "#f0e6d0"; c.fillRect(px - r * .45, py - r * 1.35, r * .22, r * .45); c.fillRect(px + r * .25, py - r * 1.35, r * .22, r * .45); }
+    }
+    // 頭の上の数
+    const ly = o.y - (enemy ? 80 : 60) * s - Math.sqrt(Math.max(1, cnt)) * 5 * s;
+    c.textAlign = "center"; c.textBaseline = "middle";
+    const label = enemy ? `${Math.max(0, n)}` : (n < 0 ? `x = −${-n}` : `x = ${n}`), fs = Math.max(14, (enemy ? 30 : 34) * s);
+    c.font = `800 ${fs}px "BRSerif","BRMincho",serif`;
+    const tw = c.measureText(label).width + fs * .9;
+    c.fillStyle = enemy ? "rgba(60,8,10,.85)" : negA ? "rgba(90,14,18,.9)" : "rgba(10,9,18,.85)";
+    const rr = fs * .62; c.beginPath(); c.roundRect ? c.roundRect(o.x - tw / 2, ly - rr, tw, rr * 2, rr) : c.rect(o.x - tw / 2, ly - rr, tw, rr * 2); c.fill();
+    c.strokeStyle = enemy ? "rgba(255,110,90,.6)" : "rgba(233,196,126,.7)"; c.lineWidth = 1.5; c.stroke();
+    c.fillStyle = enemy ? "#ffb4a2" : negA ? "#ff9d8a" : "#fff3d6"; c.fillText(label, o.x, ly + 1);
+  }
+
+  /* ---------- つなぐ ---------- */
+  const I_SK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9M20 20V9M2.5 8h19M3 5.5h18"/><path d="M8 13h3M9.5 11.5v3M13.5 13h3"/></svg>';
+  function hub() {
+    let tot = 0; Object.values(G().stars).forEach(v => tot += v);
+    return `<button class="gm-item" id="gSushiki"><div class="gm-ico sk">${I_SK}</div><div class="grow"><div class="nm">数式ファイターズ</div><div class="ds">自分の軍勢の数を x として、左右の門の式から得な方を一瞬で選んで進むゲーム。正負の数から文字式まで、決まりを覚えるほど速く選べる</div></div><div class="gm-best"><span>星</span><b class="num">${tot}<small>/${5 * STAGES * 3}</small></b></div></button>`;
+  }
+  function bindHub(r) { const b = $("#gSushiki", r); if (b) b.onclick = () => { SFX.play("pick"); BR.go("sushiki"); }; }
+  function reg() {
+    if (!window.BR || !BR.SCREENS) return;
+    BR.SCREENS.sushiki = {
+      html: () => intro(),
+      bind(r) { $("#gx", r).onclick = () => BR.go("games", null, { back: true }); $$(".sk-sb", r).forEach(b => b.onclick = () => { SFX.play("pick"); start(r, +b.dataset.c, +b.dataset.s); }); }
+    };
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", reg); else reg();
+  window.Games3 = { hub, bindHub, makeStage, OP, POOL, WHY, RULE, STAGES, get M() { return M; }, pick: lane => { if (M) M.lane = lane; } };
+})();

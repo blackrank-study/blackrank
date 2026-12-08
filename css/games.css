@@ -590,3 +590,31 @@ div.gm.kg{padding-bottom:230px}
 /* v1.48.5 年表：まちがえた札に「どこに置いていたか」 */
 .em-was{position:absolute;right:10px;bottom:-13px;z-index:3;font-family:var(--jp);font-size:10.5px;font-weight:800;color:#fff;background:#b8452d;padding:2px 9px;border-radius:99px;box-shadow:0 2px 6px rgba(0,0,0,.45);white-space:nowrap;animation:emWas .3s .35s both}
 @keyframes emWas{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+/* ===== v1.49.0 数式ファイターズ（数式の行軍） ===== */
+.gm-ico.sk{background:#2a0f12;color:#ffb08a}
+#gSushiki{box-shadow:0 4px 0 #050508,inset 0 0 0 1px rgba(233,196,126,.18);background:linear-gradient(90deg,rgba(20,8,10,.96) 35%,rgba(40,14,12,.6)),radial-gradient(120% 90% at 90% 30%,#5a1c14,#120808)}
+#gSushiki .nm{font-family:var(--mincho);font-size:18px;letter-spacing:.06em;color:var(--gofun)}#gSushiki .ds{color:#cfc4b0}
+.sk-chs{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.sk-ch{border-radius:16px;padding:14px;background:linear-gradient(180deg,rgba(40,14,14,.92),rgba(16,8,10,.95));box-shadow:inset 0 0 0 1px rgba(233,150,110,.22)}
+.sk-ch.lock{opacity:.5}
+.sk-ch-h{display:flex;align-items:baseline;gap:10px}.sk-ch-h b{font-family:var(--mincho);font-size:19px;color:#ffd9b0;letter-spacing:.08em}.sk-ch-h span{font-size:13px;color:#e6c9a8;font-weight:700}
+.sk-ch-r{font-size:12.5px;line-height:1.6;color:#cdb8a4;margin:4px 0 10px}
+.sk-sts{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.sk-sb{border:0;border-radius:12px;background:#2b1614;color:#ffe9cc;padding:8px 0 6px;display:flex;flex-direction:column;align-items:center;gap:3px;box-shadow:0 3px 0 #120707,inset 0 0 0 1px rgba(255,190,140,.18);cursor:pointer}
+.sk-sb b{font-size:17px;line-height:1}.sk-sb.boss{background:#5a1a14}.sk-sb.boss b{font-family:var(--mincho)}
+.sk-sb:disabled{opacity:.35;cursor:default}
+.sk-st{display:flex;gap:2px}.sk-st i{width:7px;height:7px;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);background:rgba(255,255,255,.18)}.sk-st i.on{background:#ffcf5a}
+.sk-rst .sk-st{justify-content:center;gap:8px;margin:6px 0}.sk-rst .sk-st i{width:30px;height:30px}
+div.gm.sk{padding:0}
+.sk .gm-top{margin-bottom:6px}
+.sk-hd{min-width:0}.sk-en{font-size:13px;font-weight:700;color:#ffb4a2}.sk-en b{font-size:18px;color:#ffd0c2;margin-left:4px}
+.sk-pr{margin-left:auto;padding:5px 12px;border-radius:99px;background:rgba(10,9,18,.8);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);font-size:15px;font-weight:800;color:#f2e9d8;flex:none}
+.sk-cw{position:relative;flex:1;min-height:420px;margin:0 -18px;overflow:hidden;border-radius:0}
+.sk-cw canvas{position:absolute;inset:0;display:block}
+.sk-tap{position:absolute;top:0;bottom:0;width:50%;touch-action:none;-webkit-tap-highlight-color:transparent}.sk-tap.l{left:0}.sk-tap.r{right:0}
+.sk-ft{text-align:center;font-size:12.5px;color:var(--mute);padding:8px 0 2px}
+.sk-wl .sk-w{display:block;padding:10px 0;border-top:1px solid rgba(255,255,255,.08)}
+.sk-wx{font-size:12px;color:var(--mute)}
+.sk-wg{display:flex;gap:14px;flex-wrap:wrap;font-family:var(--serif);font-weight:700;font-size:17px;margin:2px 0}.sk-wg .ng{color:#ff9d84;text-decoration:line-through}.sk-wg .ok{color:var(--ok)}
+.sk-w p{margin:0;font-size:12.5px;line-height:1.6;color:#d8ccbc}

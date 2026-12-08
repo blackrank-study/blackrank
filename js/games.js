@@ -243,7 +243,7 @@
       <button class="gm-item" id="gPagoda"><div class="gm-ico pg">${PGI}</div><div class="grow"><div class="nm">五重塔のぼり</div><div class="ds">全教科の基本問題に答えて、10階の塔を登りきるまでのタイムを競うゲーム。まちがえると1階下がる</div></div><div class="gm-best"><span>最高</span><b class="num">${g2.pagoda.best.all ? fmtT(g2.pagoda.best.all) : "-"}</b></div></button>
       <button class="gm-item" id="gKakita"><div class="gm-ico kt">${PEN}</div><div class="grow"><div class="nm">書き取りタイムアタック</div><div class="ds">漢検4級と中2の漢字を10字、手書きで書き終えるまでのタイムを競うゲーム</div></div><div class="gm-best"><span>最高</span><b class="num">${g2.kakita.best ? fmtT(g2.kakita.best) : "-"}</b></div></button>
       <button class="gm-item" id="gKeigo"><div class="gm-ico kg">${FAN}</div><div class="grow"><div class="nm">敬語のまちがい探し</div><div class="ds">場面つきの文から、まちがった敬語を見つけて正しく直すゲーム。尊敬語と謙譲語の使い分けを覚える</div></div><div class="gm-best"><span>最高</span><b class="num">${g2.keigo.best}<small>/10</small></b></div></button>
-      ${window.Games2 ? Games2.hub() : ""}`;
+      ${window.Games3 ? Games3.hub() : ""}${window.Games2 ? Games2.hub() : ""}`;
   }
   const SW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L18 6"/><path d="M14 4l6 6"/><path d="M6 14l4 4"/></svg>';
   const SC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M3 5v14M21 5v14M9 8h6M9 12h6M9 16h4"/></svg>';
@@ -1038,7 +1038,7 @@
         $("#gPagoda", r).onclick = () => { SFX.play("pick"); BR.go("pagoda"); };
         $("#gKakita", r).onclick = () => { SFX.play("pick"); BR.go("kakita"); };
         $("#gKeigo", r).onclick = () => { SFX.play("pick"); BR.go("keigo"); };
-        window.Games2 && Games2.bindHub(r);
+        window.Games2 && Games2.bindHub(r); window.Games3 && Games3.bindHub(r);
       }
     };
     BR.SCREENS.verb = {
