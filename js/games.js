@@ -462,7 +462,7 @@
     const g = G();
     return `<div class="gm em-pick">
       <div class="gm-top"><button class="gm-x" id="gx" aria-label="もどる">${BACK}</button><div><div class="k en sub gm-kick">TIMELINE</div><div class="gm-ttl">年表ならべ</div></div></div>
-      <div class="em-how"><div class="gm-rules-h">遊び方</div><div>歴史の出来事が書かれたカードが4枚出ます。古い出来事が上になるように、カードを指で動かして並べかえます。</div><div>並べたら「確定して裏返す」を押します。カードの裏には年号と、だれの出来事か（だれとだれの戦いか）が書いてあります。合っていれば緑の「正」、位置がちがえば朱の「逆」が押され、正しい順に並びなおします。</div><div>これを${ROUNDS}回くり返して1回の遊びです（全部で${ROUNDS * PER}枚）。まず時代を選んでください。</div></div>
+      <div class="em-how"><div class="gm-rules-h">遊び方</div><div>歴史の出来事が書かれたカードが4枚出ます。古い出来事が上になるように、カードを指で動かして並べかえます。</div><div>並べたら「確定して裏返す」を押します。カードの裏には年号と、だれの出来事か（だれとだれの戦いか）が書いてあります。合っていれば緑の「正」、置く場所がちがえば朱の「誤」が押され、あなたが何番目に置いたかと正しい場所が出て、正しい順に並びなおします。</div><div>これを${ROUNDS}回くり返して1回の遊びです（全部で${ROUNDS * PER}枚）。まず時代を選んでください。</div></div>
       <div class="em-eras">${ERAS.map(e => { const n = e.id === "all" ? EV.length : EV.filter(x => x.e === e.id).length, b = g.emaki.best[e.id];
         return `<button class="em-era" data-era="${e.id}">${e.img ? `<i class="em-era-img" style="background-image:url(img/games/${e.img}.webp)"></i>` : ""}<div class="grow"><div class="nm">${e.nm}</div><div class="ds">${e.ds} ・ ${n}枚</div></div><div class="gm-best"><span>最高</span><b class="num">${b == null ? "-" : b}<small>/${ROUNDS * PER}</small></b></div></button>`; }).join("")}</div>
     </div>`;
@@ -541,10 +541,12 @@
     let ok = 0;
     E.cards.forEach((c, i) => {
       c.ok = right[i] === c; if (c.ok) ok++;
+      // v1.48.5 動いたあとでも「どこに置いていたか」が分かるように書く（正しい順に並んだ札に「逆」だけ出て、まちがいに見えていた）
+      if (!c.ok) { const w = document.createElement("div"); w.className = "em-was"; w.textContent = `あなたは${KN[i + 1]}番目に置いた　正しくは${KN[right.indexOf(c) + 1]}番目`; c.el.appendChild(w); }
       setTimeout(() => {
         if (!alive(E.root)) return;
         c.el.classList.add("flip", c.ok ? "ok" : "ng");
-        $(".em-mk", c.el).textContent = c.ok ? "正" : "逆";
+        $(".em-mk", c.el).textContent = c.ok ? "正" : "誤";
         SFX.play(c.ok ? "ord" : "tap", i + 2);
       }, 150 + i * 300);
     });
@@ -559,7 +561,7 @@
         E.score += ok; E.log.push({ cards: right, ok });
         right.forEach(c => { const m = G().emaki.miss; if (!c.ok) m[c.n] = (m[c.n] || 0) + 1; else if (m[c.n]) { m[c.n]--; if (!m[c.n]) delete m[c.n]; } });
         if (perfect) { SFX.play("ordDone"); const r = $("#eStage", E.root).getBoundingClientRect(); BR.sparks && BR.sparks(r.left + r.width / 2, r.top + 40, "var(--gold)", 22); }
-        $("#eInst", E.root).innerHTML = perfect ? '<b class="gold">4枚とも正しい</b>　年と「だれの」を読んでおこう' : `<b>${ok} / ${E.cards.length}</b>　朱色のカードが正しい場所へ動いた`;
+        $("#eInst", E.root).innerHTML = perfect ? '<b class="gold">4枚とも正しい</b>　年と「だれの」を読んでおこう' : `<b>${ok} / ${E.cards.length}</b>　置く場所がちがった札（朱色）を、正しい場所へ動かした`;
         const last = E.round + 1 >= ROUNDS;
         $("#eFoot", E.root).innerHTML = `<button class="btn" id="eNext"><span class="sheen"></span>${last ? "結果を見る" : "つぎの4枚"}</button>`;
         $("#eNext", E.root).onclick = () => { if (last) emOver(); else { E.round++; emRound(); } };
