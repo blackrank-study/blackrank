@@ -225,7 +225,7 @@
       if (ok && h2) pts = Math.ceil(pts / 2);
       if (ok && item.review) pts += C.POINTS.reviewBonus;
       if (firstToday) (dd.ptQs = dd.ptQs || []).push(q.id);
-      if (sess.boost) pts = Math.round(pts * sess.boost);
+      pts = Math.round(pts * (sess.boost || 1) * focusMul(q.unit));
     }
     sess.combo = ok ? sess.combo + 1 : 0;
     if (sess.boss && !ok) sess.boss.miss++;
@@ -233,12 +233,12 @@
     let charged = false;
     if (ok && !h2) { const E = S().energy, was = E.n; E.n = Math.min(C.ENERGY.max, E.n + C.ENERGY.ok + (sess.combo >= 3 ? C.ENERGY.combo : 0)); charged = was < C.ENERGY.max && E.n >= C.ENERGY.max; }
     sess.maxCombo = Math.max(sess.maxCombo, sess.combo);
+    if (pts) pts = earn(pts);
     sess.pts += pts;
     sess.results.push({ id: q.id, ok, hints, lv: q.lv, review: item.review, pts });
     sess.i++;
-    S().points.earned += pts;
     const d = S().days[t] = S().days[t] || { q: 0, ok: 0, pts: 0, lessons: 0, sec: 0 };
-    d.q++; if (ok) d.ok++; d.pts += pts;
+    d.q++; if (ok) d.ok++;
     if (!S().startDate) S().startDate = t;
     S().lastStudy = t;
     if (sess.boss) Store.log("boss-answer", { q: q.id, ok, timeout: given === -1 || (Array.isArray(given) && !given.length) });
@@ -257,7 +257,7 @@
     const okN = sess.results.filter(r => r.ok).length, need = Math.ceil(sess.size * (C.POINTS.bonusPass || 0));
     sess.bonusNeed = 0;
     if (sess.award && !sess.reviewOnly && sess.results.length >= sess.size) {
-      if (okN >= need) { bonus = Math.round(C.POINTS.lessonBonus * (sess.boost || 1)); S().points.earned += bonus; d.pts += bonus; }
+      if (okN >= need) { bonus = earn(Math.round(C.POINTS.lessonBonus * (sess.boost || 1) * focusMul(sess.unit))); }
       else sess.bonusNeed = need;
     }
     if (!sess.reviewOnly) { d.lessons = (d.lessons || 0) + 1; S().unitLast[sess.unit] = Date.now(); if (!(d.ptUnits = d.ptUnits || []).includes(sess.unit)) d.ptUnits.push(sess.unit); }
@@ -295,7 +295,7 @@
     let bonus = 0;
     if (win) {
       B.wins++;
-      if (B.lastWin !== t) { bonus = C.BOSS.pts; earn(bonus); }
+      if (B.lastWin !== t) bonus = earn(C.BOSS.pts);
       B.lastWin = t;
       if (B.best === null || sess.boss.miss < B.best) B.best = sess.boss.miss;
     }
@@ -333,7 +333,7 @@
     let bonus = 0;
     if (pass) {
       X.passes++;
-      if (X.lastPass !== t) { bonus = EX.pts; earn(bonus); }
+      if (X.lastPass !== t) bonus = earn(EX.pts);
       X.lastPass = t;
     }
     if (n >= sess.size && (X.best === null || ok > X.best)) X.best = ok;
@@ -352,10 +352,16 @@
     events = events.filter(e => types && !types.includes(e.type));
     return out;
   }
-  function earn(pts) {
+  // v1.48.0 1日の上限（POINTS.dayMax）をこえた分は入らない。free=true は上限の外（連続日数ボーナス）。実際に入った分を返す
+  function earn(pts, free) {
     const t = today(), d = S().days[t] = S().days[t] || { q: 0, ok: 0, pts: 0, lessons: 0, sec: 0 };
+    if (!free && C.POINTS.dayMax) { const used = d.capPts || 0; pts = Math.max(0, Math.min(pts, C.POINTS.dayMax - used)); d.capPts = used + pts; }
     S().points.earned += pts; d.pts += pts;
+    return pts;
   }
+  function dayLeft() { const d = S().days[today()] || {}; return C.POINTS.dayMax ? Math.max(0, C.POINTS.dayMax - (d.capPts || 0)) : Infinity; }
+  // 英検・漢検の単元は ×POINTS.focus
+  function focusMul(uid) { const u = D.units.find(x => x.id === uid) || {}; return (u.subject === "kanken" || /英検|漢検/.test(u.stage || "")) ? (C.POINTS.focus || 1) : 1; }
 
   /* ---------- 連続記録 ---------- */
   // ノルマを達成した日に +1。達成しなかった日があると 0（おやすみチケットがあれば自動で使う）
@@ -367,7 +373,7 @@
     emit({ type: "streak", n: st.n });
     const bonus = C.MILESTONES[st.n];
     if (bonus) {
-      earn(bonus);
+      earn(bonus, true);
       Store.log("milestone", { n: st.n, pts: bonus });
       emit({ type: "milestone", n: st.n, pts: bonus });
     }
@@ -450,11 +456,11 @@
     });
     if (!Q.cleared && Q.list.every(x => x.done)) {
       Q.cleared = true;
-      earn(C.QUEST.bonus);
+      const qp = earn(C.QUEST.bonus);
       const ym = t.slice(0, 7);
       S().questDays[ym] = (S().questDays[ym] || 0) + 1;
-      Store.log("quest-clear", { pts: C.QUEST.bonus, monthDays: S().questDays[ym] });
-      emit({ type: "quest-clear", pts: C.QUEST.bonus, days: S().questDays[ym] });
+      Store.log("quest-clear", { pts: qp, monthDays: S().questDays[ym] });
+      emit({ type: "quest-clear", pts: qp, days: S().questDays[ym] });
       if (S().questDays[ym] >= C.QUEST.badgeDays && !S().badges.includes(ym)) {
         S().badges.push(ym);
         Store.log("badge", { ym });
@@ -612,7 +618,7 @@
     x.next = addDays(t, gap); x.last = t; x.r = r; cs[c.id] = x;
     const d = dayRec(t); d.cardIds = d.cardIds || [];
     let pt = 0;
-    if (!d.cardIds.includes(c.id)) { if (d.cardIds.length < C.CARDS.ptMax) { pt = C.CARDS.pt; earn(pt); } d.cardIds.push(c.id); }
+    if (!d.cardIds.includes(c.id)) { if (d.cardIds.length < C.CARDS.ptMax) pt = earn(C.CARDS.pt); d.cardIds.push(c.id); }
     Store.save();
     return { pt, gap };
   }
@@ -635,7 +641,7 @@
   function dojoGot(c) {
     const d = dayRec(today()); d.cardIds = d.cardIds || [];
     let pt = 0;
-    if (!d.cardIds.includes(c.id)) { if (d.cardIds.length < C.CARDS.ptMax) { pt = C.CARDS.pt; earn(pt); } d.cardIds.push(c.id); }
+    if (!d.cardIds.includes(c.id)) { if (d.cardIds.length < C.CARDS.ptMax) pt = earn(C.CARDS.pt); d.cardIds.push(c.id); }
     Store.save();
     return pt;
   }
@@ -659,7 +665,7 @@
     qs, ctl, unitQs, openUnits, dueList, quota, week,
     newSession, pick, answer, finish, bossOpen, bossWonToday, examOpen, examPassedToday,
     streak, idleDays, decayState, applyDecay, rollover, isMet, isFrozen, buyTicket, ensureQuests, drain,
-    unitStats, power, canEarn, startBoost, unitDoneToday, wallet, autoUnit, reviewUnit, themeStats, weakThemes, request, requestGift, decide, applyCommands,
+    unitStats, power, canEarn, dayLeft, focusMul, startBoost, unitDoneToday, wallet, autoUnit, reviewUnit, themeStats, weakThemes, request, requestGift, decide, applyCommands,
     cardsOf, cardsDue, cardDeck, cardsLearned, cardRate, cardsFinish,
     dojoDeck, dojoKanji, dojoGot, dojoFinish, dojoInfo, dojoCleared,
     _shift(days) { clockOffset += days * 864e5; }
