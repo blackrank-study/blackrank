@@ -1338,7 +1338,7 @@ def main():
         rec("v1.48.2", "じっくり系は点数制：熟語ブリッジ5問1セット（タイム・カウントダウンなし、まちがえた字が次の問題に残らない、最高=正解数）／ぴったり24・元素パズルもタイムなしで最高=正解数／元素パズルは説明を読んでから「次へ」", g4.get("bclean") and g4.get("p4notime") and g4.get("gnotime") and g4.get("gwait"), str(g4))
         g5s = pg.evaluate("""async () => {
           const wait = ms => new Promise(r => setTimeout(r, ms)), G = Games3, out = {};
-          let bad = 0; for (let c = 0; c <= 5; c++) for (let s = 1; s <= G.STAGES; s++) for (let k = 0; k < 15; k++) { const S = G.makeStage(c, s); let x = S.start; for (const g of S.gates) { const a = g.L.f(x), b = g.R.f(x); if (!Number.isInteger(a) || !Number.isInteger(b) || a === b) bad++; x = Math.max(a, b); } if (x !== S.best || S.enemy >= S.best) bad++; }
+          let bad = 0; for (let c = 0; c <= 7; c++) for (let s = 1; s <= G.STAGES; s++) for (let k = 0; k < 15; k++) { const S = G.makeStage(c, s); let x = S.start; for (const g of S.gates) { const a = g.L.f(x), b = g.R.f(x); if (!Number.isInteger(a) || !Number.isInteger(b) || a === b) bad++; x = Math.max(a, b); } if (x !== S.best || S.enemy >= S.best) bad++; }
           out.gen = bad === 0;
           BR.go("games"); await wait(150); out.hub = !!document.querySelector("#gSushiki");
           BR.go("sushiki"); await wait(150); out.lock = document.querySelectorAll(".sk-sb:not([disabled])").length === 2;
