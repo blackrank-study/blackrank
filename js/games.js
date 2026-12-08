@@ -786,7 +786,7 @@
     if (good) SFX.play("ok"); else { SFX.play("ng"); K.pen += KT_PEN; ktPenFx(); }
     setTimeout(() => {
       if (!alive(K.root) || K.over) return;
-      fl.className = "kt-flash";
+      fl.className = "kt-flash"; fl.innerHTML = "";
       if (K.k + 1 < chs.length) { K.k++; K.lock = false; ktChar(); return; }
       K.res[K.i] = !K.bad; if (K.bad) K.wrong.push(K.cur);
       if (!K.bad) { K.combo++; SFX.play("combo", K.combo); } else K.combo = 0;
@@ -963,7 +963,7 @@
     $$(".kg-tk", Q.root).forEach(b => b.onclick = () => kgFind(+b.dataset.i, b));
     kgHakase("");
   }
-  function kgHakase(mood) { const h = $("#qH", Q.root); if (!h) return; h.src = `img/games/${mood === "frown" ? "hakase_angry" : "hakase"}.webp`; h.classList.remove("pop", "frown"); void h.offsetWidth; if (mood) h.classList.add(mood === "frown" ? "frown" : "pop"); const b = $("#qB", Q.root); if (b) { b.classList.toggle("on", mood === "frown"); } }
+  function kgHakase(mood) { const h = $("#qH", Q.root); if (!h) return; h.src = `img/games/${mood === "frown" ? "hakase_angry" : "hakase"}.webp`; h.classList.remove("pop", "frown"); void h.offsetWidth; if (mood) h.classList.add(mood === "frown" ? "frown" : "pop"); const b = $("#qB", Q.root); if (b) { b.classList.toggle("on", mood === "frown"); clearTimeout(Q.bubT); if (mood === "frown") Q.bubT = setTimeout(() => b.classList.remove("on"), 1400); } }
   function kgLose(el) {
     Q.life--; Q.bad = true; kgLamps(); SFX.play("ng"); kgHakase("frown");
     if (el) { el.classList.add("shake"); setTimeout(() => el.classList.remove("shake"), 300); }
@@ -995,6 +995,9 @@
     const last = Q.i >= Q.list.length || Q.life <= 0;
     $("#qF", Q.root).innerHTML = `<button class="btn" id="qN"><span class="sheen"></span>${last ? "結果を見る" : "つぎの問題"}</button>`;
     $("#qN", Q.root).onclick = kgNext; BR.bindPress && BR.bindPress(Q.root);
+    // 説明が暦博士の絵にかくれないよう、絵より上に来るまでスクロール
+    const f = $("#qF", Q.root).getBoundingClientRect(), lim = innerHeight - 235;
+    if (f.bottom > lim) scrollBy({ top: f.bottom - lim, behavior: "smooth" });
   }
   function kgOver() {
     const g = G2(), b = g.keigo.best, newBest = Q.score > b;

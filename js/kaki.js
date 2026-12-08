@@ -134,7 +134,7 @@
         let best = -1, bs = 1e9, r = false;
         ST.forEach((s, k) => {
           if (used.includes(k)) return;
-          const j = judge(p, s), sc = k === next ? j.score * 0.8 : j.score;
+          const j = judge(p, s, opt.loose), sc = k === next ? j.score * 0.8 : j.score;
           if (j.ok && sc < bs) { bs = sc; best = k; }
           if (!j.ok && j.rev && k === next) r = true;
         });

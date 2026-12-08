@@ -15,9 +15,9 @@
   const IMG = { bridge: true, p24: true, genso: true, chizu: true }; // 背景の絵（css/games.css）
   const G = () => {
     const s = Store.s; s.games = s.games || {}; const g = s.games;
-    g.bridge = g.bridge || { best: 0, plays: 0, miss: {} };
-    g.p24 = g.p24 || { best: {}, plays: 0 };
-    g.genso = g.genso || { best: {}, plays: 0, miss: {} }; if (typeof g.genso.best !== "object") g.genso.best = {};
+    g.bridge = g.bridge || { best: 0, plays: 0, miss: {} }; if (g.bridge.top == null) g.bridge.top = null;
+    g.p24 = g.p24 || { best: {}, plays: 0 }; g.p24.top = g.p24.top || {};
+    g.genso = g.genso || { best: {}, plays: 0, miss: {} }; if (typeof g.genso.best !== "object") g.genso.best = {}; g.genso.top = g.genso.top || {};
     g.chizu = g.chizu || { best: {}, plays: 0, miss: {} };
     return g;
   };
@@ -44,6 +44,8 @@
     SFX.play(o.newBest ? "fanfare" : "chord");
     BR.bindPress && BR.bindPress(res);
   }
+  // v1.48.2 じっくり考えるゲームは点数（何問正解か）。タイムは出さない
+  const scH = (n, N) => `${n}<small>/${N}</small>`;
   function tick(S, sel) {
     const f = () => { if (!S || S.over) return; if (!alive(S.root)) { S.over = true; S.pad && S.pad.destroy(); return; } $(sel, S.root).textContent = fmtT(performance.now() - S.t0 + S.pen); S.raf = requestAnimationFrame(f); };
     S.raf = requestAnimationFrame(f);
@@ -241,7 +243,7 @@
     ["類", "るい", "分類ぶんるい", "人類じんるい", "類似るいじ", "類語るいご"],
     ["種", "しゅ", "品種ひんしゅ", "人種じんしゅ", "種類しゅるい", "種目しゅもく"]
   ].map(([c, r, ...w]) => ({ c, r, w: w.map(s => { const m = /^(\p{sc=Han}+)(.+)$/u.exec(s); return [m[1], m[2]]; }) }));
-  const BZ_N = 10, BZ_PEN = 5000, BZ_HINT = 5000;
+  const BZ_N = 5;
   let B = null;
   const bzPool = () => BZ.filter(z => window.Kaki && Kaki.has(z.c));
   function bzCross(z, open) {
@@ -262,14 +264,14 @@
       <div class="bz-hero">${bzCross(demo, true)}</div>
       <div class="card gm-rules"><div class="gm-rules-h">遊び方</div>
         <div>まん中があいた十字に、漢字が4つ並んでいます。矢印の向きに読むと、どれもまん中の字と2字の熟語になります。上の例なら「海水・香水・水泳・水道」で、答えは「水」です。</div>
-        <div>答えの字を、白い枠に指で書いて「できた」を押します。わからないときは「ヒント」で、まん中の字の読みが出ます（${BZ_HINT / 1000}秒たされます）。まちがえると正しい字が出て、<b class="ng">${BZ_PEN / 1000}秒</b>たされます。</div>
-        <div>${BZ_N}問を解き終えるまでのタイムが記録になります。小学校〜中学で習う漢字で作った${BZ.length}問から出ます。自己ベスト ${g.bridge.best ? `<b class="gold">${fmtT(g.bridge.best)}</b>` : "まだなし"}</div></div>
+        <div>答えの字を、白い枠に指で書いて「できた」を押します。字の形が少しくずれていても、どの字を書いたかがわかれば正解です。わからないときは「ヒント」で、まん中の字の読みが出ます。まちがえると正しい字が出ます。</div>
+        <div>${BZ_N}問で1セットです。何問正解できたかが記録になります。時間は気にせず、じっくり考えてください。小学校〜中学で習う漢字で作った${BZ.length}問から出ます。最高 ${g.bridge.top != null ? `<b class="gold">${g.bridge.top} / ${BZ_N}</b>` : "まだなし"}</div></div>
       ${ready ? '<button class="btn bz-go" id="bStart"><span class="sheen"></span>はじめる</button>' : '<p class="note">書き順データを読みこみ中です。少し待つか、電波のあるところで開き直してください。</p>'}
     </div>`;
   }
   function bridgePlayHTML() {
     return `<div class="gm bz">
-      <div class="gm-top"><button class="gm-x" id="gx" aria-label="やめる">${X}</button><div class="kt-prog" id="bProg"></div><div class="pg-time" id="bTime">0:00.0</div></div>
+      <div class="gm-top"><button class="gm-x" id="gx" aria-label="やめる">${X}</button><div class="kt-prog" id="bProg"></div><div class="gm-qn num" id="bN"></div></div>
       <div class="bz-board" id="bBoard"></div>
       <div class="bz-yomi" id="bYomi"></div>
       <div class="kt-padw"><div class="kk-pad kt-pad bz-pad" id="bPad"></div><div class="kt-flash bz-flash" id="bFlash"></div></div>
@@ -280,38 +282,39 @@
   function bzNext() {
     if (B.i >= BZ_N) return bzGoal();
     const z = B.list[B.i]; B.cur = z; B.lock = false; B.hint = false;
-    $("#bProg", B.root).innerHTML = prog(BZ_N, B.i, B.res);
+    $("#bProg", B.root).innerHTML = prog(BZ_N, B.i, B.res); $("#bN", B.root).textContent = `${B.i + 1} / ${BZ_N}`;
     const bd = $("#bBoard", B.root); bd.innerHTML = bzCross(z, false); bd.classList.remove("in"); void bd.offsetWidth; bd.classList.add("in");
     $("#bYomi", B.root).textContent = ""; $("#bHint", B.root).disabled = false;
     if (B.pad) B.pad.destroy();
-    B.pad = Kaki.pad($("#bPad", B.root), z.c, { label: "まん中の字" }); B.pad.start();
-    B.allow = Math.max(1, Math.floor(Kaki._strokes(z.c).length / 6));
+    B.pad = Kaki.pad($("#bPad", B.root), z.c, { label: "まん中の字", loose: 1.6 }); B.pad.start();
+    // 字のきれいさではなく、どの字かがわかれば正解（画の3分の1までのずれ、画数は1本までの不足はゆるす）
+    const ns = Kaki._strokes(z.c).length; B.allow = Math.max(2, Math.ceil(ns / 3)); B.shortOk = ns >= 6 ? 1 : 0;
   }
   function bzHint() {
     if (!B || B.lock || B.hint) return;
-    B.hint = true; B.pen += BZ_HINT; penFx(B.root, "+5秒"); SFX.play("hint");
+    B.hint = true; B.hints++; SFX.play("hint");
     $("#bYomi", B.root).innerHTML = `まん中の字の読み <b>${esc(B.cur.r)}</b>`; $("#bHint", B.root).disabled = true;
   }
   function bzOk() {
     if (!B || B.lock || B.over || !B.pad || !B.pad.ink) return;
     const res = B.pad.grade(); if (!res) return;
-    const z = B.cur, good = !res.short && res.miss <= B.allow;
+    const z = B.cur, good = res.short <= B.shortOk && res.miss <= B.allow;
     B.lock = true; B.res[B.i] = good;
     const fl = $("#bFlash", B.root); fl.className = "kt-flash bz-flash " + (good ? "ok" : "ng"); fl.innerHTML = good ? "" : `<span>${esc(z.c)}</span>`;
     const mid = $("#bMid", B.root); mid.innerHTML = esc(z.c); $(".bz-x", B.root).classList.add("open", good ? "won" : "lost");
     $("#bYomi", B.root).innerHTML = z.w.map(w => `<span><b>${esc(w[0])}</b>${esc(w[1])}</span>`).join("");
     if (good) { B.combo++; SFX.play("ok"); setTimeout(() => SFX.play("combo", B.combo), 120); }
-    else { B.combo = 0; SFX.play("ng"); B.pen += BZ_PEN; penFx(B.root, "+5秒"); B.wrong.push(z); }
-    setTimeout(() => { if (!alive(B.root) || B.over) return; fl.className = "kt-flash bz-flash"; B.i++; bzNext(); }, good ? 1100 : 2200);
+    else { B.combo = 0; SFX.play("ng"); B.wrong.push(z); }
+    setTimeout(() => { if (!alive(B.root) || B.over) return; fl.className = "kt-flash bz-flash"; fl.innerHTML = ""; B.i++; bzNext(); }, good ? 1100 : 2200);
   }
   function bzGoal() {
     B.over = true; cancelAnimationFrame(B.raf); if (B.pad) B.pad.destroy();
-    const ms = Math.round(performance.now() - B.t0 + B.pen), g = G(), b = g.bridge.best, newBest = !b || ms < b, okN = B.res.filter(Boolean).length;
-    g.bridge.plays++; if (newBest) g.bridge.best = ms;
+    const g = G(), okN = B.res.filter(Boolean).length, b = g.bridge.top, newBest = b == null || okN > b;
+    g.bridge.plays++; if (newBest) g.bridge.top = okN;
     B.wrong.forEach(z => g.bridge.miss[z.c] = (g.bridge.miss[z.c] || 0) + 1);
-    Store.save(); Store.log("game", { g: "bridge", ms, ok: okN, n: BZ_N });
+    Store.save(); Store.log("game", { g: "bridge", ok: okN, n: BZ_N });
     result(B.root, {
-      score: fmtT(ms), newBest, sub: `自己ベスト ${fmtT(b)}`, rows: [[okN, `/ ${BZ_N} 正解`], [(B.pen / 1000) | 0, "秒たした"]],
+      kick: "RESULT", score: scH(okN, BZ_N), newBest: newBest && okN > 0, sub: `最高 ${b} / ${BZ_N}`, rows: [[okN, "問 正解"], [B.hints, "回 ヒント"]],
       list: B.wrong.length ? `<div class="gm-res-list kt-wl"><div class="k">まちがえた字</div>${B.wrong.map(z => `<div><span>${z.w.map(w => esc(w[0])).join("・")}</span><b class="kt-big">${esc(z.c)}</b></div>`).join("")}</div>` : "",
       back: () => BR.go("bridge"), again: () => bzStart(B.root.parentElement)
     });
@@ -319,14 +322,13 @@
   function bzStart(screen) {
     const miss = G().bridge.miss, pool = shuffle(bzPool());
     const weak = pool.filter(z => miss[z.c]).slice(0, 3), seen = new Set(weak.map(z => z.c)), rest = pool.filter(z => !seen.has(z.c) && (seen.add(z.c), true));
-    B = { list: shuffle(weak.concat(rest.slice(0, BZ_N - weak.length))), i: 0, res: [], wrong: [], pen: 0, combo: 0, over: false, lock: true };
+    B = { list: shuffle(weak.concat(rest.slice(0, BZ_N - weak.length))), i: 0, res: [], wrong: [], hints: 0, combo: 0, over: false, lock: false };
     screen.innerHTML = bridgePlayHTML(); B.root = screen.firstElementChild;
     $("#gx", B.root).onclick = () => { B.over = true; if (B.pad) B.pad.destroy(); BR.go("bridge"); };
     $("#bOk", B.root).onclick = bzOk; $("#bHint", B.root).onclick = bzHint;
     $("#bUndo", B.root).onclick = () => { if (B.pad && !B.lock) { B.pad.undo(); SFX.play("key"); } };
     BR.bindPress && BR.bindPress(B.root);
-    bzNext(); B.lock = true;
-    countdown(B.root, () => { B.lock = false; B.t0 = performance.now(); tick(B, "#bTime"); });
+    bzNext();
   }
 
   /* =====================================================================
@@ -362,7 +364,7 @@
     return go(nums.map(n => [n, 1]), []);
   }
   const P4_MODES = [["easy", "ふつう", "1〜9の数。分数は使わなくても解ける"], ["hard", "むずかしい", "1〜13の数。分数が出てくることもある"]];
-  const P4_N = 5, P4_HINT = 10000;
+  const P4_N = 5;
   let F = null;
   function p4Make(mode) {
     for (let t = 0; t < 500; t++) {
@@ -380,13 +382,13 @@
       <div class="card gm-rules"><div class="gm-rules-h">遊び方</div>
         <div>4枚の数のカードが出ます。カードを1枚えらび、＋－×÷ のどれかをえらび、もう1枚をえらぶと、2枚が計算した答えの1枚になります。</div>
         <div>これをくり返して、最後の1枚を<b>24</b>にできたらクリアです。4枚とも1回ずつ使います。やり直したいときは「もどす」で1つ前にもどれます。</div>
-        <div>行きづまったら「ヒント」で最初の一手が出ます（${P4_HINT / 1000}秒たされます）。${P4_N}問を解き終えるまでのタイムが記録になります。</div></div>
-      <div class="pg-modes">${P4_MODES.map(([k, nm, ds]) => `<button class="pg-mode wide" data-p4="${k}"><b>${nm}</b><span>${ds}</span><small>${g.p24.best[k] ? "自己ベスト " + fmtT(g.p24.best[k]) : ""}</small></button>`).join("")}</div>
+        <div>${P4_N}問で1セットです。ヒントを使わずに解けた問題の数が点数になります。時間は気にせず、じっくり考えてください。行きづまったら「ヒント」で最初の一手が出ます（その問題は点数に入りません）。</div></div>
+      <div class="pg-modes">${P4_MODES.map(([k, nm, ds]) => `<button class="pg-mode wide" data-p4="${k}"><b>${nm}</b><span>${ds}</span><small>${g.p24.top[k] != null ? `最高 ${g.p24.top[k]} / ${P4_N}` : ""}</small></button>`).join("")}</div>
     </div>`;
   }
   function p24PlayHTML() {
     return `<div class="gm p4">
-      <div class="gm-top"><button class="gm-x" id="gx" aria-label="やめる">${X}</button><div class="kt-prog" id="fProg"></div><div class="pg-time" id="fTime">0:00.0</div></div>
+      <div class="gm-top"><button class="gm-x" id="gx" aria-label="やめる">${X}</button><div class="kt-prog" id="fProg"></div><div class="gm-qn num" id="fN"></div></div>
       <div class="p4-goal"><span>目標</span><b>24</b></div>
       <div class="p4-cards" id="fCards"></div>
       <div class="p4-ops" id="fOps">${Object.keys(OPS).map(o => `<button class="p4-op" data-op="${o}">${o}</button>`).join("")}</div>
@@ -426,33 +428,32 @@
     const fromHere = cur.length > 1 && solveF(cur);
     const s = fromHere || F.q.sol, first = s[0];
     if (!fromHere) { F.st = [F.st[0]]; F.log = []; }
-    F.hinted = true; F.pen += P4_HINT; penFx(F.root, "+10秒"); SFX.play("hint");
+    F.hinted = true; SFX.play("hint");
     F.log.push(`<em>ヒント：${frS(first[0])} ${first[1]} ${frS(first[2])} = ${frS(first[3])}</em>`); F.sel = null; F.op = null; p4Paint(); F.log.pop();
   }
   const solveF = cur => { const go = (arr, steps) => { if (arr.length === 1) return arr[0][0] === 24 && arr[0][1] === 1 ? steps : null; for (let i = 0; i < arr.length; i++) for (let j = 0; j < arr.length; j++) { if (i === j) continue; for (const op of Object.keys(OPS)) { const c = OPS[op](arr[i], arr[j]); if (!c || c[0] < 0) continue; const rest = arr.filter((_, k) => k !== i && k !== j); rest.push(c); const r = go(rest, steps.concat([[arr[i], op, arr[j], c]])); if (r) return r; } } return null; }; return go(cur, []); };
   function p4Next() {
     if (F.i >= P4_N) return p4Goal();
     F.q = p4Make(F.mode); F.st = [shuffle(F.q.nums.slice()).map(n => ({ v: [n, 1] }))]; F.log = []; F.sel = null; F.op = null; F.lock = false; F.hinted = false;
-    $("#fProg", F.root).innerHTML = prog(P4_N, F.i, F.res);
+    $("#fProg", F.root).innerHTML = prog(P4_N, F.i, F.res); $("#fN", F.root).textContent = `${F.i + 1} / ${P4_N}`;
     const cs = $("#fCards", F.root); cs.classList.remove("win"); p4Paint(); cs.classList.remove("in"); void cs.offsetWidth; cs.classList.add("in");
   }
   function p4Goal() {
     F.over = true; cancelAnimationFrame(F.raf);
-    const ms = Math.round(performance.now() - F.t0 + F.pen), g = G(), b = g.p24.best[F.mode], newBest = !b || ms < b;
-    g.p24.plays++; if (newBest) g.p24.best[F.mode] = ms;
-    Store.save(); Store.log("game", { g: "p24", mode: F.mode, ms, n: P4_N });
-    result(F.root, { score: fmtT(ms), newBest, sub: `自己ベスト ${fmtT(b)}`, rows: [[F.res.filter(Boolean).length, `/ ${P4_N} ヒントなし`], [(F.pen / 1000) | 0, "秒たした"]], back: () => BR.go("p24"), again: () => p4Start(F.root.parentElement, F.mode) });
+    const g = G(), okN = F.res.filter(Boolean).length, b = g.p24.top[F.mode], newBest = b == null || okN > b;
+    g.p24.plays++; if (newBest) g.p24.top[F.mode] = okN;
+    Store.save(); Store.log("game", { g: "p24", mode: F.mode, ok: okN, n: P4_N });
+    result(F.root, { kick: "RESULT", score: scH(okN, P4_N), newBest: newBest && okN > 0, sub: `最高 ${b} / ${P4_N}`, rows: [[okN, "問 ヒントなしで正解"], [P4_N - okN, "問 ヒントを使った"]], back: () => BR.go("p24"), again: () => p4Start(F.root.parentElement, F.mode) });
   }
   function p4Start(screen, mode) {
-    F = { mode, i: 0, res: [], pen: 0, over: false, lock: true };
+    F = { mode, i: 0, res: [], over: false, lock: false };
     screen.innerHTML = p24PlayHTML(); F.root = screen.firstElementChild;
     $("#gx", F.root).onclick = () => { F.over = true; BR.go("p24"); };
     $$(".p4-op", F.root).forEach(b => b.onclick = () => { if (F.lock || F.sel == null) return; F.op = F.op === b.dataset.op ? null : b.dataset.op; SFX.play("key"); p4Paint(); });
     $("#fUndo", F.root).onclick = p4Undo; $("#fHint", F.root).onclick = p4Hint;
     $("#fReset", F.root).onclick = () => { if (F.lock) return; F.st = [F.st[0]]; F.log = []; F.sel = null; F.op = null; SFX.play("key"); p4Paint(); };
     BR.bindPress && BR.bindPress(F.root);
-    p4Next(); F.lock = true;
-    countdown(F.root, () => { F.lock = false; F.t0 = performance.now(); tick(F, "#fTime"); });
+    p4Next();
   }
 
   /* =====================================================================
@@ -513,26 +514,25 @@
     { n: "水素と塩素が結びつく", L: ["H2", "Cl2"], R: ["HCl"], k: [1, 1, 2], e: "水素分子1個と塩素分子1個から、塩化水素が2つできます。" }
   ];
   const GS_MODES = [["f", "化学式", "物質の名前を見て、原子を集めて化学式を作る", 10], ["r", "化学反応式", "係数を決めて、両側の原子の数をそろえる", 8]];
-  const GS_PEN = 5000;
   let M = null;
   const fml = f => f.map(([a, n]) => `${a}${n > 1 ? `<sub>${n}</sub>` : ""}`).join("");
   const fmlS = s => fml(parseF(s));
   const ball = (a, big) => `<i class="gs-b${big ? " big" : ""}${a.length > 1 ? " two" : ""}" style="--bc:${AT[a][1]};--bt:${AT[a][2]}">${a}</i>`;
   const gsN = () => GS_MODES.find(m => m[0] === M.mode)[3];
   function gensoIntro() {
-    const g = G(), b = g.genso.best || {};
+    const g = G();
     return `<div class="gm gs-intro">${top("ELEMENT PUZZLE", "元素パズル")}
       <div class="gs-hero">${ball("H", 1)}${ball("O", 1)}${ball("H", 1)}<div class="gs-hero-s">H<sub>2</sub>O</div></div>
       <div class="card gm-rules"><div class="gm-rules-h">遊び方</div>
         <div>「化学式」では、「水」のような物質の名前が出ます。原子のカードをタップして、その物質をつくる原子を正しい数だけ入れてください。入れた原子をタップすると取り出せます。入れた原子から化学式が自動で組み立てられます。</div>
         <div>「化学反応式」では、反応式の係数（物質の前の数）をタップして変えます。左と右で、どの原子も同じ数になれば完成です。係数はいちばん小さい整数にしてください。</div>
-        <div>まちがえると正しい答えが出て、<b class="ng">${GS_PEN / 1000}秒</b>たされます。全問解き終えるまでのタイムが記録になります。中2の理科に出る化学式${GS.length}問と化学反応式${GR.length}問から出ます。</div></div>
-      <div class="pg-modes">${GS_MODES.map(([k, nm, ds, n]) => `<button class="pg-mode wide" data-gs="${k}"><b>${nm}</b><span>${ds}（${n}問）</span><small>${b[k] ? "自己ベスト " + fmtT(b[k]) : ""}</small></button>`).join("")}</div>
+        <div>答えると、正しい答えと説明が出ます。読んだら「次へ」で進みます。何問正解できたかが点数になります。時間は気にせず、じっくり考えてください。中2の理科に出る化学式${GS.length}問と化学反応式${GR.length}問から出ます。</div></div>
+      <div class="pg-modes">${GS_MODES.map(([k, nm, ds, n]) => `<button class="pg-mode wide" data-gs="${k}"><b>${nm}</b><span>${ds}（${n}問）</span><small>${g.genso.top[k] != null ? `最高 ${g.genso.top[k]} / ${n}` : ""}</small></button>`).join("")}</div>
     </div>`;
   }
   function gensoPlayHTML(mode) {
     return `<div class="gm gs ${mode}">
-      <div class="gm-top"><button class="gm-x" id="gx" aria-label="やめる">${X}</button><div class="kt-prog" id="mProg"></div><div class="pg-time" id="mTime">0:00.0</div></div>
+      <div class="gm-top"><button class="gm-x" id="gx" aria-label="やめる">${X}</button><div class="kt-prog" id="mProg"></div><div class="gm-qn num" id="mN"></div></div>
       <div class="gs-q" id="mQ"></div>
       ${mode === "f" ? '<div class="gs-flask" id="mFlask"><div class="gs-in" id="mIn"></div><div class="gs-f" id="mF"></div></div>' : '<div class="gs-flask gs-eqw" id="mFlask"><div class="gs-eq" id="mEq"></div><div class="gs-tal" id="mTal"></div></div>'}
       <div class="gs-ex" id="mEx"></div>
@@ -570,7 +570,8 @@
   function gsNext() {
     if (M.i >= gsN()) return gsGoal();
     const q = M.list[M.i]; M.cur = q; M.in = []; M.lock = false;
-    $("#mProg", M.root).innerHTML = prog(gsN(), M.i, M.res);
+    $("#mProg", M.root).innerHTML = prog(gsN(), M.i, M.res); $("#mN", M.root).textContent = `${M.i + 1} / ${gsN()}`;
+    $("#mOk", M.root).textContent = "できた"; $("#mClr", M.root).disabled = false;
     const qe = $("#mQ", M.root);
     qe.innerHTML = M.mode === "f" ? `<b>${esc(q.n)}</b><span>${q.m ? "分子をつくる物質" : "分子をつくらない物質"}</span>` : `<b class="r">${esc(q.n)}</b><span>係数をタップして、両側の原子の数をそろえる</span>`;
     qe.classList.remove("in"); void qe.offsetWidth; qe.classList.add("in");
@@ -583,7 +584,8 @@
     gsPaint();
   }
   function gsOk() {
-    if (!M || M.lock) return;
+    if (!M || M.over) return;
+    if (M.lock) { if (M.done) { M.done = false; M.i++; gsNext(); } return; }
     const q = M.cur; let good, ans;
     if (M.mode === "f") {
       if (!M.in.length) return;
@@ -600,18 +602,19 @@
     $("#mFlask", M.root).classList.add(good ? "ok" : "ng");
     $("#mEx", M.root).innerHTML = `<div class="gs-ans">${ans}</div><p>${esc(q.e)}</p>`;
     if (good) { M.combo++; SFX.play("ok"); setTimeout(() => SFX.play("combo", M.combo), 120); }
-    else { M.combo = 0; SFX.play("ng"); M.pen += GS_PEN; penFx(M.root, "+5秒"); M.wrong.push(q); }
-    setTimeout(() => { if (!alive(M.root) || M.over) return; M.i++; gsNext(); }, good ? 1700 : 3200);
+    else { M.combo = 0; SFX.play("ng"); M.wrong.push(q); }
+    // 説明を読めるように、自動では進まない（「次へ」で進む）
+    setTimeout(() => { if (!alive(M.root) || M.over) return; M.done = true; $("#mOk", M.root).textContent = M.i + 1 >= gsN() ? "結果を見る" : "次へ"; $("#mClr", M.root).disabled = true; }, 350);
   }
   function gsGoal() {
     M.over = true; cancelAnimationFrame(M.raf);
-    const N = gsN(), ms = Math.round(performance.now() - M.t0 + M.pen), g = G(), bb = g.genso.best, b = bb[M.mode], newBest = !b || ms < b, okN = M.res.filter(Boolean).length;
-    g.genso.plays++; if (newBest) bb[M.mode] = ms;
+    const N = gsN(), g = G(), okN = M.res.filter(Boolean).length, b = g.genso.top[M.mode], newBest = b == null || okN > b;
+    g.genso.plays++; if (newBest) g.genso.top[M.mode] = okN;
     M.wrong.forEach(q => g.genso.miss[M.mode + ":" + q.n] = (g.genso.miss[M.mode + ":" + q.n] || 0) + 1);
-    Store.save(); Store.log("game", { g: "genso", mode: M.mode, ms, ok: okN, n: N });
+    Store.save(); Store.log("game", { g: "genso", mode: M.mode, ok: okN, n: N });
     const wl = q => M.mode === "f" ? fml(q.f) : q.L.map((s, i) => `${q.k[i] > 1 ? q.k[i] : ""}${fmlS(s)}`).join("+") + "→" + q.R.map((s, i) => `${q.k[i + q.L.length] > 1 ? q.k[i + q.L.length] : ""}${fmlS(s)}`).join("+");
     result(M.root, {
-      score: fmtT(ms), newBest, sub: `自己ベスト ${fmtT(b)}`, rows: [[okN, `/ ${N} 正解`], [(M.pen / 1000) | 0, "秒たした"]],
+      kick: "RESULT", score: scH(okN, N), newBest: newBest && okN > 0, sub: `最高 ${b} / ${N}`, rows: [[okN, "問 正解"], [N - okN, "問 まちがい"]],
       list: M.wrong.length ? `<div class="gm-res-list kt-wl"><div class="k">まちがえた問題</div>${M.wrong.map(q => `<div><span>${esc(q.n)}</span><b class="gs-rf">${wl(q)}</b></div>`).join("")}</div>` : "",
       back: () => BR.go("genso"), again: () => gsStart(M.root.parentElement, M.mode)
     });
@@ -619,14 +622,13 @@
   function gsStart(screen, mode) {
     const src = mode === "f" ? GS : GR, N = GS_MODES.find(m => m[0] === mode)[3];
     const miss = G().genso.miss, pool = shuffle(src.slice()), weak = pool.filter(q => miss[mode + ":" + q.n]).slice(0, 3);
-    M = { mode, list: shuffle(weak.concat(pool.filter(q => !weak.includes(q)).slice(0, N - weak.length))), i: 0, res: [], wrong: [], pen: 0, combo: 0, over: false, lock: true };
+    M = { mode, list: shuffle(weak.concat(pool.filter(q => !weak.includes(q)).slice(0, N - weak.length))), i: 0, res: [], wrong: [], combo: 0, over: false, lock: false };
     screen.innerHTML = gensoPlayHTML(mode); M.root = screen.firstElementChild;
     $("#gx", M.root).onclick = () => { M.over = true; BR.go("genso"); };
     $("#mOk", M.root).onclick = gsOk;
     $("#mClr", M.root).onclick = () => { if (M.lock) return; if (mode === "f") M.in = []; else M.k = M.k.map(() => 1); SFX.play("key"); gsPaint(); };
     BR.bindPress && BR.bindPress(M.root);
-    gsNext(); M.lock = true;
-    countdown(M.root, () => { M.lock = false; M.t0 = performance.now(); tick(M, "#mTime"); });
+    gsNext();
   }
 
   /* =====================================================================
@@ -823,9 +825,9 @@
   function hub() {
     const g = G(), cb = g.chizu.best;
     const best = v => `<div class="gm-best"><span>最高</span><b class="num">${v}</b></div>`;
-    return `<button class="gm-item" id="gBridge"><div class="gm-ico bz">${I_BZ}</div><div class="grow"><div class="nm">熟語ブリッジ</div><div class="ds">まわりの4つの字と熟語になる、まん中の1字を手書きで答えるゲーム。小学校〜中学の漢字で${BZ.length}問</div></div>${best(g.bridge.best ? fmtT(g.bridge.best) : "-")}</button>
-      <button class="gm-item" id="gP24"><div class="gm-ico p4">${I_24}</div><div class="grow"><div class="nm">ぴったり24</div><div class="ds">4つの数と ＋－×÷ を使って24を作る計算パズル。ヒントボタンつき</div></div>${best(g.p24.best.easy ? fmtT(g.p24.best.easy) : "-")}</button>
-      <button class="gm-item" id="gGenso"><div class="gm-ico gs">${I_GS}</div><div class="grow"><div class="nm">元素パズル</div><div class="ds">原子のカードを組み合わせて化学式を作ったり、化学反応式の係数をそろえたりするゲーム。中2の理科</div></div>${best(g.genso.best.f ? fmtT(g.genso.best.f) : "-")}</button>
+    return `<button class="gm-item" id="gBridge"><div class="gm-ico bz">${I_BZ}</div><div class="grow"><div class="nm">熟語ブリッジ</div><div class="ds">まわりの4つの字と熟語になる、まん中の1字を手書きで答えるゲーム。小学校〜中学の漢字で${BZ.length}問</div></div>${best(g.bridge.top != null ? scH(g.bridge.top, BZ_N) : "-")}</button>
+      <button class="gm-item" id="gP24"><div class="gm-ico p4">${I_24}</div><div class="grow"><div class="nm">ぴったり24</div><div class="ds">4つの数と ＋－×÷ を使って24を作る計算パズル。ヒントボタンつき</div></div>${best(g.p24.top.easy != null ? scH(g.p24.top.easy, P4_N) : "-")}</button>
+      <button class="gm-item" id="gGenso"><div class="gm-ico gs">${I_GS}</div><div class="grow"><div class="nm">元素パズル</div><div class="ds">原子のカードを組み合わせて化学式を作ったり、化学反応式の係数をそろえたりするゲーム。中2の理科</div></div>${best(g.genso.top.f != null ? scH(g.genso.top.f, GS_MODES[0][3]) : "-")}</button>
       <button class="gm-item" id="gChizu"><div class="gm-ico cz">${I_CZ}</div><div class="grow"><div class="nm">地図ピン打ち</div><div class="ds">都道府県や世界の国の場所を地図でタップするゲーム。近いほど高得点で、県庁所在地や首都も覚えられる</div></div>${best(cb.jp != null ? cb.jp : "-")}</button>`;
   }
   function bindHub(r) {
