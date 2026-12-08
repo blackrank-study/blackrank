@@ -149,7 +149,7 @@
     const back = opt.back;
     route = r; routeArg = arg;
     document.body.dataset.route = r; // v1.45.0 ゲームごとの世界（背景）
-    const full = ["lesson", "result", "parent", "welcome", "cards", "dojo", "ekwr", "verb", "emaki", "pagoda", "kakita", "keigo"].includes(r);
+    const full = ["lesson", "result", "parent", "welcome", "cards", "dojo", "ekwr", "verb", "emaki", "pagoda", "kakita", "keigo", "bridge", "p24", "genso", "chizu"].includes(r);
     nav.classList.toggle("off", full);
     app.classList.toggle("full", full);
     const fn = SCREENS[r] || SCREENS.home;
@@ -235,7 +235,7 @@
         <div class="sec-title"><b>MORE</b><span>ほかの練習</span></div>
         <div class="card flat more-list">
           <button class="more" id="weakGo"><i class="mi ng">${IC.target}</i><div class="grow"><div class="nm">ニガテ特訓</div><div class="ds">${weakN ? `ニガテが ${weakN}こ。選んで集中練習` : "テーマを選んで集中練習"}</div></div>${chev}</button>
-          <button class="more" id="gmGo"><i class="mi gmi">${IC.sparkle}</i><div class="grow"><div class="nm">勉強ゲーム</div><div class="ds">活用練習・年表・五重塔・書き取り・敬語。遊びながら覚える</div></div>${chev}</button>
+          <button class="more" id="gmGo"><i class="mi gmi">${IC.sparkle}</i><div class="grow"><div class="nm">勉強ゲーム</div><div class="ds">活用練習・年表・五重塔・書き取り・敬語・熟語・24・元素・地図。遊びながら覚える</div></div>${chev}</button>
           <button class="more" id="ekGo"><i class="mi kk">${IC.gate}</i><div class="grow"><div class="nm">英検の門</div><div class="ds">${ekHomeLine()}</div></div>${chev}</button>
           <button class="more" id="kkGo"><i class="mi kk">${IC.gate}</i><div class="grow"><div class="nm">漢検の門</div><div class="ds">${kkHomeLine()}</div></div>${chev}</button>
           ${due ? `<button class="more" id="review"><i class="mi">${IC.redo}<b class="num">${due}</b></i><div class="grow"><div class="nm">出し直しの問題</div><div class="ds">前にまちがえた問題が ${due}問${(() => { const ru = Engine.reviewUnit(curSubj().id), uu = Engine.data.units.find(x => x.id === ru); return uu ? "。まずは「" + uu.name + "」から" : ""; })()}</div></div>${chev}</button>` : ""}

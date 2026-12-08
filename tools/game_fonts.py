@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""v1.45.0 勉強ゲームのフォント（js/games.js に出てくる字だけ）を作り直す。
+"""v1.45.0 勉強ゲームのフォント（js/games.js・games2.js に出てくる字だけ）を作り直す。
 games.js に新しい字を足したら実行： python3 tools/game_fonts.py
 必要：pip install fonttools brotli ／ ネット（Google Fonts）"""
 import os, subprocess, urllib.parse, urllib.request, re, tempfile
@@ -11,7 +11,7 @@ def get(fam, text):
     css = urllib.request.urlopen(urllib.request.Request("https://fonts.googleapis.com/css2?family=" + fam + "&text=" + urllib.parse.quote(text), headers={"User-Agent": UA})).read().decode()
     url = re.search(r"url\((https://[^)]+)\)", css).group(1)
     return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA})).read()
-src = open(os.path.join(ROOT, "js/games.js"), encoding="utf-8").read()
+src = "".join(open(os.path.join(ROOT, f), encoding="utf-8").read() for f in ("js/games.js", "js/games2.js"))
 asc = "".join(chr(c) for c in range(32, 127))
 kana = "".join(chr(c) for c in range(0x3041, 0x3097)) + "".join(chr(c) for c in range(0x30A1, 0x30FB)) + "ー・、。「」『』（）〜／"
 mincho = "".join(sorted(set(ch for ch in src if ord(ch) > 127) | set(kana))) + asc
