@@ -1,7 +1,7 @@
 /* BLACK RANK service worker — 電波がなくても動くように保存する */
-const VERSION = "br-1.53.1";
+const VERSION = "br-1.54.0";
 const FILES = [
-  "./", "index.html", "manifest.webmanifest", "css/app.css", "css/games.css", "fonts/g-brush.woff2", "fonts/g-mincho.woff2", "fonts/g-serif.woff2",
+  "./", "index.html", "manifest.webmanifest", "css/app.css", "css/games.css", "fonts/g-brush.woff2", "fonts/g-mincho.woff2", "fonts/g-serif.woff2", "fonts/r-cinzel.woff2",
   "img/games/ken_bg.webp", "img/games/emaki_bg.webp", "img/games/heijo.webp", "img/games/era_ko.webp", "img/games/era_chu.webp", "img/games/era_kn.webp", "img/games/era_kin.webp", "img/games/pagoda_bg.webp", "img/games/kaki_bg.webp", "img/games/keigo_bg.webp", "img/games/hakase.webp", "img/games/hakase_angry.webp", "img/games/tsukimaru_jump.webp", "img/games/washi.webp", "img/games/hub_bg.webp", "img/games/bridge_bg.webp", "img/games/p24_bg.webp", "img/games/genso_bg.webp", "img/games/chizu_bg.webp", "img/games/tsukimaru_ken.webp",
   "js/config.js", "js/sfx.js", "js/figs.js", "js/gems.js", "js/store.js", "js/engine.js", "js/globe.js", "js/kaki.js", "js/app.js", "js/games.js", "js/games2.js", "js/games3.js", "img/games/sk_bg.webp", "img/games/sk_hub.webp", "img/games/sk_mon.webp", "img/games/sk_hei.webp", "img/games/sk_oni.webp", "img/games/sk_boss.webp", "img/games/sk_gate.webp", "img/games/sk_far.webp", "img/games/sk_road.webp", "img/games/sk_palace.webp",
   "data/questions.json", "data/strokes.json", "data/mapgame.json",

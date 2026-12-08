@@ -1,7 +1,16 @@
 /* ランクの宝石（SVG）。モノトーンの面で立体感を出す */
 (function () {
   const LIGHT = -2.2; // 光の向き（左上）
-  const shade = b => { b = Math.max(0, Math.min(1, b)); const v = Math.round(40 + b * 205); return `rgb(${v},${v},${Math.min(255, v + 8)})`; };
+  // v1.54.0 ランクごとの宝石の色（null は銀のまま）。ホームのカードの光もこの色
+  const TINT = [null, [176, 24, 52], [214, 138, 38], [22, 150, 104], [38, 84, 210], null, [214, 172, 96]];
+  window.GEM_COLOR = ["#cfd0d8", "#e0435f", "#f0b050", "#2fc48a", "#5a86ff", "#e6ecff", "#e9c47e"];
+  let tint = null;
+  const mix = (a, b, t) => a.map((x, i) => Math.round(x + (b[i] - x) * t));
+  const shade = b => {
+    b = Math.max(0, Math.min(1, b));
+    if (tint) { const c = b < .6 ? mix(tint.map(x => x * .16), tint, b / .6) : mix(tint, [255, 255, 255], (b - .6) / .4 * .62); return `rgb(${c[0]},${c[1]},${c[2]})`; }
+    const v = Math.round(40 + b * 205); return `rgb(${v},${v},${Math.min(255, v + 8)})`;
+  };
   const P = pts => pts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
   const bright = (a, k) => 0.5 + 0.42 * Math.cos(a - LIGHT) * (k || 1);
   function radial(cx, cy, rx, ry, n, rot, tScale, wobble) {
@@ -75,10 +84,14 @@
   window.GEM = function (rank, opt) {
     opt = opt || {};
     const id = "g" + Math.random().toString(36).slice(2, 7);
-    const body = shapes[Math.max(0, Math.min(6, rank))]().replace(/url\(#gt\)/g, `url(#${id})`);
+    const rk = Math.max(0, Math.min(6, rank));
+    tint = opt.mono ? null : TINT[rk];
+    const body = shapes[rk]().replace(/url\(#gt\)/g, `url(#${id})`);
+    const t3 = tint ? [mix(tint, [255, 255, 255], .75), mix(tint, [255, 255, 255], .25), tint.map(x => Math.round(x * .45))].map(c => `rgb(${c})`) : ["#ffffff", "#cfd0d8", "#7d7e89"];
+    tint = null;
     const glow = rank === 6 ? `<circle cx="50" cy="55" r="48" fill="url(#${id}r)"/>` : "";
     return `<svg class="gem ${opt.cls || ""}" viewBox="0 0 100 110" aria-hidden="true"><defs>
-      <linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#cfd0d8"/><stop offset="1" stop-color="#7d7e89"/></linearGradient>
+      <linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${t3[0]}"/><stop offset=".55" stop-color="${t3[1]}"/><stop offset="1" stop-color="${t3[2]}"/></linearGradient>
       <radialGradient id="${id}r"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
     </defs>${glow}${body}${opt.crack ? crackSvg() : ""}<path d="M38 30 l4 -6 l4 6 l-4 6z" fill="#fff" opacity=".85"><animate attributeName="opacity" values="0;.9;0" dur="3.2s" repeatCount="indefinite"/></path></svg>`;
   };
