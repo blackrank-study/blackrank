@@ -1503,13 +1503,14 @@
       return `<button class="key" data-k="${k}">${k === "-" ? "−" : k}</button>`;
     }).join("")}</div>`;
     kbd.classList.add("show"); document.body.classList.add("kbd-on");
-    document.body.style.paddingBottom = kbd.offsetHeight + "px";
+    app.style.paddingBottom = kbd.offsetHeight + 16 + "px"; // v1.48.4 body は高さ100%なので、余白は .app につける（body だとスクロールできず答えの枠がキーボードにかくれていた）
     $$(".key", kbd).forEach(b => b.addEventListener("pointerdown", e => { e.preventDefault(); press(b.dataset.k); }));
     $("#kchk", kbd).onclick = () => { hideKbd(); check(); };
     updChk();
-    setTimeout(() => { const f = $(`.field[data-f="${lessonState.field}"]`); f && f.scrollIntoView({ behavior: "smooth", block: "center" }); }, 60);
+    // v1.48.4 キーボードにかくれるときだけ、かくれない分だけ上げる（上げすぎて上の×やゲージがステータスバーの下にもぐらないように）
+    setTimeout(() => { const f = $(`.field[data-f="${lessonState.field}"]`); if (!f) return; const d = f.getBoundingClientRect().bottom - (innerHeight - kbd.offsetHeight - 16); if (d <= 0) return; const room = document.documentElement.scrollHeight - innerHeight - scrollY; if (d > room) app.style.paddingBottom = (parseFloat(app.style.paddingBottom) || 0) + (d - room) + "px"; scrollBy({ top: d, behavior: "smooth" }); }, 60);
   }
-  function hideKbd() { kbd.classList.remove("show"); document.body.classList.remove("kbd-on"); document.body.style.paddingBottom = ""; $$(".field.on").forEach(f => f.classList.remove("on")); }
+  function hideKbd() { kbd.classList.remove("show"); document.body.classList.remove("kbd-on"); app.style.paddingBottom = ""; $$(".field.on").forEach(f => f.classList.remove("on")); }
   function press(k) {
     const ls = lessonState; if (!ls || ls.done) return;
     let v = ls.vals[ls.field];
@@ -1570,9 +1571,9 @@
       <button class="req-btn" id="reqq">${I("ask")} こういう問題をもっとやりたい</button>
       <button class="btn ${res.ok ? "ok" : "ng"}" id="next">${sess.i >= sess.size || lost ? "結果を見る" : "つぎへ"}</button></div>`;
     requestAnimationFrame(() => sheet.classList.add("show"));
-    document.body.style.paddingBottom = sheet.offsetHeight + 110 + "px";
+    app.style.paddingBottom = sheet.offsetHeight + 24 + "px";
     const nb = $("#next", sheet); bindPress(sheet);
-    nb.onclick = () => { document.body.style.paddingBottom = ""; nextQ(); };
+    nb.onclick = () => { app.style.paddingBottom = ""; nextQ(); };
     const rq = $("#reqq", sheet);
     rq.onclick = () => { const okR = Engine.request(q); SFX.play("pick"); rq.disabled = true; rq.innerHTML = IC.check.replace("<svg", '<svg width="14" height="14" style="vertical-align:-2px"') + (okR ? " おうちの人に伝えたよ" : " 今日はもう伝えてあるよ"); };
     setTimeout(() => nb.focus({ preventScroll: true }), 350);
@@ -1597,7 +1598,7 @@
     if (timeout) return { face: "surprised", line: "時間切れにゃ！次いこう" };
     return { face: "think", line: pick(["おしい！ここを見てにゃ", "だいじょうぶ、ここを見て", "まちがいは伸びるチャンス！"]) };
   }
-  function hideSheet() { sheet.classList.remove("show"); document.body.style.paddingBottom = ""; }
+  function hideSheet() { sheet.classList.remove("show"); app.style.paddingBottom = ""; }
   function endLesson() {
     stopTimer(); auStop(); hideKbd(); hideSheet(); document.body.classList.remove("once-on");
     const prevRankPower = Engine.power();
@@ -2062,6 +2063,9 @@
     } else if (!localStorage.getItem("br.welcomed") && !S.lastStudy) go("welcome");
     else { go("home"); decayIntro(); }
     registerSW();
+    // v1.48.4 スクロールしたとき、上のステータスバーの下に字がもぐってもやがかからないよう、そこだけ背景色でふさぐ
+    { const sc = document.createElement("div"); sc.className = "satcover"; document.body.appendChild(sc);
+      const upd = () => document.documentElement.classList.toggle("scrolled", scrollY > 2); addEventListener("scroll", upd, { passive: true }); upd(); }
     syncNow();
     window.addEventListener("online", syncNow);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) { syncNow(); if (route === "home") { go("home"); decayIntro(true); } } });
