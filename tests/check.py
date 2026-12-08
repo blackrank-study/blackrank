@@ -1317,6 +1317,18 @@ def main():
         rec("v1.47.0", "ぴったり24：答え探しが正しい（3388は分数でだけ解ける・1111は解けない）／ふつうは分数なしで解ける問題／解き方どおりに押すと5問でゴール", g4.get("p4sol") and g4.get("p4easy") and g4.get("p4res"), str(g4))
         rec("v1.47.0", "元素パズル：化学式25問以上・化学反応式15問以上（係数で両側がつり合う・説明は文章）／化学式10問・反応式8問／まちがいは+5秒（係数が2倍のままは不正解）／結果", g4.get("gdata") and g4.get("glist") and g4.get("gres") and g4.get("rres"), str(g4))
         rec("v1.47.0", "地図ピン打ち：47都道府県（県庁所在地・地方）と75か国以上（州・首都・一言）／中を打つと100点・遠いと0点／県庁所在地から当てるモード／拡大してからピンを置き「決定」で確定／10問で結果と最高点", g4.get("mdata") and g4.get("zlist") and g4.get("zhit") and g4.get("zfar") and g4.get("zoom") and g4.get("zres") and g4.get("whit") and g4.get("wscore") and g4.get("cap"), str(g4))
+        # v1.47.3 活用練習：最初の1問が消えない・とばすボタン・残り秒数
+        g5 = pg.evaluate("""async () => {
+          const wait = ms => new Promise(r => setTimeout(r, ms)), out = {};
+          BR.go("verb"); await wait(150); document.querySelector("#vStart").click(); await wait(300);
+          const first = Games.V.cur.v[0]; await wait(2000);
+          out.first = Games.V.cur.v[0] === first && Games.V.idx === 1;
+          out.ui = !!document.querySelector("#vSkip") && !!document.querySelector(".vb-secw .vb-sec");
+          document.querySelector("#vSkip").click(); out.skip = Games.V.cur.passed === true && Games.V.missed.has(first);
+          await wait(1300); out.next = Games.V.cur.v[0] !== first;
+          Games.end(); await wait(100); BR.go("home"); await wait(100);
+          return out; }""")
+        rec("v1.47.3", "活用練習：カウントダウン中に見えた最初の問題がそのまま出る／「とばす」ボタンで答えを見て次へ／残り秒数が大きく出る", g5.get("first") and g5.get("ui") and g5.get("skip") and g5.get("next"), str(g5))
         rec("画面", "画面でエラーが出ていない", not errs, " / ".join(errs[:3]))
         ctx.close()
         b.close()
