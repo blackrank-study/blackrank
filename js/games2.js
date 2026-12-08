@@ -673,52 +673,103 @@
     return `<div class="gm cz">
       <div class="gm-top"><button class="gm-x" id="gx" aria-label="やめる">${X}</button><div class="kt-prog" id="zProg"></div><div class="cz-pt"><b class="num" id="zPt">0</b><span>点</span></div></div>
       <div class="cz-q" id="zQ"></div>
-      <div class="cz-mapw" id="zW"><svg class="cz-map" id="zMap"></svg><button class="cz-out" id="zOut">全体を見る</button></div>
+      <div class="cz-mapw" id="zW"><svg class="cz-map" id="zMap"></svg>
+        <div class="cz-zb"><button id="zIn" aria-label="拡大">＋</button><button id="zOutB" aria-label="縮小">－</button></div>
+        <button class="cz-out" id="zOut">全体を見る</button></div>
       <div class="cz-ans" id="zAns"></div>
     </div>`;
   }
   function czDraw() {
-    const m = Z.mode === "jp" ? MAP.jp : MAP.w, svg = $("#zMap", Z.root);
-    Z.vb0 = m.vb.slice();
-    svg.setAttribute("viewBox", Z.vb0.join(" "));
+    const m = Z.mode === "jp" ? MAP.jp : MAP.w, svg = $("#zMap", Z.root), R = svg.getBoundingClientRect(), A = R.width / R.height || 1, B = m.vb;
+    // 枠の形に合わせて「全体」の範囲を広げる（上下や左右は海）
+    Z.vb0 = B[2] / B[3] > A ? [B[0], B[1] - (B[2] / A - B[3]) / 2, B[2], B[2] / A] : [B[0] - (B[3] * A - B[2]) / 2, B[1], B[3] * A, B[3]];
+    // 世界地図は最初から縦いっぱいに（アジアが真ん中）。日本は全体
+    Z.home = Z.mode === "jp" ? Z.vb0.slice() : czClamp([-40 - B[3] * A / 2, B[1], B[3] * A, B[3]]);
+    svg.setAttribute("viewBox", Z.home.join(" "));
     svg.innerHTML = (Z.mode === "jp" ? `<rect class="cz-inset" x="${m.inset[0]}" y="${m.inset[1]}" width="${m.inset[2]}" height="${m.inset[3]}"/>` : `<path class="cz-land" d="${m.land}"/>`)
-      + (Z.mode === "jp" ? m.p : m.q).map((p, k) => `<path class="cz-p" data-k="${k}" d="${p.d}"/>`).join("") + '<g id="zFx"></g>';
-    svg.onclick = czTap;
+      + (Z.mode === "jp" ? m.p : m.q).map((p, k) => `<path class="cz-p" data-k="${k}" d="${p.d}"/>`).join("") + '<g id="zPinG"></g><g id="zFx"></g>';
+    czGestures(svg);
+  }
+  // いま見えている範囲（地図の外に出すぎない・拡大は最大12倍）
+  function czClamp(vb) {
+    const v0 = Z.vb0, asp = v0[2] / v0[3];
+    let w = Math.max(v0[2] / 12, Math.min(v0[2], vb[2])), h = w / asp;
+    const x = Math.max(v0[0], Math.min(v0[0] + v0[2] - w, vb[0])), y = Math.max(v0[1], Math.min(v0[1] + v0[3] - h, vb[1]));
+    return [x, y, w, h];
+  }
+  function czSet(vb) {
+    Z.vb = czClamp(vb); cancelAnimationFrame(Z.vraf);
+    $("#zMap", Z.root).setAttribute("viewBox", Z.vb.join(" "));
+    $("#zW", Z.root).classList.toggle("zoomed", Z.vb[2] < Z.vb0[2] * .98);
+    czPinPaint();
   }
   function czView(vb, ms) {
-    const svg = $("#zMap", Z.root), from = Z.vb || Z.vb0, t0 = performance.now();
-    Z.vb = vb; cancelAnimationFrame(Z.vraf);
-    const f = t => { const k = Math.min(1, (t - t0) / (ms || 1)), e = 1 - (1 - k) ** 3; svg.setAttribute("viewBox", from.map((v, i) => v + (vb[i] - v) * e).join(" ")); if (k < 1) Z.vraf = requestAnimationFrame(f); };
+    const svg = $("#zMap", Z.root), from = Z.vb || Z.vb0, t0 = performance.now(), to = czClamp(vb);
+    Z.vb = to; cancelAnimationFrame(Z.vraf);
+    const f = t => { const k = Math.min(1, (t - t0) / (ms || 1)), e = 1 - (1 - k) ** 3; svg.setAttribute("viewBox", from.map((v, i) => v + (to[i] - v) * e).join(" ")); if (k < 1) Z.vraf = requestAnimationFrame(f); else czPinPaint(); };
     Z.vraf = requestAnimationFrame(f);
-    $("#zW", Z.root).classList.toggle("zoomed", vb[2] < Z.vb0[2]);
+    $("#zW", Z.root).classList.toggle("zoomed", to[2] < Z.vb0[2] * .98);
   }
+  function czZoom(k, cx, cy) { const v = Z.vb || Z.vb0; if (cx == null) { cx = v[0] + v[2] / 2; cy = v[1] + v[3] / 2; } const w = v[2] / k, h = v[3] / k; czView([cx - (cx - v[0]) / k, cy - (cy - v[1]) / k, w, h], 220); }
   function svgPt(e) { const svg = $("#zMap", Z.root), p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const q = p.matrixTransform(svg.getScreenCTM().inverse()); return [q.x, q.y]; }
-  function czTap(e) {
+  // ピン（置き直せる）。大きさは画面の上でいつも同じに見えるように
+  function czPinPaint() {
+    const g = $("#zPinG", Z.root); if (!g) return;
+    if (!Z.pin || Z.lock) { g.innerHTML = ""; return; }
+    const r = (Z.vb || Z.vb0)[2] / 60, [x, y] = Z.pin;
+    g.innerHTML = `<circle class="cz-ring2" cx="${x}" cy="${y}" r="${r * 2.2}"/><circle class="cz-pin" cx="${x}" cy="${y}" r="${r * .7}"/>`;
+  }
+  function czPlace(pt) {
     if (Z.lock) return;
-    const pt = svgPt(e);
-    if (!Z.zoomed) {
-      const k = Z.mode === "jp" ? 2.6 : 4, w = Z.vb0[2] / k, h = Z.vb0[3] / k;
-      const x = Math.max(Z.vb0[0], Math.min(Z.vb0[0] + Z.vb0[2] - w, pt[0] - w / 2)), y = Math.max(Z.vb0[1], Math.min(Z.vb0[1] + Z.vb0[3] - h, pt[1] - h / 2));
-      Z.zoomed = true; SFX.play("whoosh"); czView([x, y, w, h], 320); return;
-    }
-    czJudge(pt);
+    Z.pin = pt; SFX.play("key"); czPinPaint();
+    const b = $("#zGo", Z.root); if (b) b.disabled = false;
+    const t = $("#zTip", Z.root); if (t) t.textContent = "よければ「決定」。ちがえばタップで置き直せます";
+  }
+  // 1本指：ずらして移動／タップでピン　2本指：拡大・縮小
+  function czGestures(svg) {
+    const P = new Map(); let start = null, moved = false, pinch = null;
+    const pos = e => [e.clientX, e.clientY];
+    svg.onpointerdown = e => { svg.setPointerCapture && svg.setPointerCapture(e.pointerId); P.set(e.pointerId, pos(e)); if (P.size === 1) { start = { p: pos(e), vb: (Z.vb || Z.vb0).slice() }; moved = false; } else if (P.size === 2) { const [a, b] = [...P.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), vb: (Z.vb || Z.vb0).slice(), c: svgPt({ clientX: (a[0] + b[0]) / 2, clientY: (a[1] + b[1]) / 2 }) }; moved = true; } };
+    svg.onpointermove = e => {
+      if (!P.has(e.pointerId)) return; P.set(e.pointerId, pos(e));
+      const sc = (Z.vb || Z.vb0)[2] / svg.getBoundingClientRect().width;
+      if (P.size >= 2 && pinch) {
+        const [a, b] = [...P.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), k = d / pinch.d, v = pinch.vb, w = v[2] / k, h = v[3] / k, c = pinch.c;
+        czSet([c[0] - (c[0] - v[0]) / k, c[1] - (c[1] - v[1]) / k, w, h]);
+      } else if (P.size === 1 && start) {
+        const dx = e.clientX - start.p[0], dy = e.clientY - start.p[1];
+        if (!moved && Math.hypot(dx, dy) > 8) moved = true;
+        if (moved) { const s0 = start.vb[2] / svg.getBoundingClientRect().width; czSet([start.vb[0] - dx * s0, start.vb[1] - dy * s0, start.vb[2], start.vb[3]]); }
+      }
+      void sc;
+    };
+    const up = e => {
+      const was = P.has(e.pointerId); P.delete(e.pointerId);
+      if (P.size < 2) pinch = null;
+      if (was && P.size === 0) { if (!moved && start && e.type === "pointerup") czPlace(svgPt(e)); start = null; }
+      if (P.size === 1) { const [p] = [...P.values()]; start = { p, vb: (Z.vb || Z.vb0).slice() }; }
+    };
+    svg.onpointerup = up; svg.onpointercancel = up;
+    svg.onwheel = e => { e.preventDefault(); const c = svgPt(e); czZoom(e.deltaY < 0 ? 1.25 : 0.8, c[0], c[1]); };
   }
   function czNext() {
     if (Z.i >= CZ_N) return czGoal();
-    const q = Z.list[Z.i]; Z.cur = q; Z.lock = false; Z.zoomed = false;
+    const q = Z.list[Z.i]; Z.cur = q; Z.lock = false; Z.pin = null;
     $("#zProg", Z.root).innerHTML = prog(CZ_N, Z.i, Z.res);
     const qe = $("#zQ", Z.root); qe.innerHTML = Z.cap ? `<span>${Z.mode === "jp" ? "県庁所在地がここの都道府県は？" : `首都がここの国は？（${esc(q.r)}）`}</span><b>${esc(Z.mode === "jp" ? q.c : capOf(q))}</b>` : `<span>${Z.mode === "jp" ? "この都道府県はどこ？" : `${esc(q.r)}の国`}</span><b>${esc(q.n)}</b>`; qe.classList.remove("in"); void qe.offsetWidth; qe.classList.add("in");
-    $("#zAns", Z.root).innerHTML = '<p class="cz-tip">だいたいの場所をタップ → もう一度タップでピン</p>';
+    $("#zAns", Z.root).innerHTML = '<p class="cz-tip" id="zTip">2本指で広げると拡大、指でずらすと移動。タップでピンを置きます</p><button class="btn cz-next" id="zGo" disabled><span class="sheen"></span>決定</button>';
+    $("#zGo", Z.root).onclick = () => { if (Z.pin && !Z.lock) czJudge(Z.pin); };
+    BR.bindPress && BR.bindPress($("#zAns", Z.root));
     $$(".cz-p", Z.root).forEach(p => p.classList.remove("hit", "near"));
     $("#zFx", Z.root).innerHTML = "";
-    Z.vb = null; czView(Z.vb0, 1);
+    Z.vb = null; czView(Z.home, 1); czPinPaint();
   }
   function czJudge(pt) {
-    Z.lock = true;
+    Z.lock = true; czPinPaint();
     const q = Z.cur, k = (Z.mode === "jp" ? MAP.jp.p : MAP.w.q).indexOf(q), nr = czNear(pt, q), sc = czScore(nr.km);
     Z.pt += sc; Z.res[Z.i] = sc >= 80; if (sc < 80) Z.wrong.push(q);
     const el = $(`.cz-p[data-k="${k}"]`, Z.root); el.classList.add(sc === 100 ? "hit" : "near"); el.parentNode.insertBefore(el, $("#zFx", Z.root));
-    const r = Z.vb[2] / 45;
+    const r = (Z.vb || Z.vb0)[2] / 45;
     $("#zFx", Z.root).innerHTML = (nr.km > 0 ? `<line class="cz-line" x1="${pt[0]}" y1="${pt[1]}" x2="${nr.at[0]}" y2="${nr.at[1]}"/>` : "")
       + (sc < 100 ? `<circle class="cz-goal" cx="${q.l[0]}" cy="${q.l[1]}" r="${r * 1.3}"/>` : "")
       + `<circle class="cz-ring" cx="${pt[0]}" cy="${pt[1]}" r="${r * 1.6}"/><circle class="cz-pin" cx="${pt[0]}" cy="${pt[1]}" r="${r * .45}"/>`;
@@ -757,7 +808,9 @@
       Z = { mode, cap, key, list: shuffle(weak.concat(pool.filter(q => !weak.includes(q)).slice(0, CZ_N - weak.length))), i: 0, pt: 0, res: [], wrong: [], over: false, lock: true };
       screen.innerHTML = chizuPlayHTML(); Z.root = screen.firstElementChild; Z.root.classList.add(mode);
       $("#gx", Z.root).onclick = () => { Z.over = true; BR.go("chizu"); };
-      $("#zOut", Z.root).onclick = e => { e.stopPropagation(); if (Z.lock) return; Z.zoomed = false; SFX.play("key"); czView(Z.vb0, 300); };
+      $("#zOut", Z.root).onclick = e => { e.stopPropagation(); SFX.play("key"); czView(Z.vb0, 300); };
+      $("#zIn", Z.root).onclick = e => { e.stopPropagation(); SFX.play("key"); czZoom(1.8); };
+      $("#zOutB", Z.root).onclick = e => { e.stopPropagation(); SFX.play("key"); czZoom(1 / 1.8); };
       czDraw(); czNext();
     }).catch(() => BR.toast && BR.toast("地図を読みこめませんでした。電波のあるところでもう一度"));
   }
@@ -798,6 +851,6 @@
     hub, bindHub, BZ, GS, GR, AT, grCount, parseF, solve, IMG, loadMap, bzPool,
     get B() { return B; }, get F() { return F; }, get M() { return M; }, get Z() { return Z; },
     bzOk: () => bzOk(), p4Pick: i => p4Pick(i), p4Op: o => { F.op = o; }, p4Hint: () => p4Hint(), gsAdd: a => { M.in.push(a); gsPaint(); }, gsSetK: k => { M.k = k.slice(); gsPaint(); }, gsOk: () => gsOk(),
-    czJudge: pt => czJudge(pt), czNear: (pt, q) => czNear(pt, q), czScore: km => czScore(km), czNext: () => { Z.i++; czNext(); }
+    czJudge: pt => czJudge(pt), czPlace: pt => czPlace(pt), czZoom: (k, x, y) => czZoom(k, x, y), czNear: (pt, q) => czNear(pt, q), czScore: km => czScore(km), czNext: () => { Z.i++; czNext(); }
   };
 })();

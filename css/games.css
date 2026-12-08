@@ -493,9 +493,7 @@ body[data-route=chizu] #gmBg{background:radial-gradient(80% 40% at 50% 0%,rgba(2
 .cz-q span{display:block;font-size:12px;color:#9ba3c8}
 .cz-q b{font-family:var(--mincho);font-weight:800;font-size:30px;color:#fff5dc;letter-spacing:.08em}
 .cz-mapw{position:relative;margin:0 -12px;border-radius:14px;overflow:hidden;background:#0b1440;box-shadow:inset 0 0 0 1px rgba(233,196,126,.25),0 10px 30px rgba(0,0,0,.5)}
-.cz.jp .cz-mapw{aspect-ratio:1599/1665;max-height:56dvh}
-.cz.w .cz-mapw{aspect-ratio:360/142}
-.cz-map{display:block;width:100%;height:100%;touch-action:manipulation;cursor:crosshair}
+.cz-map{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
 .cz-map *{vector-effect:non-scaling-stroke}
 .cz-p{fill:#1a2766;stroke:var(--kin);stroke-width:.8px;stroke-linejoin:round;transition:fill .3s}
 .cz-land{fill:#141f52;stroke:rgba(233,196,126,.4);stroke-width:.5px}
@@ -554,3 +552,11 @@ body[data-route=chizu] #gmBg{background:linear-gradient(180deg,rgba(8,14,42,.3) 
 #gChizu{background:linear-gradient(90deg,rgba(8,12,36,.95) 35%,rgba(8,12,36,.45)),url(../img/games/chizu_bg.webp) 50% 40%/cover}
 #gPagoda .nm,#gKakita .nm,#gKeigo .nm,#gBridge .nm,#gP24 .nm,#gGenso .nm,#gChizu .nm{color:var(--gofun)}
 #gPagoda .ds,#gKakita .ds,#gKeigo .ds,#gBridge .ds,#gP24 .ds,#gGenso .ds,#gChizu .ds{color:#cfc4b0}
+/* v1.47.2 地図：指で拡大・移動、＋－ボタン、決定 */
+.cz-mapw{height:min(54dvh,108vw)}
+.cz-zb{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px}
+.cz-zb button{width:40px;height:40px;border:0;border-radius:12px;font:800 20px var(--jp);color:#f3ead8;background:rgba(8,12,40,.88);box-shadow:inset 0 0 0 1px rgba(233,196,126,.35);cursor:pointer}
+.cz-zb button:active{transform:scale(.92)}
+.cz-ring2{fill:rgba(217,71,47,.18);stroke:var(--shu);stroke-width:1.5px}
+.cz-next:disabled{opacity:.45;filter:grayscale(.6)}
+.cz-ans .cz-tip{margin-bottom:6px}
