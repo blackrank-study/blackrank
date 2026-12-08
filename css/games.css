@@ -587,3 +587,6 @@ div.gm.kg{padding-bottom:230px}
 
 /* v1.48.4 ゲーム画面は画面ぴったり（下に余りが出てスクロールし、上がステータスバーの下にもぐってもやがかかっていた） */
 .app.full:has(> .screen > div.gm){padding-bottom:calc(var(--sab) + 16px)}
+/* v1.48.5 年表：まちがえた札に「どこに置いていたか」 */
+.em-was{position:absolute;right:10px;bottom:-13px;z-index:3;font-family:var(--jp);font-size:10.5px;font-weight:800;color:#fff;background:#b8452d;padding:2px 9px;border-radius:99px;box-shadow:0 2px 6px rgba(0,0,0,.45);white-space:nowrap;animation:emWas .3s .35s both}
+@keyframes emWas{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
