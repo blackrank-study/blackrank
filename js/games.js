@@ -545,7 +545,7 @@
   /* ---------- 五重塔のぼり ---------- */
   // 全教科の4択（基本・標準）。10階まで登るタイム。まちがえると1階下がる
   const TOP = 10;
-  const IMG = { hakase: false, pagoda: false, kaki: false, keigo: false }; // 絵が届いたら true
+  const IMG = { hakase: true, pagoda: true, kaki: true, keigo: true }; // 絵が届いたら true
   let P = null;
   function pgPool(sj) {
     return Engine.data.questions.filter(q => {
@@ -560,7 +560,7 @@
     const g = G2();
     return `<div class="gm pg-intro">
       <div class="gm-top"><button class="gm-x" id="gx" aria-label="もどる">${BACK}</button><div><div class="k en sub gm-kick">PAGODA</div><div class="gm-ttl">五重塔のぼり</div></div></div>
-      <div class="pg-hero">${pgTower(0, true)}</div>
+      <div class="pg-hero"><img class="pg-hero-mm" src="img/games/tsukimaru_jump.webp" alt="" width="520" height="476"></div>
       <div class="card gm-rules pg-rules"><div class="gm-rules-h">遊び方</div>
         <div>全教科の基本の問題が、4択で出ます。正解すると1階上がり、まちがえると1階下がります。</div>
         <div>10階のてっぺんまで登ったらゴールです。かかった時間が記録になります。まちがえなければ10問で登れます。</div>
@@ -580,7 +580,7 @@
   function pagodaPlayHTML() {
     return `<div class="gm pg">
       <div class="gm-top"><button class="gm-x" id="gx" aria-label="やめる">${X}</button><div><div class="k en sub gm-kick">PAGODA ・ ${PG_MODES.find(m => m[0] === P.sj)[1]}</div><div class="gm-ttl">五重塔のぼり</div></div><div class="pg-time" id="pTime">0:00.0</div></div>
-      <div class="pg-main"><div class="pg-left" id="pTower">${pgTower(0)}<img class="pg-mm" id="pMM" src="img/games/tsukimaru_ken.webp" alt="" width="560" height="512"></div>
+      <div class="pg-main"><div class="pg-left" id="pTower">${pgTower(0)}<img class="pg-mm" id="pMM" src="img/games/tsukimaru_jump.webp" alt="" width="520" height="476"></div>
         <div class="pg-right"><div class="pg-floor"><b id="pF">0</b><span>階 / ${TOP}階</span></div><div class="pg-miss" id="pMiss"></div></div></div>
       <div class="pg-q" id="pQ"></div>
     </div>`;
@@ -839,7 +839,7 @@
     $$(".kg-tk", Q.root).forEach(b => b.onclick = () => kgFind(+b.dataset.i, b));
     kgHakase("");
   }
-  function kgHakase(mood) { const h = $("#qH", Q.root); if (!h) return; h.src = `img/games/${mood === "frown" ? "hakase_frown" : "hakase"}.webp`; h.classList.remove("pop"); void h.offsetWidth; if (mood) h.classList.add("pop"); }
+  function kgHakase(mood) { const h = $("#qH", Q.root); if (!h) return; h.classList.remove("pop", "frown"); void h.offsetWidth; if (mood) h.classList.add(mood === "frown" ? "frown" : "pop"); }
   function kgLose(el) {
     Q.life--; Q.bad = true; kgLamps(); SFX.play("ng"); kgHakase("frown");
     if (el) { el.classList.add("shake"); setTimeout(() => el.classList.remove("shake"), 300); }
@@ -865,7 +865,7 @@
     const it = Q.cur, clean = ok && !Q.bad;
     $$(".kg-c", Q.root).forEach(b => { b.disabled = true; if (b.dataset.k === "0") b.classList.add("ok"); });
     const hit = $(`.kg-tk[data-i="${it.x}"]`, Q.root); if (hit) { hit.classList.add("hit", "fixed"); hit.innerHTML = `<s>${esc(it.s[it.x])}</s><b>${esc(it.c[0])}</b>`; }
-    if (clean) { Q.score++; SFX.play("combo", 1); kgHakase(""); } else { Q.wrong.push(it); G2().keigo.miss[it.s.join("")] = (G2().keigo.miss[it.s.join("")] || 0) + 1; }
+    if (clean) { Q.score++; SFX.play("combo", 1); kgHakase("pop"); } else { Q.wrong.push(it); G2().keigo.miss[it.s.join("")] = (G2().keigo.miss[it.s.join("")] || 0) + 1; }
     $("#qE", Q.root).innerHTML = `<div class="kg-ex-h ${clean ? "ok" : "ng"}">${clean ? "正しい" : "正しくは"}　${esc(it.c[0])}</div><div>${esc(it.e)}</div>`;
     Q.i++;
     const last = Q.i >= Q.list.length || Q.life <= 0;
