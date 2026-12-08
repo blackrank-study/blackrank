@@ -521,3 +521,25 @@ body[data-route=chizu] #gmBg{background:radial-gradient(80% 40% at 50% 0%,rgba(2
 .cz-inf span{font-size:12px;color:#c3c8e4;line-height:1.5}
 .cz-next{width:100%;margin-top:10px;--c:var(--shu);--d:var(--shud)}
 .p4-intro .pg-mode small,.cz-intro .pg-mode small{margin-top:2px}
+/* v1.47.0 絵（横長の絵を画面の上に。下は暗く沈める） */
+body[data-route=games] #gmBg{opacity:1}
+body[data-route=games]::before{opacity:0}
+body[data-route=games] #gmBg{background:linear-gradient(180deg,rgba(6,8,20,.2) 0,rgba(6,8,20,.55) 200px,rgba(6,8,20,.92) 340px,#06081a 420px),url(../img/games/hub_bg.webp) 50% 0/auto 380px no-repeat,#06081a}
+body[data-route=bridge] #gmBg{background:linear-gradient(180deg,rgba(5,11,18,.2) 0,rgba(5,11,18,.45) 22%,rgba(5,11,18,.9) 44%,#050b12 58%),url(../img/games/bridge_bg.webp) 58% 0/auto 46% no-repeat,#050b12}
+body[data-route=p24] #gmBg{background:linear-gradient(180deg,rgba(11,12,16,.25) 0,rgba(11,12,16,.5) 22%,rgba(11,12,16,.9) 44%,#0b0c10 58%),url(../img/games/p24_bg.webp) 62% 0/auto 46% no-repeat,#0b0c10}
+body[data-route=genso] #gmBg{background:linear-gradient(180deg,rgba(3,8,8,.25) 0,rgba(3,8,8,.5) 22%,rgba(3,8,8,.9) 44%,#030808 58%),url(../img/games/genso_bg.webp) 30% 0/auto 46% no-repeat,#030808}
+body[data-route=chizu] #gmBg{background:linear-gradient(180deg,rgba(8,14,42,.3) 0,rgba(8,14,42,.55) 22%,rgba(8,14,42,.92) 44%,#080e2a 58%),url(../img/games/chizu_bg.webp) 50% 0/auto 46% no-repeat,#080e2a}
+.gs-eqw{padding:18px 10px 14px;min-height:0}
+.gs-eq{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 4px;font-family:var(--serif);font-weight:700;font-size:24px;color:#eafff9}
+.gs-eq b{font-weight:700}.gs-eq sub{font-size:.6em}
+.gs-eq i{font-style:normal;color:#7fb8ad;margin:0 2px}.gs-eq i.ar{color:var(--kin);font-size:26px;margin:0 6px}
+.gs-k{min-width:34px;height:40px;border:0;border-radius:10px;font:800 22px var(--mincho);color:#04201c;background:rgba(127,224,200,.18);box-shadow:inset 0 0 0 1.5px rgba(127,224,200,.55);cursor:pointer;padding:0 6px}
+.gs-k:empty::before{content:"1";color:rgba(234,255,249,.25)}
+.gs-k.on{background:#7fe0c8;box-shadow:0 0 14px rgba(127,224,200,.5)}
+.gs-tal{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;margin-top:16px}
+.gs-tal div{display:flex;align-items:center;gap:6px;font-size:16px;color:#ff9a8a;padding:4px 8px;border-radius:10px;background:rgba(0,0,0,.25)}
+.gs-tal div.eq{color:var(--ok)}
+.gs-tal .gs-b{width:28px;height:28px;font-size:12px}
+.gs-tal em{font-style:normal;font-weight:800}
+.gs-q b.r{font-size:22px;line-height:1.35}
+.gs-ans small{display:block;font-family:var(--jp);font-size:12px;color:#ff9a8a}
