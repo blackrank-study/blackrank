@@ -1155,7 +1155,7 @@ def main():
             && new Set(EV.map(e => e.n)).size === EV.length && ["ko", "chu", "kin", "kn"].every(k => new Set(EV.filter(e => e.e === k).map(e => e.y)).size >= 12);
           BR.go("home"); await wait(100);
           const b = document.querySelector("#gmGo"); out.home = !!b && b.getBoundingClientRect().height < 110 && b.querySelector(".mi").getBoundingClientRect().height <= 48; b.click(); await wait(150);
-          out.hub = !!document.querySelector("#gVerb") && !!document.querySelector("#gEmaki") && document.querySelectorAll(".gm-item.lock").length === 3 && document.body.dataset.route === "games";
+          out.hub = !!document.querySelector("#gVerb") && !!document.querySelector("#gEmaki") && document.querySelectorAll(".gm-item").length >= 5 && document.body.dataset.route === "games";
           document.querySelector("#gVerb").click(); await wait(120);
           out.world = document.body.dataset.route === "verb" && document.querySelector("#nav").classList.contains("off");
           document.querySelector("#vStart").click(); await wait(2100);
@@ -1196,9 +1196,56 @@ def main():
           out.back = document.body.dataset.route === "home" && !document.querySelector("#nav").classList.contains("off");
           return out; }""")
         rec("v1.45.0", "勉強ゲームのデータ：不規則動詞80語以上（3つの形・意味）／年表カード100枚以上（年・ひとこと・だれの・説明。表に年を書かない・各時代12年以上）", gm.get("vdata") and gm.get("edata"), str(gm))
-        rec("v1.45.0", "勉強ゲーム：ホームの入口（ほかの行と同じ高さ）から開く・2つのゲーム＋準備中3つ／ゲームに入ると世界（背景）が変わり、下のメニューが消える／ホームで元にもどる", gm.get("home") and gm.get("hub") and gm.get("world") and gm.get("back"), str(gm))
+        rec("v1.45.0", "勉強ゲーム：ホームの入口（ほかの行と同じ高さ）から開く・ゲーム5つ／ゲームに入ると世界（背景）が変わり、下のメニューが消える／ホームで元にもどる", gm.get("home") and gm.get("hub") and gm.get("world") and gm.get("back"), str(gm))
         rec("v1.45.0", "活用一閃：頭の1文字が見えている／ちがう字は入らない／正しく打つとクリアして次へ／もう1文字のヒント／パス／時間切れで結果・自己ベスト・まちがえた語を記録", gm.get("first") and gm.get("wrong") and gm.get("clear") and gm.get("next") and gm.get("hint") and gm.get("res") and gm.get("stop"), str(gm))
         rec("v1.45.0", "時代絵巻：時代5つ／1巻に同じ時代の4枚（年がちがう・表に年なし）／裏返すと年・朱の印・正しい順へ動く・何年後／5巻で結果と自己ベスト", gm.get("eras") and gm.get("rounds") and gm.get("flip") and gm.get("eres"), str(gm))
+        # v1.46.0 五重塔のぼり・書き取りタイムアタック・敬語のまちがい探し
+        g3 = pg.evaluate("""async () => {
+          const wait = ms => new Promise(r => setTimeout(r, ms)), out = {}, S = Store.s;
+          BR.go("games"); await wait(120);
+          out.hub = ["#gPagoda", "#gKakita", "#gKeigo"].every(s => document.querySelector(s)) && !document.querySelector(".gm-item.lock");
+          const pool = Games.pgPool("all");
+          out.pool = pool.length >= 500 && pool.every(q => q.c.length === 4 && q.lv <= 2 && !q.au && !q.fig && !q.ps) && new Set(pool.map(q => Engine.data.units.find(u => u.id === q.unit).subject)).size >= 5;
+          document.querySelector("#gPagoda").click(); await wait(150);
+          out.pmodes = document.querySelectorAll("[data-pg]").length >= 5 && document.body.dataset.route === "pagoda";
+          document.querySelector('[data-pg="all"]').click(); await wait(2100);
+          Games.pgAnswer(Games.P.cur.ans); await wait(450); const f1 = Games.P.f;
+          Games.pgAnswer((Games.P.cur.ans + 1) % 4); await wait(1250); const f2 = Games.P.f;
+          out.pmove = f1 === 1 && f2 === 0 && Games.P.miss === 1 && !!document.querySelector(".pg-q .pg-c");
+          const seen = new Set(); let dup = false;
+          for (let i = 0; i < 10; i++) { if (seen.has(Games.P.cur.id)) dup = true; seen.add(Games.P.cur.id); Games.pgAnswer(Games.P.cur.ans); await wait(450); }
+          await wait(300);
+          out.pgoal = !dup && Games.P.over && Games.P.f === 10 && !!document.querySelector(".gm-res") && S.games.pagoda.best.all > 0 && S.queue.some(e => e.t === "game" && e.g === "pagoda");
+          BR.go("kakita"); await wait(150);
+          out.kmodes = document.querySelectorAll("[data-kt]").length === 3 && Games.ktPool("kk").length >= 300 && Games.ktPool("j2").length >= 100;
+          document.querySelector('[data-kt="all"]').click(); await wait(2100);
+          const K = Games.K; out.klist = K.list.length === 10 && new Set(K.list.map(q => q.id)).size === 10;
+          let okN = 0;
+          for (let i = 0; i < 10; i++) {
+            const q = Games.K.cur, chs = [...q.wr];
+            for (let k = 0; k < chs.length; k++) {
+              const pd = Games.K.pad;
+              if (i === 0 && k === 0) pd._wrong(); else for (let s = 0; s < pd.strokes; s++) pd._auto();
+              Games.ktOk(); await wait(i === 0 && k === 0 ? 1300 : 320);
+            }
+          }
+          await wait(300);
+          out.kres = Games.K.over && Games.K.res.filter(Boolean).length === 9 && Games.K.pen === 5000 && !!document.querySelector(".gm-res") && S.games.kakita.best >= 5000 && S.queue.some(e => e.t === "game" && e.g === "kakita");
+          out.kdata = Games.KG.length >= 30 && Games.KG.every(it => it.s[it.x] && it.c.length === 3 && new Set(it.c).size === 3 && it.e && it.w && it.m && !it.c.includes(it.s[it.x]));
+          BR.go("keigo"); await wait(150); document.querySelector("#qStart").click(); await wait(200);
+          const Q = Games.Q; out.qlist = Q.list.length === 10;
+          const wrongTk = Q.cur.s.findIndex((t, i) => i !== Q.cur.x); Games.kgFind(wrongTk); out.qmiss = Q.life === 4 && Q.phase === "find";
+          Games.kgFind(Q.cur.x); out.qfind = Q.phase === "fix" && document.querySelectorAll(".kg-c").length === 3;
+          Games.kgFix(0); out.qex = Q.phase === "done" && !!document.querySelector(".kg-ex-h") && Q.score === 0;
+          for (let i = 1; i < 10; i++) { Games.kgNext(); Games.kgFind(Games.Q.cur.x); Games.kgFix(0); }
+          Games.kgNext(); await wait(100);
+          out.qres = !!document.querySelector(".gm-res") && S.games.keigo.best === 9 && S.queue.some(e => e.t === "game" && e.g === "keigo");
+          BR.go("home"); await wait(100);
+          return out; }""")
+        rec("v1.46.0", "勉強ゲーム：五重塔・書き取りタイムアタック・敬語の入口がある（準備中なし）", g3.get("hub"), str(g3))
+        rec("v1.46.0", "五重塔のぼり：全教科の4択（基本・標準・音声や図なし）500問以上／正解で1階上がり、まちがいで1階下がる／10階でゴール・タイム記録・同じ問題なし", g3.get("pool") and g3.get("pmodes") and g3.get("pmove") and g3.get("pgoal"), str(g3))
+        rec("v1.46.0", "書き取りタイムアタック：漢検4級と中2の漢字から10問（重複なし）／手書きで判定・まちがいは+5秒／結果と自己ベスト", g3.get("kmodes") and g3.get("klist") and g3.get("kres"), str(g3))
+        rec("v1.46.0", "敬語のまちがい探し：30問以上（まちがいの語・直し方3つ・解説・場面）／見つけまちがいで品位が減る／見つけて直すと解説／10問で結果", g3.get("kdata") and g3.get("qlist") and g3.get("qmiss") and g3.get("qfind") and g3.get("qex") and g3.get("qres"), str(g3))
         rec("画面", "画面でエラーが出ていない", not errs, " / ".join(errs[:3]))
         ctx.close()
         b.close()

@@ -167,16 +167,20 @@
 
   /* ---------- ハブ ---------- */
   function hubHTML() {
-    const g = G(), eb = Math.max(0, ...Object.values(g.emaki.best));
+    const g = G(), g2 = G2(), eb = Math.max(0, ...Object.values(g.emaki.best));
     const lock = (nm, ds) => `<div class="gm-item lock"><div class="gm-ico">${LK}</div><div class="grow"><div class="nm">${nm}</div><div class="ds">${ds}</div></div><span class="gm-soon">つぎのアップデート</span></div>`;
     return `<div class="gm-banner"><div class="k en">GAMES ・ 遊んで覚える</div><div class="gm-banner-t">勉強ゲーム</div><div class="gm-banner-s">真夜中の平城京で、遊びながら覚える</div></div>
       <button class="gm-item" id="gVerb"><div class="gm-ico eng">${SW}</div><div class="grow"><div class="nm">不規則動詞の活用練習</div><div class="ds">go → went → gone のような、不規則に変わる動詞の過去形と過去分詞を覚えるゲーム。中学で習う${VERBS.length}語</div></div><div class="gm-best"><span>最高</span><b class="num">${fmt(g.verb.best)}</b></div></button>
       <button class="gm-item" id="gEmaki"><div class="gm-ico soc">${SC}</div><div class="grow"><div class="nm">年表ならべ</div><div class="ds">歴史の出来事を古い順に並べて、時代の流れを覚えるゲーム。カードの裏に年号と、だれの出来事かが書いてある</div></div><div class="gm-best"><span>最高</span><b class="num">${eb}<small>/${ROUNDS * PER}</small></b></div></button>
-      <div class="sec-title"><b>SOON</b><span>準備中</span></div>
-      ${lock("五重塔のぼり", "全教科の問題で塔をのぼる")}${lock("書き取りタイムアタック", "漢検4級の字を時間内に")}${lock("無礼者を探せ", "まちがった敬語を見つけて直す")}`;
+      <button class="gm-item" id="gPagoda"><div class="gm-ico pg">${PGI}</div><div class="grow"><div class="nm">五重塔のぼり</div><div class="ds">全教科の基本問題に答えて、10階の塔を登りきるまでのタイムを競うゲーム。まちがえると1階下がる</div></div><div class="gm-best"><span>最高</span><b class="num">${g2.pagoda.best.all ? fmtT(g2.pagoda.best.all) : "-"}</b></div></button>
+      <button class="gm-item" id="gKakita"><div class="gm-ico kt">${PEN}</div><div class="grow"><div class="nm">書き取りタイムアタック</div><div class="ds">漢検4級と中2の漢字を10字、手書きで書き終えるまでのタイムを競うゲーム</div></div><div class="gm-best"><span>最高</span><b class="num">${g2.kakita.best ? fmtT(g2.kakita.best) : "-"}</b></div></button>
+      <button class="gm-item" id="gKeigo"><div class="gm-ico kg">${FAN}</div><div class="grow"><div class="nm">敬語のまちがい探し</div><div class="ds">場面つきの文から、まちがった敬語を見つけて正しく直すゲーム。尊敬語と謙譲語の使い分けを覚える</div></div><div class="gm-best"><span>最高</span><b class="num">${g2.keigo.best}<small>/10</small></b></div></button>`;
   }
   const SW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L18 6"/><path d="M14 4l6 6"/><path d="M6 14l4 4"/></svg>';
   const SC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M3 5v14M21 5v14M9 8h6M9 12h6M9 16h4"/></svg>';
+  const PGI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3M7 7h10l-2-2H9zM5 12h14l-3-3H8zM4 17h16l-3-3H7zM8 17v4h8v-4"/></svg>';
+  const PEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c3 0 5-1 7-4l8-10-2-2-10 8c-3 2-4 4-3 8z"/></svg>';
+  const FAN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20L3 9a12 12 0 0 1 18 0z"/><path d="M12 20L8 7M12 20V6M12 20l4-13"/></svg>';
   const LK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 
   /* ---------- 活用一閃 ---------- */
@@ -532,6 +536,367 @@
     emRound();
   }
 
+  /* ---------- 共通：タイマー表示 ---------- */
+  const fmtT = ms => { const s = Math.max(0, ms) / 1000, m = Math.floor(s / 60); return `${m}:${(s - m * 60).toFixed(1).padStart(4, "0")}`; };
+  const SJ = { soc: "社会", kanken: "漢字", eng: "英語", jpn: "国語", math: "数学", sci: "理科" };
+  const unitOf = id => Engine.data.units.find(u => u.id === id) || {};
+  const G2 = () => { const g = G(); g.pagoda = g.pagoda || { best: {}, plays: 0 }; g.kakita = g.kakita || { best: 0, plays: 0, miss: {} }; g.keigo = g.keigo || { best: 0, plays: 0, miss: {} }; return g; };
+
+  /* ---------- 五重塔のぼり ---------- */
+  // 全教科の4択（基本・標準）。10階まで登るタイム。まちがえると1階下がる
+  const TOP = 10;
+  const IMG = { hakase: false, pagoda: false, kaki: false, keigo: false }; // 絵が届いたら true
+  let P = null;
+  function pgPool(sj) {
+    return Engine.data.questions.filter(q => {
+      if (!q.c || q.ans == null || q.c.length !== 4 || q.au || q.ps || q.fig || q.ord || q.pk || q.wr || !(q.lv <= 2)) return false;
+      const u = unitOf(q.unit); if (u.status !== "open") return false;
+      if (String(q.t).replace(/<[^>]+>/g, "").length > 90) return false;
+      return sj === "all" || u.subject === sj;
+    });
+  }
+  const PG_MODES = [["all", "全教科"], ["soc", "社会"], ["eng", "英語"], ["jpn", "国語"], ["kanken", "漢字"], ["sci", "理科"], ["math", "数学"]];
+  function pagodaIntro() {
+    const g = G2();
+    return `<div class="gm pg-intro">
+      <div class="gm-top"><button class="gm-x" id="gx" aria-label="もどる">${BACK}</button><div><div class="k en sub gm-kick">PAGODA</div><div class="gm-ttl">五重塔のぼり</div></div></div>
+      <div class="pg-hero">${pgTower(0, true)}</div>
+      <div class="card gm-rules pg-rules"><div class="gm-rules-h">遊び方</div>
+        <div>全教科の基本の問題が、4択で出ます。正解すると1階上がり、まちがえると1階下がります。</div>
+        <div>10階のてっぺんまで登ったらゴールです。かかった時間が記録になります。まちがえなければ10問で登れます。</div>
+        <div>まず、出す教科を選んでください。</div></div>
+      <div class="pg-modes">${PG_MODES.map(([id, nm]) => { const n = pgPool(id).length, b = g.pagoda.best[id]; return n >= 20 ? `<button class="pg-mode${id === "all" ? " wide" : ""}" data-pg="${id}"><b>${nm}</b><span>${n}問から</span><small>${b ? "最高 " + fmtT(b) : "記録なし"}</small></button>` : ""; }).join("")}</div>
+    </div>`;
+  }
+  // 塔：5つの屋根（各2階）。f 階まで灯がともる
+  function pgTower(f, big) {
+    let h = "";
+    for (let t = 4; t >= 0; t--) {
+      const lo = t * 2 + 1, hi = t * 2 + 2, w = 58 + t * -8;
+      h += `<div class="pg-tier" style="--w:${100 - t * 11}%"><div class="pg-roof"></div><div class="pg-body"><i class="${f >= hi ? "on" : ""}${f + 1 === hi ? " nx" : ""}" data-f="${hi}"></i><i class="${f >= lo ? "on" : ""}${f + 1 === lo ? " nx" : ""}" data-f="${lo}"></i></div></div>`;
+    }
+    return `<div class="pg-tower${big ? " big" : ""}"><div class="pg-spire"></div>${h}<div class="pg-base"></div></div>`;
+  }
+  function pagodaPlayHTML() {
+    return `<div class="gm pg">
+      <div class="gm-top"><button class="gm-x" id="gx" aria-label="やめる">${X}</button><div><div class="k en sub gm-kick">PAGODA ・ ${PG_MODES.find(m => m[0] === P.sj)[1]}</div><div class="gm-ttl">五重塔のぼり</div></div><div class="pg-time" id="pTime">0:00.0</div></div>
+      <div class="pg-main"><div class="pg-left" id="pTower">${pgTower(0)}<img class="pg-mm" id="pMM" src="img/games/tsukimaru_ken.webp" alt="" width="560" height="512"></div>
+        <div class="pg-right"><div class="pg-floor"><b id="pF">0</b><span>階 / ${TOP}階</span></div><div class="pg-miss" id="pMiss"></div></div></div>
+      <div class="pg-q" id="pQ"></div>
+    </div>`;
+  }
+  function pgNext() {
+    if (!P.pool.length) P.pool = shuffle(pgPool(P.sj).filter(q => !P.seen.has(q.id)));
+    const q = P.pool.pop(); P.seen.add(q.id); P.cur = q; P.lock = false;
+    const u = unitOf(q.unit), order = shuffle([0, 1, 2, 3]);
+    P.order = order;
+    $("#pQ", P.root).innerHTML = `<div class="pg-qt"><div class="pg-sj">${esc(SJ[u.subject] || "")}・${esc(String(u.name || "").split("　")[0])}</div><div class="pg-t">${q.t}</div></div>
+      <div class="pg-cs">${order.map((i, k) => `<button class="pg-c" data-i="${i}"><span class="lt">${"ABCD"[k]}</span><span class="tx">${q.c[i]}</span></button>`).join("")}</div>`;
+    const qb = $("#pQ", P.root); qb.classList.remove("in"); void qb.offsetWidth; qb.classList.add("in");
+    $$(".pg-c", P.root).forEach(b => b.addEventListener("pointerdown", () => SFX.play("tap"), { passive: true }));
+    $$(".pg-c", P.root).forEach(b => b.onclick = () => pgAnswer(+b.dataset.i, b));
+  }
+  function pgPaint(dir) {
+    $("#pTower", P.root).querySelector(".pg-tower").outerHTML = pgTower(P.f);
+    $("#pF", P.root).textContent = P.f;
+    const mm = $("#pMM", P.root), win = $(`.pg-body i[data-f="${Math.max(1, P.f)}"]`, P.root), box = $("#pTower", P.root);
+    if (win && mm) { const a = win.getBoundingClientRect(), b = box.getBoundingClientRect(); mm.style.transform = `translate(${a.left - b.left + a.width / 2 - 30}px, ${a.top - b.top - (P.f ? 46 : 10)}px)`; }
+    if (dir && mm) { mm.classList.remove("up", "down"); void mm.offsetWidth; mm.classList.add(dir > 0 ? "up" : "down"); }
+    $("#pMiss", P.root).innerHTML = P.miss ? `まちがい <b>${P.miss}</b>` : "";
+  }
+  function pgAnswer(i, btn) {
+    if (!P || P.lock || P.over) return;
+    P.lock = true; P.n++;
+    const q = P.cur, ok = i === q.ans;
+    if (ok) {
+      P.f++; btn.classList.add("ok"); SFX.play("combo", Math.min(3, P.f)); pgPaint(1);
+      const r = btn.getBoundingClientRect(); BR.sparks && BR.sparks(r.left + 40, r.top + r.height / 2, "var(--ok)", 10);
+      if (P.f >= TOP) return setTimeout(pgGoal, 420);
+      setTimeout(() => { if (alive(P.root) && !P.over) pgNext(); }, 380);
+    } else {
+      P.miss++; P.wrong.push(q); btn.classList.add("ng");
+      const right = $(`.pg-c[data-i="${q.ans}"]`, P.root); if (right) right.classList.add("ok");
+      SFX.play("ng"); if (P.f > 0) P.f--; pgPaint(-1);
+      $("#pQ", P.root).classList.add("shake");
+      setTimeout(() => { if (alive(P.root) && !P.over) { $("#pQ", P.root).classList.remove("shake"); pgNext(); } }, 1100);
+    }
+  }
+  function pgTick() {
+    if (!P || P.over) return;
+    if (!alive(P.root)) { P.over = true; return; }
+    $("#pTime", P.root).textContent = fmtT(performance.now() - P.t0);
+    P.raf = requestAnimationFrame(pgTick);
+  }
+  function pgGoal() {
+    if (!P || P.over) return;
+    P.over = true; cancelAnimationFrame(P.raf);
+    const ms = Math.round(performance.now() - P.t0), g = G2(), b = g.pagoda.best[P.sj], newBest = !b || ms < b;
+    g.pagoda.plays++; if (newBest) g.pagoda.best[P.sj] = ms;
+    Store.save(); Store.log("game", { g: "pagoda", sj: P.sj, ms, n: P.n, miss: P.miss });
+    SFX.play("fanfare");
+    P.root.classList.add("goal", "over");
+    const res = document.createElement("div"); res.className = "gm-res";
+    res.innerHTML = `<div class="gm-res-in"><img class="gm-res-mm" src="img/games/tsukimaru_ken.webp" alt="" width="560" height="512">
+      <div class="k en gm-kick">TOP ・ ${PG_MODES.find(m => m[0] === P.sj)[1]}</div>
+      <div class="gm-res-score num">${fmtT(ms)}</div>
+      ${newBest ? '<div class="gm-newbest">自己ベスト更新</div>' : `<div class="gm-res-sub">自己ベスト ${fmtT(b)}</div>`}
+      <div class="gm-res-row"><div><b class="num">${P.n}</b><span>問</span></div><div><b class="num">${P.miss}</b><span>まちがい</span></div></div>
+      ${P.wrong.length ? `<div class="gm-res-list"><div class="k">まちがえた問題の答え</div>${P.wrong.slice(0, 8).map(q => `<div><span>${String(q.t).replace(/<br>.*/, "").replace(/<[^>]+>/g, "").slice(0, 26)}</span><small class="ok">${String(q.c[q.ans]).replace(/<[^>]+>/g, "")}</small></div>`).join("")}</div>` : ""}
+      <div class="gm-res-btns"><button class="btn dark" id="pBack">教科をえらぶ</button><button class="btn" id="pAgain"><span class="sheen"></span>もう一度</button></div></div>`;
+    P.root.appendChild(res);
+    if (newBest) setTimeout(() => { const q = $(".gm-newbest", res); if (q && BR.sparks) { const r = q.getBoundingClientRect(); BR.sparks(r.left + r.width / 2, r.top, "var(--gold)", 26); } }, 300);
+    $("#pBack", res).onclick = () => BR.go("pagoda");
+    $("#pAgain", res).onclick = () => pgStart(P.root.parentElement, P.sj);
+    BR.bindPress && BR.bindPress(res);
+  }
+  function pgStart(screen, sj) {
+    P = { sj, f: 0, n: 0, miss: 0, wrong: [], seen: new Set(), pool: shuffle(pgPool(sj)), over: false, lock: true };
+    screen.innerHTML = pagodaPlayHTML(); P.root = screen.firstElementChild;
+    $("#gx", P.root).onclick = () => { P.over = true; BR.go("pagoda"); };
+    pgPaint(); pgNext(); P.lock = true;
+    const cnt = document.createElement("div"); cnt.className = "vb-count"; P.root.appendChild(cnt); let n = 3;
+    const step = () => { if (!alive(P.root)) return; if (!n) { cnt.remove(); P.lock = false; P.t0 = performance.now(); P.raf = requestAnimationFrame(pgTick); return; } cnt.innerHTML = `<b class="num">${n}</b>`; SFX.play("ord", 3 - n); n--; setTimeout(step, 600); };
+    step();
+  }
+
+  /* ---------- 書き取りタイムアタック ---------- */
+  // 漢検4級と中2の漢字（書き取りの問題）から10問。10字を書き終えるタイム。まちがいは +5秒
+  const KT_N = 10, KT_PEN = 5000;
+  let K = null;
+  const ktPool = src => Engine.data.questions.filter(q => q.wr && window.Kaki && Kaki.has(q.wr) && unitOf(q.unit).status === "open" && (src === "all" || (src === "kk" ? unitOf(q.unit).subject === "kanken" : unitOf(q.unit).subject !== "kanken")));
+  function kakitaIntro() {
+    const g = G2(), ready = window.Kaki && ktPool("all").length > 0;
+    return `<div class="gm kt-intro">
+      <div class="gm-top"><button class="gm-x" id="gx" aria-label="もどる">${BACK}</button><div><div class="k en sub gm-kick">KANJI TIME ATTACK</div><div class="gm-ttl">書き取りタイムアタック</div></div></div>
+      <div class="kt-hero"><div class="kt-hero-k">十字</div><div class="kt-hero-s">を、何秒で書けるか</div></div>
+      <div class="card gm-rules"><div class="gm-rules-h">遊び方</div>
+        <div>文の中のカタカナを漢字で書く問題が、${KT_N}問出ます。白い枠に指で書いて「できた」を押します。</div>
+        <div>形がお手本と合っていれば正解で、すぐ次の問題へ進みます。まちがえると正しい字が出て、タイムに<b class="ng">5秒</b>足されます。</div>
+        <div>${KT_N}問を書き終えるまでの時間が記録になります。自己ベスト ${g.kakita.best ? `<b class="gold">${fmtT(g.kakita.best)}</b>` : "まだなし"}</div></div>
+      ${ready ? `<div class="pg-modes"><button class="pg-mode wide" data-kt="all"><b>ぜんぶ</b><span>${ktPool("all").length}問から</span></button><button class="pg-mode" data-kt="kk"><b>漢検4級</b><span>${ktPool("kk").length}問から</span></button><button class="pg-mode" data-kt="j2"><b>中2の漢字</b><span>${ktPool("j2").length}問から</span></button></div>` : '<p class="note">書き順データを読みこみ中です。電波のあるところで開き直してください。</p>'}
+    </div>`;
+  }
+  function kakitaPlayHTML() {
+    return `<div class="gm kt">
+      <div class="gm-top"><button class="gm-x" id="gx" aria-label="やめる">${X}</button><div class="kt-prog" id="kProg"></div><div class="pg-time" id="kTime">0:00.0</div></div>
+      <div class="kt-q" id="kQ"></div>
+      <div class="kt-slots" id="kSlots"></div>
+      <div class="kt-padw"><div class="kk-pad kt-pad" id="kPad"></div><div class="kt-flash" id="kFlash"></div></div>
+      <div class="kt-btns"><button class="vb-hb" id="kUndo">1画もどす</button><button class="vb-hb" id="kClr">全部消す</button><button class="btn kt-ok" id="kOk">できた</button></div>
+      <div class="kt-pen" id="kPen"></div>
+    </div>`;
+  }
+  function ktNext() {
+    if (K.i >= KT_N) return ktGoal();
+    const q = K.list[K.i]; K.cur = q; K.k = 0; K.bad = false; K.lock = false;
+    $("#kProg", K.root).innerHTML = Array.from({ length: KT_N }, (_, i) => `<i class="${i < K.i ? (K.res[i] ? "ok" : "ng") : i === K.i ? "now" : ""}"></i>`).join("");
+    $("#kQ", K.root).innerHTML = String(q.t).replace(/^.*?<br>/, "");
+    const qb = $("#kQ", K.root); qb.classList.remove("in"); void qb.offsetWidth; qb.classList.add("in");
+    const chs = [...q.wr];
+    $("#kSlots", K.root).innerHTML = chs.length > 1 ? chs.map((c, k) => `<i data-k="${k}" class="${k === 0 ? "now" : ""}">${k + 1}</i>`).join("") : "";
+    ktChar();
+  }
+  function ktChar() {
+    const ch = [...K.cur.wr][K.k], box = $("#kPad", K.root);
+    if (K.pad) K.pad.destroy();
+    K.pad = Kaki.pad(box, ch, { label: "漢字" }); K.pad.start();
+    K.allow = Math.max(1, Math.floor(Kaki._strokes(ch).length / 6));
+    $$("#kSlots i", K.root).forEach((s, k) => s.classList.toggle("now", k === K.k));
+  }
+  function ktOk() {
+    if (!K || K.lock || K.over || !K.pad || !K.pad.ink) return;
+    const res = K.pad.grade(); if (!res) return;
+    const chs = [...K.cur.wr], ch = chs[K.k], good = !res.short && res.miss <= K.allow;
+    const sl = $(`#kSlots i[data-k="${K.k}"]`, K.root); if (sl) { sl.className = good ? "ok" : "ng"; sl.innerHTML = Kaki.mini(ch); }
+    if (!good) K.bad = true;
+    K.lock = true;
+    const fl = $("#kFlash", K.root);
+    fl.className = "kt-flash " + (good ? "ok" : "ng"); fl.innerHTML = good ? "" : `<span>${esc(ch)}</span>`;
+    if (good) SFX.play("ok"); else { SFX.play("ng"); K.pen += KT_PEN; ktPenFx(); }
+    setTimeout(() => {
+      if (!alive(K.root) || K.over) return;
+      fl.className = "kt-flash";
+      if (K.k + 1 < chs.length) { K.k++; K.lock = false; ktChar(); return; }
+      K.res[K.i] = !K.bad; if (K.bad) K.wrong.push(K.cur);
+      if (!K.bad) { K.combo++; SFX.play("combo", K.combo); } else K.combo = 0;
+      K.i++; ktNext();
+    }, good ? 260 : 1200);
+  }
+  function ktPenFx() { const p = $("#kPen", K.root); p.textContent = "+5秒"; p.classList.remove("go"); void p.offsetWidth; p.classList.add("go"); }
+  function ktTick() {
+    if (!K || K.over) return;
+    if (!alive(K.root)) { K.over = true; if (K.pad) K.pad.destroy(); return; }
+    $("#kTime", K.root).textContent = fmtT(performance.now() - K.t0 + K.pen);
+    K.raf = requestAnimationFrame(ktTick);
+  }
+  function ktGoal() {
+    K.over = true; cancelAnimationFrame(K.raf); if (K.pad) K.pad.destroy();
+    const ms = Math.round(performance.now() - K.t0 + K.pen), g = G2(), b = g.kakita.best, newBest = !b || ms < b, okN = K.res.filter(Boolean).length;
+    g.kakita.plays++; if (newBest) g.kakita.best = ms;
+    K.wrong.forEach(q => g.kakita.miss[q.id] = (g.kakita.miss[q.id] || 0) + 1);
+    Store.save(); Store.log("game", { g: "kakita", src: K.src, ms, ok: okN, n: KT_N });
+    SFX.play(newBest ? "fanfare" : "chord");
+    K.root.classList.add("over");
+    const res = document.createElement("div"); res.className = "gm-res";
+    res.innerHTML = `<div class="gm-res-in"><div class="k en gm-kick">FINISH</div>
+      <div class="gm-res-score num">${fmtT(ms)}</div>
+      ${newBest ? '<div class="gm-newbest">自己ベスト更新</div>' : `<div class="gm-res-sub">自己ベスト ${fmtT(b)}</div>`}
+      <div class="gm-res-row"><div><b class="num">${okN}</b><span>/ ${KT_N} 正解</span></div><div><b class="num">${(K.pen / 1000) | 0}</b><span>秒たした</span></div></div>
+      ${K.wrong.length ? `<div class="gm-res-list kt-wl"><div class="k">まちがえた字</div>${K.wrong.map(q => `<div><span>${String(q.t).replace(/^.*?<br>/, "").replace(/<u>(.*?)<\/u>/, "【$1】").replace(/<[^>]+>/g, "")}</span><b class="kt-big">${esc(q.wr)}</b></div>`).join("")}</div>` : ""}
+      <div class="gm-res-btns"><button class="btn dark" id="kBack">もどる</button><button class="btn" id="kAgain"><span class="sheen"></span>もう一度</button></div></div>`;
+    K.root.appendChild(res);
+    $("#kBack", res).onclick = () => BR.go("kakita");
+    $("#kAgain", res).onclick = () => ktStart(K.root.parentElement, K.src);
+    BR.bindPress && BR.bindPress(res);
+  }
+  function ktStart(screen, src) {
+    const miss = G2().kakita.miss, pool = shuffle(ktPool(src));
+    const weak = pool.filter(q => miss[q.id]).slice(0, 3), list = shuffle(weak.concat(pool.filter(q => !weak.includes(q)).slice(0, KT_N - weak.length)));
+    K = { src, list, i: 0, res: [], wrong: [], pen: 0, combo: 0, over: false, lock: true };
+    screen.innerHTML = kakitaPlayHTML(); K.root = screen.firstElementChild;
+    $("#gx", K.root).onclick = () => { K.over = true; if (K.pad) K.pad.destroy(); BR.go("kakita"); };
+    $("#kOk", K.root).onclick = ktOk;
+    $("#kUndo", K.root).onclick = () => { if (K.pad && !K.lock) { K.pad.undo(); SFX.play("key"); } };
+    $("#kClr", K.root).onclick = () => { if (K.pad && !K.lock) { K.pad.clear(); SFX.play("key"); } };
+    BR.bindPress && BR.bindPress(K.root);
+    ktNext(); K.lock = true;
+    const cnt = document.createElement("div"); cnt.className = "vb-count"; K.root.appendChild(cnt); let n = 3;
+    const step = () => { if (!alive(K.root)) return; if (!n) { cnt.remove(); K.lock = false; K.t0 = performance.now(); K.raf = requestAnimationFrame(ktTick); return; } cnt.innerHTML = `<b class="num">${n}</b>`; SFX.play("ord", 3 - n); n--; setTimeout(step, 600); };
+    step();
+  }
+
+  /* ---------- 敬語：無礼者を探せ ---------- */
+  // w:相手 m:自分の立場 s:文（語のまとまり） x:まちがった語の番号 c:[正しい直し方, まちがい, まちがい] e:解説
+  const KG = [
+    { w: "先生", m: "生徒", s: ["先生が", "私の作品を", "拝見しました。"], x: 2, c: ["ご覧になりました", "お見しました", "拝見なさいました"], e: "「拝見する」は自分が見るときの謙譲語。先生が見るときは尊敬語の「ご覧になる」" },
+    { w: "先生", m: "生徒", s: ["先生、", "どうぞ", "いただいて", "ください。"], x: 2, c: ["召し上がって", "お食べして", "食べさせて"], e: "「いただく」は自分が食べるときの謙譲語。相手が食べるときは「召し上がる」" },
+    { w: "担任の先生", m: "生徒", s: ["母が、", "よろしくと", "おっしゃって", "いました。"], x: 2, c: ["申して", "言われて", "お言いになって"], e: "外の人に話すとき、自分の家族の動作には尊敬語を使わない。謙譲語の「申す」" },
+    { w: "先生", m: "生徒", s: ["校長先生が", "朝会で", "お話しになられました。"], x: 2, c: ["お話しになりました", "お話しいたしました", "お話し申し上げました"], e: "「お〜になる」と「られる」を重ねた二重敬語。「お話しになる」だけでよい" },
+    { w: "父の会社の人（電話）", m: "子ども", s: ["父は", "今、", "いらっしゃいません。"], x: 2, c: ["おりません", "ございません", "おいでになりません"], e: "外の人には、自分の家族の「いる」を謙譲語の「おる」で言う" },
+    { w: "先生", m: "生徒", s: ["先生、", "明日", "学校に", "まいりますか。"], x: 3, c: ["いらっしゃいますか", "うかがいますか", "お行きしますか"], e: "「まいる」は自分が行くときの謙譲語。先生が来る・行くときは「いらっしゃる」" },
+    { w: "先生", m: "生徒", s: ["明日、", "私が", "先生のお宅に", "いらっしゃいます。"], x: 3, c: ["うかがいます", "おいでになります", "行かれます"], e: "自分が相手のところへ行くときは謙譲語の「うかがう」" },
+    { w: "図書館の先生", m: "生徒", s: ["この本を", "お借りになっても", "よろしいですか。"], x: 1, c: ["お借りしても", "借りられても", "お借りなさっても"], e: "借りるのは自分。自分の動作には謙譲語の「お〜する」" },
+    { w: "お客様", m: "店の人", s: ["お客様が", "申したとおりに", "いたします。"], x: 1, c: ["おっしゃったとおりに", "申されたとおりに", "お言いしたとおりに"], e: "「申す」は謙譲語。お客様が言うときは尊敬語の「おっしゃる」" },
+    { w: "先生", m: "生徒", s: ["先生は", "何時ごろ", "お帰りしますか。"], x: 2, c: ["お帰りになりますか", "お帰りいたしますか", "帰られになりますか"], e: "「お〜する」は謙譲語の形。相手の動作は「お〜になる」" },
+    { w: "お客様", m: "店の人", s: ["どうぞ、", "こちらで", "お待ちしてください。"], x: 2, c: ["お待ちください", "お待ちいたしてください", "待たれてください"], e: "「お待ちする」は自分が待つときの謙譲語。相手には「お待ちください」" },
+    { w: "先生", m: "生徒", s: ["明日、", "私が", "先生のお話を", "お聞きになります。"], x: 3, c: ["うかがいます", "お聞きになられます", "聞かれます"], e: "聞くのは自分。謙譲語の「うかがう」を使う" },
+    { w: "先生", m: "生徒", s: ["校長先生は", "もう", "お帰りになられました。"], x: 2, c: ["お帰りになりました", "お帰りしました", "帰られになりました"], e: "「お〜になる」に「られる」を重ねた二重敬語" },
+    { w: "先生", m: "生徒", s: ["先生、", "この絵を", "ご覧してください。"], x: 2, c: ["ご覧ください", "拝見してください", "ご覧になられてください"], e: "「ご覧する」という形はない。「ご覧ください」「ご覧になってください」" },
+    { w: "先生", m: "生徒", s: ["先生がくださった本を、", "母が", "お読みになりました。"], x: 2, c: ["拝読しました", "お読みになられました", "読まれました"], e: "母は身内なので尊敬語を使わない。先生の本なので謙譲語の「拝読する」" },
+    { w: "お客様", m: "店の人", s: ["お荷物は", "こちらで", "お預かりになります。"], x: 2, c: ["お預かりします", "お預かりなさいます", "預かられます"], e: "預かるのは店の人（自分）。謙譲語の「お〜する」" },
+    { w: "友だち", m: "生徒", s: ["先生が", "まいったら、", "教えてね。"], x: 1, c: ["いらっしゃったら", "うかがったら", "参上したら"], e: "先生が来るのだから尊敬語の「いらっしゃる」。「まいる」は謙譲語" },
+    { w: "先生", m: "生徒", s: ["先生、", "重い荷物は", "私が", "お持ちになります。"], x: 3, c: ["お持ちします", "お持ちになられます", "持たれます"], e: "持つのは自分。謙譲語の「お持ちする」" },
+    { w: "先生", m: "生徒", s: ["先生は、", "そのことを", "ご存じしていますか。"], x: 2, c: ["ご存じですか", "存じ上げていますか", "ご存じいたしますか"], e: "「知っている」の尊敬語は「ご存じだ」。「存じる」は謙譲語" },
+    { w: "先生", m: "生徒", s: ["先生が", "お書きした本を", "読みました。"], x: 1, c: ["お書きになった本を", "お書きいたした本を", "書かせていただいた本を"], e: "書いたのは先生。相手の動作は「お〜になる」" },
+    { w: "先生", m: "生徒", s: ["校長先生が", "おっしゃられたとおりです。"], x: 1, c: ["おっしゃったとおりです", "申されたとおりです", "申し上げたとおりです"], e: "「おっしゃる」だけで尊敬語。「られる」を足すと二重敬語" },
+    { w: "先生", m: "生徒", s: ["私は", "来月、", "京都へ", "いらっしゃる予定です。"], x: 3, c: ["まいる予定です", "おいでになる予定です", "行かれる予定です"], e: "行くのは自分。謙譲語の「まいる」" },
+    { w: "先生", m: "生徒", s: ["先生のお宅で、", "お茶を", "召し上がりました。"], x: 2, c: ["いただきました", "お飲みになりました", "召し上がられました"], e: "飲んだのは自分。謙譲語の「いただく」" },
+    { w: "友だちのお母さん（電話）", m: "子ども", s: ["田中くんは", "おりますか。"], x: 1, c: ["いらっしゃいますか", "まいりますか", "ございますか"], e: "相手の家族のことは尊敬語でたずねる。「おる」は謙譲語" },
+    { w: "先生", m: "生徒", s: ["お客様が", "お見えになられました。"], x: 1, c: ["お見えになりました", "お見えしました", "見えられました"], e: "「お見えになる」で十分な尊敬語。「られる」は重ねない" },
+    { w: "先生", m: "生徒", s: ["先生、", "どうぞ", "お座りしてください。"], x: 2, c: ["お座りください", "お座りいたしてください", "座られてください"], e: "「お〜する」は謙譲語の形。相手には「お座りください」" },
+    { w: "先生", m: "生徒", s: ["私は", "先生から", "お手紙を", "くださいました。"], x: 3, c: ["いただきました", "さしあげました", "くれました"], e: "自分がもらうときは謙譲語の「いただく」。「くださる」は相手がくれるとき" },
+    { w: "先生", m: "生徒", s: ["私たちは", "先生に", "記念品を", "くださいました。"], x: 3, c: ["さしあげました", "いただきました", "くれました"], e: "自分が先生にあげるときは謙譲語の「さしあげる」" },
+    { w: "先生", m: "生徒", s: ["先生、", "母が", "先生にお会いになりたいと", "言っています。"], x: 2, c: ["お目にかかりたいと", "お会いになられたいと", "会われたいと"], e: "会いたいのは身内の母。先生に対しては謙譲語の「お目にかかる」" },
+    { w: "お客様", m: "店の人", s: ["お客様、", "こちらの品を", "拝見してください。"], x: 2, c: ["ご覧ください", "お見しください", "拝見なさってください"], e: "お客様が見るのだから尊敬語の「ご覧ください」" }
+  ];
+  const KG_N = 10;
+  let Q = null;
+  function keigoIntro() {
+    const g = G2();
+    return `<div class="gm kg-intro">
+      <div class="gm-top"><button class="gm-x" id="gx" aria-label="もどる">${BACK}</button><div><div class="k en sub gm-kick">KEIGO</div><div class="gm-ttl">敬語のまちがい探し</div></div></div>
+      ${IMG.hakase ? '<div class="kg-hero"><img class="kg-hk" src="img/games/hakase.webp" alt="" width="512" height="512"></div>' : ""}
+      <div class="card gm-rules"><div class="gm-rules-h">遊び方</div>
+        <div>だれに向かって話しているか（場面）と、1つの文が出ます。文の中に、まちがった敬語が<b>1つだけ</b>まざっています。</div>
+        <div>まちがっている部分を<b>タップして見つけます</b>。見つけたら、正しい言い方を3つの中から選んで直します。</div>
+        <div>見つけまちがい・直しまちがいをすると、上の<b class="gold">品位</b>の灯が1つ消えます。5つ全部消えたら終わりです。</div>
+        <div>${KG_N}問。答えたあとに、なぜまちがいかの説明が出ます。自己ベスト ${g.keigo.best ? `<b class="gold">${g.keigo.best} / ${KG_N}</b>` : "まだなし"}</div></div>
+      <button class="btn" id="qStart"><span class="sheen"></span>はじめる</button>
+    </div>`;
+  }
+  function keigoPlayHTML() {
+    return `<div class="gm kg">
+      <div class="gm-top"><button class="gm-x" id="gx" aria-label="やめる">${X}</button><div class="kg-lamps" id="qL" aria-label="品位"></div><span class="kg-prog" id="qP"></span></div>
+      <div class="kg-scene" id="qS"></div>
+      <div class="kg-sent" id="qT"></div>
+      <div class="kg-step" id="qStep"></div>
+      <div class="kg-cs" id="qC"></div>
+      <div class="kg-ex" id="qE"></div>
+      <div class="kg-foot" id="qF"></div>
+      ${IMG.hakase ? '<img class="kg-hk-s" id="qH" src="img/games/hakase.webp" alt="" width="512" height="512">' : ""}
+    </div>`;
+  }
+  function kgLamps() { $("#qL", Q.root).innerHTML = `<span>品位</span>` + Array.from({ length: 5 }, (_, i) => `<i class="${i < Q.life ? "" : "off"}"></i>`).join(""); }
+  function kgNext() {
+    if (Q.i >= Q.list.length || Q.life <= 0) return kgOver();
+    const it = Q.list[Q.i]; Q.cur = it; Q.phase = "find"; Q.bad = false;
+    $("#qP", Q.root).textContent = `${Q.i + 1} / ${Q.list.length}`;
+    $("#qS", Q.root).innerHTML = `<div><span>相手</span><b>${esc(it.w)}</b></div><div><span>あなた</span><b>${esc(it.m)}</b></div>`;
+    $("#qT", Q.root).innerHTML = it.s.map((t, i) => `<button class="kg-tk" data-i="${i}">${esc(t)}</button>`).join("");
+    $("#qStep", Q.root).innerHTML = "まちがった敬語はどこ？　<b>タップして見つける</b>";
+    $("#qC", Q.root).innerHTML = ""; $("#qE", Q.root).innerHTML = ""; $("#qF", Q.root).innerHTML = "";
+    const tt = $("#qT", Q.root); tt.classList.remove("in"); void tt.offsetWidth; tt.classList.add("in");
+    $$(".kg-tk", Q.root).forEach(b => b.onclick = () => kgFind(+b.dataset.i, b));
+    kgHakase("");
+  }
+  function kgHakase(mood) { const h = $("#qH", Q.root); if (!h) return; h.src = `img/games/${mood === "frown" ? "hakase_frown" : "hakase"}.webp`; h.classList.remove("pop"); void h.offsetWidth; if (mood) h.classList.add("pop"); }
+  function kgLose(el) {
+    Q.life--; Q.bad = true; kgLamps(); SFX.play("ng"); kgHakase("frown");
+    if (el) { el.classList.add("shake"); setTimeout(() => el.classList.remove("shake"), 300); }
+  }
+  function kgFind(i, btn) {
+    if (Q.phase !== "find") return;
+    const it = Q.cur;
+    if (i !== it.x) { btn.classList.add("miss"); kgLose(btn); if (Q.life <= 0) return kgShow(false); return; }
+    Q.phase = "fix"; SFX.play("pick"); btn.classList.add("hit");
+    $$(".kg-tk", Q.root).forEach(b => b.disabled = true);
+    $("#qStep", Q.root).innerHTML = `見つけた。「<b>${esc(it.s[it.x])}</b>」を正しく直すと？`;
+    const order = shuffle([0, 1, 2]);
+    $("#qC", Q.root).innerHTML = order.map((k, j) => `<button class="kg-c" data-k="${k}"><span class="lt">${"ABC"[j]}</span>${esc(it.c[k])}</button>`).join("");
+    $$(".kg-c", Q.root).forEach(b => { b.addEventListener("pointerdown", () => SFX.play("tap"), { passive: true }); b.onclick = () => kgFix(+b.dataset.k, b); });
+  }
+  function kgFix(k, btn) {
+    if (Q.phase !== "fix") return;
+    if (k !== 0) { btn.classList.add("ng"); kgLose(btn); }
+    kgShow(k === 0, btn);
+  }
+  function kgShow(ok) {
+    Q.phase = "done";
+    const it = Q.cur, clean = ok && !Q.bad;
+    $$(".kg-c", Q.root).forEach(b => { b.disabled = true; if (b.dataset.k === "0") b.classList.add("ok"); });
+    const hit = $(`.kg-tk[data-i="${it.x}"]`, Q.root); if (hit) { hit.classList.add("hit", "fixed"); hit.innerHTML = `<s>${esc(it.s[it.x])}</s><b>${esc(it.c[0])}</b>`; }
+    if (clean) { Q.score++; SFX.play("combo", 1); kgHakase(""); } else { Q.wrong.push(it); G2().keigo.miss[it.s.join("")] = (G2().keigo.miss[it.s.join("")] || 0) + 1; }
+    $("#qE", Q.root).innerHTML = `<div class="kg-ex-h ${clean ? "ok" : "ng"}">${clean ? "正しい" : "正しくは"}　${esc(it.c[0])}</div><div>${esc(it.e)}</div>`;
+    Q.i++;
+    const last = Q.i >= Q.list.length || Q.life <= 0;
+    $("#qF", Q.root).innerHTML = `<button class="btn" id="qN"><span class="sheen"></span>${last ? "結果を見る" : "つぎの問題"}</button>`;
+    $("#qN", Q.root).onclick = kgNext; BR.bindPress && BR.bindPress(Q.root);
+  }
+  function kgOver() {
+    const g = G2(), b = g.keigo.best, newBest = Q.score > b;
+    g.keigo.plays++; if (newBest) g.keigo.best = Q.score;
+    Store.save(); Store.log("game", { g: "keigo", score: Q.score, n: Q.list.length, life: Q.life });
+    SFX.play(newBest ? "fanfare" : "chord");
+    Q.root.classList.add("over");
+    const res = document.createElement("div"); res.className = "gm-res";
+    res.innerHTML = `<div class="gm-res-in"><div class="k en gm-kick">${Q.life > 0 ? "CLEAR" : "GAME OVER"}</div>
+      <div class="gm-res-score num">${Q.score}<small>/${Q.list.length}</small></div>
+      ${newBest && Q.score ? '<div class="gm-newbest">自己ベスト更新</div>' : `<div class="gm-res-sub">自己ベスト ${Math.max(b, Q.score)} / ${Q.list.length}</div>`}
+      ${Q.wrong.length ? `<div class="gm-res-list"><div class="k">まちがえた敬語</div>${Q.wrong.map(it => `<div><span><s>${esc(it.s[it.x])}</s></span><small class="ok">${esc(it.c[0])}</small></div>`).join("")}</div>` : ""}
+      <div class="gm-res-btns"><button class="btn dark" id="qBack">ゲーム一覧</button><button class="btn" id="qAgain"><span class="sheen"></span>もう一度</button></div></div>`;
+    Q.root.appendChild(res);
+    $("#qBack", res).onclick = () => BR.go("games");
+    $("#qAgain", res).onclick = () => kgStart(Q.root.parentElement);
+    BR.bindPress && BR.bindPress(res);
+  }
+  function kgStart(screen) {
+    const miss = G2().keigo.miss, all = shuffle(KG.slice()), weak = all.filter(it => miss[it.s.join("")]).slice(0, 4);
+    Q = { list: shuffle(weak.concat(all.filter(it => !weak.includes(it)).slice(0, KG_N - weak.length))), i: 0, life: 5, score: 0, wrong: [] };
+    screen.innerHTML = keigoPlayHTML(); Q.root = screen.firstElementChild;
+    $("#gx", Q.root).onclick = () => BR.go("games");
+    kgLamps(); kgNext();
+  }
+
   /* ---------- 画面の登録 ---------- */
   function register() {
     if (!window.BR || !BR.SCREENS) return;
@@ -541,7 +906,9 @@
       bind(r) {
         $("#gVerb", r).onclick = () => { SFX.play("pick"); BR.go("verb"); };
         $("#gEmaki", r).onclick = () => { SFX.play("pick"); BR.go("emaki"); };
-        $$(".gm-item.lock", r).forEach(b => b.onclick = () => { SFX.play("glitch"); BR.toast && BR.toast("つぎのアップデートで遊べます"); });
+        $("#gPagoda", r).onclick = () => { SFX.play("pick"); BR.go("pagoda"); };
+        $("#gKakita", r).onclick = () => { SFX.play("pick"); BR.go("kakita"); };
+        $("#gKeigo", r).onclick = () => { SFX.play("pick"); BR.go("keigo"); };
       }
     };
     BR.SCREENS.verb = {
@@ -550,6 +917,18 @@
         $("#gx", r).onclick = () => BR.go("games", null, { back: true });
         $("#vStart", r).onclick = () => { SFX.unlock && SFX.unlock(); verbStart(r); };
       }
+    };
+    BR.SCREENS.pagoda = {
+      html: () => pagodaIntro(),
+      bind(r) { $("#gx", r).onclick = () => BR.go("games", null, { back: true }); $$("[data-pg]", r).forEach(b => b.onclick = () => { SFX.play("pick"); pgStart(r, b.dataset.pg); }); }
+    };
+    BR.SCREENS.kakita = {
+      html: () => kakitaIntro(),
+      bind(r) { $("#gx", r).onclick = () => BR.go("games", null, { back: true }); $$("[data-kt]", r).forEach(b => b.onclick = () => { SFX.play("pick"); ktStart(r, b.dataset.kt); }); }
+    };
+    BR.SCREENS.keigo = {
+      html: () => keigoIntro(),
+      bind(r) { $("#gx", r).onclick = () => BR.go("games", null, { back: true }); $("#qStart", r).onclick = () => { SFX.play("pick"); kgStart(r); }; }
     };
     BR.SCREENS.emaki = {
       html: () => emakiPick(),
@@ -560,5 +939,5 @@
     };
   }
   register();
-  window.Games = { VERBS, EV, ERAS, vType, get V() { return V; }, get E() { return E; }, key: ch => vKey(ch), hint: () => vHint(), pass: () => vPass(), end: () => V && !V.over && vOver(), reveal: () => emReveal(), order: idx => { E.cards = idx.map(i => E.cards[i]); emPlace(); } };
+  window.Games = { VERBS, EV, ERAS, KG, vType, pgPool, ktPool, get P() { return P; }, get K() { return K; }, get Q() { return Q; }, pgAnswer: i => pgAnswer(i, document.querySelector(`.pg-c[data-i="${i}"]`)), ktOk: () => ktOk(), kgFind: i => kgFind(i, document.querySelector(`.kg-tk[data-i="${i}"]`)), kgFix: k => kgFix(k, document.querySelector(`.kg-c[data-k="${k}"]`)), kgNext: () => kgNext(), get V() { return V; }, get E() { return E; }, key: ch => vKey(ch), hint: () => vHint(), pass: () => vPass(), end: () => V && !V.over && vOver(), reveal: () => emReveal(), order: idx => { E.cards = idx.map(i => E.cards[i]); emPlace(); } };
 })();
