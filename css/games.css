@@ -626,3 +626,13 @@ div.gm.sk{min-height:0;margin:0 -18px}
 .sk .gm-top{padding:0 18px 8px;margin:0}
 .sk-cw{margin:0;min-height:0;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .sk-ft{position:absolute;left:0;right:0;bottom:calc(var(--sab) + 12px);pointer-events:none;font-size:13.5px;color:rgba(242,233,216,.7);text-shadow:0 1px 4px #000;transition:opacity .6s}
+/* v1.50.1 数式ファイターズ：遊び方を絵で */
+.sk-demo{display:flex;align-items:center;gap:12px;margin:4px 0 12px;padding:12px;border-radius:14px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(233,196,126,.18)}
+.sk-dm-me{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none}.sk-dm-me img{height:52px}.sk-dm-me b{font-family:"BRMincho",serif;font-size:17px;color:#fff3d6;white-space:nowrap}
+.sk-dm-gs{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
+.sk-dm-g{display:flex;align-items:center;gap:10px;opacity:.55}.sk-dm-g.on{opacity:1}
+.sk-dm-p{min-width:64px;text-align:center;padding:5px 8px;background:#efe4c8;color:#1c120c;font-family:"BRMincho",serif;font-weight:800;font-size:21px;border:2.5px solid #9a7444;border-top:6px solid #b3321f}
+.sk-dm-g.on .sk-dm-p{border-color:#ffcf5a;border-top-color:#c8402a;box-shadow:0 0 14px rgba(255,207,90,.5)}
+.sk-dm-g em{font-style:normal;font-family:"BRMincho",serif;font-weight:800;font-size:16px;color:#d9cbb0}.sk-dm-g.on em{color:#ffd98a}
+.sk-steps{margin:0;padding-left:1.3em;line-height:1.75}.sk-steps li{margin:2px 0}.sk-steps b{color:#ffd98a}
+.sk-note{margin-top:8px;font-size:12.5px;color:var(--mute);line-height:1.6}
