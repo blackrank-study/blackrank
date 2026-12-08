@@ -139,7 +139,7 @@
   function playHTML() {
     return `<div class="gm sk">
       <div class="gm-top"><button class="gm-x" id="gx" aria-label="やめる">${X}</button><div class="sk-hd"><div class="k en sub gm-kick">${CN(M.S.ch)} ・ ${M.S.st === STAGES ? "大将戦" : "第" + KN[M.S.st] + "陣"}</div><div class="sk-en">鬼の軍勢 <b class="num">${M.S.enemy}</b></div></div><div class="sk-pr num" id="kPr"></div></div>
-      <div class="sk-cw" id="kCw"><canvas id="kCv"></canvas><div class="sk-ft" id="kFt"><span>指を左右にすべらせて、得な門へ軍を寄せる</span></div></div>
+      <div class="sk-cw" id="kCw"><canvas id="kCv"></canvas><div class="sk-ft" id="kFt"><span>指を左右にすべらせて、兵が多くなる門へ</span></div></div>
     </div>`;
   }
   // 遠近：z=0 が自分、z=ZF が地平線。HY＝地平線の高さ、BY＝自分の足もと
