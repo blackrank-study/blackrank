@@ -618,3 +618,6 @@ div.gm.sk{padding:0}
 .sk-wx{font-size:12px;color:var(--mute)}
 .sk-wg{display:flex;gap:14px;flex-wrap:wrap;font-family:var(--serif);font-weight:700;font-size:17px;margin:2px 0}.sk-wg .ng{color:#ff9d84;text-decoration:line-through}.sk-wg .ok{color:var(--ok)}
 .sk-w p{margin:0;font-size:12.5px;line-height:1.6;color:#d8ccbc}
+#gSushiki{background:linear-gradient(90deg,rgba(14,10,20,.96) 35%,rgba(14,10,20,.4)),url(../img/games/sk_hub.webp) 70% 50%/cover}
+body[data-route=sushiki] #gmBg{opacity:1;background:linear-gradient(180deg,rgba(6,8,20,.25) 0,rgba(6,8,20,.55) 25%,rgba(6,8,20,.92) 45%,#06081a 60%),url(../img/games/sk_hub.webp) 60% 0/auto 42% no-repeat,#06081a}
+body[data-route=sushiki]::before{opacity:0}

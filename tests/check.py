@@ -1336,6 +1336,19 @@ def main():
         rec("v1.47.0", "ぴったり24：答え探しが正しい（3388は分数でだけ解ける・1111は解けない）／ふつうは分数なしで解ける問題／解き方どおりに押すと5問でゴール", g4.get("p4sol") and g4.get("p4easy") and g4.get("p4res"), str(g4))
         rec("v1.47.0", "元素パズル：化学式25問以上・化学反応式15問以上（係数で両側がつり合う・説明は文章）／化学式10問・反応式8問（係数が2倍のままは不正解）／結果", g4.get("gdata") and g4.get("glist") and g4.get("gres") and g4.get("rres"), str(g4))
         rec("v1.48.2", "じっくり系は点数制：熟語ブリッジ5問1セット（タイム・カウントダウンなし、まちがえた字が次の問題に残らない、最高=正解数）／ぴったり24・元素パズルもタイムなしで最高=正解数／元素パズルは説明を読んでから「次へ」", g4.get("bclean") and g4.get("p4notime") and g4.get("gnotime") and g4.get("gwait"), str(g4))
+        g5s = pg.evaluate("""async () => {
+          const wait = ms => new Promise(r => setTimeout(r, ms)), G = Games3, out = {};
+          let bad = 0; for (let c = 1; c <= 5; c++) for (let s = 1; s <= G.STAGES; s++) for (let k = 0; k < 15; k++) { const S = G.makeStage(c, s); let x = S.start; for (const g of S.gates) { const a = g.L.f(x), b = g.R.f(x); if (!Number.isInteger(a) || !Number.isInteger(b) || a === b) bad++; x = Math.max(a, b); } if (x !== S.best || S.enemy >= S.best) bad++; }
+          out.gen = bad === 0;
+          BR.go("games"); await wait(150); out.hub = !!document.querySelector("#gSushiki");
+          BR.go("sushiki"); await wait(150); out.lock = document.querySelectorAll(".sk-sb:not([disabled])").length === 1;
+          document.querySelector('.sk-sb[data-c="1"][data-s="1"]').click(); await wait(200);
+          const t0 = Date.now(); while (Date.now() - t0 < 30000) { const M = G.M; if (!M || M.over) break; const g = M.S.gates[M.gi]; if (g) G.pick(g.L.f(M.x) >= g.R.f(M.x) ? -1 : 1); await wait(80); }
+          await wait(900);
+          out.win = Store.s.games.sushiki.stars["1-1"] === 3 && !!document.querySelector(".gm-res") && Store.s.queue.some(e => e.t === "game" && e.g === "sushiki");
+          BR.go("sushiki"); await wait(150); out.unlock = !document.querySelector('.sk-sb[data-c="1"][data-s="2"]').disabled;
+          return out; }""")
+        rec("v1.49.0", "数式ファイターズ：門は5巻×6陣で毎回作る（450通り：答えは整数・左右で結果がちがう・得な方を選べば必ず勝てる）／ゲーム一覧に出る／得な門を全部選ぶと星3・記録・次の陣が開く", all(g5s.get(k) for k in ("gen", "hub", "lock", "win", "unlock")), str(g5s))
         rec("v1.47.0", "地図ピン打ち：47都道府県（県庁所在地・地方）と75か国以上（州・首都・一言）／中を打つと100点・遠いと0点／県庁所在地から当てるモード／拡大してからピンを置き「決定」で確定／10問で結果と最高点", g4.get("mdata") and g4.get("zlist") and g4.get("zhit") and g4.get("zfar") and g4.get("zoom") and g4.get("zres") and g4.get("whit") and g4.get("wscore") and g4.get("cap"), str(g4))
         # v1.48.1 活用練習：最初の1問が消えない・とばすボタン・残り秒数
         g5 = pg.evaluate("""async () => {
