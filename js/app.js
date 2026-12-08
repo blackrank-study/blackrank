@@ -149,6 +149,7 @@
     const back = opt.back;
     route = r; routeArg = arg;
     document.body.dataset.route = r; // v1.45.0 ゲームごとの世界（背景）
+    document.body.classList.toggle("gmw", ["games", "verb", "emaki", "pagoda", "kakita", "keigo", "bridge", "p24", "genso", "chizu", "sushiki"].includes(r)); // v1.54.0 ゲームの中はブラックカードの見た目にしない
     const full = ["lesson", "result", "parent", "welcome", "cards", "dojo", "ekwr", "verb", "emaki", "pagoda", "kakita", "keigo", "bridge", "p24", "genso", "chizu", "sushiki"].includes(r);
     nav.classList.toggle("off", full);
     app.classList.toggle("full", full);
@@ -196,18 +197,20 @@
     const n = Engine.idleDays();
     const tag = ds === "crack" ? `${n}日休んでヒビが入った` : ds === "glitch" ? `${n}日休んでグリッチ中` : ds === "down" ? `${n}日休んでランクダウン` : "";
     const [face, line] = tsukimaru();
-    return `<section class="hero" aria-label="ランクと月丸">
-      <div class="hero-stage">
-        <div class="hero-gem"><i class="halo"></i>${GEM(r, { crack: ds !== "ok", cls: "float" })}</div>
-        <div class="hero-cat"><div class="bubble">${line}</div><img class="chara cat ${face}" src="img/chara/cat_${face}.webp" alt="月丸" width="120" height="146"></div>
-      </div>
-      <div class="hero-rank">
-        <div class="k">RANK ・ 偏差値 ${RANKS[r].dev}</div>
-        <div class="rank-name">${RANKS[r].id}</div>
-        <div class="meter"><i style="width:${Math.round(p * 100)}%"></i></div>
-        <div class="rank-sub">${next ? `${next.id} 昇格戦まで ${Math.round(p * 100)}%` : "最高ランク"}</div>
+    const pc = Math.round(p * 100), jp = ["水晶", "柘榴石", "黄玉", "翠玉", "青玉", "金剛石", "春日"][r] || "";
+    // v1.54.0 ランクは黒い会員カード。宝石の色だけが差し色（--rk）、ふちと文字の一部が金
+    return `<section class="hero rc" aria-label="ランクと月丸" style="--rk:${(window.GEM_COLOR || [])[r] || "#cfd0d8"}">
+      <div class="rc-card${ds !== "ok" ? " bad" : ""}"><i class="rc-fr"></i><i class="rc-sh"></i>
+        <div class="rc-lab en">RANK CARD ・ 偏差値 ${RANKS[r].dev}</div>
+        <div class="rc-gem"><i class="halo"></i>${GEM(r, { crack: ds !== "ok", cls: "float" })}</div>
+        <div class="rc-name">${RANKS[r].id}</div>
+        <div class="rc-jp">${jp}</div>
+        <div class="rc-bot"><div class="meter"><i style="width:${pc}%"></i></div>
+          <div class="rc-sub"><span>${next ? `${next.id} 昇格戦まで` : "最高ランク"}</span><span class="num">${next ? pc + "%" : ""}</span></div></div>
         ${tag ? `<div class="state-tag">${tag}</div>` : ""}
-      </div></section>`;
+      </div>
+      <div class="hero-cat rc-say"><img class="chara cat ${face}" src="img/chara/cat_${face}.webp" alt="月丸" width="120" height="146"><div class="bubble">${line}</div></div>
+    </section>`;
   }
   /* ---------- ホーム ---------- */
   const SCREENS = {};
@@ -1752,7 +1755,7 @@
           <div class="note">実力ゲージ ${Math.round(p * 100)}% ・ 習得した問題と難しさで決まる（量では上がらない）</div></div>
         <div class="card flat" style="margin-top:14px"><div class="row"><div style="color:var(--sub)">${IC.trophy.replace("<svg", '<svg width="34" height="34"')}</div><div class="grow"><h3>${RANKS[r + 1] ? RANKS[r + 1].id + " 昇格戦" : "最高ランク"}</h3><div class="sub" style="font-size:13px">本番形式10問。苦手単元が残っていると受けられません。単元がそろったらアップデートで解放します</div></div>${IC.lock.replace("<svg", '<svg width="22" height="22" style="color:var(--mute)"')}</div></div>
         <div class="sec-title"><b>LADDER</b><span>偏差値の目安</span></div>
-        <div class="card flat">${RANKS.map((x, i) => `<div class="kv" style="${i === r ? "color:var(--ink)" : "color:var(--mute)"}"><span class="en" style="font-weight:700;letter-spacing:.12em">${i === r ? "» " : ""}${x.id}</span><span>${x.dev}</span></div>`).slice().reverse().join("")}</div>
+        <div class="card flat">${RANKS.map((x, i) => `<div class="kv lad${i === r ? " on" : i > r ? " up" : ""}" style="--rk:${(window.GEM_COLOR || [])[i] || "#cfd0d8"}"><span class="lad-n">${GEM(i, { mono: i > r }).replace('class="gem', 'class="gem lad-g')}${x.id}</span><span>${x.dev}</span></div>`).slice().reverse().join("")}</div>
         <div class="sec-title"><b>STATS</b></div>
         <div class="stats"><div class="stat"><b class="num">${fmt(total)}</b><span>といた問題</span></div><div class="stat"><b class="num">${total ? Math.round(okN / total * 100) : 0}%</b><span>正解率</span></div><div class="stat"><b class="num">${mastered}</b><span>習得</span></div></div>
         <div class="sec-title"><b>BADGES</b><span>月${C.QUEST.badgeDays}日クエストクリア</span></div>
