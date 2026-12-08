@@ -11,6 +11,7 @@
   const pick = a => a[Math.floor(Math.random() * a.length)];
   const BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M15 5l-7 7 7 7"/></svg>';
   const X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" width="22" height="22"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  const CN = c => c === 0 ? "はじめの巻" : KN[c] + "の巻";
   const KN = ["〇", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十"];
   const G = () => { const s = Store.s; s.games = s.games || {}; const g = s.games; g.sushiki = g.sushiki || { stars: {}, plays: 0, miss: {} }; return g.sushiki; };
   const neg = n => n < 0 ? `(−${-n})` : `${n}`;
@@ -51,6 +52,7 @@
   EXPR.forEach(g => { const o = g(); if (o.t === "half2") o.ok = x => x % 2 === 0; });
   const exprGate = () => { const o = pick(EXPR)(); if (o.t === "half2") o.ok = x => x % 2 === 0; return o; };
   const POOL = {
+    0: () => pick([() => OP.add(rnd(2, 15)), () => OP.sub(rnd(2, 9)), () => OP.mul(2), () => OP.mul(3), () => OP.div(2)])(),
     1: () => pick([() => OP.add(rnd(3, 20)), () => OP.sub(rnd(3, 20)), () => OP.addN(rnd(3, 20)), () => OP.subN(rnd(3, 20)), () => OP.flip(), () => OP.mul(2), () => OP.mulN(2)])(),
     2: () => pick([() => OP.sq(), () => OP.nsq(), () => OP.psq(), () => OP.cube(), () => OP.flip(), () => OP.mulN(rnd(2, 3)), () => OP.add(rnd(5, 30)), () => OP.mul(rnd(2, 3))])(),
     3: () => pick([() => OP.div(rnd(2, 4)), () => OP.divN(rnd(2, 3)), () => OP.half(), () => OP.frac(3, 2), () => OP.frac(2, 3), () => OP.zero(), () => OP.mul(2), () => OP.add(rnd(5, 20)), () => OP.sub(rnd(5, 20))])(),
@@ -72,6 +74,7 @@
     like: "x＋x＝2x、3x−x＝2x のように、x の項はまとめられる。", half2: "x/2 は x の半分。", ex: ""
   };
   const RULE = {
+    0: { nm: "数だけで", rule: "兵の数が門の式で変わる。兵10人で ×2 の門なら20人、−3 の門なら7人。大きくなる方を選ぶ。" },
     1: { nm: "正負の数", rule: "負の数をひくと増える（−(−a)＝＋a）。×(−1) で正と負が入れかわる。" },
     2: { nm: "累乗", rule: "負×負は正。x² と (−x)² は同じで、−x² はいつも 0 以下。" },
     3: { nm: "分数とわり算", rule: "÷2 と ×½ は同じ。×0 はわな。負の数でわると正と負が入れかわる。" },
@@ -83,7 +86,7 @@
   /* ---------- ステージを作る ---------- */
   // 2つの門の結果に、はっきり差があり、数が大きくなりすぎない組だけを出す
   function makeStage(ch, st) {
-    const nG = [0, 3, 4, 5, 5, 6, 7][st];
+    const nG = st === STAGES ? 6 : 5;
     const minGap = st <= 2 ? 6 : st <= 4 ? 4 : 2;
     for (let tries = 0; tries < 400; tries++) {
       let x = ch === 2 || ch === 5 ? (Math.random() < .35 ? -rnd(3, 6) : rnd(4, 9)) : rnd(6, 14); if (ch === 1 && Math.random() < .25) x = -rnd(4, 9);
@@ -113,17 +116,18 @@
   /* ---------- 画面：巻とステージをえらぶ ---------- */
   const key = (c, s) => `${c}-${s}`;
   const starsOf = (c, s) => G().stars[key(c, s)] || 0;
-  const open = (c, s) => (c === 1 && s === 1) || (s > 1 ? starsOf(c, s - 1) > 0 : starsOf(c - 1, STAGES) > 0);
+  const open = (c, s) => (s === 1 && c <= 1) || (s > 1 ? starsOf(c, s - 1) > 0 : starsOf(c - 1, STAGES) > 0);
   const starHTML = n => `<span class="sk-st">${[1, 2, 3].map(i => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}</span>`;
   function intro() {
     let tot = 0; Object.values(G().stars).forEach(v => tot += v);
     return `<div class="gm sk-intro">
       <div class="gm-top"><button class="gm-x" id="gx" aria-label="もどる">${BACK}</button><div><div class="k en sub gm-kick">FORMULA MARCH</div><div class="gm-ttl">数式ファイターズ</div></div><div class="gm-qn num">★ ${tot}</div></div>
-      <div class="card gm-rules"><div class="gm-rules-h">遊び方</div>
-        <div>自分の軍勢の数が <b>x</b> です。大路を進むと、左右に式の書かれた門が出てきます。画面に指を置いて左右にすべらせると、軍がついてきます。得な方（x が大きくなる方）の門へ軍を寄せてくぐってください。左右をタップしても寄せられます。</div>
-        <div>全部を計算しなくても、決まりを知っていれば比べるだけで分かる門が出ます。最後に鬼の軍勢とぶつかり、こちらが多ければ勝ちです。</div>
-        <div>星は3つ。勝つと1つ、損な門が1回以下なら2つ、全部得な門を選べば3つです。終わったあと、損した門は「なぜこっちが得か」を見られます。</div></div>
-      <div class="sk-chs">${[1, 2, 3, 4, 5].map(c => `<div class="sk-ch${open(c, 1) ? "" : " lock"}"><div class="sk-ch-h"><b>${KN[c]}の巻</b><span>${RULE[c].nm}</span></div>
+      <div class="card gm-rules sk-rules"><div class="gm-rules-h">遊び方</div>
+        <div class="sk-demo"><div class="sk-dm-me"><img src="img/games/sk_hei.webp" alt=""><b class="num">兵 10</b></div>
+          <div class="sk-dm-gs"><div class="sk-dm-g on"><span class="sk-dm-p">×2</span><em>→ 兵 20</em></div><div class="sk-dm-g"><span class="sk-dm-p">−3</span><em>→ 兵 7</em></div></div></div>
+        <ol class="sk-steps"><li>兵が大路を進むと、左右に門が出てくる。</li><li>指を左右にすべらせて、<b>兵が多くなる方</b>の門をくぐる。</li><li>最後に鬼とぶつかる。兵が多ければ勝ち。</li></ol>
+        <div class="sk-note">全部よい方の門なら星3つ。四の巻からは、兵の数を x と書いた式が出る。</div></div>
+      <div class="sk-chs">${[0, 1, 2, 3, 4, 5].map(c => `<div class="sk-ch${open(c, 1) ? "" : " lock"}"><div class="sk-ch-h"><b>${CN(c)}</b><span>${RULE[c].nm}</span></div>
         <div class="sk-ch-r">${esc(RULE[c].rule)}</div>
         <div class="sk-sts">${Array.from({ length: STAGES }, (_, i) => i + 1).map(s => `<button class="sk-sb${s === STAGES ? " boss" : ""}" data-c="${c}" data-s="${s}" ${open(c, s) ? "" : "disabled"}><b class="num">${s === STAGES ? "将" : s}</b>${starHTML(starsOf(c, s))}</button>`).join("")}</div></div>`).join("")}</div>
     </div>`;
@@ -134,15 +138,15 @@
   let M = null;
   function playHTML() {
     return `<div class="gm sk">
-      <div class="gm-top"><button class="gm-x" id="gx" aria-label="やめる">${X}</button><div class="sk-hd"><div class="k en sub gm-kick">${KN[M.S.ch]}の巻 ・ ${M.S.st === STAGES ? "大将戦" : "第" + KN[M.S.st] + "陣"}</div><div class="sk-en">鬼の軍勢 <b class="num">${M.S.enemy}</b></div></div><div class="sk-pr num" id="kPr"></div></div>
+      <div class="gm-top"><button class="gm-x" id="gx" aria-label="やめる">${X}</button><div class="sk-hd"><div class="k en sub gm-kick">${CN(M.S.ch)} ・ ${M.S.st === STAGES ? "大将戦" : "第" + KN[M.S.st] + "陣"}</div><div class="sk-en">鬼の軍勢 <b class="num">${M.S.enemy}</b></div></div><div class="sk-pr num" id="kPr"></div></div>
       <div class="sk-cw" id="kCw"><canvas id="kCv"></canvas><div class="sk-ft" id="kFt"><span>指を左右にすべらせて、得な門へ軍を寄せる</span></div></div>
     </div>`;
   }
   // 遠近：z=0 が自分、z=ZF が地平線。HY＝地平線の高さ、BY＝自分の足もと
-  const ZF = 1500, D = 430, HY = .40, BY = .80, LW = .25;
+  const ZF = 1500, ZG = 1150, D = 430, HY = .40, BY = .80, LW = .25;
   function proj(W, H, z, lane) {
     const hy = H * HY, by = H * BY - (M && M.sab || 0) * .5, sc = D / (D + z);
-    return { y: hy + (by - hy) * sc, x: W / 2 + lane * W * LW * sc, s: sc };
+    return { y: hy + (by - hy) * sc, x: W / 2 + lane * W * LW, s: sc };
   }
   const GAP = 760, FIRST = 1050, V0 = 215;
   function start(screen, ch, st) {
@@ -173,10 +177,10 @@
   }
   function cleanup() { if (!M) return; cancelAnimationFrame(M.raf); removeEventListener("resize", M.fit); document.removeEventListener("keydown", M.onKey); }
   // 画面に出す兵の数（最大 60 人。それ以上は数字で）
-  const MAXU = 60;
+  const MAXU = 50;
   function syncUnits(init) {
     const n = Math.min(MAXU, Math.abs(M.x)), u = M.units, now = performance.now();
-    while (u.length < n) { const k = u.length, a = k * 2.399, r = Math.sqrt(k) * 10; u.push({ ox: Math.cos(a) * r, oy: Math.sin(a) * r * .45, born: init ? 0 : now + Math.random() * 180, ph: Math.random() * 6 }); }
+    while (u.length < n) { const k = u.length, a = k * 2.399, r = Math.sqrt(k) * 6.5; u.push({ ox: Math.cos(a) * r, oy: Math.sin(a) * r * .45, born: init ? 0 : now + Math.random() * 180, ph: Math.random() * 6 }); }
     while (u.length > n) { const d = u.pop(); M.pops.push({ x: d.ox, y: d.oy, t: now, dead: true }); }
   }
   function step(dt) {
@@ -274,8 +278,8 @@
     if (ng && ng.z < ZF) { const a = proj(W, H, ng.z, 0), b = proj(W, H, -200, 0); c.strokeStyle = "rgba(255,214,150,.22)"; c.setLineDash([8, 10]); c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); c.setLineDash([]); }
     // 門（遠い順に）
     const sdNow = M.px < -.02 ? -1 : M.px > .02 ? 1 : 0;
-    const gs = M.S.gates.filter((g, i) => i >= M.gi && g.z < ZF).sort((u, v) => v.z - u.z);
-    gs.forEach(g => [-1, 1].forEach(ln => drawGate(c, W, H, g.z, ln, ln < 0 ? g.L : g.R, g === ng && sdNow === ln)));
+    const gs = M.S.gates.filter((g, i) => i >= M.gi && g.z < ZG).sort((u, v) => v.z - u.z);
+    gs.forEach(g => { c.globalAlpha = Math.max(0, Math.min(1, (ZG - g.z) / 220)); [-1, 1].forEach(ln => drawGate(c, W, H, g.z, ln, ln < 0 ? g.L : g.R, g === ng && sdNow === ln)); c.globalAlpha = 1; });
     // 鬼の軍勢
     if (M.enemyZ < ZF) drawArmy(c, W, H, Math.max(90, M.enemyZ), 0, M.phase === "battle" || M.phase === "end" ? M.battle.e : M.S.enemy, true);
     // くぐった門の側が光る
@@ -332,10 +336,10 @@
     const cnt = enemy ? Math.min(MAXU, Math.max(0, n)) : M.units.length, negA = !enemy && n < 0;
     const L = [];
     for (let i = cnt - 1; i >= 0; i--) {
-      const u = enemy ? { ox: Math.cos(i * 2.399) * Math.sqrt(i) * 10, oy: Math.sin(i * 2.399) * Math.sqrt(i) * 4.5, ph: i } : M.units[i];
+      const u = enemy ? { ox: Math.cos(i * 2.399) * Math.sqrt(i) * 6.5, oy: Math.sin(i * 2.399) * Math.sqrt(i) * 3, ph: i } : M.units[i];
       if (u.born > now) continue;
-      const bob = Math.sin(now / 110 + u.ph) * 2, px = o.x + u.ox * s * 1.9, py = o.y + u.oy * s * 1.9 + bob * s;
-      const born = u.born ? Math.min(1, (now - u.born) / 260) : 1, r = 13 * s * (born < 1 ? .4 + .9 * born - .3 * born * born : 1);
+      const bob = Math.sin(now / 110 + u.ph) * 2, px = o.x + u.ox * s * 2.2, py = o.y + u.oy * s * 2.2 + bob * s;
+      const born = u.born ? Math.min(1, (now - u.born) / 260) : 1, r = 17 * s * (born < 1 ? .4 + .9 * born - .3 * born * born : 1);
       L.push([px, py, r]);
     }
     L.sort((a, b) => a[1] - b[1]);
@@ -346,14 +350,14 @@
       c.fillStyle = enemy ? "#c8463c" : negA ? "#e0675a" : "#e9c47e"; c.beginPath(); c.arc(px, py - r * 1.5, r * .72, 0, 7); c.fill();
     }
     // 軍の上の数（くぐった直後は大きく弾む）
-    const spread = Math.sqrt(Math.max(1, cnt)) * 10 * s * 1.9 * .45;
-    const top = o.y - spread - 13 * s * 4.4 + 13 * s * 1.2;
+    const spread = Math.sqrt(Math.max(1, cnt)) * 6.5 * s * 2.2 * .45;
+    const top = o.y - spread - 17 * s * 4.4 + 17 * s * 1.2;
     const bump = !enemy && M.bump ? Math.max(0, 1 - (now - M.bump) / 350) : 0;
     const fs = (enemy ? Math.max(15, 30 * s) : 30 * Math.min(1.25, W / 390)) * (1 + .45 * bump);
     // 自分の数は軍の足もと（門の額と重ならないように）、鬼の数は頭の上
-    const ly = enemy ? top - fs * .8 : o.y + spread + 13 * s * 1.2 + fs * .75;
+    const ly = enemy ? top - fs * .8 : o.y + spread + 17 * s * 1.2 + fs * .75;
     c.textAlign = "center"; c.textBaseline = "middle";
-    const label = enemy ? `鬼 ${Math.max(0, n)}` : (n < 0 ? `x = −${-n}` : `x = ${n}`);
+    const label = enemy ? `鬼 ${Math.max(0, n)}` : (M.S.ch >= 4 ? "x = " : "兵 ") + num(n);
     c.font = `800 ${fs}px ${FONT}`;
     const tw = c.measureText(label).width + fs * .9, rad = fs * .62;
     c.fillStyle = enemy ? "rgba(60,8,10,.88)" : negA ? "rgba(90,14,18,.92)" : "rgba(10,9,18,.88)";
@@ -366,7 +370,7 @@
   const I_SK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9M20 20V9M2.5 8h19M3 5.5h18"/><path d="M8 13h3M9.5 11.5v3M13.5 13h3"/></svg>';
   function hub() {
     let tot = 0; Object.values(G().stars).forEach(v => tot += v);
-    return `<button class="gm-item" id="gSushiki"><div class="gm-ico sk">${I_SK}</div><div class="grow"><div class="nm">数式ファイターズ</div><div class="ds">自分の軍勢の数を x として、左右の門の式から得な方を一瞬で選んで進むゲーム。正負の数から文字式まで、決まりを覚えるほど速く選べる</div></div><div class="gm-best"><span>星</span><b class="num">${tot}<small>/${5 * STAGES * 3}</small></b></div></button>`;
+    return `<button class="gm-item" id="gSushiki"><div class="gm-ico sk">${I_SK}</div><div class="grow"><div class="nm">数式ファイターズ</div><div class="ds">兵をひきいて大路を進み、左右の門に書かれた式から、兵が多くなる方を選んでくぐるゲーム。数だけの門から始まり、正負の数・累乗・文字式へと進む</div></div><div class="gm-best"><span>星</span><b class="num">${tot}<small>/${6 * STAGES * 3}</small></b></div></button>`;
   }
   function bindHub(r) { const b = $("#gSushiki", r); if (b) b.onclick = () => { SFX.play("pick"); BR.go("sushiki"); }; }
   function reg() {
