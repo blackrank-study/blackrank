@@ -612,7 +612,6 @@ div.gm.sk{padding:0}
 .sk-pr{margin-left:auto;padding:5px 12px;border-radius:99px;background:rgba(10,9,18,.8);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);font-size:15px;font-weight:800;color:#f2e9d8;flex:none}
 .sk-cw{position:relative;flex:1;min-height:420px;margin:0 -18px;overflow:hidden;border-radius:0}
 .sk-cw canvas{position:absolute;inset:0;display:block}
-.sk-tap{position:absolute;top:0;bottom:0;width:50%;touch-action:none;-webkit-tap-highlight-color:transparent}.sk-tap.l{left:0}.sk-tap.r{right:0}
 .sk-ft{text-align:center;font-size:12.5px;color:var(--mute);padding:8px 0 2px}
 .sk-wl .sk-w{display:block;padding:10px 0;border-top:1px solid rgba(255,255,255,.08)}
 .sk-wx{font-size:12px;color:var(--mute)}
@@ -621,3 +620,9 @@ div.gm.sk{padding:0}
 #gSushiki{background:linear-gradient(90deg,rgba(14,10,20,.96) 35%,rgba(14,10,20,.4)),url(../img/games/sk_hub.webp) 70% 50%/cover}
 body[data-route=sushiki] #gmBg{opacity:1;background:linear-gradient(180deg,rgba(6,8,20,.25) 0,rgba(6,8,20,.55) 25%,rgba(6,8,20,.92) 45%,#06081a 60%),url(../img/games/sk_hub.webp) 60% 0/auto 42% no-repeat,#06081a}
 body[data-route=sushiki]::before{opacity:0}
+/* v1.49.1 数式ファイターズ：遊ぶ画面は画面いっぱい（下の黒い余白をなくす）・見出しは暗い帯の上 */
+body[data-route=sushiki] .app.full{padding-bottom:0}
+div.gm.sk{min-height:0;margin:0 -18px}
+.sk .gm-top{padding:0 18px 8px;margin:0}
+.sk-cw{margin:0;min-height:0;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.sk-ft{position:absolute;left:0;right:0;bottom:calc(var(--sab) + 12px);pointer-events:none;font-size:13.5px;color:rgba(242,233,216,.7);text-shadow:0 1px 4px #000;transition:opacity .6s}
