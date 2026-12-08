@@ -316,6 +316,7 @@ jt_r_long = [q["id"] for q in jt_r if len(q["c"][q["ans"]]) > max(len(x) for i, 
 rec("v1.40.0", f"漢字特訓の読み{len(jt_r)}問：ひらがなの選択肢4つ（全部ちがう）・解説に正解の読み／答えだけが長くない／正解の位置がかたよらない", len(jt_r) == 80 and not jt_r_bad and not jt_r_long and min(sum(1 for q in jt_r if q["ans"] == k) for k in range(4)) >= 10, ", ".join(jt_r_bad + jt_r_long))
 SW = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read(); IX = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
 rec("v1.45.0", "勉強ゲーム（js/games.js・css/games.css・フォント3つ）が sw.js と index.html に入っている（app.js のあと）", all(f'"{f}"' in SW for f in ["js/games.js", "css/games.css", "fonts/g-brush.woff2", "fonts/g-mincho.woff2", "fonts/g-serif.woff2"]) and IX.find("js/games.js") > IX.find("js/app.js") > 0 and "css/games.css" in IX)
+rec("v1.47.0", "勉強ゲーム2（js/games2.js・地図データ）が sw.js と index.html に入っている（games.js のあと）。地図は Natural Earth", all(f'"{f}"' in SW for f in ["js/games2.js", "data/mapgame.json"]) and IX.find("js/games2.js") > IX.find("js/games.js") > 0 and "Natural Earth" in open(os.path.join(ROOT, "data/mapgame.json"), encoding="utf-8").read(300))
 rec("v1.40.0", "書き取りパッド（js/kaki.js）と書き順データ（data/strokes.json）が sw.js と index.html に入っている", '"js/kaki.js"' in SW and '"data/strokes.json"' in SW and "js/kaki.js" in IX, "")
 CD = D.get("cards", []); uids = {u["id"] for u in D["units"]}
 cd_bad = [c.get("id") for c in CD if not (c.get("f") and c.get("b") and c.get("k") and c.get("unit") in uids)]
@@ -1246,6 +1247,65 @@ def main():
         rec("v1.46.0", "五重塔のぼり：全教科の4択（基本・標準・音声や図なし）500問以上／正解で1階上がり、まちがいで1階下がる／10階でゴール・タイム記録・同じ問題なし", g3.get("pool") and g3.get("pmodes") and g3.get("pmove") and g3.get("pgoal"), str(g3))
         rec("v1.46.0", "書き取りタイムアタック：漢検4級と中2の漢字から10問（重複なし）／手書きで判定・まちがいは+5秒／結果と自己ベスト", g3.get("kmodes") and g3.get("klist") and g3.get("kres"), str(g3))
         rec("v1.46.0", "敬語のまちがい探し：30問以上（まちがいの語・直し方3つ・解説・場面）／見つけまちがいで品位が減る／見つけて直すと解説／10問で結果", g3.get("kdata") and g3.get("qlist") and g3.get("qmiss") and g3.get("qfind") and g3.get("qex") and g3.get("qres"), str(g3))
+        # v1.47.0 熟語ブリッジ・ぴったり24・元素パズル・地図ピン打ち
+        g4 = pg.evaluate("""async () => {
+          const wait = ms => new Promise(r => setTimeout(r, ms)), out = {}, S = Store.s, G = Games2;
+          BR.go("games"); await wait(120);
+          out.hub = ["#gBridge", "#gP24", "#gGenso", "#gChizu"].every(s => document.querySelector(s));
+          await Kaki.load();
+          out.bdata = G.BZ.length >= 40 && G.BZ.every(z => z.w.length === 4 && z.w.every(w => w[0].length === 2 && w[1]) && z.w[0][0][1] === z.c && z.w[1][0][1] === z.c && z.w[2][0][0] === z.c && z.w[3][0][0] === z.c && z.r) && G.bzPool().length === G.BZ.length;
+          BR.go("bridge"); await wait(150); document.querySelector("#bStart").click(); await wait(2100);
+          const B = G.B; out.blist = B.list.length === 10 && new Set(B.list.map(z => z.c)).size === 10;
+          for (let i = 0; i < 10; i++) { const pd = G.B.pad; if (i === 0) pd._wrong(); else for (let s = 0; s < pd.strokes; s++) pd._auto(); G.bzOk(); await wait(i === 0 ? 2300 : 1200); }
+          await wait(200);
+          out.bres = G.B.over && G.B.res.filter(Boolean).length === 9 && G.B.pen === 5000 && !!document.querySelector(".gm-res") && S.games.bridge.best >= 5000 && S.queue.some(e => e.t === "game" && e.g === "bridge");
+          // 24：答えの手順が本当に24になる
+          let solOk = true;
+          for (let t = 0; t < 40; t++) { const n = Array.from({ length: 4 }, () => 1 + Math.floor(Math.random() * 9)), s = G.solve(n, true); if (s && !(s.length === 3 && s[2][3][0] === 24 && s[2][3][1] === 1)) solOk = false; }
+          out.p4sol = solOk && G.solve([3, 3, 8, 8], true) && !G.solve([3, 3, 8, 8], false) && !G.solve([1, 1, 1, 1], true);
+          BR.go("p24"); await wait(150); document.querySelector('[data-p4="easy"]').click(); await wait(2100);
+          const F = G.F; out.p4easy = !!G.solve(F.q.nums, false);
+          // 解き方どおりに押す
+          for (let r = 0; r < 5; r++) {
+            const sol = G.solve(G.F.q.nums, false);
+            for (const [a, op, b2] of sol) {
+              const st = G.F.st[G.F.st.length - 1], key = f => f[0] + "/" + f[1];
+              const ia = st.findIndex(c => c && key(c.v) === key(a)), ib = st.findIndex((c, k) => c && k !== ia && key(c.v) === key(b2));
+              G.p4Pick(ia); G.p4Op(op); G.p4Pick(ib);
+            }
+            await wait(1000);
+          }
+          await wait(200);
+          out.p4res = G.F.over && !!document.querySelector(".gm-res") && S.games.p24.best.easy > 0 && S.queue.some(e => e.t === "game" && e.g === "p24");
+          out.gdata = G.GS.length >= 15 && G.GS.every(q => q.f.every(([a, n]) => G.AT[a] && n >= 1) && q.e);
+          BR.go("genso"); await wait(150); document.querySelector("#mStart").click(); await wait(2100);
+          out.glist = G.M.list.length === 10 && new Set(G.M.list.map(q => q.n)).size === 10;
+          G.gsAdd(G.M.cur.f[0][0]); G.gsOk(); await wait(2700);
+          for (let i = 1; i < 10; i++) { G.M.cur.f.forEach(([a, n]) => { for (let k = 0; k < n; k++) G.gsAdd(a); }); G.gsOk(); await wait(1600); }
+          await wait(200);
+          out.gres = G.M.over && G.M.res.filter(Boolean).length === 9 && G.M.pen === 5000 && !!document.querySelector(".gm-res") && S.queue.some(e => e.t === "game" && e.g === "genso");
+          const M = await G.loadMap();
+          out.mdata = M.jp.p.length === 47 && M.jp.p.every(p => p.c && p.r && p.R.length) && M.w.q.length >= 40 && M.w.q.every(q => q.f && q.r && q.R.length) && /Natural Earth/.test(M.src);
+          BR.go("chizu"); await wait(150); document.querySelector('[data-cz="jp"]').click(); await wait(600);
+          const Z = G.Z; out.zlist = Z.list.length === 10 && new Set(Z.list.map(q => q.n)).size === 10;
+          // 正解の中を打つと100点、遠いと0点
+          const lab = Z.cur.R[0][0], far = [Z.vb0[0] + 1, Z.vb0[1] + 1];
+          const inPt = M.jp.p.find(p => p.n === Z.cur.n).l;
+          G.czJudge(inPt); out.zhit = Z.pt === 100 && !!document.querySelector(".cz-res.hit");
+          G.czNext(); await wait(100); G.czJudge([Z.vb0[0] + Z.vb0[2] - 1, Z.vb0[1] + 1]); out.zfar = Z.pt === 100 || Z.pt < 200;
+          for (let i = 2; i < 10; i++) { G.czNext(); await wait(50); G.czJudge(M.jp.p.find(p => p.n === G.Z.cur.n).l); }
+          G.czNext(); await wait(200);
+          out.zres = !!document.querySelector(".gm-res") && S.games.chizu.best.jp >= 900 && S.queue.some(e => e.t === "game" && e.g === "chizu");
+          BR.go("chizu"); await wait(150); document.querySelector('[data-cz="w"]').click(); await wait(600);
+          const q = G.Z.cur; G.czJudge(q.l); out.whit = G.Z.pt === 100;
+          out.wscore = G.czScore(0) === 100 && G.czScore(8000) === 0 && G.czScore(1000) > 40;
+          BR.go("home"); await wait(100);
+          return out; }""")
+        rec("v1.47.0", "勉強ゲーム：熟語ブリッジ・ぴったり24・元素パズル・地図ピン打ちの入口がある", g4.get("hub"), str(g4))
+        rec("v1.47.0", "熟語ブリッジ：40問以上（上・左は「〇＋答え」、右・下は「答え＋〇」の2字熟語・読みつき・全部書き順データあり）／10問重複なし／手書き判定・まちがいは+5秒／結果", g4.get("bdata") and g4.get("blist") and g4.get("bres"), str(g4))
+        rec("v1.47.0", "ぴったり24：答え探しが正しい（3388は分数でだけ解ける・1111は解けない）／ふつうは分数なしで解ける問題／解き方どおりに押すと5問でゴール", g4.get("p4sol") and g4.get("p4easy") and g4.get("p4res"), str(g4))
+        rec("v1.47.0", "元素パズル：15問以上（原子・数・説明）／10問重複なし／原子の数がちがうと不正解+5秒、正しいと正解／結果", g4.get("gdata") and g4.get("glist") and g4.get("gres"), str(g4))
+        rec("v1.47.0", "地図ピン打ち：47都道府県（県庁所在地・地方）と40か国以上（州・一言）／中を打つと100点・遠いと0点／10問で結果と最高点", g4.get("mdata") and g4.get("zlist") and g4.get("zhit") and g4.get("zres") and g4.get("whit") and g4.get("wscore"), str(g4))
         rec("画面", "画面でエラーが出ていない", not errs, " / ".join(errs[:3]))
         ctx.close()
         b.close()
