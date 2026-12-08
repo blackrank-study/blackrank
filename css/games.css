@@ -543,3 +543,14 @@ body[data-route=chizu] #gmBg{background:linear-gradient(180deg,rgba(8,14,42,.3) 
 .gs-tal em{font-style:normal;font-weight:800}
 .gs-q b.r{font-size:22px;line-height:1.35}
 .gs-ans small{display:block;font-family:var(--jp);font-size:12px;color:#ff9a8a}
+/* v1.47.1 ゲーム一覧のカードを、活用練習・年表ならべと同じ見た目（左は暗く、右にそのゲームの絵）にそろえる */
+#gPagoda,#gKakita,#gKeigo,#gBridge,#gP24,#gGenso,#gChizu{box-shadow:0 4px 0 #050508,inset 0 0 0 1px rgba(233,196,126,.18)}
+#gPagoda{background:linear-gradient(90deg,rgba(8,10,24,.95) 35%,rgba(8,10,24,.45)),url(../img/games/pagoda_bg.webp) 50% 30%/cover}
+#gKakita{background:linear-gradient(90deg,rgba(20,12,7,.95) 35%,rgba(20,12,7,.45)),url(../img/games/kaki_bg.webp) 50% 50%/cover}
+#gKeigo{background:linear-gradient(90deg,rgba(14,8,18,.95) 35%,rgba(14,8,18,.45)),url(../img/games/keigo_bg.webp) 50% 40%/cover}
+#gBridge{background:linear-gradient(90deg,rgba(6,12,20,.95) 35%,rgba(6,12,20,.45)),url(../img/games/bridge_bg.webp) 60% 30%/cover}
+#gP24{background:linear-gradient(90deg,rgba(12,12,16,.95) 35%,rgba(12,12,16,.45)),url(../img/games/p24_bg.webp) 60% 60%/cover}
+#gGenso{background:linear-gradient(90deg,rgba(4,12,12,.95) 35%,rgba(4,12,12,.45)),url(../img/games/genso_bg.webp) 30% 40%/cover}
+#gChizu{background:linear-gradient(90deg,rgba(8,12,36,.95) 35%,rgba(8,12,36,.45)),url(../img/games/chizu_bg.webp) 50% 40%/cover}
+#gPagoda .nm,#gKakita .nm,#gKeigo .nm,#gBridge .nm,#gP24 .nm,#gGenso .nm,#gChizu .nm{color:var(--gofun)}
+#gPagoda .ds,#gKakita .ds,#gKeigo .ds,#gBridge .ds,#gP24 .ds,#gGenso .ds,#gChizu .ds{color:#cfc4b0}
