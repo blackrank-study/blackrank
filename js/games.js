@@ -824,6 +824,7 @@
       <div class="kg-ex" id="qE"></div>
       <div class="kg-foot" id="qF"></div>
       ${IMG.hakase ? '<img class="kg-hk-s" id="qH" src="img/games/hakase.webp" alt="" width="512" height="512">' : ""}
+      <div class="kg-bub" id="qB">無礼であるぞ</div>
     </div>`;
   }
   function kgLamps() { $("#qL", Q.root).innerHTML = `<span>品位</span>` + Array.from({ length: 5 }, (_, i) => `<i class="${i < Q.life ? "" : "off"}"></i>`).join(""); }
@@ -839,7 +840,7 @@
     $$(".kg-tk", Q.root).forEach(b => b.onclick = () => kgFind(+b.dataset.i, b));
     kgHakase("");
   }
-  function kgHakase(mood) { const h = $("#qH", Q.root); if (!h) return; h.classList.remove("pop", "frown"); void h.offsetWidth; if (mood) h.classList.add(mood === "frown" ? "frown" : "pop"); }
+  function kgHakase(mood) { const h = $("#qH", Q.root); if (!h) return; h.src = `img/games/${mood === "frown" ? "hakase_angry" : "hakase"}.webp`; h.classList.remove("pop", "frown"); void h.offsetWidth; if (mood) h.classList.add(mood === "frown" ? "frown" : "pop"); const b = $("#qB", Q.root); if (b) { b.classList.toggle("on", mood === "frown"); } }
   function kgLose(el) {
     Q.life--; Q.bad = true; kgLamps(); SFX.play("ng"); kgHakase("frown");
     if (el) { el.classList.add("shake"); setTimeout(() => el.classList.remove("shake"), 300); }

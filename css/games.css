@@ -383,5 +383,7 @@ body[data-route=keigo] #gmBg{background:linear-gradient(180deg,rgba(14,8,18,.65)
 .pg-tower{filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
 .kt-q{text-shadow:0 2px 8px rgba(0,0,0,.8)}
 .kg-hk{width:150px}
-.kg-hk-s.frown{animation:hkNo .45s ease;filter:drop-shadow(0 6px 12px rgba(0,0,0,.6)) saturate(.7) brightness(.85)}
+.kg-hk-s.frown{animation:hkNo .45s ease}
 @keyframes hkNo{20%,60%{transform:rotate(-6deg)}40%,80%{transform:rotate(6deg)}}
+.kg-bub{position:fixed;right:max(96px,calc(50vw - 144px));bottom:calc(var(--sab) + 150px);z-index:4;font-family:var(--mincho);font-weight:800;font-size:14px;color:#1f1712;background:#f3ead8;padding:6px 12px;border-radius:12px 12px 2px 12px;box-shadow:0 6px 14px rgba(0,0,0,.5);opacity:0;transform:scale(.6);transform-origin:right bottom;transition:.2s var(--spring);pointer-events:none}
+.kg-bub.on{opacity:1;transform:none}
