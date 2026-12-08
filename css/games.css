@@ -23,7 +23,7 @@ body[data-route=emaki] #gmBg i{background:radial-gradient(90px 90px at 0% 0%,rgb
 @keyframes lamp{0%,100%{opacity:.85;transform:scale(1)}40%{opacity:1;transform:scale(1.03)}70%{opacity:.75}}
 
 /* 共通 */
-div.gm{position:relative;min-height:calc(100dvh - var(--sat) - 40px);display:flex;flex-direction:column}
+div.gm{position:relative;min-height:calc(100dvh - var(--sat) - var(--sab) - 40px);display:flex;flex-direction:column}
 .gm-top{display:flex;align-items:center;gap:12px;min-height:48px;margin-bottom:10px}
 .gm-x{width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.06);color:var(--sub);display:grid;place-items:center;flex:none;cursor:pointer}
 .gm-x:active{transform:scale(.92)}
@@ -584,3 +584,6 @@ body[data-route=chizu] #gmBg{background:linear-gradient(180deg,rgba(8,14,42,.3) 
 .kg-scene b{font-size:17px;line-height:1.45;color:#fff}
 div.gm.kg{padding-bottom:230px}
 .gm-top>div:not([class]){min-width:0;overflow:hidden}.pg-time,.gm-qn{flex:none}
+
+/* v1.48.4 ゲーム画面は画面ぴったり（下に余りが出てスクロールし、上がステータスバーの下にもぐってもやがかかっていた） */
+.app.full:has(> .screen > div.gm){padding-bottom:calc(var(--sab) + 16px)}
