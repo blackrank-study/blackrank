@@ -16,7 +16,7 @@ BLACK RANK 公開前チェック（v1.10.0〜）
                ・出し直しは1レッスン最大40%（5問なら2問）・出し直しには「前にまちがえた」印
                ・出し直し待ちの問題が「新しい問題」として出ない
                ・同じ日に同じ問題が新しい問題として2回出ない（その単元の問題が足りないときを除く）
-  4. ポイント    まちがいは0pt／完了ボーナスは正解率60%以上のときだけ
+  4. ポイント    まちがいは0pt／完了ボーナスは正解率80%以上のときだけ
   5. 画面        ホーム・マップ・ニガテ・ショップ・ランク・レッスン を開いてエラーが出ないか／出し直しのお知らせが出るか
                リスニング（v1.12.0）：音声ボタンが出る／「文字で見る」はヒント2あつかい
   6. 新しい形（v1.13.0）
@@ -466,7 +466,7 @@ async ({ subj, acc, days, seed }) => {
   const unitOf = id => D.questions.find(q => q.id === id).unit;
   const subjOfUnit = u => (D.units.find(x => x.id === u) || {}).subject || "math";
   const st = { lessons: 0, qs: 0, subjMix: [], unitMix: [], dupInLesson: [], reviewOver: [], reviewNoMark: [], dueAsNew: [], sameDayNew: [], sameDayNewExhausted: 0,
-               wrongPts: [], bonusBad: [], shortLesson: [], reviewsShown: 0, err: [] };
+               wrongPts: [], bonusBad: [], capOver: [], shortLesson: [], reviewsShown: 0, err: [] };
   for (let day = 0; day < days; day++) {
     const t = Engine.today(); const newToday = {};
     const kinds = ["auto", "auto", rnd() < 0.5 ? "unit" : "auto", rnd() < 0.3 ? "review" : null, rnd() < 0.25 ? "theme" : null].filter(Boolean);
@@ -507,18 +507,21 @@ async ({ subj, acc, days, seed }) => {
           if (!last.ok && last.pts !== 0) st.wrongPts.push(`${q.id} ${last.pts}pt`);
           st.qs++;
         }
+        const capLeft = Engine.dayLeft();
         Engine.finish(sess);
         st.lessons++;
         if (!sess.reviewOnly && !sess.theme && sess.results.length < sess.size) st.shortLesson.push(`${t} ${sess.unit} ${sess.results.length}/${sess.size}`);
         if (!sess.reviewOnly && sess.award && sess.results.length >= sess.size) {
           const okN = sess.results.filter(r => r.ok).length, need = Math.ceil(sess.size * BR_CONFIG.POINTS.bonusPass);
-          const shouldBonus = okN >= need;
+          const shouldBonus = okN >= need && capLeft > 0; // v1.48.0 1日の上限に届いていたらボーナスなし
           if (shouldBonus !== (sess.bonus > 0)) st.bonusBad.push(`${t} ok${okN}/${sess.size} bonus${sess.bonus}`);
         }
       } catch (e) { st.err.push(String(e && e.stack || e).slice(0, 300)); }
     }
+    { const dd = S.days[t] || {}; if ((dd.capPts || 0) > BR_CONFIG.POINTS.dayMax) st.capOver.push(`${t} ${dd.capPts}pt`); }
     Engine._shift(1);
   }
+  st.earned = S.points.earned;
   return st;
 }
 """
@@ -586,7 +589,22 @@ def main():
         rec("出題ルール", f"同じ日に同じ問題が新しい問題として2回出ない（問題が足りないときの{ex}回を除く）", not agg("sameDayNew"), " / ".join(agg("sameDayNew")[:5]))
         rec("出題ルール", "ふつうのレッスンが途中で問題切れにならない", not agg("shortLesson"), " / ".join(agg("shortLesson")[:5]))
         rec("ポイント", "まちがえた問題は 0pt", not agg("wrongPts"), " / ".join(agg("wrongPts")[:5]))
-        rec("ポイント", "完了ボーナスは正解率60%以上のときだけ", not agg("bonusBad"), " / ".join(agg("bonusBad")[:5]))
+        rec("ポイント", "完了ボーナスは正解率80%以上のときだけ（1日の上限まで）", not agg("bonusBad"), " / ".join(agg("bonusBad")[:5]))
+        rec("v1.48.0", "ポイントは1日の上限（POINTS.dayMax）をこえない", not agg("capOver"), " / ".join(agg("capOver")[:5]))
+        print("  （参考）30日でたまるpt：" + " ".join(f"{s}{int(a*100)}%={st.get('earned')}" for (s, a), st in tot.items()))
+        # v1.48.0 英検・漢検は1.5倍／上限をこえた分は入らない
+        ctx, pg, errs = page()
+        fx = pg.evaluate("""() => {
+          const out = {}; const S = Store.s;
+          out.mulE = Engine.focusMul("eiken-p2-vocab") === 1.5 && Engine.focusMul("kk4-1") === 1.5 && Engine.focusMul("e2-compare") === 1;
+          const d = S.days[Engine.today()] = S.days[Engine.today()] || { q: 0, ok: 0, pts: 0, lessons: 0, sec: 0 };
+          d.capPts = BR_CONFIG.POINTS.dayMax - 4; const p0 = S.points.earned;
+          const sess = Engine.newSession("eiken-p2-vocab"); let it, n = 0;
+          while ((it = Engine.pick(sess)) && n < 5) { Engine.answer(sess, it, __right(it.q), 0); n++; }
+          out.capped = S.points.earned - p0 === 4 && Engine.dayLeft() === 0;
+          return out; }""")
+        ctx.close()
+        rec("v1.48.0", "英検・漢検の単元は1.5倍（ほかは1倍）／1日の上限で止まる", fx.get("mulE") and fx.get("capped"), str(fx))
 
         # ---------- 5. 画面 ----------
         ctx, pg, errs = page()
@@ -740,7 +758,7 @@ def main():
           BR.go("home"); await wait(100); return out; }""")
         rec("v1.17.0", "思い出しカード：単元の画面から開けて、めくると答えと3つのボタンが出る", cd.get("entry") and cd.get("front") and cd.get("done") and cd.get("n") == 10, str(cd))
         rec("v1.17.0", "思い出しカード：わすれた→明日、おぼえてた→1週間後にまた出る", cd.get("ng") and cd.get("ok"), str(cd))
-        rec("v1.17.0", "思い出しカード：ptは1日10枚まで（つづけても増えない）・2回目は新しいカード", cd.get("pts") == 10 and cd.get("pts2") == 0 and cd.get("newCards") == 20, str(cd))
+        rec("v1.17.0", "思い出しカード：ptは1日3枚まで（v1.48.0〜。つづけても増えない）・2回目は新しいカード", cd.get("pts") == 3 and cd.get("pts2") == 0 and cd.get("newCards") == 20, str(cd))
         # v1.18.0 地理の島：開ける・カードの入口がある・カードは地理だけ
         gj = pg.evaluate("""async () => { const wait = ms => new Promise(r => setTimeout(r, ms)), out = {}, U = "g2-japan";
           Store.s.settings.subj = "soc"; BR.go("unit", U); await wait(100);
