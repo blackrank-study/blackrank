@@ -1706,7 +1706,8 @@
         <div class="card wallet corner"><div class="k">POINTS</div><div class="big num" style="margin-top:8px"><span id="wb">${fmt(w.balance)}</span><small>pt</small></div>
         <div class="sub" style="font-size:13px;margin-top:6px">100pt ＝ 100円 ・ 今月あと ${fmt(Math.max(0, yenLeft))}円まで交換できる</div>
         <div class="meter ok" style="margin-top:12px"><i style="width:${Math.min(100, w.month / w.cap * 100)}%"></i></div>
-        ${w.held ? `<div class="note" style="margin-top:8px">承認待ち ${fmt(w.held)}pt</div>` : ""}</div>
+        ${w.held ? `<div class="note" style="margin-top:8px">承認待ち ${fmt(w.held)}pt</div>` : ""}
+        <div class="note" style="margin-top:8px">今日はあと ${fmt(Engine.dayLeft())}pt もらえる（1日 ${C.POINTS.dayMax}pt まで）。英検・漢検の単元は ${C.POINTS.focus}倍</div></div>
         <div class="card ticket-card" style="margin-top:14px"><div class="gift"><div class="gift-logo tk">${IC.ticket}</div><div class="grow"><h3>おやすみチケット</h3><div class="sub" style="font-size:12px;line-height:1.6">ノルマができなかった日に自動で使われて、連続記録と宝石を守る（最大${C.TICKET.max}枚）</div></div></div>
           <div class="row between" style="margin-top:12px"><span class="num" style="font-weight:700">持っている ${S.tickets.have} / ${C.TICKET.max}枚</span><button class="btn sm inline" id="buyTk" ${S.tickets.have >= C.TICKET.max || w.balance < C.TICKET.price ? "disabled" : ""}>${fmt(C.TICKET.price)}pt で買う</button></div></div>
         <div class="stack" style="margin-top:14px">${C.GIFTS.map(g => `<div class="card"><div class="gift"><div class="gift-logo${g.id === "SHEIN" ? " alt" : ""}">${g.name}</div><div><h3>${g.name} ギフトカード</h3><div class="sub" style="font-size:12px">親が承認したら、コードをもらえます</div></div></div>
