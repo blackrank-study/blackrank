@@ -83,7 +83,7 @@
   /* ---------- ステージを作る ---------- */
   // 2つの門の結果に、はっきり差があり、数が大きくなりすぎない組だけを出す
   function makeStage(ch, st) {
-    const nG = 5 + Math.min(3, Math.floor(st / 2)) + (st === STAGES ? 1 : 0);
+    const nG = [0, 3, 4, 5, 5, 6, 7][st];
     const minGap = st <= 2 ? 6 : st <= 4 ? 4 : 2;
     for (let tries = 0; tries < 400; tries++) {
       let x = ch === 2 || ch === 5 ? (Math.random() < .35 ? -rnd(3, 6) : rnd(4, 9)) : rnd(6, 14); if (ch === 1 && Math.random() < .25) x = -rnd(4, 9);
@@ -105,7 +105,7 @@
       }
       if (fail || x < 8) continue;
       const enemy = Math.max(3, Math.round(x * (st === STAGES ? .72 : .5 + st * .03)));
-      return { ch, st, start, gates, best: x, enemy, speed: (st === STAGES ? 1.25 : 1 + st * .04) * (ch === 5 ? 1.1 : 1) };
+      return { ch, st, start, gates, best: x, enemy, speed: (st === STAGES ? 1.2 : .9 + st * .05) * (ch === 5 ? 1.08 : 1) };
     }
     return makeStage(ch, st);
   }
@@ -120,7 +120,7 @@
     return `<div class="gm sk-intro">
       <div class="gm-top"><button class="gm-x" id="gx" aria-label="もどる">${BACK}</button><div><div class="k en sub gm-kick">FORMULA MARCH</div><div class="gm-ttl">数式ファイターズ</div></div><div class="gm-qn num">★ ${tot}</div></div>
       <div class="card gm-rules"><div class="gm-rules-h">遊び方</div>
-        <div>自分の軍勢の数が <b>x</b> です。大路を進むと、左右に式の書かれた門が出てきます。画面の左か右をタップして、得な方（x が大きくなる方）の門をくぐってください。</div>
+        <div>自分の軍勢の数が <b>x</b> です。大路を進むと、左右に式の書かれた門が出てきます。画面に指を置いて左右にすべらせると、軍がついてきます。得な方（x が大きくなる方）の門へ軍を寄せてくぐってください。左右をタップしても寄せられます。</div>
         <div>全部を計算しなくても、決まりを知っていれば比べるだけで分かる門が出ます。最後に鬼の軍勢とぶつかり、こちらが多ければ勝ちです。</div>
         <div>星は3つ。勝つと1つ、損な門が1回以下なら2つ、全部得な門を選べば3つです。終わったあと、損した門は「なぜこっちが得か」を見られます。</div></div>
       <div class="sk-chs">${[1, 2, 3, 4, 5].map(c => `<div class="sk-ch${open(c, 1) ? "" : " lock"}"><div class="sk-ch-h"><b>${KN[c]}の巻</b><span>${RULE[c].nm}</span></div>
@@ -130,37 +130,41 @@
   }
 
   /* ---------- 遊ぶ ---------- */
+  // v1.50: カメラを軍のすぐ後ろへ。軍は道のまん中を走り、指ですべらせて左右へ寄せる。式は門の額に大きく
   let M = null;
   function playHTML() {
     return `<div class="gm sk">
       <div class="gm-top"><button class="gm-x" id="gx" aria-label="やめる">${X}</button><div class="sk-hd"><div class="k en sub gm-kick">${KN[M.S.ch]}の巻 ・ ${M.S.st === STAGES ? "大将戦" : "第" + KN[M.S.st] + "陣"}</div><div class="sk-en">鬼の軍勢 <b class="num">${M.S.enemy}</b></div></div><div class="sk-pr num" id="kPr"></div></div>
-      <div class="sk-cw" id="kCw"><canvas id="kCv"></canvas><div class="sk-tap l"></div><div class="sk-tap r"></div></div>
-      <div class="sk-ft" id="kFt"><span>左右をタップして門をえらぶ</span></div>
+      <div class="sk-cw" id="kCw"><canvas id="kCv"></canvas><div class="sk-ft" id="kFt"><span>指を左右にすべらせて、得な門へ軍を寄せる</span></div></div>
     </div>`;
   }
-  // 遠近：z=0 が自分、z=ZF が地平線
-  const ZF = 1000, D = 260;
+  // 遠近：z=0 が自分、z=ZF が地平線。HY＝地平線の高さ、BY＝自分の足もと
+  const ZF = 1500, D = 430, HY = .40, BY = .80, LW = .25;
   function proj(W, H, z, lane) {
-    const hy = IMG.sk_bg ? H * .553 : H * .16, by = IMG.sk_bg ? H * .97 : H * .86, sc = D / (D + z);
-    return { y: hy + (by - hy) * sc, x: W / 2 + lane * W * (IMG.sk_bg ? .3 : .26) * sc, s: sc };
+    const hy = H * HY, by = H * BY - (M && M.sab || 0) * .5, sc = D / (D + z);
+    return { y: hy + (by - hy) * sc, x: W / 2 + lane * W * LW * sc, s: sc };
   }
+  const GAP = 760, FIRST = 1050, V0 = 215;
   function start(screen, ch, st) {
     const S = makeStage(ch, st); loadImgs();
-    M = { S, x: S.start, lane: -1, laneX: -1, gi: 0, gz: 0, over: false, picks: [], phase: "march", t0: 0, pops: [], units: [], last: 0, enemyZ: 0, battle: null };
+    M = { S, x: S.start, px: 0, tx: 0, side: 0, gi: 0, over: false, picks: [], phase: "march", t0: 0, pops: [], units: [], last: 0, enemyZ: 0, battle: null, bump: 0, flash: null, msg: null };
     screen.innerHTML = playHTML(); window.scrollTo(0, 0); M.root = screen.firstElementChild;
     $("#gx", M.root).onclick = () => { M.over = true; BR.go("sushiki"); };
     const cv = $("#kCv", M.root), cw = $("#kCw", M.root);
-    const fit = () => { const r = cw.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); cv.width = r.width * dpr; cv.height = r.height * dpr; cv.style.width = r.width + "px"; cv.style.height = r.height + "px"; M.dpr = dpr; M.W = r.width; M.H = r.height; };
+    const fit = () => { M.root.style.height = Math.max(420, innerHeight - M.root.getBoundingClientRect().top - scrollY) + "px"; const r = cw.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); cv.width = r.width * dpr; cv.height = r.height * dpr; cv.style.width = r.width + "px"; cv.style.height = r.height + "px"; M.dpr = dpr; M.W = r.width; M.H = r.height; const pr = document.createElement("div"); pr.style.cssText = "position:fixed;height:var(--sab);width:1px"; document.body.appendChild(pr); M.sab = pr.offsetHeight || 0; pr.remove(); };
     fit(); M.fit = fit; addEventListener("resize", fit);
     M.ctx = cv.getContext("2d");
-    const choose = lane => { if (M.phase !== "march") return; if (M.lane !== lane) { M.lane = lane; SFX.play("key"); } };
-    $(".sk-tap.l", M.root).addEventListener("pointerdown", e => { e.preventDefault(); choose(-1); });
-    $(".sk-tap.r", M.root).addEventListener("pointerdown", e => { e.preventDefault(); choose(1); });
-    M.onKey = e => { if (e.key === "ArrowLeft") choose(-1); if (e.key === "ArrowRight") choose(1); };
+    // 操作：指を置いたまま左右にすべらせると軍がついてくる。軽くタップしたら、その側へ寄る
+    let drag = null;
+    const setT = v => { const nv = Math.max(-1, Math.min(1, v)); const ns = nv < -.08 ? -1 : nv > .08 ? 1 : 0; if (ns && ns !== M.side) SFX.play("key"); if (ns) M.side = ns; M.tx = nv; };
+    cw.addEventListener("pointerdown", e => { if (M.phase !== "march") return; e.preventDefault(); drag = { x0: e.clientX, p0: M.tx, moved: false, id: e.pointerId }; try { cw.setPointerCapture(e.pointerId); } catch (_) {} });
+    cw.addEventListener("pointermove", e => { if (!drag || M.phase !== "march") return; const dx = e.clientX - drag.x0; if (Math.abs(dx) > 8) drag.moved = true; if (drag.moved) setT(drag.p0 + dx / (M.W * .3)); });
+    const up = e => { if (!drag) return; if (!drag.moved && M.phase === "march") { const r = cw.getBoundingClientRect(); setT(e.clientX - r.left < r.width / 2 ? -.75 : .75); } drag = null; };
+    cw.addEventListener("pointerup", up); cw.addEventListener("pointercancel", () => drag = null);
+    M.onKey = e => { if (M.phase !== "march") return; if (e.key === "ArrowLeft") setT(-.75); if (e.key === "ArrowRight") setT(.75); };
     document.addEventListener("keydown", M.onKey);
-    // 門の間かく：最初の門は少し遠くから
-    M.S.gates.forEach((g, i) => g.z = 700 + i * 620);
-    M.enemyZ = 700 + M.S.gates.length * 620 + 200;
+    M.S.gates.forEach((g, i) => g.z = FIRST + i * GAP);
+    M.enemyZ = FIRST + M.S.gates.length * GAP + 300;
     syncUnits(true);
     M.t0 = performance.now(); M.last = M.t0;
     const loop = t => { if (M.over || !alive(M.root)) { cleanup(); return; } step(Math.min(50, t - M.last) / 1000); M.last = t; draw(); M.raf = requestAnimationFrame(loop); };
@@ -168,41 +172,49 @@
     SFX.play("whoosh");
   }
   function cleanup() { if (!M) return; cancelAnimationFrame(M.raf); removeEventListener("resize", M.fit); document.removeEventListener("keydown", M.onKey); }
-  // 画面に出す兵の数（最大 80 人。それ以上は数字で）
+  // 画面に出す兵の数（最大 60 人。それ以上は数字で）
+  const MAXU = 60;
   function syncUnits(init) {
-    const n = Math.min(80, Math.abs(M.x)), u = M.units;
-    while (u.length < n) { const k = u.length, a = k * 2.399, r = Math.sqrt(k) * 9; u.push({ ox: Math.cos(a) * r, oy: Math.sin(a) * r * .32 - r * .5, born: init ? 0 : performance.now(), ph: Math.random() * 6 }); }
-    while (u.length > n) { const d = u.pop(); M.pops.push({ x: d.ox, y: d.oy, t: performance.now(), dead: true }); }
+    const n = Math.min(MAXU, Math.abs(M.x)), u = M.units, now = performance.now();
+    while (u.length < n) { const k = u.length, a = k * 2.399, r = Math.sqrt(k) * 10; u.push({ ox: Math.cos(a) * r, oy: Math.sin(a) * r * .45, born: init ? 0 : now + Math.random() * 180, ph: Math.random() * 6 }); }
+    while (u.length > n) { const d = u.pop(); M.pops.push({ x: d.ox, y: d.oy, t: now, dead: true }); }
   }
   function step(dt) {
-    const S = M.S, v = 330 * S.speed;
-    M.laneX += (M.lane - M.laneX) * Math.min(1, dt * 12);
+    const S = M.S, v = V0 * S.speed;
+    M.px += (M.tx - M.px) * Math.min(1, dt * 10);
     if (M.phase === "march") {
       S.gates.forEach(g => g.z -= v * dt); M.enemyZ -= v * dt;
       const g = S.gates[M.gi];
       if (g && g.z <= 0) passGate(g);
-      $("#kPr", M.root).textContent = `${Math.min(M.gi + 1, S.gates.length)} / ${S.gates.length}`;
-      if (M.gi >= S.gates.length && M.enemyZ <= 120) startBattle();
+      $("#kPr", M.root).textContent = `門 ${Math.min(M.gi + 1, S.gates.length)} / ${S.gates.length}`;
+      if (M.gi >= S.gates.length && M.enemyZ <= 280) startBattle();
     } else if (M.phase === "battle") {
-      const b = M.battle; b.acc += dt * Math.max(8, Math.min(60, (Math.abs(M.x) + b.e) / 1.6));
+      const b = M.battle; b.acc += dt * Math.max(6, Math.min(45, (Math.abs(M.x) + b.e) / 2));
       while (b.acc >= 1 && M.x > 0 && b.e > 0) { b.acc--; M.x--; b.e--; syncUnits(); if (Math.random() < .25) SFX.play("tap"); }
-      if (M.x <= 0 || b.e <= 0) { M.phase = "end"; setTimeout(() => finish(), 700); }
+      if (M.x <= 0 || b.e <= 0) { M.phase = "end"; setTimeout(() => finish(), 900); }
     }
   }
   function passGate(g) {
-    const take = M.lane < 0 ? g.L : g.R, other = M.lane < 0 ? g.R : g.L;
+    // まだどちらにも寄せていなければ、近い方（まん中なら右）
+    const sd = M.px < -.02 ? -1 : M.px > .02 ? 1 : (M.side || 1);
+    const take = sd < 0 ? g.L : g.R, other = sd < 0 ? g.R : g.L;
     const before = M.x, after = take.f(before), alt = other.f(before), good = after >= alt;
     M.x = after; M.gi++;
     M.picks.push({ x: before, take, other, after, alt, good });
-    M.pops.push({ big: true, txt: `${take.s}`, val: after, t: performance.now(), good });
+    const now = performance.now();
+    M.bump = now; M.flash = { t: now, good, sd };
+    M.pops.push({ big: true, from: before, to: after, op: take.s, t: now, good });
+    if (!good) M.msg = { t: now, txt: `${other.s} なら ${num(alt)} だった` };
+    else M.msg = null;
     syncUnits();
-    if (good) SFX.play(after > before ? "coinUp" : "ok"); else { SFX.play("ng"); M.shake = performance.now(); }
+    if (good) SFX.play(after > before ? "coinUp" : "ok"); else { SFX.play("ng"); M.shake = now; }
     if (!good) { const m = G().miss; m[take.t + ">" + other.t] = (m[take.t + ">" + other.t] || 0) + 1; }
+    if (M.gi === 1) { const ft = $("#kFt", M.root); if (ft) ft.style.opacity = "0"; }
   }
   function startBattle() {
-    M.phase = "battle"; M.battle = { e: M.S.enemy, acc: 0 };
+    M.phase = "battle"; M.battle = { e: M.S.enemy, acc: 0 }; M.tx = 0;
     SFX.play("lvup");
-    $("#kFt", M.root).innerHTML = "<span>合戦</span>";
+    const ft = $("#kFt", M.root); if (ft) ft.style.opacity = "0"; M.msg = { t: performance.now(), txt: "合戦" };
   }
   function finish() {
     if (M.over) return; M.over = true; cleanup();
@@ -238,122 +250,115 @@
   function tint(im, col) { const c = document.createElement("canvas"); c.width = im.width; c.height = im.height; const x = c.getContext("2d"); x.drawImage(im, 0, 0); x.globalCompositeOperation = "source-atop"; x.fillStyle = col; x.fillRect(0, 0, c.width, c.height); return c; }
 
   /* ---------- 描く（絵がまだ読めていなければ図形で） ---------- */
+  const FONT = '"BRMincho",serif';
   function draw() {
     const c = M.ctx, W = M.W, H = M.H, now = performance.now();
     c.setTransform(M.dpr, 0, 0, M.dpr, 0, 0);
-    let sx = 0; if (M.shake && now - M.shake < 260) sx = Math.sin(now / 18) * 6 * (1 - (now - M.shake) / 260);
+    let sx = 0; if (M.shake && now - M.shake < 300) sx = Math.sin(now / 18) * 7 * (1 - (now - M.shake) / 300);
     c.save(); c.translate(sx, 0);
-    const off = M.phase === "march" ? ((now - M.t0) * .33 * M.S.speed) % 160 : 0;
+    const off = M.phase === "march" ? ((now - M.t0) * V0 / 1000 * M.S.speed) % 240 : 0;
     if (IMG.sk_bg) {
-      // 背景の絵：高さに合わせ、消失点を画面のまん中に
-      const im = IMG.sk_bg, k = Math.max(H / im.height, W / im.width), iw = im.width * k, ih = im.height * k;
-      c.drawImage(im, W / 2 - iw / 2, H * .553 - ih * .553, iw, ih);
-      c.strokeStyle = "rgba(255,214,150,.10)"; c.lineWidth = 2;
-      for (let z = 160 - off; z < ZF; z += 160) { const l = proj(W, H, z, -1.6), r = proj(W, H, z, 1.6); c.beginPath(); c.moveTo(l.x, l.y); c.lineTo(r.x, r.y); c.stroke(); }
-      const sh = c.createLinearGradient(0, 0, 0, H); sh.addColorStop(0, "rgba(5,6,14,.35)"); sh.addColorStop(.5, "rgba(5,6,14,0)"); sh.addColorStop(1, "rgba(5,6,14,.25)"); c.fillStyle = sh; c.fillRect(-10, 0, W + 20, H);
+      // 背景の絵：消失点を HY にそろえ、道が画面の下半分を広く使うよう大きめに
+      const im = IMG.sk_bg, vy = .553, k = Math.max(H / im.height, W / im.width, H * (1 - HY) / ((1 - vy) * im.height)), iw = im.width * k, ih = im.height * k;
+      c.drawImage(im, W / 2 - iw / 2, H * HY - ih * vy, iw, ih);
+      const sh = c.createLinearGradient(0, 0, 0, H); sh.addColorStop(0, "rgba(5,6,14,.4)"); sh.addColorStop(HY, "rgba(5,6,14,0)"); sh.addColorStop(1, "rgba(5,6,14,.2)"); c.fillStyle = sh; c.fillRect(-10, 0, W + 20, H);
     } else {
-    // 空と道
-    const sky = c.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, "#0b1030"); sky.addColorStop(.16, "#16163a"); sky.addColorStop(.17, "#0d0b18"); sky.addColorStop(1, "#06060c");
-    c.fillStyle = sky; c.fillRect(-10, 0, W + 20, H);
-    c.fillStyle = "rgba(255,236,190,.9)"; c.beginPath(); c.arc(W * .78, H * .07, 14, 0, 7); c.fill();
-    const a = proj(W, H, ZF, -1.9), b = proj(W, H, ZF, 1.9), p = proj(W, H, -60, -1.9), q = proj(W, H, -60, 1.9);
-    const rd = c.createLinearGradient(0, a.y, 0, H); rd.addColorStop(0, "#1b1712"); rd.addColorStop(1, "#3a2f22");
-    c.fillStyle = rd; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(q.x, q.y); c.lineTo(p.x, p.y); c.fill();
+      const sky = c.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, "#0b1030"); sky.addColorStop(HY, "#16163a"); sky.addColorStop(HY + .01, "#1b1712"); sky.addColorStop(1, "#3a2f22");
+      c.fillStyle = sky; c.fillRect(-10, 0, W + 20, H);
+    }
     // 道の筋（進んでいる感じ）
-    c.strokeStyle = "rgba(233,196,126,.12)"; c.lineWidth = 2;
-    for (let z = 160 - off; z < ZF; z += 160) { const l = proj(W, H, z, -1.9), r = proj(W, H, z, 1.9); c.beginPath(); c.moveTo(l.x, l.y); c.lineTo(r.x, r.y); c.stroke(); }
-    // 灯籠
-    for (let z = 80 - (off % 320); z < ZF; z += 160) [-2.25, 2.25].forEach(ln => { const o = proj(W, H, z, ln), r = 5 * o.s + 1.2; const gl = c.createRadialGradient(o.x, o.y - 28 * o.s, 0, o.x, o.y - 28 * o.s, 30 * o.s + 4); gl.addColorStop(0, "rgba(255,190,110,.55)"); gl.addColorStop(1, "rgba(255,190,110,0)"); c.fillStyle = gl; c.fillRect(o.x - 40, o.y - 70, 80, 90); c.fillStyle = "#ffcf86"; c.fillRect(o.x - r / 2, o.y - 30 * o.s, r, r * 1.3); c.fillStyle = "rgba(60,48,36,.9)"; c.fillRect(o.x - r * .25, o.y - 22 * o.s, r * .5, 22 * o.s); });
-    }
-    // 次の門の式を、上の空に大きく出す（左右どちらを選んでいるかも）
-    const ng = M.phase === "march" && M.S.gates[M.gi];
-    if (ng && ng.z < ZF) {
-      const al = Math.min(1, (ZF - ng.z) / 250), pw = W * .42, ph = Math.min(84, H * .12), py = H * .05;
-      c.globalAlpha = al; c.textAlign = "center"; c.textBaseline = "middle";
-      [-1, 1].forEach(ln => {
-        const px = W / 2 + ln * W * .23, on = M.lane === ln, op = ln < 0 ? ng.L : ng.R;
-        c.fillStyle = on ? "rgba(40,22,10,.92)" : "rgba(8,8,18,.78)"; c.beginPath(); c.roundRect ? c.roundRect(px - pw / 2, py, pw, ph, 14) : c.rect(px - pw / 2, py, pw, ph); c.fill();
-        c.strokeStyle = on ? "#ffcf5a" : "rgba(233,196,126,.35)"; c.lineWidth = on ? 3 : 1.5; c.stroke();
-        c.fillStyle = on ? "#fff3d6" : "#d9cbb0"; c.font = `800 ${Math.min(ph * .55, pw / Math.max(3, op.s.length) * 1.7)}px "BRSerif","BRMincho",serif`; c.fillText(op.s, px, py + ph / 2 + 2);
-      });
-      c.globalAlpha = 1;
-    }
+    c.strokeStyle = "rgba(255,214,150,.13)"; c.lineWidth = 2;
+    for (let z = 240 - off; z < ZF; z += 240) { const l = proj(W, H, z, -2), r = proj(W, H, z, 2); c.beginPath(); c.moveTo(l.x, l.y); c.lineTo(r.x, r.y); c.stroke(); }
+    // まん中の仕切り線（左の門と右の門の境め）
+    const ng = M.phase === "march" ? M.S.gates[M.gi] : null;
+    if (ng && ng.z < ZF) { const a = proj(W, H, ng.z, 0), b = proj(W, H, -200, 0); c.strokeStyle = "rgba(255,214,150,.22)"; c.setLineDash([8, 10]); c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); c.setLineDash([]); }
     // 門（遠い順に）
+    const sdNow = M.px < -.02 ? -1 : M.px > .02 ? 1 : 0;
     const gs = M.S.gates.filter((g, i) => i >= M.gi && g.z < ZF).sort((u, v) => v.z - u.z);
-    gs.forEach(g => [-1, 1].forEach(ln => drawGate(c, W, H, g.z, ln, ln < 0 ? g.L : g.R, M.gi === M.S.gates.indexOf(g) && M.lane === ln)));
+    gs.forEach(g => [-1, 1].forEach(ln => drawGate(c, W, H, g.z, ln, ln < 0 ? g.L : g.R, g === ng && sdNow === ln)));
     // 鬼の軍勢
-    if (M.enemyZ < ZF) drawArmy(c, W, H, Math.max(60, M.enemyZ), 0, M.phase === "battle" || M.phase === "end" ? M.battle.e : M.S.enemy, true);
+    if (M.enemyZ < ZF) drawArmy(c, W, H, Math.max(90, M.enemyZ), 0, M.phase === "battle" || M.phase === "end" ? M.battle.e : M.S.enemy, true);
+    // くぐった門の側が光る
+    if (M.flash && now - M.flash.t < 500) { const k = 1 - (now - M.flash.t) / 500; const gr = c.createLinearGradient(M.flash.sd < 0 ? 0 : W, 0, W / 2, 0); gr.addColorStop(0, M.flash.good ? `rgba(255,205,110,${.45 * k})` : `rgba(230,40,40,${.55 * k})`); gr.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = gr; c.fillRect(0, 0, W, H); }
     // 自分の軍勢
-    drawArmy(c, W, H, 0, M.laneX, M.x, false);
-    // 門をくぐったときの数字
-    M.pops = M.pops.filter(o => now - o.t < 900);
+    drawArmy(c, W, H, 0, M.px, M.x, false);
+    // くぐった門は手前へ流れて消える（軍が門を通りぬける感じ）
+    M.S.gates.forEach((g, i) => { if (i < M.gi && g.z > -140) { c.globalAlpha = Math.max(0, Math.min(.9, (g.z + 140) / 140)); [-1, 1].forEach(ln => drawGate(c, W, H, g.z, ln, ln < 0 ? g.L : g.R, false)); c.globalAlpha = 1; } });
+    // 門をくぐったときの数の変化（まん中に大きく）
+    M.pops = M.pops.filter(o => now - o.t < (o.big ? 1400 : 700));
     M.pops.forEach(o => {
-      const k = (now - o.t) / 900, base = proj(W, H, 0, M.laneX);
-      if (o.big) { c.globalAlpha = 1 - k; c.font = `900 ${26 + 10 * (1 - k)}px ${getComputedStyle(document.body).getPropertyValue("--mincho") || "serif"}`; c.textAlign = "center"; c.fillStyle = o.good ? "#ffe3a0" : "#ff8a6a"; c.fillText(o.txt, base.x, base.y - 120 - 40 * k); c.globalAlpha = 1; }
-      else if (o.dead) { c.globalAlpha = 1 - k; c.fillStyle = "#c33"; c.fillRect(base.x + o.x - 2, base.y + o.y - 6 - 20 * k, 4, 4); c.globalAlpha = 1; }
+      if (o.big) {
+        const k = (now - o.t) / 1400, a = k < .75 ? 1 : 1 - (k - .75) / .25, pop = 1 + .35 * Math.max(0, 1 - k * 6);
+        const y = H * .2 - 16 * k; c.globalAlpha = a; c.textAlign = "center"; c.textBaseline = "middle";
+        c.font = `800 ${Math.round(W * .06)}px ${FONT}`; c.fillStyle = "rgba(242,233,216,.85)"; outline(c, o.op, W / 2, y - W * .085, 4);
+        const t = `${num(o.from)} → ${num(o.to)}`; c.font = `900 ${Math.round(W * .11 * pop)}px ${FONT}`; c.fillStyle = o.good ? "#ffd98a" : "#ff7d66"; outline(c, t, W / 2, y, 6);
+        c.globalAlpha = 1;
+      } else if (o.dead) { const k = (now - o.t) / 700, base = proj(W, H, 0, M.px), s = W / 390; c.globalAlpha = 1 - k; c.fillStyle = "#d33"; c.beginPath(); c.arc(base.x + o.x * s * 1.9, base.y + o.y * s * 1.9 - 30 * k, 3.5, 0, 7); c.fill(); c.globalAlpha = 1; }
     });
+    // まちがえたら一言
+    if (M.msg && now - M.msg.t < 2200) { const k = (now - M.msg.t) / 2200; c.globalAlpha = k > .8 ? (1 - k) / .2 : 1; c.font = `700 ${Math.round(W * .048)}px ${FONT}`; c.textAlign = "center"; c.textBaseline = "middle"; const tw = c.measureText(M.msg.txt).width + 28, y = H * .2 + W * .1; c.fillStyle = "rgba(60,8,10,.88)"; rr(c, W / 2 - tw / 2, y - 17, tw, 34, 17); c.fill(); c.fillStyle = "#ffd0c4"; c.fillText(M.msg.txt, W / 2, y + 1); c.globalAlpha = 1; }
     c.restore();
   }
+  function rr(c, x, y, w, h, r) { c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, r) : c.rect(x, y, w, h); }
+  function outline(c, t, x, y, lw) { c.lineJoin = "round"; c.lineWidth = lw; c.strokeStyle = "rgba(8,6,14,.9)"; c.strokeText(t, x, y); c.fillText(t, x, y); }
   function drawGate(c, W, H, z, ln, op, sel) {
-    const o = proj(W, H, z, ln), s = o.s, w = 150 * s * (W / 390), h = 130 * s * (W / 390), x = o.x, y = o.y;
-    if (y < 0) return;
-    if (IMG.sk_mon) {
-      const im = IMG.sk_mon, gw = 228 * s * (W / 390), gh = gw * im.height / im.width;
-      c.save();
-      if (sel) { c.shadowColor = "rgba(255,210,120,.95)"; c.shadowBlur = 26 * s; }
-      c.drawImage(im, x - gw / 2, y - gh, gw, gh); c.shadowBlur = 0;
-      // 額より少し大きい白い札に式を書く（遠くても読めるように）
-      const pw = gw * .5, ph = gh * .2, py = y - gh + gh * .34;
-      c.fillStyle = sel ? "#fff6dc" : "#f1e6cc"; c.fillRect(x - pw / 2, py - ph / 2, pw, ph);
-      c.strokeStyle = sel ? "#ffcf5a" : "#b8925a"; c.lineWidth = Math.max(1, 2.5 * s); c.strokeRect(x - pw / 2, py - ph / 2, pw, ph);
-      c.fillStyle = "#1c120c"; c.textAlign = "center"; c.textBaseline = "middle";
-      const fs = Math.max(8, Math.min(ph * .92, pw / Math.max(2.6, op.s.length) * 1.6));
-      c.font = `800 ${fs}px "BRSerif","BRMincho",serif`; c.fillText(op.s, x, py + 1);
-      c.restore(); return;
-    }
+    const o = proj(W, H, z, ln), s = o.s, x = o.x, y = o.y;
+    if (y < 0 || s <= 0) return;
+    const gw = W * .47 * s;
+    let gh, py, pw, ph;
     c.save();
-    if (sel) { c.shadowColor = "rgba(255,210,120,.9)"; c.shadowBlur = 24 * s; }
-    c.fillStyle = "#a52a1c"; c.fillRect(x - w / 2, y - h, w * .1, h); c.fillRect(x + w / 2 - w * .1, y - h, w * .1, h);
-    c.fillStyle = "#c2412a"; c.fillRect(x - w * .62, y - h - h * .1, w * 1.24, h * .12);
-    c.fillStyle = "#2a1610"; c.fillRect(x - w * .66, y - h - h * .17, w * 1.32, h * .07);
+    if (sel) { c.shadowColor = "rgba(255,210,120,.95)"; c.shadowBlur = 30 * s; }
+    if (IMG.sk_mon) {
+      const im = IMG.sk_mon; gh = gw * im.height / im.width;
+      c.drawImage(im, x - gw / 2, y - gh, gw, gh);
+      pw = gw * .66; ph = gh * .3; py = y - gh + gh * .36;
+    } else {
+      gh = gw * .7;
+      c.fillStyle = "#a52a1c"; c.fillRect(x - gw * .42, y - gh, gw * .08, gh); c.fillRect(x + gw * .34, y - gh, gw * .08, gh);
+      c.fillStyle = "#c2412a"; c.fillRect(x - gw / 2, y - gh - gh * .1, gw, gh * .12);
+      pw = gw * .66; ph = gh * .32; py = y - gh * .62;
+    }
     c.shadowBlur = 0;
-    // 額
-    c.fillStyle = sel ? "#fff6dc" : "#efe2c4"; const pw = w * .78, ph = h * .36; c.fillRect(x - pw / 2, y - h * .9, pw, ph);
-    c.strokeStyle = sel ? "#ffcf5a" : "#8a6a3a"; c.lineWidth = Math.max(1, 3 * s); c.strokeRect(x - pw / 2, y - h * .9, pw, ph);
+    // 額：遠くても読めるように白い札に大きく
+    c.fillStyle = sel ? "#fff6dc" : "#efe4c8"; c.fillRect(x - pw / 2, py - ph / 2, pw, ph);
+    c.strokeStyle = sel ? "#ffcf5a" : "#9a7444"; c.lineWidth = Math.max(1.2, (sel ? 5 : 3) * s); c.strokeRect(x - pw / 2, py - ph / 2, pw, ph);
     c.fillStyle = "#1c120c"; c.textAlign = "center"; c.textBaseline = "middle";
-    const fs = Math.max(9, Math.min(ph * .7, pw / Math.max(3, op.s.length) * 1.55));
-    c.font = `800 ${fs}px "BRSerif","BRMincho",serif`; c.fillText(op.s, x, y - h * .9 + ph / 2 + 1);
+    const fs = Math.max(9, Math.min(ph * .8, pw / Math.max(2.2, op.s.length) * 1.7));
+    c.font = `800 ${fs}px ${FONT}`; c.fillText(op.s, x, py + fs * .04);
     c.restore();
   }
   function drawArmy(c, W, H, z, ln, n, enemy) {
     const o = proj(W, H, z, ln), s = o.s * (W / 390), now = performance.now();
-    const cnt = enemy ? Math.min(80, Math.max(0, n)) : M.units.length, negA = !enemy && n < 0;
+    const cnt = enemy ? Math.min(MAXU, Math.max(0, n)) : M.units.length, negA = !enemy && n < 0;
     const L = [];
     for (let i = cnt - 1; i >= 0; i--) {
-      const u = enemy ? { ox: Math.cos(i * 2.399) * Math.sqrt(i) * 9, oy: Math.sin(i * 2.399) * Math.sqrt(i) * 5 - Math.sqrt(i) * 2, ph: i } : M.units[i];
-      const bob = Math.sin(now / 110 + u.ph) * 1.6, px = o.x + u.ox * s * 1.7, py = o.y + (enemy ? -u.oy : u.oy) * s * 1.7 + bob * s;
-      const born = u.born ? Math.min(1, (now - u.born) / 220) : 1, r = 8 * s * (0.6 + .4 * born);
+      const u = enemy ? { ox: Math.cos(i * 2.399) * Math.sqrt(i) * 10, oy: Math.sin(i * 2.399) * Math.sqrt(i) * 4.5, ph: i } : M.units[i];
+      if (u.born > now) continue;
+      const bob = Math.sin(now / 110 + u.ph) * 2, px = o.x + u.ox * s * 1.9, py = o.y + u.oy * s * 1.9 + bob * s;
+      const born = u.born ? Math.min(1, (now - u.born) / 260) : 1, r = 13 * s * (born < 1 ? .4 + .9 * born - .3 * born * born : 1);
       L.push([px, py, r]);
     }
-    // 奥（画面の上）から順に描く
     L.sort((a, b) => a[1] - b[1]);
     for (const [px, py, r] of L) {
       const spr = enemy ? IMG.sk_oni : negA ? IMG.heiR : IMG.sk_hei;
-      if (spr) { const hh = r * 4.4, ww = hh * spr.width / spr.height; c.drawImage(spr, px - ww / 2, py + r * 2.2 - hh, ww, hh); continue; }
-      c.fillStyle = enemy ? "#2a0d10" : negA ? "#4a1418" : "#1c2550"; c.beginPath(); c.moveTo(px - r * 1.1, py + r * 2.2); c.lineTo(px + r * 1.1, py + r * 2.2); c.lineTo(px + r * .7, py); c.lineTo(px - r * .7, py); c.fill();
-      c.fillStyle = enemy ? "#c8463c" : negA ? "#e0675a" : "#e9c47e"; c.beginPath(); c.arc(px, py - r * .5, r * .72, 0, 7); c.fill();
-      if (!enemy) { c.strokeStyle = negA ? "rgba(255,120,110,.8)" : "rgba(233,196,126,.75)"; c.lineWidth = Math.max(.8, s); c.beginPath(); c.moveTo(px + r, py + r * 2); c.lineTo(px + r * 1.5, py - r * 2.2); c.stroke(); }
-      else { c.fillStyle = "#f0e6d0"; c.fillRect(px - r * .45, py - r * 1.35, r * .22, r * .45); c.fillRect(px + r * .25, py - r * 1.35, r * .22, r * .45); }
+      if (spr) { const hh = r * 4.4, ww = hh * spr.width / spr.height; c.drawImage(spr, px - ww / 2, py + r * 1.2 - hh, ww, hh); continue; }
+      c.fillStyle = enemy ? "#2a0d10" : negA ? "#4a1418" : "#1c2550"; c.beginPath(); c.moveTo(px - r * 1.1, py + r * 1.2); c.lineTo(px + r * 1.1, py + r * 1.2); c.lineTo(px + r * .7, py - r); c.lineTo(px - r * .7, py - r); c.fill();
+      c.fillStyle = enemy ? "#c8463c" : negA ? "#e0675a" : "#e9c47e"; c.beginPath(); c.arc(px, py - r * 1.5, r * .72, 0, 7); c.fill();
     }
-    // 頭の上の数
-    const ly = o.y - (enemy ? 80 : 70) * s - Math.sqrt(Math.max(1, cnt)) * (enemy ? 5 : 9) * s;
+    // 軍の上の数（くぐった直後は大きく弾む）
+    const spread = Math.sqrt(Math.max(1, cnt)) * 10 * s * 1.9 * .45;
+    const top = o.y - spread - 13 * s * 4.4 + 13 * s * 1.2;
+    const bump = !enemy && M.bump ? Math.max(0, 1 - (now - M.bump) / 350) : 0;
+    const fs = (enemy ? Math.max(15, 30 * s) : 30 * Math.min(1.25, W / 390)) * (1 + .45 * bump);
+    // 自分の数は軍の足もと（門の額と重ならないように）、鬼の数は頭の上
+    const ly = enemy ? top - fs * .8 : o.y + spread + 13 * s * 1.2 + fs * .75;
     c.textAlign = "center"; c.textBaseline = "middle";
-    const label = enemy ? `${Math.max(0, n)}` : (n < 0 ? `x = −${-n}` : `x = ${n}`), fs = Math.max(14, (enemy ? 30 : 34) * s);
-    c.font = `800 ${fs}px "BRSerif","BRMincho",serif`;
-    const tw = c.measureText(label).width + fs * .9;
-    c.fillStyle = enemy ? "rgba(60,8,10,.85)" : negA ? "rgba(90,14,18,.9)" : "rgba(10,9,18,.85)";
-    const rr = fs * .62; c.beginPath(); c.roundRect ? c.roundRect(o.x - tw / 2, ly - rr, tw, rr * 2, rr) : c.rect(o.x - tw / 2, ly - rr, tw, rr * 2); c.fill();
-    c.strokeStyle = enemy ? "rgba(255,110,90,.6)" : "rgba(233,196,126,.7)"; c.lineWidth = 1.5; c.stroke();
+    const label = enemy ? `鬼 ${Math.max(0, n)}` : (n < 0 ? `x = −${-n}` : `x = ${n}`);
+    c.font = `800 ${fs}px ${FONT}`;
+    const tw = c.measureText(label).width + fs * .9, rad = fs * .62;
+    c.fillStyle = enemy ? "rgba(60,8,10,.88)" : negA ? "rgba(90,14,18,.92)" : "rgba(10,9,18,.88)";
+    rr(c, o.x - tw / 2, ly - rad, tw, rad * 2, rad); c.fill();
+    c.strokeStyle = enemy ? "rgba(255,110,90,.7)" : bump ? "#ffcf5a" : "rgba(233,196,126,.8)"; c.lineWidth = bump ? 3 : 1.5; c.stroke();
     c.fillStyle = enemy ? "#ffb4a2" : negA ? "#ff9d8a" : "#fff3d6"; c.fillText(label, o.x, ly + 1);
   }
 
@@ -372,5 +377,5 @@
     };
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", reg); else reg();
-  window.Games3 = { hub, bindHub, makeStage, OP, POOL, WHY, RULE, STAGES, get M() { return M; }, pick: lane => { if (M) M.lane = lane; } };
+  window.Games3 = { hub, bindHub, makeStage, OP, POOL, WHY, RULE, STAGES, get M() { return M; }, pick: lane => { if (M) { M.tx = lane * .75; M.side = lane; } } };
 })();
