@@ -51,13 +51,15 @@
   ];
   EXPR.forEach(g => { const o = g(); if (o.t === "half2") o.ok = x => x % 2 === 0; });
   const exprGate = () => { const o = pick(EXPR)(); if (o.t === "half2") o.ok = x => x % 2 === 0; return o; };
+  // 難しさ tier：1＝陣1〜2（差がはっきり）／2＝陣3〜4（まぎらわしい種類も）／3＝陣5と大将（わな門も）
+  const T = (tier, lists) => pick(lists.slice(0, tier).flat())();
   const POOL = {
-    0: () => pick([() => OP.add(rnd(2, 15)), () => OP.sub(rnd(2, 9)), () => OP.mul(2), () => OP.mul(3), () => OP.div(2)])(),
-    1: () => pick([() => OP.add(rnd(3, 20)), () => OP.sub(rnd(3, 20)), () => OP.addN(rnd(3, 20)), () => OP.subN(rnd(3, 20)), () => OP.flip(), () => OP.mul(2), () => OP.mulN(2)])(),
-    2: () => pick([() => OP.sq(), () => OP.nsq(), () => OP.psq(), () => OP.cube(), () => OP.flip(), () => OP.mulN(rnd(2, 3)), () => OP.add(rnd(5, 30)), () => OP.mul(rnd(2, 3))])(),
-    3: () => pick([() => OP.div(rnd(2, 4)), () => OP.divN(rnd(2, 3)), () => OP.half(), () => OP.frac(3, 2), () => OP.frac(2, 3), () => OP.zero(), () => OP.mul(2), () => OP.add(rnd(5, 20)), () => OP.sub(rnd(5, 20))])(),
-    4: () => Math.random() < .8 ? exprGate() : pick([() => OP.mul(2), () => OP.add(rnd(5, 20))])(),
-    5: () => POOL[rnd(1, 4)]()
+    0: (t = 3) => T(t, [[() => OP.add(rnd(2, 15)), () => OP.sub(rnd(2, 9)), () => OP.mul(2)], [() => OP.mul(3), () => OP.div(2), () => OP.sub(rnd(5, 15))], [() => OP.div(3), () => OP.mul(4), () => OP.ex("×1", x => x, "one"), () => OP.add(rnd(20, 40))]]),
+    1: (t = 3) => T(t, [[() => OP.add(rnd(3, 20)), () => OP.sub(rnd(3, 20)), () => OP.mul(2), () => OP.addN(rnd(3, 20))], [() => OP.subN(rnd(3, 20)), () => OP.flip(), () => OP.mulN(2)], [() => OP.zero(), () => OP.mulN(3), () => OP.subN(rnd(1, 4))]]),
+    2: (t = 3) => T(t, [[() => OP.sq(), () => OP.add(rnd(5, 30)), () => OP.mul(rnd(2, 3))], [() => OP.nsq(), () => OP.psq(), () => OP.flip()], [() => OP.cube(), () => OP.mulN(rnd(2, 3))]]),
+    3: (t = 3) => T(t, [[() => OP.div(rnd(2, 4)), () => OP.half(), () => OP.mul(2), () => OP.add(rnd(5, 20)), () => OP.sub(rnd(5, 20))], [() => OP.divN(rnd(2, 3)), () => OP.frac(3, 2), () => OP.frac(2, 3)], [() => OP.zero()]]),
+    4: (t = 3) => T(t, [[() => pick(EXPR.slice(0, 2))(), () => OP.add(rnd(5, 20)), () => OP.mul(2)], [() => pick(EXPR.slice(2, 6))(), () => pick(EXPR.slice(2, 6))()], [() => exprGate(), () => pick(EXPR.slice(4))()]]),
+    5: (t = 3) => POOL[rnd(1, 4)](t)
   };
   // 決まり（巻のはじめに見せる・まちがえたときの説明）
   const WHY = {
@@ -69,7 +71,7 @@
     nsq: "−x² は x² に − をつけたもの。x が何でも 0 以下になる。", cube: "x³ は x×x×x。負の数を3回かけると負のまま。",
     div: "正の数でわると、0 に近づく。", divN: "負の数でわると、0 に近づいて正と負が入れかわる。",
     half: "×½ は ÷2 と同じ。", frac: "×3/2 は 1.5倍で増え、×2/3 は 3分の2 で減る（x が正のとき）。",
-    zero: "0 をかけると、何でも 0 になる。", lin: "式に x の値を入れて計算する。かけ算が先。",
+    zero: "0 をかけると、何でも 0 になる。", one: "×1 は何も変わらない。", lin: "式に x の値を入れて計算する。かけ算が先。",
     dist: "a(x＋b) は ax＋ab。かっこの中を先に計算してもよい。", negx: "−x＋b は、x が大きいほど小さくなる。",
     like: "x＋x＝2x、3x−x＝2x のように、x の項はまとめられる。", half2: "x/2 は x の半分。", ex: ""
   };
@@ -86,15 +88,16 @@
   /* ---------- ステージを作る ---------- */
   // 2つの門の結果に、はっきり差があり、数が大きくなりすぎない組だけを出す
   function makeStage(ch, st) {
-    const nG = st === STAGES ? 6 : 5;
-    const minGap = st <= 2 ? 6 : st <= 4 ? 4 : 2;
+    const boss = st === STAGES, tier = boss || st >= 5 ? 3 : st >= 3 ? 2 : 1;
+    const nG = boss ? 7 : 5;
+    const minGap = [0, 6, 3, 1][tier];
     for (let tries = 0; tries < 400; tries++) {
       let x = ch === 2 || ch === 5 ? (Math.random() < .35 ? -rnd(3, 6) : rnd(4, 9)) : rnd(6, 14); if (ch === 1 && Math.random() < .25) x = -rnd(4, 9);
       const start = x, gates = []; let fail = false;
       for (let i = 0; i < nG && !fail; i++) {
         let ok = false;
         for (let k = 0; k < 60; k++) {
-          const a = POOL[ch](), b = POOL[ch]();
+          const a = POOL[ch](tier), b = POOL[ch](tier);
           if (a.s === b.s) continue;
           if ((a.ok && !a.ok(x)) || (b.ok && !b.ok(x))) continue;
           const ra = a.f(x), rb = b.f(x);
@@ -107,8 +110,9 @@
         if (!ok) fail = true;
       }
       if (fail || x < 8) continue;
-      const enemy = Math.max(3, Math.round(x * (st === STAGES ? .72 : .5 + st * .03)));
-      return { ch, st, start, gates, best: x, enemy, speed: (st === STAGES ? 1.2 : .9 + st * .05) * (ch === 5 ? 1.08 : 1) };
+      // 大将は、ほぼ全部よい門を選ばないと勝てない数
+      const enemy = Math.max(3, Math.round(x * (boss ? .9 : .5 + st * .05)));
+      return { ch, st, start, gates, best: x, enemy, speed: (boss ? 1.12 : .9 + st * .03) * (ch === 5 ? 1.05 : 1) };
     }
     return makeStage(ch, st);
   }
@@ -138,15 +142,16 @@
   let M = null;
   function playHTML() {
     return `<div class="gm sk">
-      <div class="gm-top"><button class="gm-x" id="gx" aria-label="やめる">${X}</button><div class="sk-hd"><div class="k en sub gm-kick">${CN(M.S.ch)} ・ ${M.S.st === STAGES ? "大将戦" : "第" + KN[M.S.st] + "陣"}</div><div class="sk-en">鬼の軍勢 <b class="num">${M.S.enemy}</b></div></div><div class="sk-pr num" id="kPr"></div></div>
+      <div class="gm-top"><button class="gm-x" id="gx" aria-label="やめる">${X}</button><div class="sk-hd"><div class="k en sub gm-kick">${CN(M.S.ch)} ・ ${M.S.st === STAGES ? "大将戦" : "第" + KN[M.S.st] + "陣"}</div><div class="sk-en">${M.S.st === STAGES ? "鬼の大将" : "鬼の軍勢"} <b class="num">${M.S.enemy}</b></div></div><div class="sk-pr num" id="kPr"></div></div>
       <div class="sk-cw" id="kCw"><canvas id="kCv"></canvas><div class="sk-ft" id="kFt"><span>指を左右にすべらせて、兵が多くなる門へ</span></div></div>
     </div>`;
   }
   // 遠近：z=0 が自分、z=ZF が地平線。HY＝地平線の高さ、BY＝自分の足もと
-  const ZF = 1500, ZG = 1150, D = 430, HY = .40, BY = .80, LW = .25;
+  // v1.51: 高いところから見下ろす。道はほぼまっすぐ奥へ（左右の寄りを弱く）。HY＝地平線、BY＝自分の足もと、LW＝門の左右の間かく
+  const ZF = 1500, ZG = 1150, D = 520, HY = .24, BY = .80, LW = .2, KC = .7, RW = .46;
   function proj(W, H, z, lane) {
     const hy = H * HY, by = H * BY - (M && M.sab || 0) * .5, sc = D / (D + z);
-    return { y: hy + (by - hy) * sc, x: W / 2 + lane * W * LW, s: sc };
+    return { y: hy + (by - hy) * sc, x: W / 2 + lane * W * LW * (KC + (1 - KC) * sc), s: sc };
   }
   const GAP = 760, FIRST = 1050, V0 = 215;
   function start(screen, ch, st) {
@@ -160,12 +165,12 @@
     M.ctx = cv.getContext("2d");
     // 操作：指を置いたまま左右にすべらせると軍がついてくる。軽くタップしたら、その側へ寄る
     let drag = null;
-    const setT = v => { const nv = Math.max(-1, Math.min(1, v)); const ns = nv < -.08 ? -1 : nv > .08 ? 1 : 0; if (ns && ns !== M.side) SFX.play("key"); if (ns) M.side = ns; M.tx = nv; };
+    const setT = v => { const nv = Math.max(-1.15, Math.min(1.15, v)); const ns = nv < -.08 ? -1 : nv > .08 ? 1 : 0; if (ns && ns !== M.side) SFX.play("key"); if (ns) M.side = ns; M.tx = nv; };
     cw.addEventListener("pointerdown", e => { if (M.phase !== "march") return; e.preventDefault(); drag = { x0: e.clientX, p0: M.tx, moved: false, id: e.pointerId }; try { cw.setPointerCapture(e.pointerId); } catch (_) {} });
-    cw.addEventListener("pointermove", e => { if (!drag || M.phase !== "march") return; const dx = e.clientX - drag.x0; if (Math.abs(dx) > 8) drag.moved = true; if (drag.moved) setT(drag.p0 + dx / (M.W * .3)); });
-    const up = e => { if (!drag) return; if (!drag.moved && M.phase === "march") { const r = cw.getBoundingClientRect(); setT(e.clientX - r.left < r.width / 2 ? -.75 : .75); } drag = null; };
+    cw.addEventListener("pointermove", e => { if (!drag || M.phase !== "march") return; const dx = e.clientX - drag.x0; if (Math.abs(dx) > 8) drag.moved = true; if (drag.moved) setT(drag.p0 + dx / (M.W * .22)); });
+    const up = e => { if (!drag) return; if (!drag.moved && M.phase === "march") { const r = cw.getBoundingClientRect(); setT(e.clientX - r.left < r.width / 2 ? -1 : 1); } drag = null; };
     cw.addEventListener("pointerup", up); cw.addEventListener("pointercancel", () => drag = null);
-    M.onKey = e => { if (M.phase !== "march") return; if (e.key === "ArrowLeft") setT(-.75); if (e.key === "ArrowRight") setT(.75); };
+    M.onKey = e => { if (M.phase !== "march") return; if (e.key === "ArrowLeft") setT(-1); if (e.key === "ArrowRight") setT(1); };
     document.addEventListener("keydown", M.onKey);
     M.S.gates.forEach((g, i) => g.z = FIRST + i * GAP);
     M.enemyZ = FIRST + M.S.gates.length * GAP + 300;
@@ -218,7 +223,7 @@
   function startBattle() {
     M.phase = "battle"; M.battle = { e: M.S.enemy, acc: 0 }; M.tx = 0;
     SFX.play("lvup");
-    const ft = $("#kFt", M.root); if (ft) ft.style.opacity = "0"; M.msg = { t: performance.now(), txt: "合戦" };
+    const ft = $("#kFt", M.root); if (ft) ft.style.opacity = "0"; M.msg = { t: performance.now(), txt: M.S.st === STAGES ? "大将戦" : "合戦" };
   }
   function finish() {
     if (M.over) return; M.over = true; cleanup();
@@ -248,7 +253,7 @@
   function loadImgs() {
     if (IMG.ready) return;
     IMG.ready = true;
-    ["sk_bg", "sk_mon", "sk_hei", "sk_oni"].forEach(n => { const im = new Image(); im.onload = () => { IMG[n] = im; if (n === "sk_hei") IMG.heiR = tint(im, "rgba(200,40,40,.62)"); }; im.src = `img/games/${n}.webp`; });
+    ["sk_bg", "sk_mon", "sk_hei", "sk_oni", "sk_boss"].forEach(n => { const im = new Image(); im.onload = () => { IMG[n] = im; if (n === "sk_hei") IMG.heiR = tint(im, "rgba(200,40,40,.62)"); }; im.src = `img/games/${n}.webp`; });
   }
   // 負の軍勢は赤く染めた兵
   function tint(im, col) { const c = document.createElement("canvas"); c.width = im.width; c.height = im.height; const x = c.getContext("2d"); x.drawImage(im, 0, 0); x.globalCompositeOperation = "source-atop"; x.fillStyle = col; x.fillRect(0, 0, c.width, c.height); return c; }
@@ -261,25 +266,37 @@
     let sx = 0; if (M.shake && now - M.shake < 300) sx = Math.sin(now / 18) * 7 * (1 - (now - M.shake) / 300);
     c.save(); c.translate(sx, 0);
     const off = M.phase === "march" ? ((now - M.t0) * V0 / 1000 * M.S.speed) % 240 : 0;
+    const hy = H * HY;
     if (IMG.sk_bg) {
-      // 背景の絵：消失点を HY にそろえ、道が画面の下半分を広く使うよう大きめに
-      const im = IMG.sk_bg, vy = .553, k = Math.max(H / im.height, W / im.width, H * (1 - HY) / ((1 - vy) * im.height)), iw = im.width * k, ih = im.height * k;
-      c.drawImage(im, W / 2 - iw / 2, H * HY - ih * vy, iw, ih);
-      const sh = c.createLinearGradient(0, 0, 0, H); sh.addColorStop(0, "rgba(5,6,14,.4)"); sh.addColorStop(HY, "rgba(5,6,14,0)"); sh.addColorStop(1, "rgba(5,6,14,.2)"); c.fillStyle = sh; c.fillRect(-10, 0, W + 20, H);
+      // 背景の絵は遠景だけ（空と朱雀門）。消失点を地平線にそろえる
+      const im = IMG.sk_bg, vy = .553, k = Math.max(W * 1.25 / im.width, hy / (vy * im.height)), iw = im.width * k, ih = im.height * k;
+      c.drawImage(im, W / 2 - iw / 2, hy - ih * vy, iw, ih);
+      c.fillStyle = "rgba(5,6,14,.25)"; c.fillRect(-10, 0, W + 20, hy);
     } else {
-      const sky = c.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, "#0b1030"); sky.addColorStop(HY, "#16163a"); sky.addColorStop(HY + .01, "#1b1712"); sky.addColorStop(1, "#3a2f22");
-      c.fillStyle = sky; c.fillRect(-10, 0, W + 20, H);
+      const sky = c.createLinearGradient(0, 0, 0, hy); sky.addColorStop(0, "#0b1030"); sky.addColorStop(1, "#1d1a3a"); c.fillStyle = sky; c.fillRect(-10, 0, W + 20, hy);
     }
-    // 道の筋（進んでいる感じ）
-    c.strokeStyle = "rgba(255,214,150,.13)"; c.lineWidth = 2;
-    for (let z = 240 - off; z < ZF; z += 240) { const l = proj(W, H, z, -2), r = proj(W, H, z, 2); c.beginPath(); c.moveTo(l.x, l.y); c.lineTo(r.x, r.y); c.stroke(); }
+    // 地面（道の外）：遠景となじむように上はうすく
+    const gd = c.createLinearGradient(0, hy - 6, 0, H); gd.addColorStop(0, "rgba(14,16,20,.0)"); gd.addColorStop(.06, "#151a17"); gd.addColorStop(1, "#0b0e0c"); c.fillStyle = gd; c.fillRect(-10, hy - 6, W + 20, H - hy + 10);
+    // 道（ほぼまっすぐ奥へ）
+    const rl = RW / LW, A = proj(W, H, ZF * 4, -rl), B = proj(W, H, ZF * 4, rl), P = proj(W, H, -400, -rl), Q = proj(W, H, -400, rl);
+    const rd = c.createLinearGradient(0, hy, 0, H); rd.addColorStop(0, "#5a4632"); rd.addColorStop(.35, "#6b5339"); rd.addColorStop(1, "#4a3a2a");
+    c.fillStyle = rd; c.beginPath(); c.moveTo(A.x, A.y); c.lineTo(B.x, B.y); c.lineTo(Q.x, Q.y); c.lineTo(P.x, P.y); c.fill();
+    // 道のふち（石）
+    c.strokeStyle = "rgba(233,196,126,.35)"; c.lineWidth = 3; [[A, P], [B, Q]].forEach(([u, v]) => { c.beginPath(); c.moveTo(u.x, u.y); c.lineTo(v.x, v.y); c.stroke(); });
+    // 石だたみの目地（進んでいる感じ）
+    c.strokeStyle = "rgba(20,12,6,.28)"; c.lineWidth = 2;
+    for (let z = 120 - (off % 120); z < ZF * 2; z += 120) { const l = proj(W, H, z, -rl), r = proj(W, H, z, rl); c.lineWidth = Math.max(.6, 2.4 * l.s); c.beginPath(); c.moveTo(l.x, l.y); c.lineTo(r.x, r.y); c.stroke(); }
+    // 灯籠（道の両わき）
+    for (let z = 240 - (off % 240) * 1; z < ZF * 1.6; z += 240) [-rl - .35, rl + .35].forEach(ln => { const o = proj(W, H, z, ln), s2 = o.s * W / 390, r = 7 * s2 + 1; const gl = c.createRadialGradient(o.x, o.y - 34 * s2, 0, o.x, o.y - 34 * s2, 40 * s2 + 4); gl.addColorStop(0, "rgba(255,190,110,.5)"); gl.addColorStop(1, "rgba(255,190,110,0)"); c.fillStyle = gl; c.fillRect(o.x - 50 * s2, o.y - 80 * s2, 100 * s2, 100 * s2); c.fillStyle = "rgba(40,32,26,.95)"; c.fillRect(o.x - r * .35, o.y - 26 * s2, r * .7, 26 * s2); c.fillStyle = "#ffcf86"; c.fillRect(o.x - r / 2, o.y - 40 * s2, r, r * 1.4); c.fillStyle = "#2a1c14"; c.fillRect(o.x - r * .8, o.y - 42 * s2, r * 1.6, r * .35); });
+    // 地平線のぼかし
+    const fg = c.createLinearGradient(0, hy - 20, 0, hy + 50); fg.addColorStop(0, "rgba(10,10,22,0)"); fg.addColorStop(.4, "rgba(10,10,22,.55)"); fg.addColorStop(1, "rgba(10,10,22,0)"); c.fillStyle = fg; c.fillRect(-10, hy - 20, W + 20, 70);
     // まん中の仕切り線（左の門と右の門の境め）
     const ng = M.phase === "march" ? M.S.gates[M.gi] : null;
     if (ng && ng.z < ZF) { const a = proj(W, H, ng.z, 0), b = proj(W, H, -200, 0); c.strokeStyle = "rgba(255,214,150,.22)"; c.setLineDash([8, 10]); c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); c.setLineDash([]); }
     // 門（遠い順に）
     const sdNow = M.px < -.02 ? -1 : M.px > .02 ? 1 : 0;
     const gs = M.S.gates.filter((g, i) => i >= M.gi && g.z < ZG).sort((u, v) => v.z - u.z);
-    gs.forEach(g => { c.globalAlpha = Math.max(0, Math.min(1, (ZG - g.z) / 220)); [-1, 1].forEach(ln => drawGate(c, W, H, g.z, ln, ln < 0 ? g.L : g.R, g === ng && sdNow === ln)); c.globalAlpha = 1; });
+    gs.forEach(g => { c.globalAlpha = Math.max(0, Math.min(1, (ZG - g.z) / 220)); drawPost(c, W, H, g.z); [-1, 1].forEach(ln => drawGate(c, W, H, g.z, ln, ln < 0 ? g.L : g.R, g === ng && sdNow === ln)); c.globalAlpha = 1; });
     // 鬼の軍勢
     if (M.enemyZ < ZF) drawArmy(c, W, H, Math.max(90, M.enemyZ), 0, M.phase === "battle" || M.phase === "end" ? M.battle.e : M.S.enemy, true);
     // くぐった門の側が光る
@@ -305,10 +322,26 @@
   }
   function rr(c, x, y, w, h, r) { c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, r) : c.rect(x, y, w, h); }
   function outline(c, t, x, y, lw) { c.lineJoin = "round"; c.lineWidth = lw; c.strokeStyle = "rgba(8,6,14,.9)"; c.strokeText(t, x, y); c.fillText(t, x, y); }
+  // 左右の門のあいだの柱（どちらか一方しか通れない）
+  function drawPost(c, W, H, z) {
+    const o = proj(W, H, z, 0), s = o.s * W / 390, w = 10 * s, h = 120 * s;
+    if (o.y < 0) return;
+    c.fillStyle = "#7a1f14"; c.fillRect(o.x - w / 2, o.y - h, w, h); c.fillStyle = "#2a1610"; c.fillRect(o.x - w, o.y - h - 6 * s, w * 2, 8 * s);
+  }
+  // 鬼の大将（大将戦）：大きな1体。数が体力
+  function drawBoss(c, W, H, z, n) {
+    const o = proj(W, H, z, 0), s = o.s * W / 390, now = performance.now(), full = M.S.enemy, k = Math.max(0, n) / full;
+    const spr = IMG.sk_boss || IMG.sk_oni, hh = (150 + 90 * k) * s * (1 + .03 * Math.sin(now / 160)), ww = spr ? hh * spr.width / spr.height : hh * .6;
+    const gl = c.createRadialGradient(o.x, o.y - hh * .5, 0, o.x, o.y - hh * .5, hh * .8); gl.addColorStop(0, "rgba(220,40,30,.45)"); gl.addColorStop(1, "rgba(220,40,30,0)"); c.fillStyle = gl; c.fillRect(o.x - hh, o.y - hh * 1.4, hh * 2, hh * 1.6);
+    if (spr) c.drawImage(spr, o.x - ww / 2, o.y - hh, ww, hh); else { c.fillStyle = "#3a0d10"; c.fillRect(o.x - ww / 2, o.y - hh, ww, hh); }
+    const fs = Math.max(15, 26 * s), ly = o.y - hh - fs * 1.6, bw = Math.max(120, 200 * s);
+    c.font = `800 ${fs}px ${FONT}`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = "#ffb4a2"; outline(c, `鬼の大将 ${Math.max(0, n)}`, o.x, ly, 5);
+    c.fillStyle = "rgba(20,4,6,.85)"; rr(c, o.x - bw / 2, ly + fs * .75, bw, 9, 4); c.fill(); c.fillStyle = "#e0402e"; rr(c, o.x - bw / 2, ly + fs * .75, bw * k, 9, 4); c.fill();
+  }
   function drawGate(c, W, H, z, ln, op, sel) {
     const o = proj(W, H, z, ln), s = o.s, x = o.x, y = o.y;
     if (y < 0 || s <= 0) return;
-    const gw = W * .47 * s;
+    const gw = W * .37 * s;
     let gh, py, pw, ph;
     c.save();
     if (sel) { c.shadowColor = "rgba(255,210,120,.95)"; c.shadowBlur = 30 * s; }
@@ -332,6 +365,7 @@
     c.restore();
   }
   function drawArmy(c, W, H, z, ln, n, enemy) {
+    if (enemy && M.S.st === STAGES) return drawBoss(c, W, H, z, n);
     const o = proj(W, H, z, ln), s = o.s * (W / 390), now = performance.now();
     const cnt = enemy ? Math.min(MAXU, Math.max(0, n)) : M.units.length, negA = !enemy && n < 0;
     const L = [];
@@ -381,5 +415,5 @@
     };
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", reg); else reg();
-  window.Games3 = { hub, bindHub, makeStage, OP, POOL, WHY, RULE, STAGES, get M() { return M; }, pick: lane => { if (M) { M.tx = lane * .75; M.side = lane; } } };
+  window.Games3 = { hub, bindHub, makeStage, OP, POOL, WHY, RULE, STAGES, get M() { return M; }, pick: lane => { if (M) { M.tx = lane; M.side = lane; } } };
 })();
