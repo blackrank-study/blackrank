@@ -253,7 +253,7 @@
   function loadImgs() {
     if (IMG.ready) return;
     IMG.ready = true;
-    ["sk_bg", "sk_mon", "sk_hei", "sk_oni", "sk_boss"].forEach(n => { const im = new Image(); im.onload = () => { IMG[n] = im; if (n === "sk_hei") IMG.heiR = tint(im, "rgba(200,40,40,.62)"); }; im.src = `img/games/${n}.webp`; });
+    ["sk_far", "sk_road", "sk_mon", "sk_hei", "sk_oni", "sk_boss"].forEach(n => { const im = new Image(); im.onload = () => { IMG[n] = im; if (n === "sk_hei") IMG.heiR = tint(im, "rgba(200,40,40,.62)"); }; im.src = `img/games/${n}.webp`; });
   }
   // 負の軍勢は赤く染めた兵
   function tint(im, col) { const c = document.createElement("canvas"); c.width = im.width; c.height = im.height; const x = c.getContext("2d"); x.drawImage(im, 0, 0); x.globalCompositeOperation = "source-atop"; x.fillStyle = col; x.fillRect(0, 0, c.width, c.height); return c; }
@@ -267,27 +267,24 @@
     c.save(); c.translate(sx, 0);
     const off = M.phase === "march" ? ((now - M.t0) * V0 / 1000 * M.S.speed) % 240 : 0;
     const hy = H * HY;
-    if (IMG.sk_bg) {
-      // 背景の絵は遠景だけ（空と朱雀門）。消失点を地平線にそろえる
+    if (IMG.sk_far) {
+      // 遠景（空と朱雀門）：絵の地平線（縦0.806）を画面の地平線にそろえる
+      const im = IMG.sk_far, vy = .806, k = Math.max(W / im.width, hy / (vy * im.height)), iw = im.width * k, ih = im.height * k;
+      c.drawImage(im, W / 2 - iw / 2, hy - ih * vy, iw, ih);
+    } else if (IMG.sk_bg) {
       const im = IMG.sk_bg, vy = .553, k = Math.max(W * 1.25 / im.width, hy / (vy * im.height)), iw = im.width * k, ih = im.height * k;
       c.drawImage(im, W / 2 - iw / 2, hy - ih * vy, iw, ih);
-      c.fillStyle = "rgba(5,6,14,.25)"; c.fillRect(-10, 0, W + 20, hy);
     } else {
       const sky = c.createLinearGradient(0, 0, 0, hy); sky.addColorStop(0, "#0b1030"); sky.addColorStop(1, "#1d1a3a"); c.fillStyle = sky; c.fillRect(-10, 0, W + 20, hy);
     }
-    // 地面（道の外）：遠景となじむように上はうすく
-    const gd = c.createLinearGradient(0, hy - 6, 0, H); gd.addColorStop(0, "rgba(14,16,20,.0)"); gd.addColorStop(.06, "#151a17"); gd.addColorStop(1, "#0b0e0c"); c.fillStyle = gd; c.fillRect(-10, hy - 6, W + 20, H - hy + 10);
-    // 道（ほぼまっすぐ奥へ）
-    const rl = RW / LW, A = proj(W, H, ZF * 4, -rl), B = proj(W, H, ZF * 4, rl), P = proj(W, H, -400, -rl), Q = proj(W, H, -400, rl);
-    const rd = c.createLinearGradient(0, hy, 0, H); rd.addColorStop(0, "#5a4632"); rd.addColorStop(.35, "#6b5339"); rd.addColorStop(1, "#4a3a2a");
-    c.fillStyle = rd; c.beginPath(); c.moveTo(A.x, A.y); c.lineTo(B.x, B.y); c.lineTo(Q.x, Q.y); c.lineTo(P.x, P.y); c.fill();
-    // 道のふち（石）
-    c.strokeStyle = "rgba(233,196,126,.35)"; c.lineWidth = 3; [[A, P], [B, Q]].forEach(([u, v]) => { c.beginPath(); c.moveTo(u.x, u.y); c.lineTo(v.x, v.y); c.stroke(); });
-    // 石だたみの目地（進んでいる感じ）
-    c.strokeStyle = "rgba(20,12,6,.28)"; c.lineWidth = 2;
-    for (let z = 120 - (off % 120); z < ZF * 2; z += 120) { const l = proj(W, H, z, -rl), r = proj(W, H, z, rl); c.lineWidth = Math.max(.6, 2.4 * l.s); c.beginPath(); c.moveTo(l.x, l.y); c.lineTo(r.x, r.y); c.stroke(); }
-    // 灯籠（道の両わき）
-    for (let z = 240 - (off % 240) * 1; z < ZF * 1.6; z += 240) [-rl - .35, rl + .35].forEach(ln => { const o = proj(W, H, z, ln), s2 = o.s * W / 390, r = 7 * s2 + 1; const gl = c.createRadialGradient(o.x, o.y - 34 * s2, 0, o.x, o.y - 34 * s2, 40 * s2 + 4); gl.addColorStop(0, "rgba(255,190,110,.5)"); gl.addColorStop(1, "rgba(255,190,110,0)"); c.fillStyle = gl; c.fillRect(o.x - 50 * s2, o.y - 80 * s2, 100 * s2, 100 * s2); c.fillStyle = "rgba(40,32,26,.95)"; c.fillRect(o.x - r * .35, o.y - 26 * s2, r * .7, 26 * s2); c.fillStyle = "#ffcf86"; c.fillRect(o.x - r / 2, o.y - 40 * s2, r, r * 1.4); c.fillStyle = "#2a1c14"; c.fillRect(o.x - r * .8, o.y - 42 * s2, r * 1.6, r * .35); });
+    // 地面（道の外）
+    const gd = c.createLinearGradient(0, hy, 0, H); gd.addColorStop(0, "#07080a"); gd.addColorStop(1, "#0b0d0e"); c.fillStyle = gd; c.fillRect(-10, hy, W + 20, H - hy + 10);
+    const rl = RW / LW;
+    if (IMG.sk_road) drawRoad(c, W, H, hy, now);
+    else {
+      const A = proj(W, H, ZF * 4, -rl), B = proj(W, H, ZF * 4, rl), P = proj(W, H, -400, -rl), Q = proj(W, H, -400, rl);
+      c.fillStyle = "#3a3530"; c.beginPath(); c.moveTo(A.x, A.y); c.lineTo(B.x, B.y); c.lineTo(Q.x, Q.y); c.lineTo(P.x, P.y); c.fill();
+    }
     // 地平線のぼかし
     const fg = c.createLinearGradient(0, hy - 20, 0, hy + 50); fg.addColorStop(0, "rgba(10,10,22,0)"); fg.addColorStop(.4, "rgba(10,10,22,.55)"); fg.addColorStop(1, "rgba(10,10,22,0)"); c.fillStyle = fg; c.fillRect(-10, hy - 20, W + 20, 70);
     // まん中の仕切り線（左の門と右の門の境め）
@@ -322,6 +319,22 @@
   }
   function rr(c, x, y, w, h, r) { c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, r) : c.rect(x, y, w, h); }
   function outline(c, t, x, y, lw) { c.lineJoin = "round"; c.lineWidth = lw; c.strokeStyle = "rgba(8,6,14,.9)"; c.strokeText(t, x, y); c.fillText(t, x, y); }
+  // 道の絵（真上から見た石だたみ・上下がつながる）を、1行ずつ寝かせて手前へ流す
+  const RF = .365; // 絵の横幅のうち、道の半分の幅
+  function drawRoad(c, W, H, hy, now) {
+    const im = IMG.sk_road, by = H * BY - (M.sab || 0) * .5, tw = im.width, th = im.height;
+    // 手前で正方形に見えるよう、絵の1px が何 z か
+    const near = 2 * W * RW / (2 * RF) / tw, zpp = near * D / (by - hy);
+    const dist = M.phase === "march" ? (now - M.t0) / 1000 * V0 * M.S.speed : (M.dist || 0); if (M.phase === "march") M.dist = dist;
+    const step = 2;
+    for (let y = Math.ceil(hy + 1); y < H; y += step) {
+      const sc = (y - hy) / (by - hy); if (sc <= 0) continue;
+      const z = D / sc - D, rw = W * RW * (KC + (1 - KC) * sc), w = rw / RF;
+      let v = ((-(z + dist) / zpp) % th + th) % th;
+      const sh = Math.max(1, Math.min(th - v, (D / ((y + step - hy) / (by - hy)) - D - z) / -zpp));
+      c.drawImage(im, 0, v, tw, Math.min(sh, th - v), W / 2 - w / 2, y, w, step + .5);
+    }
+  }
   // 左右の門のあいだの柱（どちらか一方しか通れない）
   function drawPost(c, W, H, z) {
     const o = proj(W, H, z, 0), s = o.s * W / 390, w = 10 * s, h = 120 * s;
