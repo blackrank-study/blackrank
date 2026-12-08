@@ -1180,3 +1180,7 @@ button.stat:active{transform:translateY(4px);box-shadow:0 0 0 var(--edge)}
 .ek-next{font-size:11px;color:var(--gold);background:var(--goldbg);border-radius:6px;padding:1px 7px;margin-right:2px}
 .ek-foot{position:static}
 .ek-adv{margin:2px 0 0 24px;color:var(--gold)}
+
+/* v1.48.4 スクロール中だけ、ステータスバーの下を背景色でふさぐ（字がもぐって、もやがかかって見えないように） */
+.satcover{position:fixed;left:0;right:0;top:0;height:calc(var(--sat) + 6px);z-index:35;pointer-events:none;background:linear-gradient(180deg,var(--bg) 0,var(--bg) calc(100% - 8px),rgba(7,10,31,0));opacity:0;transition:opacity .2s}
+html.scrolled .satcover{opacity:1}

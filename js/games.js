@@ -432,7 +432,7 @@
     BR.bindPress && BR.bindPress(res);
   }
   function verbStart(screen) {
-    screen.innerHTML = verbPlayHTML(); window.scrollTo(0, 0); // v1.48.4 上にずれたまま始まらないように
+    screen.innerHTML = verbPlayHTML(); window.scrollTo(0, 0);  // v1.48.4 始めたら一番上へ
     const root = screen.firstElementChild;
     V = { root, list: verbOrder(), idx: 0, score: 0, combo: 0, cleared: 0, hints: 0, wrongKeys: 0, done: [], missed: new Set(), good: new Set(), log: [], dur: 60000, over: false, lockT: 0 };
     $("#gx", root).onclick = () => { vStop(); BR.go("games"); };
@@ -601,7 +601,7 @@
   }
   function emStart(screen, era) {
     E = { era, round: 0, score: 0, log: [], used: new Set(), phase: "order" };
-    screen.innerHTML = emakiPlayHTML(); window.scrollTo(0, 0); // v1.48.4 上にずれたまま始まらないように
+    screen.innerHTML = emakiPlayHTML(); window.scrollTo(0, 0);  // v1.48.4 始めたら一番上へ
     E.root = screen.firstElementChild;
     $("#gx", E.root).onclick = () => BR.go("emaki");
     emRound();
@@ -722,7 +722,7 @@
   }
   function pgStart(screen, sj) {
     P = { sj, f: 0, n: 0, miss: 0, wrong: [], seen: new Set(), pool: shuffle(pgPool(sj)), over: false, lock: true };
-    screen.innerHTML = pagodaPlayHTML(); window.scrollTo(0, 0); // v1.48.4 上にずれたまま始まらないように P.root = screen.firstElementChild;
+    screen.innerHTML = pagodaPlayHTML(); window.scrollTo(0, 0); P.root = screen.firstElementChild; // v1.48.4 始めたら一番上へ
     $("#gx", P.root).onclick = () => { P.over = true; BR.go("pagoda"); };
     pgPaint(); pgNext(); P.lock = true;
     const cnt = document.createElement("div"); cnt.className = "vb-count"; P.root.appendChild(cnt); let n = 3;
@@ -824,7 +824,7 @@
     const miss = G2().kakita.miss, pool = shuffle(ktPool(src));
     const weak = pool.filter(q => miss[q.id]).slice(0, 3), list = shuffle(weak.concat(pool.filter(q => !weak.includes(q)).slice(0, KT_N - weak.length)));
     K = { src, list, i: 0, res: [], wrong: [], pen: 0, combo: 0, over: false, lock: true };
-    screen.innerHTML = kakitaPlayHTML(); window.scrollTo(0, 0); // v1.48.4 上にずれたまま始まらないように K.root = screen.firstElementChild;
+    screen.innerHTML = kakitaPlayHTML(); window.scrollTo(0, 0); K.root = screen.firstElementChild; // v1.48.4 始めたら一番上へ
     $("#gx", K.root).onclick = () => { K.over = true; if (K.pad) K.pad.destroy(); BR.go("kakita"); };
     $("#kOk", K.root).onclick = ktOk;
     $("#kUndo", K.root).onclick = () => { if (K.pad && !K.lock) { K.pad.undo(); SFX.play("key"); } };
@@ -1019,7 +1019,7 @@
   function kgStart(screen) {
     const miss = G2().keigo.miss, all = shuffle(KG.slice()), weak = all.filter(it => miss[it.s.join("")]).slice(0, 4);
     Q = { list: shuffle(weak.concat(all.filter(it => !weak.includes(it)).slice(0, KG_N - weak.length))), i: 0, life: 5, score: 0, wrong: [] };
-    screen.innerHTML = keigoPlayHTML(); window.scrollTo(0, 0); // v1.48.4 上にずれたまま始まらないように Q.root = screen.firstElementChild;
+    screen.innerHTML = keigoPlayHTML(); window.scrollTo(0, 0); Q.root = screen.firstElementChild; // v1.48.4 始めたら一番上へ
     $("#gx", Q.root).onclick = () => BR.go("games");
     kgLamps(); kgNext();
   }
