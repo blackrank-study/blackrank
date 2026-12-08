@@ -1253,7 +1253,7 @@ def main():
           BR.go("games"); await wait(120);
           out.hub = ["#gBridge", "#gP24", "#gGenso", "#gChizu"].every(s => document.querySelector(s));
           await Kaki.load();
-          out.bdata = G.BZ.length >= 40 && G.BZ.every(z => z.w.length === 4 && z.w.every(w => w[0].length === 2 && w[1]) && z.w[0][0][1] === z.c && z.w[1][0][1] === z.c && z.w[2][0][0] === z.c && z.w[3][0][0] === z.c && z.r) && G.bzPool().length === G.BZ.length;
+          out.bdata = G.BZ.length >= 150 && G.BZ.every(z => z.w.length === 4 && z.w.every(w => w[0].length === 2 && w[1]) && z.w[0][0][1] === z.c && z.w[1][0][1] === z.c && z.w[2][0][0] === z.c && z.w[3][0][0] === z.c && z.r) && G.bzPool().length === G.BZ.length;
           BR.go("bridge"); await wait(150); document.querySelector("#bStart").click(); await wait(2100);
           const B = G.B; out.blist = B.list.length === 10 && new Set(B.list.map(z => z.c)).size === 10;
           for (let i = 0; i < 10; i++) { const pd = G.B.pad; if (i === 0) pd._wrong(); else for (let s = 0; s < pd.strokes; s++) pd._auto(); G.bzOk(); await wait(i === 0 ? 2300 : 1200); }
@@ -1277,15 +1277,20 @@ def main():
           }
           await wait(200);
           out.p4res = G.F.over && !!document.querySelector(".gm-res") && S.games.p24.best.easy > 0 && S.queue.some(e => e.t === "game" && e.g === "p24");
-          out.gdata = G.GS.length >= 15 && G.GS.every(q => q.f.every(([a, n]) => G.AT[a] && n >= 1) && q.e);
-          BR.go("genso"); await wait(150); document.querySelector("#mStart").click(); await wait(2100);
+          out.gdata = G.GS.length >= 25 && G.GS.every(q => q.f.every(([a, n]) => G.AT[a] && n >= 1) && /。$/.test(q.e)) && G.GR.length >= 15 && G.GR.every(q => q.k.length === q.L.length + q.R.length && G.grCount(q, q.k).every(([, l, r]) => l === r) && /。$/.test(q.e));
+          BR.go("genso"); await wait(150); document.querySelector('[data-gs="f"]').click(); await wait(2100);
           out.glist = G.M.list.length === 10 && new Set(G.M.list.map(q => q.n)).size === 10;
-          G.gsAdd(G.M.cur.f[0][0]); G.gsOk(); await wait(2700);
-          for (let i = 1; i < 10; i++) { G.M.cur.f.forEach(([a, n]) => { for (let k = 0; k < n; k++) G.gsAdd(a); }); G.gsOk(); await wait(1600); }
+          G.gsAdd(G.M.cur.f[0][0]); if (G.M.cur.f.length === 1 && G.M.cur.f[0][1] === 1) G.gsAdd(G.M.cur.f[0][0]); G.gsOk(); await wait(3400);
+          for (let i = 1; i < 10; i++) { G.M.cur.f.forEach(([a, n]) => { for (let k = 0; k < n; k++) G.gsAdd(a); }); G.gsOk(); await wait(1900); }
           await wait(200);
           out.gres = G.M.over && G.M.res.filter(Boolean).length === 9 && G.M.pen === 5000 && !!document.querySelector(".gm-res") && S.queue.some(e => e.t === "game" && e.g === "genso");
+          BR.go("genso"); await wait(150); document.querySelector('[data-gs="r"]').click(); await wait(2100);
+          G.gsSetK(G.M.cur.k.map(k => k * 2)); G.gsOk(); await wait(3300); const rr0 = G.M.res[0] === false;
+          for (let i = 1; i < 8; i++) { G.gsSetK(G.M.cur.k); G.gsOk(); await wait(1800); }
+          await wait(200);
+          out.rres = rr0 && G.M.over && G.M.res.filter(Boolean).length === 7 && S.games.genso.best.r > 0;
           const M = await G.loadMap();
-          out.mdata = M.jp.p.length === 47 && M.jp.p.every(p => p.c && p.r && p.R.length) && M.w.q.length >= 40 && M.w.q.every(q => q.f && q.r && q.R.length) && /Natural Earth/.test(M.src);
+          out.mdata = M.jp.p.length === 47 && M.jp.p.every(p => p.c && p.r && p.R.length) && M.w.q.length >= 75 && M.w.q.every(q => /^首都.+?。/.test(q.f) && q.r && q.R.length) && /Natural Earth/.test(M.src);
           BR.go("chizu"); await wait(150); document.querySelector('[data-cz="jp"]').click(); await wait(600);
           const Z = G.Z; out.zlist = Z.list.length === 10 && new Set(Z.list.map(q => q.n)).size === 10;
           // 正解の中を打つと100点、遠いと0点
@@ -1298,14 +1303,18 @@ def main():
           out.zres = !!document.querySelector(".gm-res") && S.games.chizu.best.jp >= 900 && S.queue.some(e => e.t === "game" && e.g === "chizu");
           BR.go("chizu"); await wait(150); document.querySelector('[data-cz="w"]').click(); await wait(600);
           const q = G.Z.cur; G.czJudge(q.l); out.whit = G.Z.pt === 100;
-          out.wscore = G.czScore(0) === 100 && G.czScore(8000) === 0 && G.czScore(1000) > 40;
+          const wsc = G.czScore(0) === 100 && G.czScore(8000) === 0 && G.czScore(1000) > 40;
+          BR.go("chizu"); await wait(150); document.querySelector('[data-cz="jpc"]').click(); await wait(600);
+          out.cap = G.Z.cap && document.querySelector("#zQ b").textContent === G.Z.cur.c && document.querySelectorAll("[data-cz]").length === 0;
+          G.czJudge(G.Z.cur.l); out.cap = out.cap && G.Z.pt === 100;
+          out.wscore = wsc;
           BR.go("home"); await wait(100);
           return out; }""")
         rec("v1.47.0", "勉強ゲーム：熟語ブリッジ・ぴったり24・元素パズル・地図ピン打ちの入口がある", g4.get("hub"), str(g4))
-        rec("v1.47.0", "熟語ブリッジ：40問以上（上・左は「〇＋答え」、右・下は「答え＋〇」の2字熟語・読みつき・全部書き順データあり）／10問重複なし／手書き判定・まちがいは+5秒／結果", g4.get("bdata") and g4.get("blist") and g4.get("bres"), str(g4))
+        rec("v1.47.0", "熟語ブリッジ：150問以上（上・左は「〇＋答え」、右・下は「答え＋〇」の2字熟語・読みつき・全部書き順データあり）／10問重複なし／手書き判定・まちがいは+5秒／結果", g4.get("bdata") and g4.get("blist") and g4.get("bres"), str(g4))
         rec("v1.47.0", "ぴったり24：答え探しが正しい（3388は分数でだけ解ける・1111は解けない）／ふつうは分数なしで解ける問題／解き方どおりに押すと5問でゴール", g4.get("p4sol") and g4.get("p4easy") and g4.get("p4res"), str(g4))
-        rec("v1.47.0", "元素パズル：15問以上（原子・数・説明）／10問重複なし／原子の数がちがうと不正解+5秒、正しいと正解／結果", g4.get("gdata") and g4.get("glist") and g4.get("gres"), str(g4))
-        rec("v1.47.0", "地図ピン打ち：47都道府県（県庁所在地・地方）と40か国以上（州・一言）／中を打つと100点・遠いと0点／10問で結果と最高点", g4.get("mdata") and g4.get("zlist") and g4.get("zhit") and g4.get("zres") and g4.get("whit") and g4.get("wscore"), str(g4))
+        rec("v1.47.0", "元素パズル：化学式25問以上・化学反応式15問以上（係数で両側がつり合う・説明は文章）／化学式10問・反応式8問／まちがいは+5秒（係数が2倍のままは不正解）／結果", g4.get("gdata") and g4.get("glist") and g4.get("gres") and g4.get("rres"), str(g4))
+        rec("v1.47.0", "地図ピン打ち：47都道府県（県庁所在地・地方）と75か国以上（州・首都・一言）／中を打つと100点・遠いと0点／県庁所在地から当てるモード／10問で結果と最高点", g4.get("mdata") and g4.get("zlist") and g4.get("zhit") and g4.get("zres") and g4.get("whit") and g4.get("wscore") and g4.get("cap"), str(g4))
         rec("画面", "画面でエラーが出ていない", not errs, " / ".join(errs[:3]))
         ctx.close()
         b.close()

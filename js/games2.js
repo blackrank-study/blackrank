@@ -12,12 +12,12 @@
   const alive = el => el && document.body.contains(el);
   const BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M15 5l-7 7 7 7"/></svg>';
   const X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" width="22" height="22"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-  const IMG = { bridge: false, p24: false, genso: false, chizu: false }; // 絵が届いたら true
+  const IMG = { bridge: true, p24: true, genso: true, chizu: true }; // 背景の絵（css/games.css）
   const G = () => {
     const s = Store.s; s.games = s.games || {}; const g = s.games;
     g.bridge = g.bridge || { best: 0, plays: 0, miss: {} };
     g.p24 = g.p24 || { best: {}, plays: 0 };
-    g.genso = g.genso || { best: 0, plays: 0, miss: {} };
+    g.genso = g.genso || { best: {}, plays: 0, miss: {} }; if (typeof g.genso.best !== "object") g.genso.best = {};
     g.chizu = g.chizu || { best: {}, plays: 0, miss: {} };
     return g;
   };
@@ -98,10 +98,148 @@
     ["熱", "ねつ", "情熱じょうねつ", "加熱かねつ", "熱心ねっしん", "熱帯ねったい"],
     ["冷", "れい", "寒冷かんれい", "保冷ほれい", "冷静れいせい", "冷蔵れいぞう"],
     ["港", "こう", "空港くうこう", "開港かいこう", "港町みなとまち", "港湾こうわん"],
-    ["演", "えん", "講演こうえん", "主演しゅえん", "演説えんぜつ", "演劇えんげき"],
     ["象", "しょう・ぞう", "印象いんしょう", "対象たいしょう", "象徴しょうちょう", "象牙ぞうげ"],
     ["絶", "ぜつ", "拒絶きょぜつ", "気絶きぜつ", "絶対ぜったい", "絶望ぜつぼう"],
-    ["容", "よう", "内容ないよう", "美容びよう", "容器ようき", "容易ようい"]
+    ["容", "よう", "内容ないよう", "美容びよう", "容器ようき", "容易ようい"],
+    ["山", "さん", "火山かざん", "登山とざん", "山脈さんみゃく", "山頂さんちょう"],
+    ["川", "せん・かわ", "河川かせん", "小川おがわ", "川岸かわぎし", "川原かわら"],
+    ["海", "かい", "深海しんかい", "航海こうかい", "海岸かいがん", "海外かいがい"],
+    ["空", "くう・そら", "青空あおぞら", "上空じょうくう", "空気くうき", "空席くうせき"],
+    ["風", "ふう", "台風たいふう", "強風きょうふう", "風景ふうけい", "風車ふうしゃ"],
+    ["雨", "う・あめ", "大雨おおあめ", "梅雨つゆ", "雨具あまぐ", "雨量うりょう"],
+    ["花", "か・はな", "開花かいか", "生花せいか", "花束はなたば", "花見はなみ"],
+    ["木", "もく・ぼく", "樹木じゅもく", "大木たいぼく", "木材もくざい", "木造もくぞう"],
+    ["石", "せき", "宝石ほうせき", "化石かせき", "石油せきゆ", "石炭せきたん"],
+    ["金", "きん", "料金りょうきん", "現金げんきん", "金曜きんよう", "金属きんぞく"],
+    ["道", "どう", "歩道ほどう", "柔道じゅうどう", "道路どうろ", "道具どうぐ"],
+    ["車", "しゃ", "電車でんしゃ", "発車はっしゃ", "車道しゃどう", "車窓しゃそう"],
+    ["電", "でん", "発電はつでん", "停電ていでん", "電池でんち", "電波でんぱ"],
+    ["話", "わ", "会話かいわ", "電話でんわ", "話題わだい", "話術わじゅつ"],
+    ["語", "ご", "英語えいご", "単語たんご", "語学ごがく", "語源ごげん"],
+    ["文", "ぶん", "作文さくぶん", "注文ちゅうもん", "文化ぶんか", "文章ぶんしょう"],
+    ["書", "しょ", "読書どくしょ", "辞書じしょ", "書道しょどう", "書類しょるい"],
+    ["読", "どく", "音読おんどく", "愛読あいどく", "読者どくしゃ", "読解どっかい"],
+    ["新", "しん", "最新さいしん", "革新かくしん", "新聞しんぶん", "新年しんねん"],
+    ["古", "こ", "中古ちゅうこ", "太古たいこ", "古代こだい", "古典こてん"],
+    ["時", "じ", "当時とうじ", "同時どうじ", "時代じだい", "時間じかん"],
+    ["年", "ねん", "少年しょうねん", "青年せいねん", "年末ねんまつ", "年齢ねんれい"],
+    ["日", "にち・じつ", "毎日まいにち", "休日きゅうじつ", "日光にっこう", "日程にってい"],
+    ["月", "げつ・がつ", "正月しょうがつ", "満月まんげつ", "月光げっこう", "月末げつまつ"],
+    ["国", "こく", "外国がいこく", "全国ぜんこく", "国語こくご", "国民こくみん"],
+    ["民", "みん", "国民こくみん", "住民じゅうみん", "民族みんぞく", "民話みんわ"],
+    ["家", "か", "作家さっか", "国家こっか", "家族かぞく", "家庭かてい"],
+    ["友", "ゆう", "親友しんゆう", "級友きゅうゆう", "友人ゆうじん", "友好ゆうこう"],
+    ["人", "じん・にん", "名人めいじん", "他人たにん", "人口じんこう", "人気にんき"],
+    ["口", "こう・くち", "人口じんこう", "出口でぐち", "口調くちょう", "口実こうじつ"],
+    ["目", "もく", "注目ちゅうもく", "科目かもく", "目標もくひょう", "目的もくてき"],
+    ["足", "そく", "遠足えんそく", "満足まんぞく", "足元あしもと", "足跡あしあと"],
+    ["声", "せい", "歓声かんせい", "音声おんせい", "声優せいゆう", "声量せいりょう"],
+    ["音", "おん", "発音はつおん", "騒音そうおん", "音楽おんがく", "音色ねいろ"],
+    ["楽", "がく・らく", "音楽おんがく", "気楽きらく", "楽器がっき", "楽園らくえん"],
+    ["画", "が・かく", "映画えいが", "計画けいかく", "画家がか", "画面がめん"],
+    ["色", "しょく・しき", "景色けしき", "特色とくしょく", "色紙しきし", "色彩しきさい"],
+    ["白", "はく", "空白くうはく", "純白じゅんぱく", "白紙はくし", "白鳥はくちょう"],
+    ["黒", "こく", "暗黒あんこく", "漆黒しっこく", "黒板こくばん", "黒字くろじ"],
+    ["明", "めい", "説明せつめい", "照明しょうめい", "明日あした", "明確めいかく"],
+    ["強", "きょう", "勉強べんきょう", "補強ほきょう", "強力きょうりょく", "強調きょうちょう"],
+    ["弱", "じゃく", "強弱きょうじゃく", "貧弱ひんじゃく", "弱点じゃくてん", "弱気よわき"],
+    ["長", "ちょう", "校長こうちょう", "成長せいちょう", "長所ちょうしょ", "長期ちょうき"],
+    ["短", "たん", "長短ちょうたん", "最短さいたん", "短所たんしょ", "短期たんき"],
+    ["高", "こう", "最高さいこう", "残高ざんだか", "高校こうこう", "高速こうそく"],
+    ["低", "てい", "最低さいてい", "高低こうてい", "低下ていか", "低温ていおん"],
+    ["速", "そく", "高速こうそく", "加速かそく", "速度そくど", "速達そくたつ"],
+    ["定", "てい", "決定けってい", "予定よてい", "定価ていか", "定員ていいん"],
+    ["安", "あん", "不安ふあん", "治安ちあん", "安心あんしん", "安全あんぜん"],
+    ["全", "ぜん", "安全あんぜん", "完全かんぜん", "全員ぜんいん", "全力ぜんりょく"],
+    ["正", "せい・しょう", "不正ふせい", "公正こうせい", "正解せいかい", "正直しょうじき"],
+    ["解", "かい", "正解せいかい", "理解りかい", "解決かいけつ", "解答かいとう"],
+    ["答", "とう", "解答かいとう", "回答かいとう", "答案とうあん", "答辞とうじ"],
+    ["問", "もん", "質問しつもん", "学問がくもん", "問題もんだい", "問答もんどう"],
+    ["題", "だい", "問題もんだい", "宿題しゅくだい", "題名だいめい", "題材だいざい"],
+    ["数", "すう", "点数てんすう", "人数にんずう", "数学すうがく", "数字すうじ"],
+    ["字", "じ", "数字すうじ", "漢字かんじ", "字典じてん", "字幕じまく"],
+    ["点", "てん", "得点とくてん", "地点ちてん", "点数てんすう", "点検てんけん"],
+    ["線", "せん", "直線ちょくせん", "路線ろせん", "線路せんろ", "線香せんこう"],
+    ["図", "ず・と", "意図いと", "合図あいず", "図書としょ", "図形ずけい"],
+    ["形", "けい", "図形ずけい", "人形にんぎょう", "形式けいしき", "形容けいよう"],
+    ["式", "しき", "形式けいしき", "正式せいしき", "式典しきてん", "式場しきじょう"],
+    ["場", "じょう", "会場かいじょう", "工場こうじょう", "場所ばしょ", "場面ばめん"],
+    ["所", "しょ", "場所ばしょ", "住所じゅうしょ", "所有しょゆう", "所属しょぞく"],
+    ["工", "こう", "人工じんこう", "加工かこう", "工場こうじょう", "工夫くふう"],
+    ["業", "ぎょう", "工業こうぎょう", "農業のうぎょう", "業者ぎょうしゃ", "業界ぎょうかい"],
+    ["産", "さん", "生産せいさん", "財産ざいさん", "産業さんぎょう", "産地さんち"],
+    ["品", "ひん", "作品さくひん", "商品しょうひん", "品物しなもの", "品質ひんしつ"],
+    ["店", "てん", "書店しょてん", "商店しょうてん", "店員てんいん", "店主てんしゅ"],
+    ["社", "しゃ", "会社かいしゃ", "神社じんじゃ", "社会しゃかい", "社長しゃちょう"],
+    ["校", "こう", "学校がっこう", "母校ぼこう", "校長こうちょう", "校庭こうてい"],
+    ["庭", "てい", "家庭かてい", "校庭こうてい", "庭園ていえん", "庭師にわし"],
+    ["園", "えん", "公園こうえん", "庭園ていえん", "園児えんじ", "園芸えんげい"],
+    ["主", "しゅ", "店主てんしゅ", "民主みんしゅ", "主人しゅじん", "主張しゅちょう"],
+    ["来", "らい", "未来みらい", "将来しょうらい", "来年らいねん", "来客らいきゃく"],
+    ["今", "こん", "古今ここん", "昨今さっこん", "今日きょう", "今回こんかい"],
+    ["回", "かい", "今回こんかい", "次回じかい", "回答かいとう", "回転かいてん"],
+    ["転", "てん", "回転かいてん", "運転うんてん", "転校てんこう", "転送てんそう"],
+    ["運", "うん", "幸運こううん", "海運かいうん", "運動うんどう", "運命うんめい"],
+    ["送", "そう", "運送うんそう", "放送ほうそう", "送別そうべつ", "送料そうりょう"],
+    ["放", "ほう", "開放かいほう", "解放かいほう", "放送ほうそう", "放課ほうか"],
+    ["開", "かい", "公開こうかい", "満開まんかい", "開始かいし", "開店かいてん"],
+    ["始", "し", "開始かいし", "年始ねんし", "始発しはつ", "始末しまつ"],
+    ["終", "しゅう", "最終さいしゅう", "始終しじゅう", "終点しゅうてん", "終了しゅうりょう"],
+    ["東", "とう", "関東かんとう", "中東ちゅうとう", "東京とうきょう", "東洋とうよう"],
+    ["西", "せい・さい", "関西かんさい", "東西とうざい", "西洋せいよう", "西日にしび"],
+    ["南", "なん", "東南とうなん", "指南しなん", "南極なんきょく", "南米なんべい"],
+    ["北", "ほく", "東北とうほく", "敗北はいぼく", "北極ほっきょく", "北風きたかぜ"],
+    ["春", "しゅん", "青春せいしゅん", "立春りっしゅん", "春分しゅんぶん", "春風はるかぜ"],
+    ["夏", "か・なつ", "真夏まなつ", "初夏しょか", "夏季かき", "夏至げし"],
+    ["秋", "しゅう", "晩秋ばんしゅう", "立秋りっしゅう", "秋分しゅうぶん", "秋風あきかぜ"],
+    ["冬", "とう", "真冬まふゆ", "立冬りっとう", "冬季とうき", "冬眠とうみん"],
+    ["鳥", "ちょう", "白鳥はくちょう", "野鳥やちょう", "鳥類ちょうるい", "鳥居とりい"],
+    ["魚", "ぎょ", "金魚きんぎょ", "人魚にんぎょ", "魚類ぎょるい", "魚介ぎょかい"],
+    ["馬", "ば", "競馬けいば", "乗馬じょうば", "馬車ばしゃ", "馬力ばりき"],
+    ["牛", "ぎゅう", "和牛わぎゅう", "乳牛にゅうぎゅう", "牛乳ぎゅうにゅう", "牛肉ぎゅうにく"],
+    ["肉", "にく", "牛肉ぎゅうにく", "筋肉きんにく", "肉体にくたい", "肉食にくしょく"],
+    ["食", "しょく", "給食きゅうしょく", "朝食ちょうしょく", "食事しょくじ", "食品しょくひん"],
+    ["米", "べい", "新米しんまい", "南米なんべい", "米国べいこく", "米作べいさく"],
+    ["茶", "ちゃ", "紅茶こうちゃ", "緑茶りょくちゃ", "茶道さどう", "茶色ちゃいろ"],
+    ["薬", "やく", "農薬のうやく", "医薬いやく", "薬局やっきょく", "薬品やくひん"],
+    ["医", "い", "名医めいい", "獣医じゅうい", "医学いがく", "医者いしゃ"],
+    ["病", "びょう", "看病かんびょう", "急病きゅうびょう", "病院びょういん", "病気びょうき"],
+    ["院", "いん", "病院びょういん", "入院にゅういん", "院長いんちょう", "院内いんない"],
+    ["究", "きゅう", "研究けんきゅう", "探究たんきゅう", "究明きゅうめい", "究極きゅうきょく"],
+    ["試", "し", "入試にゅうし", "追試ついし", "試合しあい", "試験しけん"],
+    ["合", "ごう", "試合しあい", "集合しゅうごう", "合計ごうけい", "合格ごうかく"],
+    ["計", "けい", "合計ごうけい", "時計とけい", "計算けいさん", "計画けいかく"],
+    ["算", "さん", "計算けいさん", "予算よさん", "算数さんすう", "算出さんしゅつ"],
+    ["世", "せ・せい", "出世しゅっせ", "中世ちゅうせい", "世界せかい", "世紀せいき"],
+    ["史", "し", "歴史れきし", "女史じょし", "史上しじょう", "史料しりょう"],
+    ["化", "か", "文化ぶんか", "変化へんか", "化石かせき", "化学かがく"],
+    ["変", "へん", "大変たいへん", "異変いへん", "変化へんか", "変更へんこう"],
+    ["平", "へい", "公平こうへい", "太平たいへい", "平和へいわ", "平野へいや"],
+    ["和", "わ", "平和へいわ", "調和ちょうわ", "和食わしょく", "和室わしつ"],
+    ["争", "そう", "戦争せんそう", "競争きょうそう", "争点そうてん", "争議そうぎ"],
+    ["勝", "しょう", "優勝ゆうしょう", "決勝けっしょう", "勝利しょうり", "勝負しょうぶ"],
+    ["負", "ふ", "勝負しょうぶ", "自負じふ", "負担ふたん", "負傷ふしょう"],
+    ["利", "り", "勝利しょうり", "便利べんり", "利用りよう", "利益りえき"],
+    ["用", "よう", "利用りよう", "使用しよう", "用意ようい", "用紙ようし"],
+    ["使", "し", "天使てんし", "大使たいし", "使用しよう", "使命しめい"],
+    ["命", "めい", "生命せいめい", "使命しめい", "命令めいれい", "命中めいちゅう"],
+    ["令", "れい", "命令めいれい", "法令ほうれい", "令和れいわ", "令状れいじょう"],
+    ["法", "ほう", "方法ほうほう", "文法ぶんぽう", "法律ほうりつ", "法則ほうそく"],
+    ["方", "ほう", "地方ちほう", "両方りょうほう", "方法ほうほう", "方向ほうこう"],
+    ["向", "こう", "方向ほうこう", "意向いこう", "向上こうじょう", "向学こうがく"],
+    ["上", "じょう", "向上こうじょう", "頂上ちょうじょう", "上着うわぎ", "上流じょうりゅう"],
+    ["下", "か・げ", "地下ちか", "廊下ろうか", "下校げこう", "下流かりゅう"],
+    ["流", "りゅう", "上流じょうりゅう", "交流こうりゅう", "流行りゅうこう", "流星りゅうせい"],
+    ["交", "こう", "外交がいこう", "社交しゃこう", "交通こうつう", "交代こうたい"],
+    ["通", "つう", "交通こうつう", "共通きょうつう", "通学つうがく", "通信つうしん"],
+    ["信", "しん", "通信つうしん", "自信じしん", "信号しんごう", "信用しんよう"],
+    ["号", "ごう", "信号しんごう", "番号ばんごう", "号令ごうれい", "号外ごうがい"],
+    ["番", "ばん", "順番じゅんばん", "当番とうばん", "番号ばんごう", "番組ばんぐみ"],
+    ["組", "そ・くみ", "番組ばんぐみ", "骨組ほねぐみ", "組織そしき", "組合くみあい"],
+    ["部", "ぶ", "全部ぜんぶ", "内部ないぶ", "部屋へや", "部分ぶぶん"],
+    ["分", "ぶん", "部分ぶぶん", "自分じぶん", "分野ぶんや", "分類ぶんるい"],
+    ["類", "るい", "分類ぶんるい", "人類じんるい", "類似るいじ", "類語るいご"],
+    ["種", "しゅ", "品種ひんしゅ", "人種じんしゅ", "種類しゅるい", "種目しゅもく"]
   ].map(([c, r, ...w]) => ({ c, r, w: w.map(s => { const m = /^(\p{sc=Han}+)(.+)$/u.exec(s); return [m[1], m[2]]; }) }));
   const BZ_N = 10, BZ_PEN = 5000, BZ_HINT = 5000;
   let B = null;
@@ -125,7 +263,7 @@
       <div class="card gm-rules"><div class="gm-rules-h">遊び方</div>
         <div>まん中があいた十字に、漢字が4つ並んでいます。矢印の向きに読むと、どれもまん中の字と2字の熟語になります。上の例なら「海水・香水・水泳・水道」で、答えは「水」です。</div>
         <div>答えの字を、白い枠に指で書いて「できた」を押します。わからないときは「ヒント」で、まん中の字の読みが出ます（${BZ_HINT / 1000}秒たされます）。まちがえると正しい字が出て、<b class="ng">${BZ_PEN / 1000}秒</b>たされます。</div>
-        <div>${BZ_N}問を解き終えるまでのタイムが記録になります。漢検4級までの字で作ってあります。自己ベスト ${g.bridge.best ? `<b class="gold">${fmtT(g.bridge.best)}</b>` : "まだなし"}</div></div>
+        <div>${BZ_N}問を解き終えるまでのタイムが記録になります。小学校〜中学で習う漢字で作った${BZ.length}問から出ます。自己ベスト ${g.bridge.best ? `<b class="gold">${fmtT(g.bridge.best)}</b>` : "まだなし"}</div></div>
       ${ready ? '<button class="btn bz-go" id="bStart"><span class="sheen"></span>はじめる</button>' : '<p class="note">書き順データを読みこみ中です。少し待つか、電波のあるところで開き直してください。</p>'}
     </div>`;
   }
@@ -321,50 +459,85 @@
      元素パズル
      ===================================================================== */
   const AT = { H: ["水素", "#f4f1ea", "#222"], C: ["炭素", "#3a3a42", "#fff"], N: ["窒素", "#4f7ee8", "#fff"], O: ["酸素", "#e2513f", "#fff"], Na: ["ナトリウム", "#9a6fe0", "#fff"], Mg: ["マグネシウム", "#9fb3a8", "#14201a"], S: ["硫黄", "#f2d24a", "#2a2000"], Cl: ["塩素", "#59c46a", "#062010"], Fe: ["鉄", "#8a6a5c", "#fff"], Cu: ["銅", "#d0844a", "#fff"], Ag: ["銀", "#cfd6e0", "#1b2230"] };
-  // n:物質名 f:化学式（左から） m:分子かどうか e:説明
+  const parseF = s => [...s.matchAll(/([A-Z][a-z]?)(\d*)/g)].map(m => [m[1], +(m[2] || 1)]);
+  // 化学式：n 物質名・f 化学式・m 分子をつくるか・e 説明（文章で）
   const GS = [
-    { n: "水素", f: [["H", 2]], m: 1, e: "水素原子が2個結びついた分子。燃えると水ができる" },
-    { n: "酸素", f: [["O", 2]], m: 1, e: "酸素原子が2個結びついた分子。ものが燃えるのを助ける" },
-    { n: "窒素", f: [["N", 2]], m: 1, e: "窒素原子が2個結びついた分子。空気の約8割" },
-    { n: "塩素", f: [["Cl", 2]], m: 1, e: "塩素原子が2個結びついた分子。黄緑色で、においが強い" },
-    { n: "水", f: [["H", 2], ["O", 1]], m: 1, e: "水素原子2個と酸素原子1個の分子。水の電気分解で水素と酸素に分かれる" },
-    { n: "二酸化炭素", f: [["C", 1], ["O", 2]], m: 1, e: "炭素原子1個と酸素原子2個の分子。石灰水を白くにごらせる" },
-    { n: "アンモニア", f: [["N", 1], ["H", 3]], m: 1, e: "窒素原子1個と水素原子3個の分子。水にとてもよくとけ、においが強い" },
-    { n: "塩化水素", f: [["H", 1], ["Cl", 1]], m: 1, e: "水素原子1個と塩素原子1個の分子。水にとけたものが塩酸" },
-    { n: "塩化ナトリウム", f: [["Na", 1], ["Cl", 1]], m: 0, e: "ナトリウムと塩素が1：1で集まった物質（分子をつくらない）。食塩のこと" },
-    { n: "酸化銅", f: [["Cu", 1], ["O", 1]], m: 0, e: "銅と酸素が1：1。銅を加熱すると黒い酸化銅になる（分子をつくらない）" },
-    { n: "酸化マグネシウム", f: [["Mg", 1], ["O", 1]], m: 0, e: "マグネシウムが燃えてできる白い物質。1：1（分子をつくらない）" },
-    { n: "酸化銀", f: [["Ag", 2], ["O", 1]], m: 0, e: "銀2：酸素1。加熱すると銀と酸素に分かれる（分子をつくらない）" },
-    { n: "硫化鉄", f: [["Fe", 1], ["S", 1]], m: 0, e: "鉄と硫黄を加熱してできる。1：1（分子をつくらない）" },
-    { n: "硫化銅", f: [["Cu", 1], ["S", 1]], m: 0, e: "銅と硫黄が1：1で結びついた黒い物質（分子をつくらない）" },
-    { n: "塩化銅", f: [["Cu", 1], ["Cl", 2]], m: 0, e: "銅1：塩素2。水溶液を電気分解すると銅と塩素に分かれる（分子をつくらない）" },
-    { n: "炭酸水素ナトリウム", f: [["Na", 1], ["H", 1], ["C", 1], ["O", 3]], m: 0, e: "重曹。加熱すると炭酸ナトリウム・水・二酸化炭素に分かれる" },
-    { n: "炭酸ナトリウム", f: [["Na", 2], ["C", 1], ["O", 3]], m: 0, e: "炭酸水素ナトリウムを加熱すると残る白い物質。水によくとける" },
-    { n: "水酸化ナトリウム", f: [["Na", 1], ["O", 1], ["H", 1]], m: 0, e: "水の電気分解で、電流を流れやすくするために水にとかす物質" }
+    { n: "水素", f: "H2", m: 1, e: "水素原子が2個結びついて、1つの分子になっています。水素が燃えると、酸素と結びついて水ができます。" },
+    { n: "酸素", f: "O2", m: 1, e: "酸素原子が2個結びついて、1つの分子になっています。ものが燃えるのを助けるはたらきがあります。" },
+    { n: "窒素", f: "N2", m: 1, e: "窒素原子が2個結びついた分子です。空気のおよそ8割は窒素です。" },
+    { n: "塩素", f: "Cl2", m: 1, e: "塩素原子が2個結びついた分子です。黄緑色の気体で、プールのようなにおいがします。" },
+    { n: "鉄", f: "Fe", m: 0, e: "鉄原子がたくさん集まってできています。分子をつくらないので、原子1個分の記号「Fe」で表します。" },
+    { n: "銅", f: "Cu", m: 0, e: "銅原子がたくさん集まってできています。分子をつくらないので「Cu」と書きます。" },
+    { n: "銀", f: "Ag", m: 0, e: "銀原子がたくさん集まってできています。分子をつくらないので「Ag」と書きます。" },
+    { n: "マグネシウム", f: "Mg", m: 0, e: "マグネシウム原子が集まってできた金属です。分子をつくらないので「Mg」と書きます。" },
+    { n: "炭素", f: "C", m: 0, e: "炭素原子が集まってできています。木炭の主な成分で、「C」と書きます。" },
+    { n: "硫黄", f: "S", m: 0, e: "硫黄原子が集まってできた黄色い固体です。「S」と書きます。" },
+    { n: "ナトリウム", f: "Na", m: 0, e: "ナトリウム原子が集まってできたやわらかい金属です。「Na」と書きます。" },
+    { n: "水", f: "H2O", m: 1, e: "水素原子2個と酸素原子1個が結びついた分子です。電気分解すると、水素と酸素に分かれます。" },
+    { n: "二酸化炭素", f: "CO2", m: 1, e: "炭素原子1個と酸素原子2個が結びついた分子です。石灰水に通すと白くにごります。" },
+    { n: "アンモニア", f: "NH3", m: 1, e: "窒素原子1個と水素原子3個が結びついた分子です。水にとてもよくとけ、鼻をさすにおいがします。" },
+    { n: "塩化水素", f: "HCl", m: 1, e: "水素原子1個と塩素原子1個が結びついた分子です。塩化水素が水にとけたものが塩酸です。" },
+    { n: "メタン", f: "CH4", m: 1, e: "炭素原子1個と水素原子4個が結びついた分子です。都市ガスの主な成分で、燃えると二酸化炭素と水ができます。" },
+    { n: "塩化ナトリウム", f: "NaCl", m: 0, e: "ナトリウムと塩素が1対1の数で集まった物質で、分子はつくりません。食塩のことです。" },
+    { n: "酸化銅", f: "CuO", m: 0, e: "銅と酸素が1対1の数で結びついた黒い物質です。銅を加熱するとできます。" },
+    { n: "酸化マグネシウム", f: "MgO", m: 0, e: "マグネシウムと酸素が1対1で結びついた白い物質です。マグネシウムが燃えるとできます。" },
+    { n: "酸化銀", f: "Ag2O", m: 0, e: "銀2つに対して酸素1つの割合で結びついた黒い物質です。加熱すると、銀と酸素に分かれます。" },
+    { n: "硫化鉄", f: "FeS", m: 0, e: "鉄と硫黄が1対1で結びついた物質です。鉄と硫黄の混合物を加熱するとできます。" },
+    { n: "硫化銅", f: "CuS", m: 0, e: "銅と硫黄が1対1で結びついた黒い物質です。銅を硫黄の気体の中で加熱するとできます。" },
+    { n: "塩化銅", f: "CuCl2", m: 0, e: "銅1つに対して塩素2つの割合で集まった物質です。水溶液を電気分解すると、銅と塩素に分かれます。" },
+    { n: "塩化マグネシウム", f: "MgCl2", m: 0, e: "マグネシウム1つに対して塩素2つの割合で集まった物質です。マグネシウムを塩酸に入れるとできます。" },
+    { n: "炭酸水素ナトリウム", f: "NaHCO3", m: 0, e: "重曹（ベーキングパウダー）のことです。加熱すると、炭酸ナトリウムと水と二酸化炭素に分かれます。" },
+    { n: "炭酸ナトリウム", f: "Na2CO3", m: 0, e: "炭酸水素ナトリウムを加熱したあとに残る白い物質です。水によくとけ、強いアルカリ性を示します。" },
+    { n: "水酸化ナトリウム", f: "NaOH", m: 0, e: "水を電気分解するとき、電流を流れやすくするために水にとかす物質です。" }
+  ].map(q => ({ ...q, s: q.f, f: parseF(q.f) }));
+  // 化学反応式：L 左（反応する物質）・R 右（できる物質）・k 正しい係数・e 説明
+  const GR = [
+    { n: "水素が燃える", L: ["H2", "O2"], R: ["H2O"], k: [2, 1, 2], e: "水素分子2個と酸素分子1個から、水分子が2個できます。両側とも水素原子が4個、酸素原子が2個になります。" },
+    { n: "水の電気分解", L: ["H2O"], R: ["H2", "O2"], k: [2, 2, 1], e: "水分子2個が、水素分子2個と酸素分子1個に分かれます。できる水素の体積は酸素の2倍です。" },
+    { n: "銅を加熱する", L: ["Cu", "O2"], R: ["CuO"], k: [2, 1, 2], e: "銅原子2個と酸素分子1個が結びついて、酸化銅が2つできます。" },
+    { n: "マグネシウムが燃える", L: ["Mg", "O2"], R: ["MgO"], k: [2, 1, 2], e: "マグネシウム原子2個と酸素分子1個が結びついて、酸化マグネシウムが2つできます。" },
+    { n: "酸化銀を加熱する", L: ["Ag2O"], R: ["Ag", "O2"], k: [2, 4, 1], e: "酸化銀2つから、銀原子4個と酸素分子1個ができます。酸素を2個にそろえるのがポイントです。" },
+    { n: "鉄と硫黄を加熱する", L: ["Fe", "S"], R: ["FeS"], k: [1, 1, 1], e: "鉄原子1個と硫黄原子1個が結びついて、硫化鉄ができます。係数はすべて1です。" },
+    { n: "銅と硫黄を加熱する", L: ["Cu", "S"], R: ["CuS"], k: [1, 1, 1], e: "銅原子1個と硫黄原子1個が結びついて、硫化銅ができます。係数はすべて1です。" },
+    { n: "炭素が燃える", L: ["C", "O2"], R: ["CO2"], k: [1, 1, 1], e: "炭素原子1個と酸素分子1個が結びついて、二酸化炭素ができます。係数はすべて1です。" },
+    { n: "酸化銅を炭素で還元する", L: ["CuO", "C"], R: ["Cu", "CO2"], k: [2, 1, 2, 1], e: "炭素が酸化銅から酸素をうばいます。酸化銅2つと炭素1個から、銅2個と二酸化炭素1個ができます。" },
+    { n: "酸化銅を水素で還元する", L: ["CuO", "H2"], R: ["Cu", "H2O"], k: [1, 1, 1, 1], e: "水素が酸化銅から酸素をうばい、銅と水ができます。係数はすべて1です。" },
+    { n: "塩化銅水溶液の電気分解", L: ["CuCl2"], R: ["Cu", "Cl2"], k: [1, 1, 1], e: "塩化銅が、陰極につく銅と、陽極から出る塩素に分かれます。係数はすべて1です。" },
+    { n: "塩酸の電気分解", L: ["HCl"], R: ["H2", "Cl2"], k: [2, 1, 1], e: "塩化水素2つから、水素分子1個と塩素分子1個ができます。" },
+    { n: "炭酸水素ナトリウムを加熱する", L: ["NaHCO3"], R: ["Na2CO3", "H2O", "CO2"], k: [2, 1, 1, 1], e: "炭酸水素ナトリウム2つから、炭酸ナトリウムと水と二酸化炭素が1つずつできます。" },
+    { n: "メタンが燃える", L: ["CH4", "O2"], R: ["CO2", "H2O"], k: [1, 2, 1, 2], e: "メタン1個と酸素分子2個から、二酸化炭素1個と水分子2個ができます。" },
+    { n: "ナトリウムと塩素が結びつく", L: ["Na", "Cl2"], R: ["NaCl"], k: [2, 1, 2], e: "ナトリウム原子2個と塩素分子1個から、塩化ナトリウムが2つできます。" },
+    { n: "マグネシウムを塩酸に入れる", L: ["Mg", "HCl"], R: ["MgCl2", "H2"], k: [1, 2, 1, 1], e: "マグネシウムが塩酸と反応して、塩化マグネシウムと水素ができます。塩化水素は2つ必要です。" },
+    { n: "マグネシウムが二酸化炭素の中で燃える", L: ["Mg", "CO2"], R: ["MgO", "C"], k: [2, 1, 2, 1], e: "マグネシウムが二酸化炭素から酸素をうばい、酸化マグネシウムと炭素ができます。" },
+    { n: "窒素と水素からアンモニアができる", L: ["N2", "H2"], R: ["NH3"], k: [1, 3, 2], e: "窒素分子1個と水素分子3個から、アンモニア分子が2個できます。" },
+    { n: "水素と塩素が結びつく", L: ["H2", "Cl2"], R: ["HCl"], k: [1, 1, 2], e: "水素分子1個と塩素分子1個から、塩化水素が2つできます。" }
   ];
-  const GS_N = 10, GS_PEN = 5000;
+  const GS_MODES = [["f", "化学式", "物質の名前を見て、原子を集めて化学式を作る", 10], ["r", "化学反応式", "係数を決めて、両側の原子の数をそろえる", 8]];
+  const GS_PEN = 5000;
   let M = null;
   const fml = f => f.map(([a, n]) => `${a}${n > 1 ? `<sub>${n}</sub>` : ""}`).join("");
+  const fmlS = s => fml(parseF(s));
   const ball = (a, big) => `<i class="gs-b${big ? " big" : ""}${a.length > 1 ? " two" : ""}" style="--bc:${AT[a][1]};--bt:${AT[a][2]}">${a}</i>`;
+  const gsN = () => GS_MODES.find(m => m[0] === M.mode)[3];
   function gensoIntro() {
-    const g = G();
+    const g = G(), b = g.genso.best || {};
     return `<div class="gm gs-intro">${top("ELEMENT PUZZLE", "元素パズル")}
       <div class="gs-hero">${ball("H", 1)}${ball("O", 1)}${ball("H", 1)}<div class="gs-hero-s">H<sub>2</sub>O</div></div>
       <div class="card gm-rules"><div class="gm-rules-h">遊び方</div>
-        <div>「水」「二酸化炭素」のような物質の名前が出ます。下の原子カードをタップして、その物質をつくる原子を、正しい数だけ入れます。入れすぎたら、入れた原子をタップすると出せます。</div>
-        <div>入れた原子から、化学式が自動で組み立てられます。「できた」で合っていれば次へ。まちがえると正しい化学式が出て、<b class="ng">${GS_PEN / 1000}秒</b>たされます。</div>
-        <div>中2の理科に出る化学式から${GS_N}問。解き終えるまでのタイムが記録になります。自己ベスト ${g.genso.best ? `<b class="gold">${fmtT(g.genso.best)}</b>` : "まだなし"}</div></div>
-      <button class="btn gs-go" id="mStart"><span class="sheen"></span>はじめる</button>
+        <div>「化学式」では、「水」のような物質の名前が出ます。原子のカードをタップして、その物質をつくる原子を正しい数だけ入れてください。入れた原子をタップすると取り出せます。入れた原子から化学式が自動で組み立てられます。</div>
+        <div>「化学反応式」では、反応式の係数（物質の前の数）をタップして変えます。左と右で、どの原子も同じ数になれば完成です。係数はいちばん小さい整数にしてください。</div>
+        <div>まちがえると正しい答えが出て、<b class="ng">${GS_PEN / 1000}秒</b>たされます。全問解き終えるまでのタイムが記録になります。中2の理科に出る化学式${GS.length}問と化学反応式${GR.length}問から出ます。</div></div>
+      <div class="pg-modes">${GS_MODES.map(([k, nm, ds, n]) => `<button class="pg-mode wide" data-gs="${k}"><b>${nm}</b><span>${ds}（${n}問）</span><small>${b[k] ? "自己ベスト " + fmtT(b[k]) : ""}</small></button>`).join("")}</div>
     </div>`;
   }
-  function gensoPlayHTML() {
-    return `<div class="gm gs">
+  function gensoPlayHTML(mode) {
+    return `<div class="gm gs ${mode}">
       <div class="gm-top"><button class="gm-x" id="gx" aria-label="やめる">${X}</button><div class="kt-prog" id="mProg"></div><div class="pg-time" id="mTime">0:00.0</div></div>
       <div class="gs-q" id="mQ"></div>
-      <div class="gs-flask" id="mFlask"><div class="gs-in" id="mIn"></div><div class="gs-f" id="mF"></div></div>
+      ${mode === "f" ? '<div class="gs-flask" id="mFlask"><div class="gs-in" id="mIn"></div><div class="gs-f" id="mF"></div></div>' : '<div class="gs-flask gs-eqw" id="mFlask"><div class="gs-eq" id="mEq"></div><div class="gs-tal" id="mTal"></div></div>'}
       <div class="gs-ex" id="mEx"></div>
-      <div class="gs-cards" id="mCards"></div>
-      <div class="kt-btns"><button class="vb-hb" id="mClr">全部出す</button><button class="btn kt-ok" id="mOk">できた</button></div>
+      ${mode === "f" ? '<div class="gs-cards" id="mCards"></div>' : ""}
+      <div class="kt-btns"><button class="vb-hb" id="mClr">${mode === "f" ? "全部出す" : "係数を1にもどす"}</button><button class="btn kt-ok" id="mOk">できた</button></div>
       <div class="kt-pen"></div>
     </div>`;
   }
@@ -375,51 +548,82 @@
     const ord = M.cur.f.map(x => x[0]).concat(ORDER.filter(a => !M.cur.f.some(x => x[0] === a)));
     return ord.filter(a => cnt[a]).map(a => [a, cnt[a]]);
   }
+  // 反応式：左右の原子の数
+  function grCount(q, k) {
+    const sides = [{}, {}], all = q.L.concat(q.R);
+    all.forEach((s, i) => parseF(s).forEach(([a, n]) => { const t = sides[i < q.L.length ? 0 : 1]; t[a] = (t[a] || 0) + n * k[i]; }));
+    const els = []; all.forEach(s => parseF(s).forEach(([a]) => { if (!els.includes(a)) els.push(a); }));
+    return els.map(a => [a, sides[0][a] || 0, sides[1][a] || 0]);
+  }
   function gsPaint() {
+    if (M.mode === "r") {
+      const q = M.cur, term = (s, i) => `<button class="gs-k${M.k[i] > 1 ? " on" : ""}" data-i="${i}">${M.k[i] > 1 ? M.k[i] : ""}</button><b>${fmlS(s)}</b>`;
+      $("#mEq", M.root).innerHTML = q.L.map((s, i) => term(s, i)).join('<i>+</i>') + '<i class="ar">→</i>' + q.R.map((s, i) => term(s, i + q.L.length)).join('<i>+</i>');
+      $$(".gs-k", M.root).forEach(b => b.onclick = () => { if (M.lock) return; const i = +b.dataset.i; M.k[i] = M.k[i] >= 6 ? 1 : M.k[i] + 1; SFX.play("key"); gsPaint(); });
+      $("#mTal", M.root).innerHTML = grCount(q, M.k).map(([a, l, r]) => `<div class="${l === r ? "eq" : ""}">${ball(a)}<span class="num">${l}</span><em>${l === r ? "=" : "≠"}</em><span class="num">${r}</span></div>`).join("");
+      return;
+    }
     $("#mIn", M.root).innerHTML = M.in.map((a, k) => `<button class="gs-pick" data-k="${k}">${ball(a)}</button>`).join("") || '<span class="gs-empty">原子を入れる</span>';
     $$(".gs-pick", M.root).forEach(b => b.onclick = () => { if (M.lock) return; M.in.splice(+b.dataset.k, 1); SFX.play("key"); gsPaint(); });
     const f = gsBuilt(); $("#mF", M.root).innerHTML = f.length ? fml(f) : "";
   }
   function gsNext() {
-    if (M.i >= GS_N) return gsGoal();
+    if (M.i >= gsN()) return gsGoal();
     const q = M.list[M.i]; M.cur = q; M.in = []; M.lock = false;
-    $("#mProg", M.root).innerHTML = prog(GS_N, M.i, M.res);
-    const qe = $("#mQ", M.root); qe.innerHTML = `<b>${esc(q.n)}</b><span>${q.m ? "分子" : "分子をつくらない物質"}</span>`; qe.classList.remove("in"); void qe.offsetWidth; qe.classList.add("in");
-    const need = q.f.map(x => x[0]), extra = shuffle(Object.keys(AT).filter(a => !need.includes(a))).slice(0, Math.max(0, 6 - need.length));
-    $("#mCards", M.root).innerHTML = shuffle(need.concat(extra)).map(a => `<button class="gs-card" data-a="${a}">${ball(a, 1)}<span>${AT[a][0]}</span></button>`).join("");
-    $$(".gs-card", M.root).forEach(b => b.onclick = () => { if (M.lock) return; if (M.in.length >= 8) { SFX.play("ng"); return; } M.in.push(b.dataset.a); SFX.play("pick"); gsPaint(); });
-    $("#mEx", M.root).innerHTML = ""; $("#mFlask", M.root).className = "gs-flask";
+    $("#mProg", M.root).innerHTML = prog(gsN(), M.i, M.res);
+    const qe = $("#mQ", M.root);
+    qe.innerHTML = M.mode === "f" ? `<b>${esc(q.n)}</b><span>${q.m ? "分子をつくる物質" : "分子をつくらない物質"}</span>` : `<b class="r">${esc(q.n)}</b><span>係数をタップして、両側の原子の数をそろえる</span>`;
+    qe.classList.remove("in"); void qe.offsetWidth; qe.classList.add("in");
+    if (M.mode === "f") {
+      const need = q.f.map(x => x[0]), extra = shuffle(Object.keys(AT).filter(a => !need.includes(a))).slice(0, Math.max(0, 6 - need.length));
+      $("#mCards", M.root).innerHTML = shuffle(need.concat(extra)).map(a => `<button class="gs-card" data-a="${a}">${ball(a, 1)}<span>${AT[a][0]}</span></button>`).join("");
+      $$(".gs-card", M.root).forEach(b => b.onclick = () => { if (M.lock) return; if (M.in.length >= 10) { SFX.play("ng"); return; } M.in.push(b.dataset.a); SFX.play("pick"); gsPaint(); });
+    } else M.k = q.L.concat(q.R).map(() => 1);
+    $("#mEx", M.root).innerHTML = ""; $("#mFlask", M.root).classList.remove("ok", "ng");
     gsPaint();
   }
   function gsOk() {
-    if (!M || M.lock || !M.in.length) return;
-    const f = gsBuilt(), q = M.cur, good = f.length === q.f.length && q.f.every(([a, n]) => f.some(([b, m]) => a === b && n === m));
+    if (!M || M.lock) return;
+    const q = M.cur; let good, ans;
+    if (M.mode === "f") {
+      if (!M.in.length) return;
+      const f = gsBuilt(); good = f.length === q.f.length && q.f.every(([a, n]) => f.some(([b, m]) => a === b && n === m)); ans = fml(q.f);
+    } else {
+      // つり合っていて、いちばん小さい整数なら正解
+      const bal = grCount(q, M.k).every(([, l, r]) => l === r), g0 = M.k.reduce((a, b) => gcd(a, b));
+      good = bal && g0 === 1;
+      const t = (s, i) => `${q.k[i] > 1 ? q.k[i] : ""}${fmlS(s)}`;
+      ans = q.L.map(t).join(" + ") + " → " + q.R.map((s, i) => t(s, i + q.L.length)).join(" + ");
+      if (bal && g0 > 1) ans = `<small>つり合っていますが、係数は全部${g0}でわれます</small><br>` + ans;
+    }
     M.lock = true; M.res[M.i] = good;
-    $("#mFlask", M.root).className = "gs-flask " + (good ? "ok" : "ng");
-    $("#mEx", M.root).innerHTML = `<div class="gs-ans">${fml(q.f)}</div><p>${esc(q.e)}</p>`;
+    $("#mFlask", M.root).classList.add(good ? "ok" : "ng");
+    $("#mEx", M.root).innerHTML = `<div class="gs-ans">${ans}</div><p>${esc(q.e)}</p>`;
     if (good) { M.combo++; SFX.play("ok"); setTimeout(() => SFX.play("combo", M.combo), 120); }
     else { M.combo = 0; SFX.play("ng"); M.pen += GS_PEN; penFx(M.root, "+5秒"); M.wrong.push(q); }
-    setTimeout(() => { if (!alive(M.root) || M.over) return; M.i++; gsNext(); }, good ? 1500 : 2600);
+    setTimeout(() => { if (!alive(M.root) || M.over) return; M.i++; gsNext(); }, good ? 1700 : 3200);
   }
   function gsGoal() {
     M.over = true; cancelAnimationFrame(M.raf);
-    const ms = Math.round(performance.now() - M.t0 + M.pen), g = G(), b = g.genso.best, newBest = !b || ms < b, okN = M.res.filter(Boolean).length;
-    g.genso.plays++; if (newBest) g.genso.best = ms;
-    M.wrong.forEach(q => g.genso.miss[q.n] = (g.genso.miss[q.n] || 0) + 1);
-    Store.save(); Store.log("game", { g: "genso", ms, ok: okN, n: GS_N });
+    const N = gsN(), ms = Math.round(performance.now() - M.t0 + M.pen), g = G(), bb = g.genso.best, b = bb[M.mode], newBest = !b || ms < b, okN = M.res.filter(Boolean).length;
+    g.genso.plays++; if (newBest) bb[M.mode] = ms;
+    M.wrong.forEach(q => g.genso.miss[M.mode + ":" + q.n] = (g.genso.miss[M.mode + ":" + q.n] || 0) + 1);
+    Store.save(); Store.log("game", { g: "genso", mode: M.mode, ms, ok: okN, n: N });
+    const wl = q => M.mode === "f" ? fml(q.f) : q.L.map((s, i) => `${q.k[i] > 1 ? q.k[i] : ""}${fmlS(s)}`).join("+") + "→" + q.R.map((s, i) => `${q.k[i + q.L.length] > 1 ? q.k[i + q.L.length] : ""}${fmlS(s)}`).join("+");
     result(M.root, {
-      score: fmtT(ms), newBest, sub: `自己ベスト ${fmtT(b)}`, rows: [[okN, `/ ${GS_N} 正解`], [(M.pen / 1000) | 0, "秒たした"]],
-      list: M.wrong.length ? `<div class="gm-res-list kt-wl"><div class="k">まちがえた化学式</div>${M.wrong.map(q => `<div><span>${esc(q.n)}</span><b class="gs-rf">${fml(q.f)}</b></div>`).join("")}</div>` : "",
-      back: () => BR.go("genso"), again: () => gsStart(M.root.parentElement)
+      score: fmtT(ms), newBest, sub: `自己ベスト ${fmtT(b)}`, rows: [[okN, `/ ${N} 正解`], [(M.pen / 1000) | 0, "秒たした"]],
+      list: M.wrong.length ? `<div class="gm-res-list kt-wl"><div class="k">まちがえた問題</div>${M.wrong.map(q => `<div><span>${esc(q.n)}</span><b class="gs-rf">${wl(q)}</b></div>`).join("")}</div>` : "",
+      back: () => BR.go("genso"), again: () => gsStart(M.root.parentElement, M.mode)
     });
   }
-  function gsStart(screen) {
-    const miss = G().genso.miss, pool = shuffle(GS.slice()), weak = pool.filter(q => miss[q.n]).slice(0, 3);
-    M = { list: shuffle(weak.concat(pool.filter(q => !weak.includes(q)).slice(0, GS_N - weak.length))), i: 0, res: [], wrong: [], pen: 0, combo: 0, over: false, lock: true };
-    screen.innerHTML = gensoPlayHTML(); M.root = screen.firstElementChild;
+  function gsStart(screen, mode) {
+    const src = mode === "f" ? GS : GR, N = GS_MODES.find(m => m[0] === mode)[3];
+    const miss = G().genso.miss, pool = shuffle(src.slice()), weak = pool.filter(q => miss[mode + ":" + q.n]).slice(0, 3);
+    M = { mode, list: shuffle(weak.concat(pool.filter(q => !weak.includes(q)).slice(0, N - weak.length))), i: 0, res: [], wrong: [], pen: 0, combo: 0, over: false, lock: true };
+    screen.innerHTML = gensoPlayHTML(mode); M.root = screen.firstElementChild;
     $("#gx", M.root).onclick = () => { M.over = true; BR.go("genso"); };
     $("#mOk", M.root).onclick = gsOk;
-    $("#mClr", M.root).onclick = () => { if (M.lock) return; M.in = []; SFX.play("key"); gsPaint(); };
+    $("#mClr", M.root).onclick = () => { if (M.lock) return; if (mode === "f") M.in = []; else M.k = M.k.map(() => 1); SFX.play("key"); gsPaint(); };
     BR.bindPress && BR.bindPress(M.root);
     gsNext(); M.lock = true;
     countdown(M.root, () => { M.lock = false; M.t0 = performance.now(); tick(M, "#mTime"); });
@@ -435,7 +639,9 @@
     j.jp.p.forEach(p => p.R = rings(p.d)); j.w.q.forEach(p => p.R = rings(p.d));
     return (MAP = j);
   }).catch(e => { mapLoading = null; throw e; }));
-  const CZ_MODES = [["jp", "都道府県", "日本地図で、47都道府県の場所"], ["w", "世界の国", "世界地図で、地理で習う国の場所"]];
+  const CZ_MODES = [["jp", "都道府県", "都道府県の名前を見て、場所をタップ（47）"], ["jpc", "県庁所在地から", "県庁所在地の名前から、その都道府県をさがす（47）"], ["w", "世界の国", "国の名前を見て、世界地図で場所をタップ"], ["wc", "首都から", "首都の名前から、その国をさがす"]];
+  const capOf = q => (/^首都(.+?)。/.exec(q.f) || [])[1] || "";
+  const factOf = q => { const c = capOf(q), r = q.f.replace(/^首都.+?。/, ""); return `首都は${c}です。${r}`; };
   const CZ_N = 10;
   let Z = null;
   const inside = (pt, R) => R.some(r => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > pt[1]) !== (yj > pt[1]) && pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi) c = !c; } return c; });
@@ -457,8 +663,9 @@
       <div class="card gm-rules"><div class="gm-rules-h">遊び方</div>
         <div>「奈良県」のように場所の名前が出ます。地図のだいたいの場所をタップすると、そのあたりが大きくなります。もう一度タップしたところにピンが立ちます。</div>
         <div>ピンが正しい場所の中なら<b>100点</b>。外れても、近いほど点が高くなります。答えの場所と、県庁所在地や首都も出ます。</div>
+        <div>「県庁所在地から」「首都から」では、出てくる都市の名前から、その都道府県や国をさがします。</div>
         <div>${CZ_N}問で1000点満点です。まずは都道府県から、慣れたら世界の国にも挑戦してください。</div></div>
-      <div class="pg-modes">${CZ_MODES.map(([k, nm, ds]) => `<button class="pg-mode wide" data-cz="${k}"><b>${nm}</b><span>${ds}</span><small>${g.chizu.best[k] != null ? "最高 " + g.chizu.best[k] + "点" : ""}</small></button>`).join("")}</div>
+      <div class="pg-modes">${CZ_MODES.map(([k, nm, ds]) => `<button class="pg-mode wide" data-cz="${k}"><b>${nm}</b><span>${k === "w" ? `国の名前を見て、世界地図で場所をタップ（${MAP ? MAP.w.q.length : "約80"}）` : k === "wc" ? "首都の名前から、その国をさがす" : ds}</span><small>${g.chizu.best[k] != null ? "最高 " + g.chizu.best[k] + "点" : ""}</small></button>`).join("")}</div>
       <p class="cz-src">地図：Natural Earth</p>
     </div>`;
   }
@@ -500,7 +707,7 @@
     if (Z.i >= CZ_N) return czGoal();
     const q = Z.list[Z.i]; Z.cur = q; Z.lock = false; Z.zoomed = false;
     $("#zProg", Z.root).innerHTML = prog(CZ_N, Z.i, Z.res);
-    const qe = $("#zQ", Z.root); qe.innerHTML = `<span>${Z.mode === "jp" ? "この都道府県はどこ？" : `${esc(q.r)}の国`}</span><b>${esc(q.n)}</b>`; qe.classList.remove("in"); void qe.offsetWidth; qe.classList.add("in");
+    const qe = $("#zQ", Z.root); qe.innerHTML = Z.cap ? `<span>${Z.mode === "jp" ? "県庁所在地がここの都道府県は？" : `首都がここの国は？（${esc(q.r)}）`}</span><b>${esc(Z.mode === "jp" ? q.c : capOf(q))}</b>` : `<span>${Z.mode === "jp" ? "この都道府県はどこ？" : `${esc(q.r)}の国`}</span><b>${esc(q.n)}</b>`; qe.classList.remove("in"); void qe.offsetWidth; qe.classList.add("in");
     $("#zAns", Z.root).innerHTML = '<p class="cz-tip">だいたいの場所をタップ → もう一度タップでピン</p>';
     $$(".cz-p", Z.root).forEach(p => p.classList.remove("hit", "near"));
     $("#zFx", Z.root).innerHTML = "";
@@ -511,7 +718,7 @@
     const q = Z.cur, k = (Z.mode === "jp" ? MAP.jp.p : MAP.w.q).indexOf(q), nr = czNear(pt, q), sc = czScore(nr.km);
     Z.pt += sc; Z.res[Z.i] = sc >= 80; if (sc < 80) Z.wrong.push(q);
     const el = $(`.cz-p[data-k="${k}"]`, Z.root); el.classList.add(sc === 100 ? "hit" : "near"); el.parentNode.insertBefore(el, $("#zFx", Z.root));
-    const r = Z.vb[2] / 30;
+    const r = Z.vb[2] / 45;
     $("#zFx", Z.root).innerHTML = (nr.km > 0 ? `<line class="cz-line" x1="${pt[0]}" y1="${pt[1]}" x2="${nr.at[0]}" y2="${nr.at[1]}"/>` : "")
       + (sc < 100 ? `<circle class="cz-goal" cx="${q.l[0]}" cy="${q.l[1]}" r="${r * 1.3}"/>` : "")
       + `<circle class="cz-ring" cx="${pt[0]}" cy="${pt[1]}" r="${r * 1.6}"/><circle class="cz-pin" cx="${pt[0]}" cy="${pt[1]}" r="${r * .45}"/>`;
@@ -521,7 +728,7 @@
     if (w / h > asp) h = w / asp; else w = h * asp; w = Math.min(w, Z.vb0[2]); h = Math.min(h, Z.vb0[3]);
     czView([Math.max(Z.vb0[0], Math.min(Z.vb0[0] + Z.vb0[2] - w, (x0 + x1) / 2 - w / 2)), Math.max(Z.vb0[1], Math.min(Z.vb0[1] + Z.vb0[3] - h, (y0 + y1) / 2 - h / 2)), w, h], 500);
     const kmS = nr.km <= 0 ? "ぴったり" : `${nr.km < 10 ? nr.km.toFixed(1) : Math.round(nr.km)} km はなれていた`;
-    const info = Z.mode === "jp" ? `${esc(q.r)}地方・県庁所在地は${esc(q.c)}` : esc(q.f);
+    const info = Z.mode === "jp" ? `${esc(q.r)}地方。県庁所在地は${esc(q.c)}です。` : esc(factOf(q));
     $("#zAns", Z.root).innerHTML = `<div class="cz-res ${sc === 100 ? "hit" : sc >= 80 ? "good" : "miss"}"><div class="cz-sc"><b class="num">+${sc}</b><span>${kmS}</span></div><div class="cz-inf"><b>${esc(q.n)}</b><span>${info}</span></div></div><button class="btn cz-next" id="zNext"><span class="sheen"></span>${Z.i + 1 >= CZ_N ? "結果を見る" : "つぎへ"}</button>`;
     $("#zNext", Z.root).onclick = () => { SFX.play("tap"); Z.i++; czNext(); };
     BR.bindPress && BR.bindPress($("#zAns", Z.root));
@@ -531,22 +738,23 @@
   }
   function czGoal() {
     Z.over = true;
-    const g = G(), b = g.chizu.best[Z.mode], newBest = b == null || Z.pt > b;
-    g.chizu.plays++; if (newBest) g.chizu.best[Z.mode] = Z.pt;
+    const g = G(), b = g.chizu.best[Z.key], newBest = b == null || Z.pt > b;
+    g.chizu.plays++; if (newBest) g.chizu.best[Z.key] = Z.pt;
     Z.wrong.forEach(q => { const key = Z.mode + ":" + q.n; g.chizu.miss[key] = (g.chizu.miss[key] || 0) + 1; });
-    Store.save(); Store.log("game", { g: "chizu", mode: Z.mode, pt: Z.pt, n: CZ_N });
+    Store.save(); Store.log("game", { g: "chizu", mode: Z.key, pt: Z.pt, n: CZ_N });
     result(Z.root, {
       score: `${Z.pt}<small>/1000</small>`, newBest, sub: b != null ? `最高 ${b}点` : "", rows: [[Z.res.filter(Boolean).length, `/ ${CZ_N} 80点以上`]],
-      list: Z.wrong.length ? `<div class="gm-res-list"><div class="k">もう一度見ておきたい場所</div>${Z.wrong.map(q => `<div><span>${esc(q.n)}</span><small>${Z.mode === "jp" ? esc(q.c) : esc(q.r)}</small></div>`).join("")}</div>` : "",
-      back: () => BR.go("chizu"), again: () => czStart(Z.root.parentElement, Z.mode)
+      list: Z.wrong.length ? `<div class="gm-res-list"><div class="k">もう一度見ておきたい場所</div>${Z.wrong.map(q => `<div><span>${esc(q.n)}</span><small>${Z.mode === "jp" ? esc(q.c) : "首都 " + esc(capOf(q))}</small></div>`).join("")}</div>` : "",
+      back: () => BR.go("chizu"), again: () => czStart(Z.root.parentElement, Z.key)
     });
   }
-  function czStart(screen, mode) {
+  function czStart(screen, key) {
+    const mode = key.startsWith("jp") ? "jp" : "w", cap = key.endsWith("c");
     loadMap().then(() => {
       if (!alive(screen)) return;
       const all = mode === "jp" ? MAP.jp.p : MAP.w.q, miss = G().chizu.miss, pool = shuffle(all.slice());
       const weak = pool.filter(q => miss[mode + ":" + q.n]).slice(0, 3);
-      Z = { mode, list: shuffle(weak.concat(pool.filter(q => !weak.includes(q)).slice(0, CZ_N - weak.length))), i: 0, pt: 0, res: [], wrong: [], over: false, lock: true };
+      Z = { mode, cap, key, list: shuffle(weak.concat(pool.filter(q => !weak.includes(q)).slice(0, CZ_N - weak.length))), i: 0, pt: 0, res: [], wrong: [], over: false, lock: true };
       screen.innerHTML = chizuPlayHTML(); Z.root = screen.firstElementChild; Z.root.classList.add(mode);
       $("#gx", Z.root).onclick = () => { Z.over = true; BR.go("chizu"); };
       $("#zOut", Z.root).onclick = e => { e.stopPropagation(); if (Z.lock) return; Z.zoomed = false; SFX.play("key"); czView(Z.vb0, 300); };
@@ -562,9 +770,9 @@
   function hub() {
     const g = G(), cb = g.chizu.best;
     const best = v => `<div class="gm-best"><span>最高</span><b class="num">${v}</b></div>`;
-    return `<button class="gm-item" id="gBridge"><div class="gm-ico bz">${I_BZ}</div><div class="grow"><div class="nm">熟語ブリッジ</div><div class="ds">まわりの4つの字と熟語になる、まん中の1字を手書きで答えるゲーム。漢検4級までの字</div></div>${best(g.bridge.best ? fmtT(g.bridge.best) : "-")}</button>
+    return `<button class="gm-item" id="gBridge"><div class="gm-ico bz">${I_BZ}</div><div class="grow"><div class="nm">熟語ブリッジ</div><div class="ds">まわりの4つの字と熟語になる、まん中の1字を手書きで答えるゲーム。小学校〜中学の漢字で${BZ.length}問</div></div>${best(g.bridge.best ? fmtT(g.bridge.best) : "-")}</button>
       <button class="gm-item" id="gP24"><div class="gm-ico p4">${I_24}</div><div class="grow"><div class="nm">ぴったり24</div><div class="ds">4つの数と ＋－×÷ を使って24を作る計算パズル。ヒントボタンつき</div></div>${best(g.p24.best.easy ? fmtT(g.p24.best.easy) : "-")}</button>
-      <button class="gm-item" id="gGenso"><div class="gm-ico gs">${I_GS}</div><div class="grow"><div class="nm">元素パズル</div><div class="ds">原子のカードを組み合わせて、水やアンモニアなどの化学式を作るゲーム。中2の理科</div></div>${best(g.genso.best ? fmtT(g.genso.best) : "-")}</button>
+      <button class="gm-item" id="gGenso"><div class="gm-ico gs">${I_GS}</div><div class="grow"><div class="nm">元素パズル</div><div class="ds">原子のカードを組み合わせて化学式を作ったり、化学反応式の係数をそろえたりするゲーム。中2の理科</div></div>${best(g.genso.best.f ? fmtT(g.genso.best.f) : "-")}</button>
       <button class="gm-item" id="gChizu"><div class="gm-ico cz">${I_CZ}</div><div class="grow"><div class="nm">地図ピン打ち</div><div class="ds">都道府県や世界の国の場所を地図でタップするゲーム。近いほど高得点で、県庁所在地や首都も覚えられる</div></div>${best(cb.jp != null ? cb.jp : "-")}</button>`;
   }
   function bindHub(r) {
@@ -582,14 +790,14 @@
       }
     };
     BR.SCREENS.p24 = { html: () => p24Intro(), bind(r) { back(r); $$("[data-p4]", r).forEach(b => b.onclick = () => { SFX.play("pick"); p4Start(r, b.dataset.p4); }); } };
-    BR.SCREENS.genso = { html: () => gensoIntro(), bind(r) { back(r); $("#mStart", r).onclick = () => { SFX.play("pick"); gsStart(r); }; } };
+    BR.SCREENS.genso = { html: () => gensoIntro(), bind(r) { back(r); $$("[data-gs]", r).forEach(b => b.onclick = () => { SFX.play("pick"); gsStart(r, b.dataset.gs); }); } };
     BR.SCREENS.chizu = { html: () => chizuIntro(), bind(r) { back(r); loadMap().catch(() => {}); $$("[data-cz]", r).forEach(b => b.onclick = () => { SFX.play("pick"); czStart(r, b.dataset.cz); }); } };
   }
   register();
   window.Games2 = {
-    hub, bindHub, BZ, GS, AT, solve, IMG, loadMap, bzPool,
+    hub, bindHub, BZ, GS, GR, AT, grCount, parseF, solve, IMG, loadMap, bzPool,
     get B() { return B; }, get F() { return F; }, get M() { return M; }, get Z() { return Z; },
-    bzOk: () => bzOk(), p4Pick: i => p4Pick(i), p4Op: o => { F.op = o; }, p4Hint: () => p4Hint(), gsAdd: a => { M.in.push(a); gsPaint(); }, gsOk: () => gsOk(),
+    bzOk: () => bzOk(), p4Pick: i => p4Pick(i), p4Op: o => { F.op = o; }, p4Hint: () => p4Hint(), gsAdd: a => { M.in.push(a); gsPaint(); }, gsSetK: k => { M.k = k.slice(); gsPaint(); }, gsOk: () => gsOk(),
     czJudge: pt => czJudge(pt), czNear: (pt, q) => czNear(pt, q), czScore: km => czScore(km), czNext: () => { Z.i++; czNext(); }
   };
 })();
