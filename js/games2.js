@@ -323,7 +323,7 @@
     const miss = G().bridge.miss, pool = shuffle(bzPool());
     const weak = pool.filter(z => miss[z.c]).slice(0, 3), seen = new Set(weak.map(z => z.c)), rest = pool.filter(z => !seen.has(z.c) && (seen.add(z.c), true));
     B = { list: shuffle(weak.concat(rest.slice(0, BZ_N - weak.length))), i: 0, res: [], wrong: [], hints: 0, combo: 0, over: false, lock: false };
-    screen.innerHTML = bridgePlayHTML(); B.root = screen.firstElementChild;
+    screen.innerHTML = bridgePlayHTML(); window.scrollTo(0, 0); // v1.48.4 上にずれたまま始まらないように B.root = screen.firstElementChild;
     $("#gx", B.root).onclick = () => { B.over = true; if (B.pad) B.pad.destroy(); BR.go("bridge"); };
     $("#bOk", B.root).onclick = bzOk; $("#bHint", B.root).onclick = bzHint;
     $("#bUndo", B.root).onclick = () => { if (B.pad && !B.lock) { B.pad.undo(); SFX.play("key"); } };
@@ -447,7 +447,7 @@
   }
   function p4Start(screen, mode) {
     F = { mode, i: 0, res: [], over: false, lock: false };
-    screen.innerHTML = p24PlayHTML(); F.root = screen.firstElementChild;
+    screen.innerHTML = p24PlayHTML(); window.scrollTo(0, 0); F.root = screen.firstElementChild;
     $("#gx", F.root).onclick = () => { F.over = true; BR.go("p24"); };
     $$(".p4-op", F.root).forEach(b => b.onclick = () => { if (F.lock || F.sel == null) return; F.op = F.op === b.dataset.op ? null : b.dataset.op; SFX.play("key"); p4Paint(); });
     $("#fUndo", F.root).onclick = p4Undo; $("#fHint", F.root).onclick = p4Hint;
@@ -623,7 +623,7 @@
     const src = mode === "f" ? GS : GR, N = GS_MODES.find(m => m[0] === mode)[3];
     const miss = G().genso.miss, pool = shuffle(src.slice()), weak = pool.filter(q => miss[mode + ":" + q.n]).slice(0, 3);
     M = { mode, list: shuffle(weak.concat(pool.filter(q => !weak.includes(q)).slice(0, N - weak.length))), i: 0, res: [], wrong: [], combo: 0, over: false, lock: false };
-    screen.innerHTML = gensoPlayHTML(mode); M.root = screen.firstElementChild;
+    screen.innerHTML = gensoPlayHTML(mode); window.scrollTo(0, 0); // v1.48.4 上にずれたまま始まらないように M.root = screen.firstElementChild;
     $("#gx", M.root).onclick = () => { M.over = true; BR.go("genso"); };
     $("#mOk", M.root).onclick = gsOk;
     $("#mClr", M.root).onclick = () => { if (M.lock) return; if (mode === "f") M.in = []; else M.k = M.k.map(() => 1); SFX.play("key"); gsPaint(); };
@@ -808,7 +808,7 @@
       const all = mode === "jp" ? MAP.jp.p : MAP.w.q, miss = G().chizu.miss, pool = shuffle(all.slice());
       const weak = pool.filter(q => miss[mode + ":" + q.n]).slice(0, 3);
       Z = { mode, cap, key, list: shuffle(weak.concat(pool.filter(q => !weak.includes(q)).slice(0, CZ_N - weak.length))), i: 0, pt: 0, res: [], wrong: [], over: false, lock: true };
-      screen.innerHTML = chizuPlayHTML(); Z.root = screen.firstElementChild; Z.root.classList.add(mode);
+      screen.innerHTML = chizuPlayHTML(); window.scrollTo(0, 0); // v1.48.4 上にずれたまま始まらないように Z.root = screen.firstElementChild; Z.root.classList.add(mode);
       $("#gx", Z.root).onclick = () => { Z.over = true; BR.go("chizu"); };
       $("#zOut", Z.root).onclick = e => { e.stopPropagation(); SFX.play("key"); czView(Z.vb0, 300); };
       $("#zIn", Z.root).onclick = e => { e.stopPropagation(); SFX.play("key"); czZoom(1.8); };
