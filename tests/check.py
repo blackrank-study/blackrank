@@ -1204,7 +1204,8 @@ def main():
             const idx = E.cards.map((x, i) => i).sort((a, b2) => E.cards[a].y - E.cards[b2].y);
             if (r === 0) { const w = idx.slice(); [w[0], w[3]] = [w[3], w[0]]; Games.order(w); } else Games.order(idx);
             Games.reveal(); await wait(2600);
-            if (r === 0) out.flip = document.querySelectorAll(".em-card.flip").length === 4 && document.querySelectorAll(".em-card.ng").length >= 2 && document.querySelectorAll(".em-gap").length === 3
+            if (r === 0) { out.keep = document.querySelectorAll(".em-gap").length === 0 && !!document.querySelector("#eFix"); document.querySelector("#eFix").click(); await wait(800); }
+            if (r === 0) out.flip = out.keep && document.querySelectorAll(".em-card.flip").length === 4 && document.querySelectorAll(".em-card.ng").length >= 2 && document.querySelectorAll(".em-gap").length === 3
               && Games.E.cards.every((x, i, a) => !i || a[i - 1].y < x.y) && document.querySelector(".em-b .em-yr b").textContent.match(/^[0-9]+$/);
             else if (document.querySelectorAll(".em-card.ok").length !== 4) okR = false;
             document.querySelector("#eNext").click(); await wait(500);
@@ -1217,7 +1218,7 @@ def main():
         rec("v1.45.0", "勉強ゲームのデータ：不規則動詞80語以上（3つの形・意味）／年表カード100枚以上（年・ひとこと・だれの・説明。表に年を書かない・各時代12年以上）", gm.get("vdata") and gm.get("edata"), str(gm))
         rec("v1.45.0", "勉強ゲーム：ホームの入口（ほかの行と同じ高さ）から開く・ゲーム5つ／ゲームに入ると世界（背景）が変わり、下のメニューが消える／ホームで元にもどる", gm.get("home") and gm.get("hub") and gm.get("world") and gm.get("back"), str(gm))
         rec("v1.45.0", "活用一閃：頭の1文字が見えている／ちがう字は入らない／正しく打つとクリアして次へ／もう1文字のヒント／パス／時間切れで結果・自己ベスト・まちがえた語を記録", gm.get("first") and gm.get("wrong") and gm.get("clear") and gm.get("next") and gm.get("hint") and gm.get("res") and gm.get("stop"), str(gm))
-        rec("v1.45.0", "時代絵巻：時代5つ／1巻に同じ時代の4枚（年がちがう・表に年なし）／裏返すと年・朱の印・正しい順へ動く・何年後／5巻で結果と自己ベスト", gm.get("eras") and gm.get("rounds") and gm.get("flip") and gm.get("eres"), str(gm))
+        rec("v1.45.0", "時代絵巻：時代5つ／1巻に同じ時代の4枚（年がちがう・表に年なし）／裏返すと年・朱の印（自分の順のまま）→「正しい順にする」で動く・何年後／5巻で結果と自己ベスト", gm.get("eras") and gm.get("rounds") and gm.get("flip") and gm.get("eres"), str(gm))
         # v1.46.0 五重塔のぼり・書き取りタイムアタック・敬語のまちがい探し
         g3 = pg.evaluate("""async () => {
           const wait = ms => new Promise(r => setTimeout(r, ms)), out = {}, S = Store.s;
