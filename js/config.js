@@ -1,6 +1,6 @@
 /* BLACK RANK 設定 — アップデートのたびに APP_VERSION を上げる */
 window.BR_CONFIG = {
-  APP_VERSION: "1.48.1",
+  APP_VERSION: "1.48.2",
   // スプレッドシート（Apps Script）のURLとあいことば。親の設定画面からも入れられる
   SYNC_URL: "",
   SYNC_KEY: "",
