@@ -1,5 +1,5 @@
 /* BLACK RANK service worker — 電波がなくても動くように保存する */
-const VERSION = "br-1.48.2";
+const VERSION = "br-1.48.3";
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "css/app.css", "css/games.css", "fonts/g-brush.woff2", "fonts/g-mincho.woff2", "fonts/g-serif.woff2",
   "img/games/ken_bg.webp", "img/games/emaki_bg.webp", "img/games/heijo.webp", "img/games/era_ko.webp", "img/games/era_chu.webp", "img/games/era_kn.webp", "img/games/era_kin.webp", "img/games/pagoda_bg.webp", "img/games/kaki_bg.webp", "img/games/keigo_bg.webp", "img/games/hakase.webp", "img/games/hakase_angry.webp", "img/games/tsukimaru_jump.webp", "img/games/washi.webp", "img/games/hub_bg.webp", "img/games/bridge_bg.webp", "img/games/p24_bg.webp", "img/games/genso_bg.webp", "img/games/chizu_bg.webp", "img/games/tsukimaru_ken.webp",
@@ -56,8 +56,26 @@ const FILES = [
   "fonts/chakra-medium.woff2", "fonts/chakra-semibold.woff2", "fonts/chakra-bold.woff2",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/maskable-512.png"
 ];
+// v1.48.3 アップデートを速く：絵・音・アイコン（img/ audio/ icons/）は前の版に保存ずみなら、それをそのまま使う（約15MB→約6MB）。
+// 絵や音を「同じ名前のまま」差しかえたときは ASSET_REV を1つ上げる（全部取り直す）
+const ASSET_REV = "1";
+const KEEP = /^(img|audio|icons)\//;
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" })))));
+  e.waitUntil((async () => {
+    const c = await caches.open(VERSION), olds = [];
+    for (const k of await caches.keys()) {
+      if (k === VERSION) continue;
+      const oc = await caches.open(k), mk = await oc.match("asset-rev");
+      if ((mk ? await mk.text() : "1") === ASSET_REV) olds.push(oc); // 目印のない古い版（〜1.48.2）は 1 とみなす
+    }
+    await Promise.all(FILES.map(async f => {
+      if (KEEP.test(f)) for (const oc of olds) { const hit = await oc.match(f); if (hit) return c.put(f, hit); }
+      const r = await fetch(new Request(f, { cache: "reload" }));
+      if (!r.ok) throw new Error(f + " " + r.status);
+      return c.put(f, r);
+    }));
+    await c.put("asset-rev", new Response(ASSET_REV));
+  })());
 });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));

@@ -2012,7 +2012,7 @@
       const track = w => w && w.addEventListener("statechange", () => { if (w.state === "installed" && navigator.serviceWorker.controller) { waitingSW = w; maybeUpdate(); } });
       if (reg.waiting && navigator.serviceWorker.controller) { waitingSW = reg.waiting; maybeUpdate(); }
       reg.update().catch(() => { }); // 開いたらすぐ新しい版を確認
-      reg.addEventListener("updatefound", () => track(reg.installing));
+      reg.addEventListener("updatefound", () => { track(reg.installing); if (navigator.serviceWorker.controller) toast("新しい版を読みこんでいます。このまま少し待ってください", 3500); });
       setInterval(() => reg.update().catch(() => { }), 30 * 60 * 1000);
       document.addEventListener("visibilitychange", () => { if (!document.hidden) reg.update().catch(() => { }); });
     }).catch(() => { });
