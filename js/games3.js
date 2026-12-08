@@ -291,7 +291,7 @@
       else { c.fillStyle = "#f0e6d0"; c.fillRect(px - r * .45, py - r * 1.35, r * .22, r * .45); c.fillRect(px + r * .25, py - r * 1.35, r * .22, r * .45); }
     }
     // 頭の上の数
-    const ly = o.y - (enemy ? 80 : 60) * s - Math.sqrt(Math.max(1, cnt)) * 5 * s;
+    const ly = o.y - (enemy ? 80 : 70) * s - Math.sqrt(Math.max(1, cnt)) * (enemy ? 5 : 9) * s;
     c.textAlign = "center"; c.textBaseline = "middle";
     const label = enemy ? `${Math.max(0, n)}` : (n < 0 ? `x = −${-n}` : `x = ${n}`), fs = Math.max(14, (enemy ? 30 : 34) * s);
     c.font = `800 ${fs}px "BRSerif","BRMincho",serif`;
