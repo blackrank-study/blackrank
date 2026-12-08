@@ -281,12 +281,12 @@
   }
   function verbPlayHTML() {
     return `<div class="gm vb">
-      <div class="gm-top"><button class="gm-x" id="gx" aria-label="やめる">${X}</button><div class="vb-bar" aria-hidden="true"><i><b class="vb-ember"></b></i></div><span class="vb-sec">60</span></div>
+      <div class="gm-top"><button class="gm-x" id="gx" aria-label="やめる">${X}</button><div class="vb-bar" aria-hidden="true"><i><b class="vb-ember"></b></i></div><div class="vb-secw"><span class="vb-sec num">60</span><small>秒</small></div></div>
       <div class="vb-head"><div><div class="k en gm-kick">SCORE</div><div class="num vb-score">0</div></div><img class="vb-mm" src="img/games/tsukimaru_ken.webp" alt="" width="560" height="512"><div class="vb-combo"><div class="n">0</div><div class="k">連</div></div></div>
       <div class="vb-card" id="vCard"></div>
-      <div class="vb-hints"><button class="vb-hb" id="vHint">もう1文字<small>連が半分</small></button><button class="vb-hb" id="vType">変わり方を見る<small id="vTypeS">A-B-C など</small></button></div>
+      <div class="vb-hints"><button class="vb-hb" id="vHint">もう1文字<small>連が半分</small></button><button class="vb-hb" id="vType">変わり方<small id="vTypeS">A-B-C など</small></button><button class="vb-hb skip" id="vSkip">とばす<small>答えを見て次へ</small></button></div>
       <div class="vb-log" id="vLog"></div>
-      <div class="vb-kb" id="vKb">${["qwertyuiop", "asdfghjkl", "_zxcvbnm<"].map(r => `<div class="vb-kr">${[...r].map(c => c === "_" ? '<button class="vb-k w" data-k="pass">パス</button>' : c === "<" ? '<button class="vb-k w" data-k="bs" aria-label="1文字もどす">もどす</button>' : `<button class="vb-k" data-k="${c}">${c}</button>`).join("")}</div>`).join("")}</div>
+      <div class="vb-kb" id="vKb">${["qwertyuiop", "asdfghjkl", "_zxcvbnm<"].map(r => `<div class="vb-kr">${[...r].map(c => c === "_" ? '<button class="vb-k w" data-k="pass">とばす</button>' : c === "<" ? '<button class="vb-k w" data-k="bs" aria-label="1文字もどす">もどす</button>' : `<button class="vb-k" data-k="${c}">${c}</button>`).join("")}</div>`).join("")}</div>
       <div class="vb-count" id="vCount"></div>
     </div>`;
   }
@@ -384,6 +384,7 @@
     c.showType = true; SFX.play("pick"); $("#vTypeS", V.root).textContent = vType(c.v).split("").join("-"); vPaint();
   }
   function vPass() {
+    if (!V || V.over || V.lockT || !V.cur || V.cur.passed) return;
     const c = V.cur; c.passed = true;
     for (const k of [0, 1]) { const a = c.v[k + 1]; while (c.t[k].length < a.length) { c.t[k] += a[c.t[k].length]; c.src[k].push("x"); } }
     V.combo = 0; V.missed.add(c.v[0]); V.done.push({ v: c.v, ok: false }); vHud(); vLog(c.v, false);
@@ -441,13 +442,14 @@
     });
     $("#vHint", root).onclick = vHint;
     $("#vType", root).onclick = vShowType;
+    $("#vSkip", root).onclick = vPass;
     V.onKey = e => { if (!alive(root)) return vStop(); const k = e.key.toLowerCase(); if (/^[a-z]$/.test(k)) { e.preventDefault(); vKey(k); } else if (k === "enter") vPass(); };
     // はじめる前に 3・2・1
     const cnt = $("#vCount", root); let n = 3;
     V.lockT = 1;
     const step = () => {
       if (!alive(root)) return;
-      if (n === 0) { cnt.remove(); V.lockT = 0; V.end = performance.now() + V.dur; document.addEventListener("keydown", V.onKey); vNext(); V.raf = requestAnimationFrame(vTick); return; }
+      if (n === 0) { cnt.remove(); V.lockT = 0; V.end = performance.now() + V.dur; document.addEventListener("keydown", V.onKey); V.raf = requestAnimationFrame(vTick); return; }
       cnt.innerHTML = `<b class="num">${n}</b>`; SFX.play("ord", 3 - n); n--; setTimeout(step, 600);
     };
     vNext(); step();

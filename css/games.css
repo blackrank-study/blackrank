@@ -560,3 +560,13 @@ body[data-route=chizu] #gmBg{background:linear-gradient(180deg,rgba(8,14,42,.3) 
 .cz-ring2{fill:rgba(217,71,47,.18);stroke:var(--shu);stroke-width:1.5px}
 .cz-next:disabled{opacity:.45;filter:grayscale(.6)}
 .cz-ans .cz-tip{margin-bottom:6px}
+/* v1.47.3 活用練習：残り秒数を大きく見やすく・とばすボタン */
+.vb .vb-bar{height:10px;border-radius:5px;background:rgba(255,255,255,.1)}
+.vb .vb-bar i{border-radius:5px;background:linear-gradient(90deg,#8c6a34,#d9ad5c 70%,#f2d08a)}
+.vb-secw{display:flex;align-items:baseline;gap:2px;padding:4px 12px 4px 14px;border-radius:99px;background:rgba(10,9,18,.85);box-shadow:inset 0 0 0 1.5px rgba(233,196,126,.55)}
+.vb-secw .vb-sec{font-size:30px;line-height:1;min-width:38px;color:#fff3d6;text-shadow:0 0 12px rgba(233,196,126,.5)}
+.vb-secw small{font-size:12px;color:var(--kin);font-weight:700}
+.vb.hurry .vb-secw{box-shadow:inset 0 0 0 2px #ff7a5c,0 0 16px rgba(255,90,60,.45)}
+.vb.hurry .vb-secw .vb-sec{color:#ff8a6a}
+.vb-hb.skip{color:#ffb4a0}
+.vb-hints{gap:8px}.vb-hints .vb-hb{flex-direction:column;gap:1px;font-size:14px;white-space:nowrap;padding:6px 4px}.vb-hints .vb-hb small{white-space:nowrap}
