@@ -59,8 +59,31 @@
     2: (t = 3) => T(t, [[() => OP.sq(), () => OP.add(rnd(5, 30)), () => OP.mul(rnd(2, 3))], [() => OP.nsq(), () => OP.psq(), () => OP.flip()], [() => OP.cube(), () => OP.mulN(rnd(2, 3))]]),
     3: (t = 3) => T(t, [[() => OP.div(rnd(2, 4)), () => OP.half(), () => OP.mul(2), () => OP.add(rnd(5, 20)), () => OP.sub(rnd(5, 20))], [() => OP.divN(rnd(2, 3)), () => OP.frac(3, 2), () => OP.frac(2, 3)], [() => OP.zero()]]),
     4: (t = 3) => T(t, [[() => pick(EXPR.slice(0, 2))(), () => OP.add(rnd(5, 20)), () => OP.mul(2)], [() => pick(EXPR.slice(2, 6))(), () => pick(EXPR.slice(2, 6))()], [() => exprGate(), () => pick(EXPR.slice(4))()]]),
-    5: (t = 3) => POOL[rnd(1, 4)](t)
+    5: (t = 3) => T(t, [[() => PROP(rnd(2, 4)), () => OP.add(rnd(5, 20)), () => PROP(rnd(2, 3)), () => OP.sub(rnd(3, 12))], [() => INV(invA()), () => PROPN(rnd(1, 3)), () => INV(invA())], [() => INVN(invA()), () => PROPH(), () => PROPN(rnd(2, 4))]]),
+    6: (t = 3) => T(t, [[() => CALC[0](), () => CALC[1](), () => CALC[2](), () => OP.mul(2)], [() => CALC[3](), () => CALC[4](), () => CALC[5]()], [() => CALC[6](), () => CALC[7](), () => CALC[8]()]]),
+    7: (t = 3) => POOL[rnd(1, 6)](t)
   };
+  // 比例・反比例（五の巻）
+  const PROP = a => OP.ex(`y＝${a}x`, x => a * x, "prop");
+  const PROPN = a => OP.ex(a === 1 ? "y＝−x" : `y＝−${a}x`, x => -a * x, "propn");
+  const PROPH = () => OP.ex("y＝x/2", x => x / 2, "proph");
+  // 反比例の門は、今の兵の数でわり切れる数にする（大きな数なのに、くぐると小さくなる）
+  let CX = 1;
+  const invA = () => Math.abs(CX || 1) * pick([2, 3, 4, 5, 6]);
+  const INV = a => ({ t: "inv", s: `y＝${a}/x`, f: x => a / x, ok: x => x !== 0 && a % x === 0 });
+  const INVN = a => ({ t: "invn", s: `y＝−${a}/x`, f: x => -a / x, ok: x => x !== 0 && a % x === 0 });
+  // 式の計算（六の巻・中2）：整理してから入れると速い
+  const CALC = [
+    () => { const a = rnd(3, 5), b = rnd(1, 9); return OP.ex(`${a}x−${a - 1}x＋${b}`, x => x + b, "like2"); },
+    () => { const b = rnd(2, 9); return OP.ex(`2x−(x−${b})`, x => x + b, "paren"); },
+    () => { const b = rnd(2, 6); return OP.ex(`3(x＋${b})−x`, x => 2 * x + 3 * b, "dist2"); },
+    () => { const b = rnd(3, 9); return OP.ex(`x−2(x−${b})`, x => -x + 2 * b, "dist2"); },
+    () => { const b = rnd(2, 9); return OP.ex(`−(x−${b})`, x => -x + b, "paren"); },
+    () => { const a = rnd(2, 3), b = rnd(1, 5); return OP.ex(`(${a * 2}x＋${b * 2})÷2`, x => a * x + b, "divx"); },
+    () => { const b = rnd(1, 4), c = rnd(1, 4); return OP.ex(`3(x−${b})−2(x−${c})`, x => x - 3 * b + 2 * c, "dist2"); },
+    () => { const b = rnd(2, 6); return OP.ex(`4x−3(x＋${b})`, x => x - 3 * b, "dist2"); },
+    () => { const b = rnd(2, 8); return OP.ex(`x＋x＋x−${b}`, x => 3 * x - b, "like2"); }
+  ];
   // 決まり（巻のはじめに見せる・まちがえたときの説明）
   const WHY = {
     add: "たし算はそのまま増える。", sub: "ひき算はそのまま減る。",
@@ -71,17 +94,19 @@
     nsq: "−x² は x² に − をつけたもの。x が何でも 0 以下になる。", cube: "x³ は x×x×x。負の数を3回かけると負のまま。",
     div: "正の数でわると、0 に近づく。", divN: "負の数でわると、0 に近づいて正と負が入れかわる。",
     half: "×½ は ÷2 と同じ。", frac: "×3/2 は 1.5倍で増え、×2/3 は 3分の2 で減る（x が正のとき）。",
-    zero: "0 をかけると、何でも 0 になる。", one: "×1 は何も変わらない。", lin: "式に x の値を入れて計算する。かけ算が先。",
+    zero: "0 をかけると、何でも 0 になる。", prop: "y＝ax（比例）は、x が a 倍になる。", propn: "y＝−ax は、x が正なら負になる。比例の数が負だと向きが逆。", proph: "y＝x/2 は x の半分。", inv: "y＝a/x（反比例）は、x が大きいほど小さくなる。x が大きいときは比例の門のほうが得。", invn: "y＝−a/x は、x が正ならいつも負。", like2: "同じ x の項をまとめてから入れる。3x−2x＝x。", paren: "−( ) をはずすと、かっこの中の符号が全部かわる。", dist2: "分配してから整理する。3(x＋2)−x＝2x＋6。", divx: "(6x＋8)÷2 は、どちらの項も2でわって 3x＋4。", one: "×1 は何も変わらない。", lin: "式に x の値を入れて計算する。かけ算が先。",
     dist: "a(x＋b) は ax＋ab。かっこの中を先に計算してもよい。", negx: "−x＋b は、x が大きいほど小さくなる。",
     like: "x＋x＝2x、3x−x＝2x のように、x の項はまとめられる。", half2: "x/2 は x の半分。", ex: ""
   };
   const RULE = {
     0: { nm: "数だけで", rule: "兵の数が門の式で変わる。兵10人で ×2 の門なら20人、−3 の門なら7人。大きくなる方を選ぶ。" },
-    1: { nm: "正負の数", rule: "負の数をひくと増える（−(−a)＝＋a）。×(−1) で正と負が入れかわる。" },
-    2: { nm: "累乗", rule: "負×負は正。x² と (−x)² は同じで、−x² はいつも 0 以下。" },
-    3: { nm: "分数とわり算", rule: "÷2 と ×½ は同じ。×0 はわな。負の数でわると正と負が入れかわる。" },
-    4: { nm: "文字式の値", rule: "式に x を入れる。かけ算が先。a(x＋b)＝ax＋ab。" },
-    5: { nm: "まぜる", rule: "これまでの決まりを全部使う。迷ったら差の大きい方を見る。" }
+    1: { nm: "正負の数", rule: "マイナスの数をひくと増える。×(−1) をくぐると、プラスとマイナスが入れかわる。" },
+    2: { nm: "累乗", rule: "マイナス×マイナスはプラス。x² はいつも0以上、−x² はいつも0以下。" },
+    3: { nm: "分数とわり算", rule: "÷2 と ×½ は同じ。×0 をくぐると0になってしまう。マイナスでわると符号が入れかわる。" },
+    4: { nm: "文字式の値", rule: "門の式の x に今の兵の数を入れて計算する。かけ算が先。" },
+    5: { nm: "比例と反比例", rule: "y＝ax（比例）は x が大きいほど大きい。y＝a/x（反比例）は x が大きいほど小さい。" },
+    6: { nm: "式の計算（中2）", rule: "長い式は、まとめてから x を入れると速い。−( ) は中の符号が全部かわる。" },
+    7: { nm: "まぜる", rule: "これまでの決まりを全部使う総まとめ。迷ったら、差が大きくなりそうな方を見る。" }
   };
   const STAGES = 6; // 各巻のステージ数（6番目が巻の大将戦）
 
@@ -92,12 +117,12 @@
     const nG = boss ? 7 : 5;
     const minGap = [0, 6, 3, 1][tier];
     for (let tries = 0; tries < 400; tries++) {
-      let x = ch === 2 || ch === 5 ? (Math.random() < .35 ? -rnd(3, 6) : rnd(4, 9)) : rnd(6, 14); if (ch === 1 && Math.random() < .25) x = -rnd(4, 9);
+      let x = ch === 2 || ch === 7 ? (Math.random() < .35 ? -rnd(3, 6) : rnd(4, 9)) : rnd(6, 14); if (ch === 1 && Math.random() < .25) x = -rnd(4, 9);
       const start = x, gates = []; let fail = false;
       for (let i = 0; i < nG && !fail; i++) {
         let ok = false;
         for (let k = 0; k < 60; k++) {
-          const a = POOL[ch](tier), b = POOL[ch](tier);
+          CX = x; const a = POOL[ch](tier), b = POOL[ch](tier);
           if (a.s === b.s) continue;
           if ((a.ok && !a.ok(x)) || (b.ok && !b.ok(x))) continue;
           const ra = a.f(x), rb = b.f(x);
@@ -112,7 +137,7 @@
       if (fail || x < 8) continue;
       // 大将は、ほぼ全部よい門を選ばないと勝てない数
       const enemy = Math.max(3, Math.round(x * (boss ? .9 : .5 + st * .05)));
-      return { ch, st, start, gates, best: x, enemy, speed: (boss ? 1.12 : .9 + st * .03) * (ch === 5 ? 1.05 : 1) };
+      return { ch, st, start, gates, best: x, enemy, speed: (boss ? 1.12 : .9 + st * .03) * (ch === 7 ? 1.05 : 1) };
     }
     return makeStage(ch, st);
   }
@@ -130,8 +155,8 @@
         <div class="sk-demo"><div class="sk-dm-me"><img src="img/games/sk_hei.webp" alt=""><b class="num">兵 10</b></div>
           <div class="sk-dm-gs"><div class="sk-dm-g on"><span class="sk-dm-p">×2</span><em>→ 兵 20</em></div><div class="sk-dm-g"><span class="sk-dm-p">−3</span><em>→ 兵 7</em></div></div></div>
         <ol class="sk-steps"><li>兵が大路を進むと、左右に門が出てくる。</li><li>指を左右にすべらせて、<b>兵が多くなる方</b>の門をくぐる。</li><li>最後に鬼とぶつかる。兵が多ければ勝ち。</li></ol>
-        <div class="sk-note">早めに得な門へ寄せると「見切り」、3回続けて当てると「勢い」で兵が増える。全部よい方の門なら星3つ。四の巻からは、兵の数を x と書いた式が出る。</div></div>
-      <div class="sk-chs">${[0, 1, 2, 3, 4, 5].map(c => `<div class="sk-ch${open(c, 1) ? "" : " lock"}"><div class="sk-ch-h"><b>${CN(c)}</b><span>${RULE[c].nm}</span></div>
+        <div class="sk-note">3回続けてよい門を選ぶと「勢い」で兵が増える。全部よい方の門なら星3つ。四の巻からは、兵の数を x と書いた式が出る。</div></div>
+      <div class="sk-chs">${[0, 1, 2, 3, 4, 5, 6, 7].map(c => `<div class="sk-ch${open(c, 1) ? "" : " lock"}"><div class="sk-ch-h"><b>${CN(c)}</b><span>${RULE[c].nm}</span></div>
         <div class="sk-ch-r">${esc(RULE[c].rule)}</div>
         <div class="sk-sts">${Array.from({ length: STAGES }, (_, i) => i + 1).map(s => `<button class="sk-sb${s === STAGES ? " boss" : ""}" data-c="${c}" data-s="${s}" ${open(c, s) ? "" : "disabled"}><b class="num">${s === STAGES ? "将" : s}</b>${starHTML(starsOf(c, s))}</button>`).join("")}</div></div>`).join("")}</div>
     </div>`;
@@ -197,8 +222,6 @@
     // テンポ：門と門のあいだは速く進み、門が近づくと落ち着く
     const want = ng0 && ng0.z > 1150 ? 1.8 : (!ng0 && M.phase === "march" ? 1.5 : 1); M.boost += (want - M.boost) * Math.min(1, dt * 3);
     const v = V0 * S.speed * M.boost;
-    // 見切り：門がまだ遠い（z 700）ときに、もう得な方へ寄せていたか
-    if (ng0 && !ng0.chk && ng0.z <= 700) { ng0.chk = true; const gs = ng0.L.f(M.x) >= ng0.R.f(M.x) ? -1 : 1, sn = M.px < -.02 ? -1 : M.px > .02 ? 1 : 0; ng0.early = sn === gs; }
     M.px += (M.tx - M.px) * Math.min(1, dt * 10);
     M.disp += (M.x - M.disp) * Math.min(1, dt * 7); if (Math.abs(M.x - M.disp) < .5) M.disp = M.x;
     stepParts(dt);
@@ -228,9 +251,8 @@
     if (!good) { M.msg = { t: now, txt: `${other.s} なら ${num(alt)} だった` }; M.streak = 0; }
     else {
       M.msg = null; M.streak++;
-      // ごほうび：見切り（早く決めた）と勢い（3回続けて）。兵が正のときだけ
+      // ごほうび：勢い（3回続けてよい門）。兵が正のときだけ
       const tags = []; let add = 0;
-      if (M.x > 0 && g.early) { const b = Math.max(1, Math.ceil(M.x * .05)); add += b; tags.push(`見切り ＋${b}`); }
       if (M.x > 0 && M.streak % 3 === 0) { const b = Math.max(2, Math.ceil(M.x * .1)); add += b; tags.push(`勢い ＋${b}`); }
       if (add) { M.x += add; M.bonusN += add; M.bonus = { t: now + 350, txt: tags.join("　") }; setTimeout(() => { if (M && !M.over) { syncUnits(); SFX.play("coinUp"); } }, 350); }
     }
@@ -415,10 +437,12 @@
     c.shadowBlur = 0;
     // 額：黒漆に金の字
     const pw = gw * (IMG.sk_gate ? .4 : .5), ph = gh * (IMG.sk_gate ? .16 : .2), py = y - gh + gh * (IMG.sk_gate ? .41 : .34);
-    if (IMG.sk_gate) { const qw = gw * .44, qh = gh * .18; c.fillStyle = "#0d0908"; c.fillRect(x - qw / 2, py - qh / 2, qw, qh); c.strokeStyle = "#d8b25a"; c.lineWidth = Math.max(1, 2.2 * s); c.strokeRect(x - qw / 2, py - qh / 2, qw, qh); c.strokeStyle = "rgba(216,178,90,.45)"; c.lineWidth = Math.max(.6, 1 * s); c.strokeRect(x - qw / 2 + 3 * s, py - qh / 2 + 3 * s, qw - 6 * s, qh - 6 * s); }
-    if (!IMG.sk_gate) { c.fillStyle = "#120c0a"; c.fillRect(x - pw / 2, py - ph / 2, pw, ph); c.strokeStyle = "#c9a24a"; c.lineWidth = Math.max(1, 2 * s); c.strokeRect(x - pw / 2, py - ph / 2, pw, ph); }
-    const fs = Math.max(8, Math.min(ph * .95, pw / Math.max(2.2, op.s.length) * 1.75));
-    c.font = `800 ${fs}px ${FONT}`; c.textAlign = "center"; c.textBaseline = "middle";
+    // 字の大きさ：額の高さに合わせ、長い式は額を横にのばす（門の幅の8割まで）
+    let fs = Math.max(8, gh * .13); c.font = `800 ${fs}px ${FONT}`; let tw = c.measureText(op.s).width;
+    if (tw > gw * .78) { fs *= gw * .78 / tw; c.font = `800 ${fs}px ${FONT}`; tw = c.measureText(op.s).width; }
+    if (IMG.sk_gate) { const qw = Math.max(gw * .44, tw + 16 * s), qh = gh * .18; c.fillStyle = "#0d0908"; c.fillRect(x - qw / 2, py - qh / 2, qw, qh); c.strokeStyle = "#d8b25a"; c.lineWidth = Math.max(1, 2.2 * s); c.strokeRect(x - qw / 2, py - qh / 2, qw, qh); c.strokeStyle = "rgba(216,178,90,.45)"; c.lineWidth = Math.max(.6, 1 * s); c.strokeRect(x - qw / 2 + 3 * s, py - qh / 2 + 3 * s, qw - 6 * s, qh - 6 * s); }
+    else { c.fillStyle = "#120c0a"; c.fillRect(x - pw / 2, py - ph / 2, pw, ph); c.strokeStyle = "#c9a24a"; c.lineWidth = Math.max(1, 2 * s); c.strokeRect(x - pw / 2, py - ph / 2, pw, ph); }
+    c.textAlign = "center"; c.textBaseline = "middle";
     const tg = c.createLinearGradient(0, py - fs / 2, 0, py + fs / 2); tg.addColorStop(0, sel ? "#fff4cf" : "#ffe4a0"); tg.addColorStop(1, sel ? "#ffcf5a" : "#c99a3e");
     if (sel) { c.shadowColor = "rgba(255,210,120,.9)"; c.shadowBlur = 10 * s; }
     c.fillStyle = tg; c.fillText(op.s, x, py + fs * .05);
@@ -529,7 +553,7 @@
   const I_SK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9M20 20V9M2.5 8h19M3 5.5h18"/><path d="M8 13h3M9.5 11.5v3M13.5 13h3"/></svg>';
   function hub() {
     let tot = 0; Object.values(G().stars).forEach(v => tot += v);
-    return `<button class="gm-item" id="gSushiki"><div class="gm-ico sk">${I_SK}</div><div class="grow"><div class="nm">数式ファイターズ</div><div class="ds">兵をひきいて大路を進み、左右の門に書かれた式から、兵が多くなる方を選んでくぐるゲーム。数だけの門から始まり、正負の数・累乗・文字式へと進む</div></div><div class="gm-best"><span>星</span><b class="num">${tot}<small>/${6 * STAGES * 3}</small></b></div></button>`;
+    return `<button class="gm-item" id="gSushiki"><div class="gm-ico sk">${I_SK}</div><div class="grow"><div class="nm">数式ファイターズ</div><div class="ds">兵をひきいて大路を進み、左右の門に書かれた式から、兵が多くなる方を選んでくぐるゲーム。数だけの門から始まり、正負の数・累乗・文字式・比例と反比例・中2の式の計算へと進む</div></div><div class="gm-best"><span>星</span><b class="num">${tot}<small>/${8 * STAGES * 3}</small></b></div></button>`;
   }
   function bindHub(r) { const b = $("#gSushiki", r); if (b) b.onclick = () => { SFX.play("pick"); BR.go("sushiki"); }; }
   function reg() {
