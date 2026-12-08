@@ -169,8 +169,8 @@ land, q = [], []
 for f in c50["features"]:
     p = f["properties"]; code = p["ADM0_A3"]
     if code == "ATA": continue
-    g = wproj(shape(f["geometry"]).buffer(0)).simplify(0.18, preserve_topology=True)
-    if isinstance(g, MultiPolygon): g = MultiPolygon([x for x in g.geoms if x.area > 0.08])
+    g = wproj(shape(f["geometry"]).buffer(0)).simplify(0.06, preserve_topology=True)
+    if isinstance(g, MultiPolygon): g = MultiPolygon([x for x in g.geoms if x.area > 0.02])
     if g.is_empty: continue
     if code in CTRY:
         nm, reg, fact = CTRY[code]; lab = g.representative_point()

@@ -1297,7 +1297,9 @@ def main():
           const lab = Z.cur.R[0][0], far = [Z.vb0[0] + 1, Z.vb0[1] + 1];
           const inPt = M.jp.p.find(p => p.n === Z.cur.n).l;
           G.czJudge(inPt); out.zhit = Z.pt === 100 && !!document.querySelector(".cz-res.hit");
-          G.czNext(); await wait(100); G.czJudge([Z.vb0[0] + Z.vb0[2] - 1, Z.vb0[1] + 1]); out.zfar = Z.pt === 100 || Z.pt < 200;
+          G.czNext(); await wait(100);
+          G.czZoom(2); await wait(300); out.zoom = G.Z.vb[2] < G.Z.vb0[2] * .6 && document.querySelector("#zGo").disabled;
+          G.czPlace([Z.vb0[0] + Z.vb0[2] - 1, Z.vb0[1] + 1]); document.querySelector("#zGo").click(); out.zfar = Z.lock && Z.pt < 200;
           for (let i = 2; i < 10; i++) { G.czNext(); await wait(50); G.czJudge(M.jp.p.find(p => p.n === G.Z.cur.n).l); }
           G.czNext(); await wait(200);
           out.zres = !!document.querySelector(".gm-res") && S.games.chizu.best.jp >= 900 && S.queue.some(e => e.t === "game" && e.g === "chizu");
@@ -1314,7 +1316,7 @@ def main():
         rec("v1.47.0", "熟語ブリッジ：150問以上（上・左は「〇＋答え」、右・下は「答え＋〇」の2字熟語・読みつき・全部書き順データあり）／10問重複なし／手書き判定・まちがいは+5秒／結果", g4.get("bdata") and g4.get("blist") and g4.get("bres"), str(g4))
         rec("v1.47.0", "ぴったり24：答え探しが正しい（3388は分数でだけ解ける・1111は解けない）／ふつうは分数なしで解ける問題／解き方どおりに押すと5問でゴール", g4.get("p4sol") and g4.get("p4easy") and g4.get("p4res"), str(g4))
         rec("v1.47.0", "元素パズル：化学式25問以上・化学反応式15問以上（係数で両側がつり合う・説明は文章）／化学式10問・反応式8問／まちがいは+5秒（係数が2倍のままは不正解）／結果", g4.get("gdata") and g4.get("glist") and g4.get("gres") and g4.get("rres"), str(g4))
-        rec("v1.47.0", "地図ピン打ち：47都道府県（県庁所在地・地方）と75か国以上（州・首都・一言）／中を打つと100点・遠いと0点／県庁所在地から当てるモード／10問で結果と最高点", g4.get("mdata") and g4.get("zlist") and g4.get("zhit") and g4.get("zres") and g4.get("whit") and g4.get("wscore") and g4.get("cap"), str(g4))
+        rec("v1.47.0", "地図ピン打ち：47都道府県（県庁所在地・地方）と75か国以上（州・首都・一言）／中を打つと100点・遠いと0点／県庁所在地から当てるモード／拡大してからピンを置き「決定」で確定／10問で結果と最高点", g4.get("mdata") and g4.get("zlist") and g4.get("zhit") and g4.get("zfar") and g4.get("zoom") and g4.get("zres") and g4.get("whit") and g4.get("wscore") and g4.get("cap"), str(g4))
         rec("画面", "画面でエラーが出ていない", not errs, " / ".join(errs[:3]))
         ctx.close()
         b.close()
