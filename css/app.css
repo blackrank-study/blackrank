@@ -1305,3 +1305,25 @@ body:not(.gmw) :is(.icon-btn,.nav button,.tab:not(.on),.more):active{opacity:.55
 @media (prefers-reduced-motion:reduce){
  body:not(.gmw) :is(.btn,.unit,.ch,.amt,button.stat,.cd-r,.key,.gl-btn,.node,.ord-item,.sp-w,.kd-t,.au-b):active,body:not(.gmw) .btn.press,body:not(.gmw) .isl:active .disc{transform:none!important}
 }
+/* ============ v1.56.0 Apple流チェックの直し（ゲームの中 body.gmw には効かせない） ============ */
+/* 読みやすさ：薄いグレーを背景との差 4.5 以上に（#6c6b74 は 3.4〜3.7 だった） */
+body:not(.gmw){--mute:#8b8a93}
+body:not(.gmw) .btn:disabled{--t:#7a7983}
+/* ホーム：いちばん使う「レッスンをはじめる」を最初の画面に入れる（ランクカードと月丸のひとことを少し低く） */
+body:not(.gmw) .rc-card{height:180px;padding:18px 22px}
+body:not(.gmw) .rc-gem{top:16px;width:92px;height:101px}
+body:not(.gmw) .rc-gem .gem{width:92px;height:101px}
+body:not(.gmw) .rc-name{margin-top:30px;font-size:38px}
+body:not(.gmw) .rc-bot{bottom:16px}
+body:not(.gmw) .rc-card .state-tag{bottom:40px}
+body:not(.gmw) .hero-cat.rc-say{margin-top:8px}
+body:not(.gmw) .rc-say .cat{width:46px}
+body:not(.gmw) .lesson-card{padding:16px 18px 18px}
+body:not(.gmw) .lesson-card .quota-dots{margin:6px 0 8px}
+body:not(.gmw) .lesson-card .tabs{margin-bottom:8px}
+body:not(.gmw) .lc-next{margin-bottom:10px;padding:10px 14px}
+/* 押せる範囲を44pt以上に（見た目の大きさはそのまま） */
+body:not(.gmw) .tab,body:not(.gmw) .ek-w{position:relative}
+body:not(.gmw) .tab::before{content:"";position:absolute;inset:-3px 0}
+body:not(.gmw) .ek-w::before{content:"";position:absolute;inset:-6px -2px}
+body:not(.gmw) .switch::before{content:"";position:absolute;inset:-6px -4px}

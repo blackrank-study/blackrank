@@ -134,7 +134,7 @@
   const NAV = [["home", "ホーム", IC.home], ["map", "マップ", IC.map], ["shop", "ショップ", IC.bag], ["rank", "ランク", IC.gem]];
   function renderNav() {
     const pend = S.redeems.some(r => r.status === "pending");
-    nav.innerHTML = `<div class="in">${NAV.map(([id, l, ic]) => `<button data-go="${id}" class="${route === id || (route === "unit" && id === "map") ? "on" : ""}" aria-label="${l}">${ic}<span>${l}</span>${id === "shop" && pend ? '<i class="dot"></i>' : ""}</button>`).join("")}</div>`;
+    nav.innerHTML = `<div class="in">${NAV.map(([id, l, ic]) => `<button data-go="${id}" class="${route === id || (route === "unit" && id === "map") || (id === "home" && ["weak", "eiken", "kanken", "ekw", "games"].includes(route)) ? "on" : ""}" aria-label="${l}">${ic}<span>${l}</span>${id === "shop" && pend ? '<i class="dot"></i>' : ""}</button>`).join("")}</div>`;
     $$("[data-go]", nav).forEach(b => b.onclick = () => go(b.dataset.go));
     bindPress(nav);
   }
@@ -220,7 +220,7 @@
       const uid = Engine.autoUnit(), u = Engine.data.units.find(x => x.id === uid), us = Engine.unitStats(uid);
       const weakN = weakList().filter(x => x.weak).length;
       const chev = IC.back.replace("<svg", '<svg width="18" height="18" class="chev"');
-      return `${header()}${installHint()}<div class="stack">
+      return `${header()}<div class="stack">
         ${heroCard()}
         <div class="card lesson-card">
           <div class="row between"><div><div class="k">TODAY</div><h2>${met ? "今日のノルマ達成！" : q.unlimited ? "テスト前モード" : "今日のレッスン"}</h2></div>
@@ -230,6 +230,7 @@
           <div class="lc-next"><span class="sj-dot sj-${curSubj().id}"></span><div class="grow"><div class="nm">${u.name}</div><div class="ds num">Lv${us.lv} ${lvn(us.lv, uid)} ・ ${q.size}問</div></div><span class="ds">おまかせ</span></div>
           <button class="btn" id="start"><span class="sheen"></span>${IC.play}${!met ? "レッスンをはじめる" : Engine.canEarn(uid) ? "ボーナスレッスン ＋pt" : "おかわり練習（ポイントなし）"}</button>
         </div>
+        ${installHint()}
         ${statsRow()}
         <div class="sec-title"><b>MORE</b><span>ほかの練習</span></div>
         <div class="card flat more-list">
@@ -289,7 +290,7 @@
     const standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
     if (standalone || localStorage.getItem("br.ih")) return "";
     const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
-    return `<div class="card flat" style="margin-bottom:14px;border-style:dashed"><div class="row between"><div class="k">INSTALL</div><button class="icon-btn" id="ihClose" aria-label="閉じる" style="width:36px;height:36px;margin:-8px -8px -8px 0">${IC.x}</button></div>
+    return `<div class="card flat" style="border-style:dashed"><div class="row between"><div class="k">INSTALL</div><button class="icon-btn" id="ihClose" aria-label="閉じる" style="width:44px;height:44px;margin:-12px -12px -12px 0">${IC.x}</button></div>
       <p style="margin:4px 0 0;font-size:14px;line-height:1.7">ホーム画面に追加すると、アプリのように全画面で使えて、電波がなくても解けます。<br><span class="sub">${ios ? `Safari の ${IC.share.replace("<svg", '<svg width="16" height="16" style="vertical-align:-3px"')} 共有 →「ホーム画面に追加」` : "ブラウザのメニュー →「ホーム画面に追加」"}</span></p></div>`;
   }
 
@@ -592,7 +593,7 @@
           <div class="kn-bt"><button class="btn sm dark" data-kk="${u.id}" data-th="読み">読み</button><button class="btn sm" data-kk="${u.id}" data-th="書き取り"><span class="sheen"></span>書き取り</button></div></div>`;
       }).join("");
       const grid = us.map(u => [...(u.kk || "")].map(k => { const e = m[k] || {}; return `<button class="kn-c r${e.r || 0} w${e.w || 0}" data-kc="${k}" aria-label="${k}">${k}</button>`; }).join("")).join("");
-      return `<div class="hdr"><div><div class="k en sub" style="font-size:11px;letter-spacing:.2em">KANKEN ・ 漢字検定</div><div style="font-weight:900;font-size:22px">漢検の門</div></div>
+      return `<div class="hdr"><button class="icon-btn" id="back" aria-label="もどる" style="margin-left:-10px">${IC.back}</button><div class="grow"><div class="k en sub" style="font-size:11px;letter-spacing:.2em">KANKEN ・ 漢字検定</div><div style="font-weight:900;font-size:22px">漢検の門</div></div>
         <span class="pill">${IC.pt}<span>${fmt(Engine.wallet().balance)}</span></span></div>
         <p class="sub" style="margin:-6px 0 0;font-size:13px">門をくぐるたびに、級がひとつ上がる</p>
         <div class="kn-gates">${gates}</div>
@@ -610,6 +611,7 @@
         <p class="note" style="text-align:center">配当漢字：日本漢字能力検定協会の級別漢字表（2020年度〜）</p>`;
     },
     bind(r) {
+      $("#back", r).onclick = () => go("home", null, { back: true }); // v1.56.0 Appleのやり方：入った画面には左上に「もどる」
       $$("[data-gate]", r).forEach(b => b.onclick = () => {
         const g = KK_GATES.find(x => x.id === b.dataset.gate);
         if (!g.open) { SFX.play("glitch"); toast(`${g.name}の門は、4級を通ったあとに開きます`); }
@@ -695,7 +697,7 @@
       const later = EK_LATER.map(j => `<div class="kn-jo ek-jo ek-later"><div class="row between"><div><div class="kn-jn">${j.jo}<span class="ek-nm">${j.nm}</span></div><div class="kn-rg">${j.ds}</div></div>${IC.lock.replace("<svg", '<svg width="20" height="20" style="color:var(--mute)"')}</div><p class="ek-tip">次のアップデートで開きます</p></div>`).join("");
       const wm = ekWords(), wl = Object.keys(wm), wg = wl.filter(k => wm[k].v === 2).length;
       const words = wl.map(k => `<button class="ek-w v${wm[k].v}" data-wd="${esc(k)}">${esc(k)}</button>`).join("");
-      return `<div class="hdr"><div><div class="k en sub" style="font-size:11px;letter-spacing:.2em">EIKEN ・ 実用英語技能検定</div><div style="font-weight:900;font-size:22px">英検の門</div></div>
+      return `<div class="hdr"><button class="icon-btn" id="back" aria-label="もどる" style="margin-left:-10px">${IC.back}</button><div class="grow"><div class="k en sub" style="font-size:11px;letter-spacing:.2em">EIKEN ・ 実用英語技能検定</div><div style="font-weight:900;font-size:22px">英検の門</div></div>
         <span class="pill">${IC.pt}<span>${fmt(Engine.wallet().balance)}</span></span></div>
         <p class="sub" style="margin:-6px 0 0;font-size:13px">門をくぐるたびに、級がひとつ上がる</p>
         <div class="kn-gates">${gates}</div>
@@ -715,6 +717,7 @@
         <p class="note" style="text-align:center">形式：日本英語検定協会の準2級（2024年度〜）</p>`;
     },
     bind(r) {
+      $("#back", r).onclick = () => go("home", null, { back: true }); // v1.56.0 Appleのやり方：入った画面には左上に「もどる」
       $$("[data-egate]", r).forEach(b => b.onclick = () => {
         const g = EK_GATES.find(x => x.id === b.dataset.egate);
         if (g.done) { SFX.play("pick"); toast("3級はもう通った門"); }
@@ -1504,9 +1507,13 @@
     $("#kchk", kbd).onclick = () => { hideKbd(); check(); };
     updChk();
     // v1.48.4 キーボードにかくれるときだけ、かくれない分だけ上げる（上げすぎて上の×やゲージがステータスバーの下にもぐらないように）
-    setTimeout(() => { const f = $(`.field[data-f="${lessonState.field}"]`); if (!f) return; const d = f.getBoundingClientRect().bottom - (innerHeight - kbd.offsetHeight - 16); if (d <= 0) return; const room = document.documentElement.scrollHeight - innerHeight - scrollY; if (d > room) app.style.paddingBottom = (parseFloat(app.style.paddingBottom) || 0) + (d - room) + "px"; scrollBy({ top: d, behavior: "smooth" }); }, 60);
+    setTimeout(() => { const f = $(`.field[data-f="${lessonState.field}"]`); if (!f) return;
+      // v1.56.0 図が大きいと問題文が上に押し出されて見えなくなる → キーボードが出ている間だけ、問題文から答えの枠までが入る高さに図を縮める（120px より小さくはしない）
+      const fg = $(".fig svg", app), qt = $(".qtext", app);
+      if (fg && qt) { const h = fg.getBoundingClientRect().height, over = f.getBoundingClientRect().bottom - qt.getBoundingClientRect().top - (innerHeight - kbd.offsetHeight - 16 - 96); if (over > 0) fg.style.maxHeight = Math.max(120, Math.min(330, h - over)) + "px"; }
+      const d = f.getBoundingClientRect().bottom - (innerHeight - kbd.offsetHeight - 16); if (d <= 0) return; const room = document.documentElement.scrollHeight - innerHeight - scrollY; if (d > room) app.style.paddingBottom = (parseFloat(app.style.paddingBottom) || 0) + (d - room) + "px"; scrollBy({ top: d, behavior: "smooth" }); }, 60);
   }
-  function hideKbd() { kbd.classList.remove("show"); document.body.classList.remove("kbd-on"); app.style.paddingBottom = ""; $$(".field.on").forEach(f => f.classList.remove("on")); }
+  function hideKbd() { $$(".fig svg", app).forEach(g => g.style.maxHeight = ""); kbd.classList.remove("show"); document.body.classList.remove("kbd-on"); app.style.paddingBottom = ""; $$(".field.on").forEach(f => f.classList.remove("on")); }
   function press(k) {
     const ls = lessonState; if (!ls || ls.done) return;
     let v = ls.vals[ls.field];
