@@ -1260,3 +1260,48 @@ body:not(.gmw) .lad.on span:last-child{color:var(--gold)}
 body:not(.gmw) #gmGo{position:relative;overflow:hidden}
 body:not(.gmw) #gmGo::before{content:"";position:absolute;right:0;top:0;bottom:0;width:58%;background:url(../img/games/hub_bg.webp) 50% 45%/cover;-webkit-mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.75) 70%);mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.75) 70%);pointer-events:none}
 body:not(.gmw) #gmGo>*{position:relative}
+/* ============ v1.55.0 押したときの反応（Appleのやり方）：指を置いた瞬間に少し縮んで色が変わり、離すと静かに戻る（跳ねない） ============ */
+/* ゲームの中（body.gmw）には効かせない。押しても動かないもの（disabled・lock・soon）は除く */
+body:not(.gmw){--pr-out:cubic-bezier(.22,1,.36,1)}
+body:not(.gmw) :is(.btn,.unit,.ch,.amt,button.stat,.cd-r,.key,.gl-btn,.node,.ord-item,.sp-w,.kd-t,.au-b),
+body:not(.gmw) .isl .disc{transition:transform .3s var(--pr-out),box-shadow .3s var(--pr-out),filter .3s var(--pr-out),border-color .15s,background-color .15s}
+body:not(.gmw) :is(.btn,.unit,.ch,.amt,button.stat,.cd-r,.key,.gl-btn,.node,.ord-item,.sp-w,.kd-t,.au-b):not(:disabled,.lock):is(:active,.press),
+body:not(.gmw) .isl:not(.soon):active .disc{transition-duration:.08s;transition-timing-function:ease-out}
+/* 下の厚い影は細く（2px）。押すと1px沈んで97%に縮む */
+body:not(.gmw) .btn{box-shadow:0 2px 0 var(--d),inset 0 1px 0 rgba(255,255,255,.35)}
+body:not(.gmw) .btn.dark,body:not(.gmw) .btn:disabled{box-shadow:0 2px 0 var(--d)}
+body:not(.gmw) .btn:not(:disabled):is(:active,.press){transform:translateY(1px) scale(.97);box-shadow:0 1px 0 var(--d),inset 0 1px 0 rgba(255,255,255,.35);filter:brightness(.88)}
+body:not(.gmw) .btn.dark:not(:disabled):is(:active,.press){box-shadow:0 1px 0 var(--d);filter:brightness(1.3)}
+body:not(.gmw) .unit{box-shadow:0 2px 0 #09090d}
+body:not(.gmw) .unit.lock{box-shadow:none}
+body:not(.gmw) .unit:not(.lock):active{transform:translateY(1px) scale(.97);box-shadow:0 1px 0 #09090d;filter:brightness(1.3)}
+body:not(.gmw) .ch{box-shadow:0 2px 0 var(--line2)}
+body:not(.gmw) .ch.on{box-shadow:0 2px 0 var(--benid)}
+body:not(.gmw) .ch.good{box-shadow:0 2px 0 var(--okd)}
+body:not(.gmw) .ch.bad{box-shadow:0 2px 0 var(--ngd)}
+body:not(.gmw) .ch:not(:disabled):active{transform:translateY(1px) scale(.97);box-shadow:0 1px 0 var(--line2);filter:brightness(1.3)}
+body:not(.gmw) .ch.on:not(:disabled):active{box-shadow:0 1px 0 var(--benid)}
+body:not(.gmw) .amt{box-shadow:0 2px 0 #08080c}
+body:not(.gmw) .amt:disabled{box-shadow:0 2px 0 #08080c}
+body:not(.gmw) .amt:not(:disabled):active{transform:translateY(1px) scale(.96);box-shadow:0 1px 0 #08080c;filter:brightness(1.3)}
+body:not(.gmw) button.stat{box-shadow:0 2px 0 var(--edge)}
+body:not(.gmw) button.stat:active{transform:translateY(1px) scale(.96);box-shadow:0 1px 0 var(--edge);filter:brightness(1.3)}
+body:not(.gmw) .cd-r{box-shadow:0 2px 0 var(--edge)}
+body:not(.gmw) .cd-r:active{transform:translateY(1px) scale(.96);box-shadow:0 1px 0 var(--edge);filter:brightness(1.3)}
+body:not(.gmw) .key{box-shadow:0 2px 0 #06060a}
+body:not(.gmw) .key:active{transform:translateY(1px) scale(.95);box-shadow:0 1px 0 #06060a}
+body:not(.gmw) .gl-btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 2px 0 #09090d,0 10px 24px rgba(0,0,0,.25)}
+body:not(.gmw) .gl-btn:is(:active,.press){transform:translateY(1px) scale(.97);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 1px 0 #09090d,0 0 26px rgba(200,110,255,.35);filter:brightness(1.2)}
+body:not(.gmw) :is(.ord-item,.sp-w,.kd-t,.au-b):not(:disabled):active{transform:scale(.96);filter:brightness(1.25)}
+/* 道の丸（node・isl）はコマなので厚みは残し、押したときだけ同じ動きに */
+body:not(.gmw) .node:not(.lock):active{transform:translateY(2px) scale(.96);box-shadow:0 4px 0 #0b0b0f}
+body:not(.gmw) .node.cur:active{box-shadow:0 4px 0 var(--benid),0 0 0 8px rgba(255,79,123,.16)}
+body:not(.gmw) .node.done:active{box-shadow:0 4px 0 var(--goldd)}
+body:not(.gmw) .isl:not(.soon):active .disc{transform:translateY(2px) scale(.95);box-shadow:0 3px 0 var(--edge)}
+/* 平たいボタン（アイコン・下のタブ・切りかえ）は、押している間だけ薄くなる */
+body:not(.gmw) :is(.icon-btn,.nav button,.tab:not(.on),.more){transition:opacity .3s var(--pr-out),background-color .15s}
+body:not(.gmw) :is(.icon-btn,.nav button,.tab:not(.on),.more):active{opacity:.55;transition-duration:.08s}
+/* 動きを減らす設定：縮む・沈むはやめて、色の変化だけ */
+@media (prefers-reduced-motion:reduce){
+ body:not(.gmw) :is(.btn,.unit,.ch,.amt,button.stat,.cd-r,.key,.gl-btn,.node,.ord-item,.sp-w,.kd-t,.au-b):active,body:not(.gmw) .btn.press,body:not(.gmw) .isl:active .disc{transform:none!important}
+}

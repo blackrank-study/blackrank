@@ -25,7 +25,7 @@
     : `<button class="tab lock" role="tab" aria-disabled="true" data-lock="${x.name}">${IC.lock}${x.name}</button>`).join("")}</div>`;
   const bindTabs = (r, scr) => $$("[data-subj]", r).forEach(b => b.onclick = () => {
     if (S.settings.subj === b.dataset.subj) return;
-    S.settings.subj = b.dataset.subj; Store.save(); SFX.play("pick"); go(scr);
+    S.settings.subj = b.dataset.subj; Store.save(); go(scr);
   });
   const IC = {
     bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
@@ -95,11 +95,7 @@
     });
   }
   function bindPress(root) {
-    // ボタンを押したときの音と振動
-    $$(".btn,.unit,.node,.amt,.tab,.icon-btn,.nav button", root).forEach(b => {
-      if (b._br) return; b._br = 1;
-      b.addEventListener("pointerdown", () => { if (!b.disabled) SFX.play("tap"); }, { passive: true });
-    });
+    // v1.55.0 押したときの見た目はCSS（:active）だけ。画面を移るだけのボタンは無音・振動なし（Appleのやり方：音と振動は大事な場面だけ）
   }
   function sparks(x, y, color, n) {
     for (let i = 0; i < (n || 18); i++) {
@@ -252,9 +248,9 @@
     bind(r) {
       $("#start", r).onclick = () => startLesson();
       $("#weakGo", r).onclick = () => go("weak");
-      $("#kkGo", r).onclick = () => { SFX.play("pick"); go("kanken"); };
-      $("#ekGo", r).onclick = () => { SFX.play("pick"); go("eiken"); };
-      $("#gmGo", r).onclick = () => { SFX.play("pick"); go("games"); };
+      $("#kkGo", r).onclick = () => go("kanken");
+      $("#ekGo", r).onclick = () => go("eiken");
+      $("#gmGo", r).onclick = () => go("games");
       const rv = $("#review", r); if (rv) rv.onclick = () => startLesson(null, { reviewOnly: true });
       $$("[data-lock]", r).forEach(b => b.onclick = () => { SFX.play("glitch"); toast(b.dataset.lock + "は準備中です"); });
       bindTabs(r, "home");
@@ -494,7 +490,6 @@
       ripple(ev.clientX, ev.clientY);
       const grp = ev.currentTarget; grp.classList.remove("tap"); void grp.getBoundingClientRect(); grp.classList.add("tap");
       if (!g.u || g.st === "none") { SFX.play("glitch"); toast("ここの単元は次のアップデートで追加します"); return; }
-      SFX.play("pick");
       setTimeout(() => unitSheet(g.u.id, note), 360);
     };
     $$(".gl-w [data-gr]", st).forEach(el => el.addEventListener("click", ev => {
@@ -511,7 +506,7 @@
       const R = b.getBoundingClientRect(), i = document.createElement("i");
       i.className = "gl-rip"; i.style.left = (ev.clientX - R.left) + "px"; i.style.top = (ev.clientY - R.top) + "px"; b.appendChild(i); setTimeout(() => i.remove(), 1100);
       if (g.st === "none") { SFX.play("glitch"); toast(g.u.name + "は次のアップデートで追加します"); return; }
-      SFX.play("pick"); setTimeout(() => unitSheet(g.u.id), 300);
+      setTimeout(() => unitSheet(g.u.id), 300);
     });
     if (!window._glRz) { window._glRz = 1; addEventListener("resize", () => { const g = route === "map" && $("#glStage"); if (g) glOrigin(g); }); }
   }
@@ -539,7 +534,7 @@
       const xb = $("#exam", r); if (xb) xb.onclick = examGate;
       $$("[data-unit]", r).forEach(b => b.onclick = () => {
         const u = Engine.data.units.find(x => x.id === b.dataset.unit);
-        if (u.status === "open") { SFX.play("pick"); unitSheet(u.id); } else { SFX.play("glitch"); toast(u.name + "は次のアップデートで追加します"); }
+        if (u.status === "open") unitSheet(u.id); else { SFX.play("glitch"); toast(u.name + "は次のアップデートで追加します"); }
       });
       drawPath(r);
       const cur = $(".isl.cur", r), gb = $("#gocur", r);
@@ -630,7 +625,6 @@
     const st = v => v === 2 ? '<b class="kn-st s2">習得</b>' : v === 1 ? '<b class="kn-st s1">正解あり</b>' : '<b class="kn-st">まだ</b>';
     const rq = e.rq, wq = e.wq, u = Engine.data.units.find(x => x.id === (rq || wq).unit);
     const ex = q => q ? q.e.split("<br>")[0] : "";
-    SFX.play("pick");
     openModal(`<div class="kn-big">${k}</div><p class="sub" style="text-align:center;margin:0 0 12px">${u ? u.name.split("　")[0] : ""}</p>
       <div class="kn-ex"><div class="row between"><span>読み</span>${st(e.r)}</div><p>${ex(rq)}</p></div>
       <div class="kn-ex"><div class="row between"><span>書き取り</span>${st(e.w)}</div><p>${ex(wq)}</p></div>
@@ -727,7 +721,7 @@
         else if (!g.open) { SFX.play("glitch"); toast(`${g.name}の門は、準2級を通ったあとに開きます`); }
       });
       $$("[data-ek]", r).forEach(b => b.onclick = () => startLesson(b.dataset.ek, { gate: "eiken" }));
-      $$("[data-ekw]", r).forEach(b => b.onclick = () => { SFX.play("pick"); go("ekw", b.dataset.ekw); });
+      $$("[data-ekw]", r).forEach(b => b.onclick = () => go("ekw", b.dataset.ekw));
       $$("[data-wd]", r).forEach(b => b.onclick = () => ekWordCard(b.dataset.wd));
       const rv = $("#ekRev", r); if (rv) rv.onclick = () => {
         const n = {}; Engine.dueList().forEach(q => { if (ekJo(q.unit)) n[q.unit] = (n[q.unit] || 0) + 1; });
@@ -739,7 +733,6 @@
     const e = ekWords()[wd]; if (!e) return;
     const st = e.v === 2 ? '<b class="kn-st s2">習得</b>' : e.v === 1 ? '<b class="kn-st s1">正解あり</b>' : '<b class="kn-st">まだ</b>';
     const q = e.qs[e.qs.length - 1];
-    SFX.play("pick");
     openModal(`<div class="ek-big">${esc(wd)}</div>
       <div class="kn-ex"><div class="row between"><span>${q.k}</span>${st}</div><p>${q.e.split("<br>")[0]}</p></div>
       <div class="stack" style="margin-top:14px"><button class="btn dark" data-cancel>とじる</button></div>`, b => { $("[data-cancel]", b).onclick = closeModal; });
@@ -767,7 +760,7 @@
     },
     bind(r) {
       $("#back", r).onclick = () => go("eiken", null, { back: true });
-      $$("[data-wid]", r).forEach(b => b.onclick = () => { SFX.play("pick"); ekwr = { id: b.dataset.wid, phase: "write", paper: false, t0: Date.now(), checks: {} }; go("ekwr", b.dataset.wid); });
+      $$("[data-wid]", r).forEach(b => b.onclick = () => { ekwr = { id: b.dataset.wid, phase: "write", paper: false, t0: Date.now(), checks: {} }; go("ekwr", b.dataset.wid); });
     }
   };
   /* ----- 英作文：書く → お手本と自己採点 ----- */
@@ -924,8 +917,8 @@
       $("#go", r).onclick = () => startLesson(id);
       const xb = $("#exam", r); if (xb) xb.onclick = examGate;
       const rv = $("#rv", r); if (rv) rv.onclick = () => startLesson(id, { reviewOnly: true });
-      const cb = $("#cards", r); if (cb) cb.onclick = () => { SFX.play("pick"); go("cards", id); };
-      const db = $("#dojo", r); if (db) db.onclick = () => { SFX.play("pick"); dojo = null; go("dojo", id); };
+      const cb = $("#cards", r); if (cb) cb.onclick = () => go("cards", id);
+      const db = $("#dojo", r); if (db) db.onclick = () => { dojo = null; go("dojo", id); };
       $$("[data-lv]", r).forEach(b => b.onclick = () => {
         const lv = +b.dataset.lv, us = Engine.unitStats(id);
         if (b.classList.contains("lock")) { SFX.play("glitch"); toast(`Lv${us.lv}で3問連続正解すると Lv${lv} に進めます`, 2600); return; }

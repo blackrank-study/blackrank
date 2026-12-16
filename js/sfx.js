@@ -73,11 +73,30 @@
     whoosh(){ noise(0, 0.25, 0.08, 1200); }
   };
   const vib = { tap: 8, pick: 10, key: 6, ok: [14, 40, 22], ng: [40, 50, 40], lvup: [20, 30, 20, 30, 40], fanfare: [30, 40, 30, 40, 80], combo: [10, 20, 10], ord: 8, glitch: [15, 15, 15] };
+  // v1.55.0 iPhone は navigator.vibrate が無いので、Safari の「スイッチ」を裏で押したときの軽い振動を使う（iOS 17.4〜。新しいiOSでは効かないこともある）
+  // 大事な場面だけ：回数＝コツンの数
+  const tick = { pick: 1, ok: 1, ng: 2, lvup: 2, fanfare: 2, glitch: 1 };
+  let sw = null;
+  function iosTick(n) {
+    if (!sw) {
+      sw = document.createElement("label");
+      sw.setAttribute("aria-hidden", "true");
+      sw.style.cssText = "position:fixed;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;clip-path:inset(50%)";
+      const i = document.createElement("input"); i.type = "checkbox"; i.setAttribute("switch", ""); i.tabIndex = -1;
+      sw.appendChild(i); document.body.appendChild(sw);
+    }
+    sw.click();
+    if (n > 1) setTimeout(() => sw.click(), 90);
+  }
   window.SFX = {
     set(o) { Object.assign(S, o); },
     play(name, arg) {
       try { if (S.on && lib[name]) lib[name](arg); } catch (e) {}
-      try { if (S.haptic && vib[name] && navigator.vibrate) navigator.vibrate(vib[name]); } catch (e) {}
+      try {
+        if (!S.haptic) return;
+        if (navigator.vibrate) { if (vib[name]) navigator.vibrate(vib[name]); }
+        else if (tick[name]) iosTick(tick[name]);
+      } catch (e) {}
     },
     unlock() { ac(); }
   };
