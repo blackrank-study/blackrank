@@ -145,7 +145,6 @@
   /* ---------- 画面：巻とステージをえらぶ ---------- */
   const key = (c, s) => `${c}-${s}`;
   const starsOf = (c, s) => G().stars[key(c, s)] || 0;
-  const open = (c, s) => (s === 1 && c <= 1) || (s > 1 ? starsOf(c, s - 1) > 0 : starsOf(c - 1, STAGES) > 0);
   const starHTML = n => `<span class="sk-st">${[1, 2, 3].map(i => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}</span>`;
   function intro() {
     let tot = 0; Object.values(G().stars).forEach(v => tot += v);
@@ -156,9 +155,9 @@
           <div class="sk-dm-gs"><div class="sk-dm-g on"><span class="sk-dm-p">×2</span><em>→ 兵 20</em></div><div class="sk-dm-g"><span class="sk-dm-p">−3</span><em>→ 兵 7</em></div></div></div>
         <ol class="sk-steps"><li>兵が大路を進むと、左右に門が出てくる。</li><li>指を左右にすべらせて、<b>兵が多くなる方</b>の門をくぐる。</li><li>最後に鬼とぶつかる。兵が多ければ勝ち。</li></ol>
         <div class="sk-note">3回続けてよい門を選ぶと「勢い」で兵が増える。全部よい方の門なら星3つ。四の巻からは、兵の数を x と書いた式が出る。</div></div>
-      <div class="sk-chs">${[0, 1, 2, 3, 4, 5, 6, 7].map(c => `<div class="sk-ch${open(c, 1) ? "" : " lock"}"><div class="sk-ch-h"><b>${CN(c)}</b><span>${RULE[c].nm}</span></div>
+      <div class="sk-chs">${[0, 1, 2, 3, 4, 5, 6, 7].map(c => `<div class="sk-ch"><div class="sk-ch-h"><b>${CN(c)}</b><span>${RULE[c].nm}</span></div>
         <div class="sk-ch-r">${esc(RULE[c].rule)}</div>
-        <div class="sk-sts">${Array.from({ length: STAGES }, (_, i) => i + 1).map(s => `<button class="sk-sb${s === STAGES ? " boss" : ""}" data-c="${c}" data-s="${s}" ${open(c, s) ? "" : "disabled"}><b class="num">${s === STAGES ? "将" : s}</b>${starHTML(starsOf(c, s))}</button>`).join("")}</div></div>`).join("")}</div>
+        <div class="sk-sts">${Array.from({ length: STAGES }, (_, i) => i + 1).map(s => `<button class="sk-sb${s === STAGES ? " boss" : ""}" data-c="${c}" data-s="${s}"><b class="num">${s === STAGES ? "将" : s}</b>${starHTML(starsOf(c, s))}</button>`).join("")}</div></div>`).join("")}</div>
     </div>`;
   }
 

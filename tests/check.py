@@ -1342,14 +1342,14 @@ def main():
           let bad = 0; for (let c = 0; c <= 7; c++) for (let s = 1; s <= G.STAGES; s++) for (let k = 0; k < 15; k++) { const S = G.makeStage(c, s); let x = S.start; for (const g of S.gates) { const a = g.L.f(x), b = g.R.f(x); if (!Number.isInteger(a) || !Number.isInteger(b) || a === b) bad++; x = Math.max(a, b); } if (x !== S.best || S.enemy >= S.best) bad++; }
           out.gen = bad === 0;
           BR.go("games"); await wait(150); out.hub = !!document.querySelector("#gSushiki");
-          BR.go("sushiki"); await wait(150); out.lock = document.querySelectorAll(".sk-sb:not([disabled])").length === 2;
+          BR.go("sushiki"); await wait(150); out.lock = document.querySelectorAll(".sk-sb:not([disabled])").length === 48;
           document.querySelector('.sk-sb[data-c="1"][data-s="1"]').click(); await wait(200);
           const t0 = Date.now(); while (Date.now() - t0 < 30000) { const M = G.M; if (!M || M.over) break; const g = M.S.gates[M.gi]; if (g) G.pick(g.L.f(M.x) >= g.R.f(M.x) ? -1 : 1); await wait(80); }
           await wait(900);
           out.win = Store.s.games.sushiki.stars["1-1"] === 3 && !!document.querySelector(".gm-res") && Store.s.queue.some(e => e.t === "game" && e.g === "sushiki");
-          BR.go("sushiki"); await wait(150); out.unlock = !document.querySelector('.sk-sb[data-c="1"][data-s="2"]').disabled;
+          BR.go("sushiki"); await wait(150); out.keep = document.querySelectorAll(".sk-sb:not([disabled])").length === 48;
           return out; }""")
-        rec("v1.49.0", "数式ファイターズ：門は5巻×6陣で毎回作る（450通り：答えは整数・左右で結果がちがう・得な方を選べば必ず勝てる）／ゲーム一覧に出る／得な門を全部選ぶと星3・記録・次の陣が開く", all(g5s.get(k) for k in ("gen", "hub", "lock", "win", "unlock")), str(g5s))
+        rec("v1.49.0", "数式ファイターズ：門は5巻×6陣で毎回作る（450通り：答えは整数・左右で結果がちがう・得な方を選べば必ず勝てる）／ゲーム一覧に出る／得な門を全部選ぶと星3・記録・全部の陣を最初から選べる（v1.57.0）", all(g5s.get(k) for k in ("gen", "hub", "lock", "win", "keep")), str(g5s))
         rec("v1.47.0", "地図ピン打ち：47都道府県（県庁所在地・地方）と75か国以上（州・首都・一言）／中を打つと100点・遠いと0点／県庁所在地から当てるモード／拡大してからピンを置き「決定」で確定／10問で結果と最高点", g4.get("mdata") and g4.get("zlist") and g4.get("zhit") and g4.get("zfar") and g4.get("zoom") and g4.get("zres") and g4.get("whit") and g4.get("wscore") and g4.get("cap"), str(g4))
         # v1.48.1 活用練習：最初の1問が消えない・とばすボタン・残り秒数
         g5 = pg.evaluate("""async () => {
