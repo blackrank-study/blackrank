@@ -636,7 +636,7 @@ def main():
           out.unit = BR.cur && BR.cur.q.unit;
           out.btns = document.querySelectorAll(".au-b").length;
           const tb = document.querySelector("#autxt"); if (tb) tb.click(); await wait(100);
-          out.text = !!BR.cur && document.body.innerText.includes(BR.cur.q.say);
+          { const b = document.body.innerText; out.text = !!BR.cur && (BR.cur.q.say.replace("Question:", "").match(/[A-Za-z']{3,}/g) || ["なし"]).every(w => b.includes(w)); } // 会話文は人ごとに行が分かれるので、語で見る
           out.hint2 = BR.ls && BR.ls.hints === 2;
           return out; }""")
         rec("画面", "リスニング：🔊ふつう・🐢ゆっくり のボタンが出る", lu.get("unit") == "e2-listen" and lu.get("btns") == 2, str(lu))
@@ -1174,7 +1174,7 @@ def main():
             && new Set(EV.map(e => e.n)).size === EV.length && ["ko", "chu", "kin", "kn"].every(k => new Set(EV.filter(e => e.e === k).map(e => e.y)).size >= 12);
           BR.go("home"); await wait(100);
           const b = document.querySelector("#gmGo"); out.home = !!b && b.getBoundingClientRect().height < 110 && b.querySelector(".mi").getBoundingClientRect().height <= 48; b.click(); await wait(150);
-          out.hub = document.querySelectorAll(".st[data-g]").length === 10 && document.querySelector("#cssApp").media === "not all" && document.querySelector("#cssPlay").media === "all" && document.body.dataset.route === "games";
+          out.hub = document.querySelectorAll(".st[data-g]").length === 10 && document.querySelector(".mp").getAttribute("viewBox").split(" ").every(v => Number.isFinite(+v)) && document.querySelector("#cssApp").sheet.media.mediaText === "not all" && document.querySelector("#cssPlay").sheet.media.mediaText === "all" && document.body.dataset.route === "games";
           BR.go("verb"); await wait(120);
           out.world = document.body.dataset.route === "verb" && document.querySelector("#nav").classList.contains("off");
           document.querySelector("#vStart").click(); await wait(2100);
@@ -1213,7 +1213,7 @@ def main():
           out.rounds = okR && years && era;
           out.eres = !!document.querySelector(".gm-res") && S.games.emaki.best.chu === Games.E.score && Games.E.score >= 16 && Games.E.score <= 18 && S.queue.some(e => e.t === "game" && e.g === "emaki");
           BR.go("home"); await wait(100);
-          out.back = document.querySelector("#cssApp").media === "all" && document.querySelector("#cssPlay").media === "not all" && document.body.dataset.route === "home" && !document.querySelector("#nav").classList.contains("off");
+          out.back = document.querySelector("#cssApp").sheet.media.mediaText === "all" && document.querySelector("#cssPlay").sheet.media.mediaText === "not all" && document.body.dataset.route === "home" && !document.querySelector("#nav").classList.contains("off");
           return out; }""")
         rec("v1.45.0", "勉強ゲームのデータ：不規則動詞80語以上（3つの形・意味）／年表カード100枚以上（年・ひとこと・だれの・説明。表に年を書かない・各時代12年以上）", gm.get("vdata") and gm.get("edata"), str(gm))
         rec("v1.45.0", "勉強ゲーム：ホームの入口（ほかの行と同じ高さ）から開く・ゲーム5つ／ゲームに入ると世界（背景）が変わり、下のメニューが消える／ホームで元にもどる", gm.get("home") and gm.get("hub") and gm.get("world") and gm.get("back"), str(gm))
@@ -1325,6 +1325,9 @@ def main():
           out.zres = !!document.querySelector(".gm-res") && S.games.chizu.best.jp >= 900 && S.queue.some(e => e.t === "game" && e.g === "chizu");
           BR.go("chizu"); await wait(150); document.querySelector('[data-cz="w"]').click(); await wait(600);
           const q = G.Z.cur; G.czJudge(q.l); out.whit = G.Z.pt === 100;
+          // 説明から当てる：問題文が画面全体をおおわない（v1.58.1 .ask の名前がぶつかって真っ暗になった）
+          BR.go("chizu"); await wait(150); document.querySelector('[data-cz="cl"]').click(); await wait(600);
+          { const m = document.querySelector("#zMap").getBoundingClientRect(), e = document.elementFromPoint(m.x + m.width / 2, m.y + m.height / 2); out.cap = out.cap && !!e && !!e.closest("#zMap") && document.querySelector("#zQ b").getBoundingClientRect().height < 200; }
           // 形のデータがない国を外しても止まらない（v1.58.0）
           BR.go("chizu"); await wait(150); document.querySelector('[data-cz="wa"]').click(); await wait(600);
           G.Z.cur = M.w.q.find(k => k.n === "バチカン市国"); G.czJudge([G.Z.cur.l[0] + 40, G.Z.cur.l[1] + 20]); out.whit = out.whit && !!document.querySelector(".cz-res") && G.Z.pt < 100;

@@ -1149,12 +1149,21 @@ div.gm.ob{color:#efe6d2;padding-bottom:12px}.ob .gm-qn{margin-left:auto}.ob .btn
 /* ---------- 地図ピン打ち：地形・海・小さい国 ---------- */
 .cz-rv{fill:none;stroke:#5f93b8;stroke-width:1.3px;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .cz-sm{fill:rgba(233,196,126,.12);stroke:#e9c47e;stroke-width:1.2px;stroke-dasharray:3 2}
-.cz-l{fill:none;stroke:#ffd98a;stroke-width:4px;stroke-linecap:round;stroke-linejoin:round}.cz-l.near{animation:czBlink 1s ease-in-out 2}
-.cz-p.ar{fill:rgba(233,196,126,.6);stroke:#fff6d8;stroke-width:1.4px}.cz-ar{fill:#e0523a;stroke:#fff;stroke-width:1.2px}
-.cz-q i{display:block;font:600 13px/1.3 var(--jp);color:#d9ccb2}.cz-q b.l{font-size:22px;letter-spacing:.02em}.cz-q b.ask{display:block;font-size:18px;line-height:1.5;letter-spacing:.02em;text-align:left;word-break:auto-phrase;padding:0 4px}
+/* 答えの形。ふちどりをやめ、外へ向かってうすくなる光で地図になじませる */
+.cz-s{fill:none;stroke:#e9c47e;stroke-linecap:round;stroke-linejoin:round}.cz-s.h2{stroke-width:15px;opacity:.13}.cz-s.h1{stroke-width:7px;opacity:.22}
+.cz-s.fl.core{fill:rgba(233,196,126,.3);stroke:none}
+.cz-s.ln.core{stroke-width:2.2px;stroke:#ffe0a0}
+.cz-s.rv{stroke:#6db4e6}.cz-s.rv.core{stroke:#a9d8f7;stroke-width:2px}
+.cz-s.wm{stroke:#e8644a}.cz-s.wm.core{stroke:#ff9c82;stroke-width:2.6px}.cz-s.cd{stroke:#4f8fe0}.cz-s.cd.core{stroke:#9cc6ff;stroke-width:2.6px}
+.cz-s.tr{stroke:#7d8fd8}.cz-s.tr.core{stroke:#c0ccff;stroke-width:2px;stroke-dasharray:2 5}
+.cz-s.ds.core{stroke-width:1.6px;stroke-dasharray:7 5}.cz-s.ds.h2{opacity:.08}.cz-s.ds.h1{opacity:.14}
+.cz-ar{fill:#ff9c82}.cz-ar.cd{fill:#9cc6ff}
+.cz-map .cz-mt{fill:rgba(43,34,24,.75);stroke:#f6dfae;stroke-linecap:round;stroke-linejoin:round;vector-effect:none}
+#zHit .cz-s,#zHit .cz-mt,#zHit .cz-ar{animation:czIn .6s ease-out}@keyframes czIn{from{opacity:0}}
+.cz-q i{display:block;font:600 13px/1.3 var(--jp);color:#d9ccb2}.cz-q b.l{font-size:22px;letter-spacing:.02em}.cz-q b.cz-tx{display:block;font-size:18px;line-height:1.5;letter-spacing:.02em;text-align:left;word-break:auto-phrase;padding:0 4px}
 .cz-inf em{display:block;margin-top:3px;font-style:normal;font-size:13px;color:#ffb39e}
 .cz-intro .fc-h2:empty{display:none}
-@media (max-height:620px){.cz-q b.ask{font-size:16px;line-height:1.4}.k-cl .cz-mapw{height:36dvh}}
+@media (max-height:620px){.cz-q b.cz-tx{font-size:16px;line-height:1.4}.k-cl .cz-mapw{height:36dvh}}
 .cz-res{display:block;padding:10px 14px 12px}.cz-hd{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}.cz-hd b{flex:1;font:800 18px/1.35 var(--mincho);color:#fff5dc}.cz-hd span{font-size:13px;color:#d9ccb2;white-space:nowrap}.cz-hd strong{font:800 26px/1 var(--mincho);color:var(--gold)}.cz-res.miss .cz-hd strong{color:#ff8a6a}
 .cz-inf span{display:block;line-height:1.6;word-break:auto-phrase}
 

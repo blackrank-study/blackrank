@@ -139,6 +139,9 @@
     bindPress(nav);
   }
   const GMW = ["games", "gabout", "verb", "emaki", "pagoda", "kakita", "keigo", "bridge", "p24", "genso", "chizu", "sushiki"];
+  // link の media や disabled を変えると、iPhone の Safari は見た目のファイルを読みなおし、その間は大きさをはかれない（都の地図がくずれた）。
+  // 読みこみずみの中身（sheet）の側を切りかえると、その場で効く
+  function cssOn(id, on) { const s = $("#" + id).sheet; if (s) s.media.mediaText = on ? "all" : "not all"; return !!s; }
   function go(r, arg, opt) {
     opt = opt || {};
     if (r !== "lesson") { hideKbd(); hideSheet(); }
@@ -149,7 +152,8 @@
     // v1.58.0 遊びの画面の間は、見た目のファイルを css/app.css から css/play.css へ丸ごと切りかえる（レッスンの見た目とまざらない）
     const gmw = GMW.includes(r);
     document.body.classList.toggle("gmw", gmw);
-    $("#cssApp").media = gmw ? "not all" : "all"; $("#cssPlay").media = gmw ? "all" : "not all";
+    if (!cssOn("cssPlay", gmw)) $("#cssPlay").addEventListener("load", () => { if (route === r) go(r, arg, opt); }, { once: true });
+    else cssOn("cssApp", !gmw);
     const full = ["lesson", "result", "parent", "welcome", "cards", "dojo", "ekwr"].includes(r) || gmw;
     nav.classList.toggle("off", full);
     app.classList.toggle("full", full);

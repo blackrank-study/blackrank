@@ -3104,17 +3104,20 @@ const Store = {
     if (Z.drawn !== dk) { Z.drawn = dk; Z.mode = c.m; Z.vb = null; czDraw(); }
     $("#zProg", Z.root).innerHTML = prog(CZ_N, Z.i, Z.res);
     const head = c.ask ? "説明に合う場所は？" : q.k ? `この${esc({ 三大洋: "海", 海の地形: "場所" }[q.t] || q.t)}はどこ？${q.line ? "　線の近くにピンを" : ""}` : Z.cap ? (c.m === "jp" ? "県庁所在地がここの都道府県は？" : `首都がここの国は？（${esc(q.r)}）`) : c.m === "jp" ? "この都道府県はどこ？" : `${esc(q.r)}の国`;
-    const qe = $("#zQ", Z.root); qe.innerHTML = `<span>${head}</span><b class="${c.ask ? "ask" : q.n.length > 9 ? "l" : ""}">${esc(c.ask || (Z.cap ? (c.m === "jp" ? q.c : capOf(q)) : q.n))}</b>${!c.ask && q.y ? `<i>${esc(q.y)}</i>` : ""}`; qe.classList.remove("in"); void qe.offsetWidth; qe.classList.add("in");
+    const qe = $("#zQ", Z.root); qe.innerHTML = `<span>${head}</span><b class="${c.ask ? "cz-tx" : q.n.length > 9 ? "l" : ""}">${esc(c.ask || (Z.cap ? (c.m === "jp" ? q.c : capOf(q)) : q.n))}</b>${!c.ask && q.y ? `<i>${esc(q.y)}</i>` : ""}`; qe.classList.remove("in"); void qe.offsetWidth; qe.classList.add("in");
     $("#zAns", Z.root).innerHTML = '<p class="cz-tip" id="zTip">2本指で広げると拡大、指でずらすと移動。タップでピンを置きます</p><button class="btn cz-next" id="zGo" disabled><span class="sheen"></span>決定</button>';
     $("#zGo", Z.root).onclick = () => { if (Z.pin && !Z.lock) czJudge(Z.pin); };
     $("#zHit", Z.root).innerHTML = $("#zFx", Z.root).innerHTML = "";
     Z.vb = null; czView(Z.home, 1); czPinPaint();
   }
+  /* 答えの形の描き方。地図帳と同じように、山はぼかした広がりに山の印、川は青、海流は暖流が赤・寒流が青、決まりの線（赤道など）は細い点線 */
+  const czKind = q => q.t === "川" ? "rv" : q.t === "海流" ? (/寒流/.test(q.f) ? "cd" : "wm") : q.t === "海の地形" ? "tr" : q.t === "線" ? "ds" : "";
+  const czShape = q => { const k = q.line ? "ln " + czKind(q) : "fl"; return ["h2", "h1", "core"].map(c => `<path class="cz-s ${k} ${c}" d="${q.d}"/>`).join(""); };
   function czJudge(pt) {
     Z.lock = true; czPinPaint();
     const q = Z.cur, nr = czNear(pt, q), sc = czScore(nr.km);
     Z.pt += sc; Z.res[Z.i] = sc >= 80; if (sc < 80) Z.wrong.push(q);
-    $("#zHit", Z.root).innerHTML = `<path class="${q.line ? "cz-l" : "cz-p"} ${sc === 100 ? "hit" : "near"}${q.k ? " ar" : ""}" d="${q.d}"/>`; const el = $("#zHit path", Z.root);
+    $("#zHit", Z.root).innerHTML = q.k ? czShape(q) : `<path class="cz-p core ${sc === 100 ? "hit" : "near"}" d="${q.d}"/>`; const el = $("#zHit .core", Z.root);
     const r = (Z.vb || Z.vb0)[2] / 45;
     $("#zFx", Z.root).innerHTML = (nr.km > 0 ? `<line class="cz-line" x1="${pt[0]}" y1="${pt[1]}" x2="${nr.at[0]}" y2="${nr.at[1]}"/>` : "")
       + (sc < 100 ? `<circle class="cz-goal" cx="${q.l[0]}" cy="${q.l[1]}" r="${r * 1.3}"/>` : "")
@@ -3124,9 +3127,15 @@ const Store = {
     const asp = Z.vb0[2] / Z.vb0[3]; const mz = q.s ? 14 : 6; let w = Math.max(x1 - x0, Z.vb0[2] / mz) * 1.5, h = Math.max(y1 - y0, Z.vb0[3] / mz) * 1.5;
     if (w / h > asp) h = w / asp; else w = h * asp; w = Math.min(w, Z.vb0[2]); h = Math.min(h, Z.vb0[3]);
     czView([Math.max(Z.vb0[0], Math.min(Z.vb0[0] + Z.vb0[2] - w, (x0 + x1) / 2 - w / 2)), Math.max(Z.vb0[1], Math.min(Z.vb0[1] + Z.vb0[3] - h, (y0 + y1) / 2 - h / 2)), w, h], 500);
+    if (!q.line && /山|高原/.test(q.t || "")) { // 山の印
+      const u = w / 24, at = [];
+      for (let y = bb.y, k = 0; y <= bb.y + bb.height; y += u * .85, k++) for (let x = bb.x + (k % 2 ? u * .6 : 0); x <= bb.x + bb.width; x += u * 1.2) if (inside([x, y], q.R)) at.push([x, y]);
+      if (!at.length) at.push(q.l);
+      $("#zHit", Z.root).insertAdjacentHTML("beforeend", at.map(([x, y]) => `<path class="cz-mt" stroke-width="${u * .07}" d="M${x - u * .46} ${y + u * .3}L${x - u * .06} ${y - u * .34}L${x + u * .46} ${y + u * .3}M${x - u * .06} ${y - u * .34}L${x + u * .06} ${y + u * .04}"/>`).join(""));
+    }
     if (q.ar) { // 海流の向き
-      const L = el.getTotalLength(), a = w / 26;
-      $("#zHit", Z.root).insertAdjacentHTML("beforeend", [.3, .65, 1].map(t => { const p = el.getPointAtLength(L * t), o = el.getPointAtLength(L * t - L * .02), g = Math.atan2(p.y - o.y, p.x - o.x) * 180 / Math.PI; return `<path class="cz-ar" transform="translate(${p.x} ${p.y}) rotate(${g})" d="M${-a} ${-a * .62}L${a * .35} 0L${-a} ${a * .62}Z"/>`; }).join(""));
+      const L = el.getTotalLength(), a = w / 34;
+      $("#zHit", Z.root).insertAdjacentHTML("beforeend", [.3, .65, 1].map(t => { const p = el.getPointAtLength(L * t), o = el.getPointAtLength(L * t - L * .02), g = Math.atan2(p.y - o.y, p.x - o.x) * 180 / Math.PI; return `<path class="cz-ar ${czKind(q)}" transform="translate(${p.x} ${p.y}) rotate(${g})" d="M${-a} ${-a * .6}L${a * .3} 0L${-a} ${a * .6}L${-a * .62} 0Z"/>`; }).join(""));
     }
     // 外れたときは、ピンを立てた所の名前も出す
     const at = sc === 100 || Z.mode === "ja" ? null : (Z.mode === "jp" ? MAP.jp.p : MAP.w.q).slice().reverse().find(p => p !== q && (p.s && Math.hypot(pt[0] - p.l[0], pt[1] - p.l[1]) <= p.s || inside(pt, p.R)));
@@ -3884,7 +3893,7 @@ const Store = {
       const pick = g => { if (g === sel) return BR.go(sel); sel = g; SFX.play("tap"); $("#mS", r).innerHTML = sheetHTML(); go(); $$(".st", r).forEach(e => e.classList.toggle("on", e.dataset.g === sel)); };
       const press = () => $$(".st", r).forEach(e => { e.onclick = () => pick(e.dataset.g); e.onkeydown = k => { if (k.key === "Enter" || k.key === " ") { k.preventDefault(); pick(e.dataset.g); } }; });
       // 下の紙にかくれないように、画面の大きさが変わったら描きなおす
-      const fit = () => { if (!r.isConnected) return removeEventListener("resize", fit); edge = parseFloat(getComputedStyle($(".mp-h", r)).height) - (innerHeight <= 620 ? 48 : 64) + parseFloat(getComputedStyle($("#mS", r)).paddingBottom) - (innerHeight <= 620 ? 12 : 18); $("#mMap", r).innerHTML = mapSVG(); press(); };
+      const fit = () => { if (!r.isConnected) return removeEventListener("resize", fit); const hh = parseFloat(getComputedStyle($(".mp-h", r)).height); /* 見た目のファイルがまだ効いていないと数にならない。少し待ってはかりなおす */ if (!(hh > 0)) setTimeout(fit, 80); edge = hh > 0 ? hh - (innerHeight <= 620 ? 48 : 64) + parseFloat(getComputedStyle($("#mS", r)).paddingBottom) - (innerHeight <= 620 ? 12 : 18) : 0; $("#mMap", r).innerHTML = mapSVG(); press(); };
       addEventListener("resize", fit); fit();
       $("#mAbout", r).onclick = () => BR.go("gabout"); $("#mHome", r).onclick = () => BR.go("home", null, { back: true }); go();
     }

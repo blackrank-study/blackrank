@@ -18,3 +18,5 @@
 - 10本は公開版（平城まなび帖）が元。`js/play.js`・`css/play.css`・`data/play-*.json`・`fonts/p-mincho.woff2` は `python3 tools/build_play.py <公開版のアプリのフォルダ>` で作る（手で直さない）
 - ブラックランクだけのちがいは `tools/play/`（記録のつなぎ・設定の画面・見た目の調整）
 - 記録は今までと同じ `S.games`。灯の数は `S.games.lamp`
+- 見た目のファイルの切りかえは link の media・disabled でなく `link.sheet.media.mediaText` で行う（Safari は link 側を変えるとファイルを読みなおし、その間は大きさをはかれない）
+- iPhone に近い確認：Ubuntu の `webkit2gtk-driver` と selenium で WebKit を動かせる
