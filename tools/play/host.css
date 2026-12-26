@@ -1,0 +1,12 @@
+/* ===== ブラックランクの中だけの調整 ===== */
+/* 遊びの間は css/app.css が休むので、レッスン側の部品をかくす */
+#boot,#nav,#sheet,#kbd,#modal{display:none}
+#gmBg{display:block}
+.satcover{position:fixed;left:0;right:0;top:0;height:calc(var(--sat) + 6px);z-index:35;pointer-events:none;background:linear-gradient(180deg,var(--bg) 0,var(--bg) calc(100% - 8px),rgba(11,14,28,0));opacity:0;transition:opacity .2s}
+html.scrolled .satcover{opacity:1}
+/* 都の地図の左上に「ホーム」。題と灯の数がならんでも1行におさめる */
+.mp-h{padding-left:12px;gap:10px}
+.mp-h .gm-x{width:auto;height:38px;padding:0 11px 0 7px;border-radius:9px;display:flex;align-items:center;gap:3px;border:1px solid rgba(233,196,126,.5);background:rgba(8,8,16,.6);color:#ecd9ae;font:700 13px var(--jp)}
+.mp-h .gm-x svg{width:16px;height:16px;flex:none}
+.mp-h h1{font-size:22px;white-space:nowrap}
+.mp-t{white-space:nowrap}

@@ -5,6 +5,7 @@
 @font-face{font-family:"Chakra";src:url(../fonts/chakra-medium.woff2) format("woff2");font-weight:400 500;font-display:swap}
 @font-face{font-family:"Chakra";src:url(../fonts/chakra-semibold.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"Chakra";src:url(../fonts/chakra-bold.woff2) format("woff2");font-weight:700 900;font-display:swap}
+@font-face{font-family:"BRMincho";src:url(../fonts/g-mincho.woff2) format("woff2");font-weight:700 900;font-display:swap}
 @font-face{font-family:"BRCinzel";src:url(../fonts/r-cinzel.woff2) format("woff2");font-weight:700;font-display:swap}
 
 :root{
@@ -1327,3 +1328,4 @@ body:not(.gmw) .tab,body:not(.gmw) .ek-w{position:relative}
 body:not(.gmw) .tab::before{content:"";position:absolute;inset:-3px 0}
 body:not(.gmw) .ek-w::before{content:"";position:absolute;inset:-6px -2px}
 body:not(.gmw) .switch::before{content:"";position:absolute;inset:-6px -4px}
+#gmBg{display:none} /* v1.58.0 遊びの背景（css/play.css で出す） */

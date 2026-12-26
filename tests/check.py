@@ -315,8 +315,8 @@ jt_r_bad = [q["id"] for q in jt_r if not (q.get("c") and len(q["c"]) == 4 and le
 jt_r_long = [q["id"] for q in jt_r if len(q["c"][q["ans"]]) > max(len(x) for i, x in enumerate(q["c"]) if i != q["ans"]) + 1]
 rec("v1.40.0", f"漢字特訓の読み{len(jt_r)}問：ひらがなの選択肢4つ（全部ちがう）・解説に正解の読み／答えだけが長くない／正解の位置がかたよらない", len(jt_r) == 80 and not jt_r_bad and not jt_r_long and min(sum(1 for q in jt_r if q["ans"] == k) for k in range(4)) >= 10, ", ".join(jt_r_bad + jt_r_long))
 SW = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read(); IX = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
-rec("v1.45.0", "勉強ゲーム（js/games.js・css/games.css・フォント3つ）が sw.js と index.html に入っている（app.js のあと）", all(f'"{f}"' in SW for f in ["js/games.js", "css/games.css", "fonts/g-brush.woff2", "fonts/g-mincho.woff2", "fonts/g-serif.woff2"]) and IX.find("js/games.js") > IX.find("js/app.js") > 0 and "css/games.css" in IX)
-rec("v1.47.0", "勉強ゲーム2（js/games2.js・地図データ）が sw.js と index.html に入っている（games.js のあと）。地図は Natural Earth", all(f'"{f}"' in SW for f in ["js/games2.js", "data/mapgame.json"]) and IX.find("js/games2.js") > IX.find("js/games.js") > 0 and "Natural Earth" in open(os.path.join(ROOT, "data/mapgame.json"), encoding="utf-8").read(300))
+rec("v1.58.0", "勉強ゲーム（js/play.js・css/play.css・問題データ5つ・フォント）が sw.js と index.html に入っている（app.js のあと）。前のゲームのファイルは残っていない", all(f'"{f}"' in SW for f in ["js/play.js", "css/play.css", "data/play-tower.json", "data/play-kaki.json", "data/play-strokes.json", "data/play-mapgame.json", "data/play-chiri.json", "fonts/p-mincho.woff2", "fonts/g-brush.woff2", "fonts/g-mincho.woff2", "fonts/g-serif.woff2"]) and IX.find("js/play.js") > IX.find("js/app.js") > 0 and 'id="cssPlay" media="not all"' in IX and "js/games" not in SW + IX)
+rec("v1.58.0", "地図の出典（Natural Earth）がデータに入っている", "Natural Earth" in open(os.path.join(ROOT, "data/play-mapgame.json"), encoding="utf-8").read(300))
 rec("v1.40.0", "書き取りパッド（js/kaki.js）と書き順データ（data/strokes.json）が sw.js と index.html に入っている", '"js/kaki.js"' in SW and '"data/strokes.json"' in SW and "js/kaki.js" in IX, "")
 CD = D.get("cards", []); uids = {u["id"] for u in D["units"]}
 cd_bad = [c.get("id") for c in CD if not (c.get("f") and c.get("b") and c.get("k") and c.get("unit") in uids)]
@@ -1174,8 +1174,8 @@ def main():
             && new Set(EV.map(e => e.n)).size === EV.length && ["ko", "chu", "kin", "kn"].every(k => new Set(EV.filter(e => e.e === k).map(e => e.y)).size >= 12);
           BR.go("home"); await wait(100);
           const b = document.querySelector("#gmGo"); out.home = !!b && b.getBoundingClientRect().height < 110 && b.querySelector(".mi").getBoundingClientRect().height <= 48; b.click(); await wait(150);
-          out.hub = !!document.querySelector("#gVerb") && !!document.querySelector("#gEmaki") && document.querySelectorAll(".gm-item").length >= 5 && document.body.dataset.route === "games";
-          document.querySelector("#gVerb").click(); await wait(120);
+          out.hub = document.querySelectorAll(".st[data-g]").length === 10 && document.querySelector("#cssApp").media === "not all" && document.querySelector("#cssPlay").media === "all" && document.body.dataset.route === "games";
+          BR.go("verb"); await wait(120);
           out.world = document.body.dataset.route === "verb" && document.querySelector("#nav").classList.contains("off");
           document.querySelector("#vStart").click(); await wait(2100);
           const c = Games.V.cur, v = c.v;
@@ -1192,8 +1192,8 @@ def main():
           out.res = !!document.querySelector(".gm-res") && S.games.verb.plays === 1 && S.games.verb.best === Games.V.score && Object.keys(S.games.verb.miss).length >= 1 && S.queue.some(e => e.t === "game" && e.g === "verb");
           document.querySelector("#vBack").click(); await wait(150);
           out.stop = Games.V.over && document.body.dataset.route === "games";
-          document.querySelector("#gEmaki").click(); await wait(150);
-          out.eras = document.querySelectorAll("[data-era]").length === 5 && document.body.dataset.route === "emaki";
+          BR.go("emaki"); await wait(150);
+          out.eras = document.querySelectorAll(".em-era[data-era]").length === 5 && document.body.dataset.route === "emaki";
           document.querySelector('[data-era="chu"]').click(); await wait(700);
           let okR = true, years = true, era = true;
           for (let r = 0; r < 5; r++) {
@@ -1213,7 +1213,7 @@ def main():
           out.rounds = okR && years && era;
           out.eres = !!document.querySelector(".gm-res") && S.games.emaki.best.chu === Games.E.score && Games.E.score >= 16 && Games.E.score <= 18 && S.queue.some(e => e.t === "game" && e.g === "emaki");
           BR.go("home"); await wait(100);
-          out.back = document.body.dataset.route === "home" && !document.querySelector("#nav").classList.contains("off");
+          out.back = document.querySelector("#cssApp").media === "all" && document.querySelector("#cssPlay").media === "not all" && document.body.dataset.route === "home" && !document.querySelector("#nav").classList.contains("off");
           return out; }""")
         rec("v1.45.0", "勉強ゲームのデータ：不規則動詞80語以上（3つの形・意味）／年表カード100枚以上（年・ひとこと・だれの・説明。表に年を書かない・各時代12年以上）", gm.get("vdata") and gm.get("edata"), str(gm))
         rec("v1.45.0", "勉強ゲーム：ホームの入口（ほかの行と同じ高さ）から開く・ゲーム5つ／ゲームに入ると世界（背景）が変わり、下のメニューが消える／ホームで元にもどる", gm.get("home") and gm.get("hub") and gm.get("world") and gm.get("back"), str(gm))
@@ -1222,11 +1222,11 @@ def main():
         # v1.46.0 五重塔のぼり・書き取りタイムアタック・敬語のまちがい探し
         g3 = pg.evaluate("""async () => {
           const wait = ms => new Promise(r => setTimeout(r, ms)), out = {}, S = Store.s;
-          BR.go("games"); await wait(120);
-          out.hub = ["#gPagoda", "#gKakita", "#gKeigo"].every(s => document.querySelector(s)) && !document.querySelector(".gm-item.lock");
+          await Play.load(); BR.go("games"); await wait(120);
+          out.hub = ["pagoda", "kakita", "keigo"].every(g => document.querySelector(`.st[data-g="${g}"]`));
           const pool = Games.pgPool("all");
-          out.pool = pool.length >= 500 && pool.every(q => q.c.length === 4 && q.lv <= 2 && !q.au && !q.fig && !q.ps) && new Set(pool.map(q => Engine.data.units.find(u => u.id === q.unit).subject)).size >= 5;
-          document.querySelector("#gPagoda").click(); await wait(150);
+          out.pool = pool.length >= 500 && pool.every(q => q.c.length === 4 && q.lv <= 2 && !q.au && !q.fig && !q.ps) && new Set(pool.map(q => Play.Engine().data.units.find(u => u.id === q.unit).subject)).size >= 5;
+          BR.go("pagoda"); await wait(150);
           out.pmodes = document.querySelectorAll("[data-pg]").length >= 5 && document.body.dataset.route === "pagoda";
           document.querySelector('[data-pg="all"]').click(); await wait(2100);
           Games.pgAnswer(Games.P.cur.ans); await wait(450); const f1 = Games.P.f;
@@ -1237,8 +1237,8 @@ def main():
           await wait(300);
           out.pgoal = !dup && Games.P.over && Games.P.f === 10 && !!document.querySelector(".gm-res") && S.games.pagoda.best.all > 0 && S.queue.some(e => e.t === "game" && e.g === "pagoda");
           BR.go("kakita"); await wait(150);
-          out.kmodes = document.querySelectorAll("[data-kt]").length === 3 && Games.ktPool("kk").length >= 300 && Games.ktPool("j2").length >= 100;
-          document.querySelector('[data-kt="all"]').click(); await wait(2100);
+          out.kmodes = document.querySelectorAll("[data-gr]").length === 4 && [1, 2, 3].every(g => Games.ktPool(g).length >= 200);
+          document.querySelector('[data-gr="0"]').click(); await wait(150); document.querySelector("[data-kt]").click(); await wait(2100);
           const K = Games.K; out.klist = K.list.length === 10 && new Set(K.list.map(q => q.id)).size === 10;
           let okN = 0;
           for (let i = 0; i < 10; i++) {
@@ -1246,7 +1246,7 @@ def main():
             for (let k = 0; k < chs.length; k++) {
               const pd = Games.K.pad;
               if (i === 0 && k === 0) pd._wrong(); else for (let s = 0; s < pd.strokes; s++) pd._auto();
-              Games.ktOk(); await wait(i === 0 && k === 0 ? 1300 : 320);
+              Games.ktOk(); if (i === 0 && k === 0) { await wait(100); out.kng = !!document.querySelector(".jd.ng .jd-2"); document.querySelector(".jd-n").click(); await wait(100); } else await wait(860);
             }
           }
           await wait(300);
@@ -1264,19 +1264,19 @@ def main():
           return out; }""")
         rec("v1.46.0", "勉強ゲーム：五重塔・書き取りタイムアタック・敬語の入口がある（準備中なし）", g3.get("hub"), str(g3))
         rec("v1.46.0", "五重塔のぼり：全教科の4択（基本・標準・音声や図なし）500問以上／正解で1階上がり、まちがいで1階下がる／10階でゴール・タイム記録・同じ問題なし", g3.get("pool") and g3.get("pmodes") and g3.get("pmove") and g3.get("pgoal"), str(g3))
-        rec("v1.46.0", "書き取りタイムアタック：漢検4級と中2の漢字から10問（重複なし）／手書きで判定・まちがいは+5秒／結果と自己ベスト", g3.get("kmodes") and g3.get("klist") and g3.get("kres"), str(g3))
+        rec("v1.46.0", "書き取りタイムアタック：中1・中2・中3・全部から10問（重複なし・どの学年も200問以上）／手書きで判定・まちがいは+5秒でお手本を並べる／結果と自己ベスト", g3.get("kmodes") and g3.get("kng") and g3.get("klist") and g3.get("kres"), str(g3))
         rec("v1.46.0", "敬語のまちがい探し：30問以上（まちがいの語・直し方3つ・解説・場面）／見つけまちがいで品位が減る／見つけて直すと解説／10問で結果", g3.get("kdata") and g3.get("qlist") and g3.get("qmiss") and g3.get("qfind") and g3.get("qex") and g3.get("qres"), str(g3))
         # v1.47.0 熟語ブリッジ・ぴったり24・元素パズル・地図ピン打ち
         g4 = pg.evaluate("""async () => {
           const wait = ms => new Promise(r => setTimeout(r, ms)), out = {}, S = Store.s, G = Games2;
           BR.go("games"); await wait(120);
-          out.hub = ["#gBridge", "#gP24", "#gGenso", "#gChizu"].every(s => document.querySelector(s));
-          await Kaki.load();
+          out.hub = ["bridge", "p24", "genso", "chizu"].every(g => document.querySelector(`.st[data-g="${g}"]`));
+          await Play.Kaki.load();
           out.bdata = G.BZ.length >= 150 && G.BZ.every(z => z.w.length === 4 && z.w.every(w => w[0].length === 2 && w[1]) && z.w[0][0][1] === z.c && z.w[1][0][1] === z.c && z.w[2][0][0] === z.c && z.w[3][0][0] === z.c && z.r) && G.bzPool().length === G.BZ.length;
-          BR.go("bridge"); await wait(150); document.querySelector("#bStart").click(); await wait(300);
+          BR.go("bridge"); await wait(150); document.querySelector('[data-gr="0"]').click(); await wait(150); document.querySelector("#bStart").click(); await wait(300);
           const B = G.B; out.blist = B.list.length === 5 && new Set(B.list.map(z => z.c)).size === 5 && !document.querySelector("#bTime") && !document.querySelector(".vb-count");
           out.bclean = true;
-          for (let i = 0; i < 5; i++) { const pd = G.B.pad; if (i === 0) pd._wrong(); else for (let s = 0; s < pd.strokes; s++) pd._auto(); G.bzOk(); await wait(i === 0 ? 2300 : 1200); if (i === 0 && document.querySelector("#bFlash").textContent) out.bclean = false; }
+          for (let i = 0; i < 5; i++) { const pd = G.B.pad; if (i === 0) pd._wrong(); else for (let s = 0; s < pd.strokes; s++) pd._auto(); G.bzOk(); if (i === 0) { await wait(100); document.querySelector(".jd-n").click(); await wait(100); if (document.querySelector("#bFlash").textContent) out.bclean = false; } else await wait(1600); }
           await wait(200);
           out.bres = G.B.over && G.B.res.filter(Boolean).length === 4 && !!document.querySelector(".gm-res") && S.games.bridge.top === 4 && /4/.test(document.querySelector(".gm-res-score").textContent) && S.queue.some(e => e.t === "game" && e.g === "bridge");
           // 24：答えの手順が本当に24になる
@@ -1310,9 +1310,9 @@ def main():
           await wait(200);
           out.rres = rr0 && G.M.over && G.M.res.filter(Boolean).length === 7 && S.games.genso.top.r === 7;
           const M = await G.loadMap();
-          out.mdata = M.jp.p.length === 47 && M.jp.p.every(p => p.c && p.r && p.R.length) && M.w.q.length >= 75 && M.w.q.every(q => /^首都.+?。/.test(q.f) && q.r && q.R.length) && /Natural Earth/.test(M.src);
+          out.mdata = M.jp.p.length === 47 && M.jp.p.every(p => p.c && p.r && p.R.length) && M.w.q.filter(q => !q.x).length >= 190 && M.w.q.filter(q => !q.x).every(q => q.f && (q.R.length || q.s)) && M.w.q.filter(q => !q.x && /^首都.+?。/.test(q.f) && q.r).length >= 185 && /Natural Earth/.test(M.src);
           BR.go("chizu"); await wait(150); document.querySelector('[data-cz="jp"]').click(); await wait(600);
-          const Z = G.Z; out.zlist = Z.list.length === 10 && new Set(Z.list.map(q => q.n)).size === 10;
+          const Z = G.Z; out.zlist = Z.list.length === 10 && new Set(Z.list.map(z => z.q.n)).size === 10;
           // 正解の中を打つと100点、遠いと0点
           const lab = Z.cur.R[0][0], far = [Z.vb0[0] + 1, Z.vb0[1] + 1];
           const inPt = M.jp.p.find(p => p.n === Z.cur.n).l;
@@ -1325,6 +1325,9 @@ def main():
           out.zres = !!document.querySelector(".gm-res") && S.games.chizu.best.jp >= 900 && S.queue.some(e => e.t === "game" && e.g === "chizu");
           BR.go("chizu"); await wait(150); document.querySelector('[data-cz="w"]').click(); await wait(600);
           const q = G.Z.cur; G.czJudge(q.l); out.whit = G.Z.pt === 100;
+          // 形のデータがない国を外しても止まらない（v1.58.0）
+          BR.go("chizu"); await wait(150); document.querySelector('[data-cz="wa"]').click(); await wait(600);
+          G.Z.cur = M.w.q.find(k => k.n === "バチカン市国"); G.czJudge([G.Z.cur.l[0] + 40, G.Z.cur.l[1] + 20]); out.whit = out.whit && !!document.querySelector(".cz-res") && G.Z.pt < 100;
           const wsc = G.czScore(0) === 100 && G.czScore(8000) === 0 && G.czScore(1000) > 40;
           BR.go("chizu"); await wait(150); document.querySelector('[data-cz="jpc"]').click(); await wait(600);
           out.cap = G.Z.cap && document.querySelector("#zQ b").textContent === G.Z.cur.c && document.querySelectorAll("[data-cz]").length === 0;
@@ -1341,7 +1344,7 @@ def main():
           const wait = ms => new Promise(r => setTimeout(r, ms)), G = Games3, out = {};
           let bad = 0; for (let c = 0; c <= 7; c++) for (let s = 1; s <= G.STAGES; s++) for (let k = 0; k < 15; k++) { const S = G.makeStage(c, s); let x = S.start; for (const g of S.gates) { const a = g.L.f(x), b = g.R.f(x); if (!Number.isInteger(a) || !Number.isInteger(b) || a === b) bad++; x = Math.max(a, b); } if (x !== S.best || S.enemy >= S.best) bad++; }
           out.gen = bad === 0;
-          BR.go("games"); await wait(150); out.hub = !!document.querySelector("#gSushiki");
+          BR.go("games"); await wait(150); out.hub = !!document.querySelector('.st[data-g="sushiki"]');
           BR.go("sushiki"); await wait(150); out.lock = document.querySelectorAll(".sk-sb:not([disabled])").length === 48;
           document.querySelector('.sk-sb[data-c="1"][data-s="1"]').click(); await wait(200);
           const t0 = Date.now(); while (Date.now() - t0 < 30000) { const M = G.M; if (!M || M.over) break; const g = M.S.gates[M.gi]; if (g) G.pick(g.L.f(M.x) >= g.R.f(M.x) ? -1 : 1); await wait(80); }
@@ -1350,7 +1353,7 @@ def main():
           BR.go("sushiki"); await wait(150); out.keep = document.querySelectorAll(".sk-sb:not([disabled])").length === 48;
           return out; }""")
         rec("v1.49.0", "数式ファイターズ：門は5巻×6陣で毎回作る（450通り：答えは整数・左右で結果がちがう・得な方を選べば必ず勝てる）／ゲーム一覧に出る／得な門を全部選ぶと星3・記録・全部の陣を最初から選べる（v1.57.0）", all(g5s.get(k) for k in ("gen", "hub", "lock", "win", "keep")), str(g5s))
-        rec("v1.47.0", "地図ピン打ち：47都道府県（県庁所在地・地方）と75か国以上（州・首都・一言）／中を打つと100点・遠いと0点／県庁所在地から当てるモード／拡大してからピンを置き「決定」で確定／10問で結果と最高点", g4.get("mdata") and g4.get("zlist") and g4.get("zhit") and g4.get("zfar") and g4.get("zoom") and g4.get("zres") and g4.get("whit") and g4.get("wscore") and g4.get("cap"), str(g4))
+        rec("v1.47.0", "地図ピン打ち：47都道府県（県庁所在地・地方）と190か国以上（州・首都・一言）／中を打つと100点・遠いと0点／県庁所在地から当てるモード／拡大してからピンを置き「決定」で確定／10問で結果と最高点", g4.get("mdata") and g4.get("zlist") and g4.get("zhit") and g4.get("zfar") and g4.get("zoom") and g4.get("zres") and g4.get("whit") and g4.get("wscore") and g4.get("cap"), str(g4))
         # v1.48.1 活用練習：最初の1問が消えない・とばすボタン・残り秒数
         g5 = pg.evaluate("""async () => {
           const wait = ms => new Promise(r => setTimeout(r, ms)), out = {};

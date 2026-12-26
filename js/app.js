@@ -134,10 +134,11 @@
   const NAV = [["home", "ホーム", IC.home], ["map", "マップ", IC.map], ["shop", "ショップ", IC.bag], ["rank", "ランク", IC.gem]];
   function renderNav() {
     const pend = S.redeems.some(r => r.status === "pending");
-    nav.innerHTML = `<div class="in">${NAV.map(([id, l, ic]) => `<button data-go="${id}" class="${route === id || (route === "unit" && id === "map") || (id === "home" && ["weak", "eiken", "kanken", "ekw", "games"].includes(route)) ? "on" : ""}" aria-label="${l}">${ic}<span>${l}</span>${id === "shop" && pend ? '<i class="dot"></i>' : ""}</button>`).join("")}</div>`;
+    nav.innerHTML = `<div class="in">${NAV.map(([id, l, ic]) => `<button data-go="${id}" class="${route === id || (route === "unit" && id === "map") || (id === "home" && ["weak", "eiken", "kanken", "ekw"].includes(route)) ? "on" : ""}" aria-label="${l}">${ic}<span>${l}</span>${id === "shop" && pend ? '<i class="dot"></i>' : ""}</button>`).join("")}</div>`;
     $$("[data-go]", nav).forEach(b => b.onclick = () => go(b.dataset.go));
     bindPress(nav);
   }
+  const GMW = ["games", "gabout", "verb", "emaki", "pagoda", "kakita", "keigo", "bridge", "p24", "genso", "chizu", "sushiki"];
   function go(r, arg, opt) {
     opt = opt || {};
     if (r !== "lesson") { hideKbd(); hideSheet(); }
@@ -145,8 +146,11 @@
     const back = opt.back;
     route = r; routeArg = arg;
     document.body.dataset.route = r; // v1.45.0 ゲームごとの世界（背景）
-    document.body.classList.toggle("gmw", ["games", "verb", "emaki", "pagoda", "kakita", "keigo", "bridge", "p24", "genso", "chizu", "sushiki"].includes(r)); // v1.54.0 ゲームの中はブラックカードの見た目にしない
-    const full = ["lesson", "result", "parent", "welcome", "cards", "dojo", "ekwr", "verb", "emaki", "pagoda", "kakita", "keigo", "bridge", "p24", "genso", "chizu", "sushiki"].includes(r);
+    // v1.58.0 遊びの画面の間は、見た目のファイルを css/app.css から css/play.css へ丸ごと切りかえる（レッスンの見た目とまざらない）
+    const gmw = GMW.includes(r);
+    document.body.classList.toggle("gmw", gmw);
+    $("#cssApp").media = gmw ? "not all" : "all"; $("#cssPlay").media = gmw ? "all" : "not all";
+    const full = ["lesson", "result", "parent", "welcome", "cards", "dojo", "ekwr"].includes(r) || gmw;
     nav.classList.toggle("off", full);
     app.classList.toggle("full", full);
     const fn = SCREENS[r] || SCREENS.home;
@@ -235,7 +239,7 @@
         <div class="sec-title"><b>MORE</b><span>ほかの練習</span></div>
         <div class="card flat more-list">
           <button class="more" id="weakGo"><i class="mi ng">${IC.target}</i><div class="grow"><div class="nm">ニガテ特訓</div><div class="ds">${weakN ? `ニガテが ${weakN}こ。選んで集中練習` : "テーマを選んで集中練習"}</div></div>${chev}</button>
-          <button class="more" id="gmGo"><i class="mi gmi">${IC.sparkle}</i><div class="grow"><div class="nm">勉強ゲーム</div><div class="ds">活用練習・年表・五重塔・書き取り・敬語・熟語・24・元素・地図。遊びながら覚える</div></div>${chev}</button>
+          <button class="more" id="gmGo"><i class="mi gmi">${IC.sparkle}</i><div class="grow"><div class="nm">勉強ゲーム</div><div class="ds">都の地図から10本。年表・不規則動詞・五重塔・書き取り・敬語・熟語・24・数式・元素・地図</div></div>${chev}</button>
           <button class="more" id="ekGo"><i class="mi kk">${IC.gate}</i><div class="grow"><div class="nm">英検の門</div><div class="ds">${ekHomeLine()}</div></div>${chev}</button>
           <button class="more" id="kkGo"><i class="mi kk">${IC.gate}</i><div class="grow"><div class="nm">漢検の門</div><div class="ds">${kkHomeLine()}</div></div>${chev}</button>
           ${due ? `<button class="more" id="review"><i class="mi">${IC.redo}<b class="num">${due}</b></i><div class="grow"><div class="nm">出し直しの問題</div><div class="ds">前にまちがえた問題が ${due}問${(() => { const ru = Engine.reviewUnit(curSubj().id), uu = Engine.data.units.find(x => x.id === ru); return uu ? "。まずは「" + uu.name + "」から" : ""; })()}</div></div>${chev}</button>` : ""}
@@ -2030,7 +2034,7 @@
     const j = await Sync.push();
     if (j && j.commands && j.commands.length) {
       const n = Engine.applyCommands(j.commands);
-      if (n) { toast("おうちの人から届きました"); if (route !== "lesson") go(route, routeArg); Sync.push(); }
+      if (n) { toast("おうちの人から届きました"); if (route !== "lesson" && !GMW.includes(route)) go(route, routeArg); Sync.push(); }
     }
   }
 

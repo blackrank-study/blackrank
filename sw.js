@@ -1,10 +1,11 @@
 /* BLACK RANK service worker — 電波がなくても動くように保存する */
-const VERSION = "br-1.57.0";
+const VERSION = "br-1.58.0";
 const FILES = [
-  "./", "index.html", "manifest.webmanifest", "css/app.css", "css/games.css", "fonts/g-brush.woff2", "fonts/g-mincho.woff2", "fonts/g-serif.woff2", "fonts/r-cinzel.woff2",
+  "./", "index.html", "manifest.webmanifest", "css/app.css", "css/play.css", "fonts/p-mincho.woff2", "fonts/g-brush.woff2", "fonts/g-mincho.woff2", "fonts/g-serif.woff2", "fonts/r-cinzel.woff2",
   "img/games/ken_bg.webp", "img/games/emaki_bg.webp", "img/games/heijo.webp", "img/games/era_ko.webp", "img/games/era_chu.webp", "img/games/era_kn.webp", "img/games/era_kin.webp", "img/games/pagoda_bg.webp", "img/games/kaki_bg.webp", "img/games/keigo_bg.webp", "img/games/hakase.webp", "img/games/hakase_angry.webp", "img/games/tsukimaru_jump.webp", "img/games/washi.webp", "img/games/hub_bg.webp", "img/games/bridge_bg.webp", "img/games/p24_bg.webp", "img/games/genso_bg.webp", "img/games/chizu_bg.webp", "img/games/tsukimaru_ken.webp",
-  "js/config.js", "js/sfx.js", "js/figs.js", "js/gems.js", "js/store.js", "js/engine.js", "js/globe.js", "js/kaki.js", "js/app.js", "js/games.js", "js/games2.js", "js/games3.js", "img/games/sk_bg.webp", "img/games/sk_hub.webp", "img/games/sk_mon.webp", "img/games/sk_hei.webp", "img/games/sk_oni.webp", "img/games/sk_boss.webp", "img/games/sk_gate.webp", "img/games/sk_far.webp", "img/games/sk_road.webp", "img/games/sk_palace.webp",
-  "data/questions.json", "data/strokes.json", "data/mapgame.json",
+  "img/games/fuda_1.webp", "img/games/fuda_2.webp", "img/games/fuda_3.webp", "img/games/fuda_4.webp", "img/games/fuda_5.webp", "img/games/gs_hikidashi.webp", "img/games/gs_tama.webp", "img/games/gs_utsuwa.webp", "img/games/hyoshi_akari.webp", "img/games/miyako.webp", "img/games/miyako_akari.webp", "img/games/mr_bridge.webp", "img/games/mr_chizu.webp", "img/games/mr_emaki.webp", "img/games/mr_genso.webp", "img/games/mr_kakita.webp", "img/games/mr_keigo.webp", "img/games/mr_p24.webp", "img/games/mr_pagoda.webp", "img/games/mr_sushiki.webp", "img/games/mr_verb.webp", "img/games/pg_to.webp", "img/games/sk_hei_ao.webp", "img/games/sk_hei_kage.webp", "img/games/sk_oni_aka.webp",
+  "js/config.js", "js/sfx.js", "js/figs.js", "js/gems.js", "js/store.js", "js/engine.js", "js/globe.js", "js/kaki.js", "js/app.js", "js/play.js", "img/games/sk_hei.webp", "img/games/sk_oni.webp", "img/games/sk_boss.webp", "img/games/sk_gate.webp", "img/games/sk_far.webp", "img/games/sk_road.webp", "img/games/sk_palace.webp",
+  "data/questions.json", "data/strokes.json", "data/play-tower.json", "data/play-kaki.json", "data/play-strokes.json", "data/play-mapgame.json", "data/play-chiri.json",
   "img/chara/cat_normal.webp", "img/chara/cat_happy.webp", "img/chara/cat_joy.webp", "img/chara/cat_sad.webp", "img/chara/cat_sleepy.webp", "img/chara/cat_sulk.webp", "img/chara/cat_surprised.webp", "img/chara/cat_think.webp",
   "audio/el-01_n.mp3", "audio/el-01_s.mp3", "audio/el-02_n.mp3", "audio/el-02_s.mp3",
   "audio/el-03_n.mp3", "audio/el-03_s.mp3", "audio/el-04_n.mp3", "audio/el-04_s.mp3",
