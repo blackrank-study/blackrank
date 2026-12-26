@@ -429,6 +429,21 @@ wr_bad = [w["id"] for w in WR if not ((w["kind"] == "mail" and 40 <= wn(w) <= 50
 rec("v1.44.0", f"英作文のお題{len(WR)}題：Eメール6・意見8／お手本は語数の目安どおり・型の順・日本語訳あり", sum(w["kind"] == "mail" for w in WR) >= 6 and sum(w["kind"] == "op" for w in WR) >= 8 and not wr_bad, ", ".join(wr_bad))
 
 
+# v1.59.0 理科の追加：細胞と植物・人体・感覚と神経・天気の続き（各40問・カード40枚・漢字の見破り10問）
+SCN = {"s2-plant": 5, "s2-body": 4, "s2-nerve": 5, "s2-weather2": 5}
+def sciok(q):
+    if q.get("inp"): return len(q["ans"]) == len(q["inp"]) and all(re.fullmatch(r"[0-9.|]+", a) for a in q["ans"])
+    if q.get("ord"): return len(q["ord"]) >= 4 and [r for _, r in q["ord"]] == list(range(len(q["ord"]))) and len({t for t, _ in q["ord"]}) == len(q["ord"])
+    if q.get("sp"): return q["ans"] in range(len(q["sp"])) and bool(q.get("fix")) and q["fix"] != q["sp"][q["ans"]]
+    c = q.get("c", []); return len(c) >= 3 and len(set(c)) == len(c) and q["ans"] in range(len(c))
+for su, tn in SCN.items():
+    sq = [q for q in D["questions"] if q["unit"] == su]; sc = [c for c in D["cards"] if c["unit"] == su]; sth = {q["k"] for q in sq}
+    sb = [q["id"] for q in sq if not (sciok(q) and len(q.get("h", [])) == 2 and q.get("e"))]
+    slong = [q["id"] for q in sq if q.get("c") and len(q["c"][q["ans"]]) > 1.25 * max(len(x) for i, x in enumerate(q["c"]) if i != q["ans"]) + 2]
+    sfig = [q["id"] for q in sq if re.search("下の(図|グラフ|表|天気)", q["t"]) and not q.get("fig")]
+    rec("v1.59.0", f"理科 {su}：40問（Lv1〜4が10問ずつ）・{tn}テーマ・カード40枚・漢字の見破り10問", len(sq) == 40 and all(sum(q["lv"] == l for q in sq) == 10 for l in (1, 2, 3, 4)) and len(sth) == tn and len(sc) == 40 and {c["k"] for c in sc} == sth and sum(k["unit"] == su for k in D["kanji"]) == 10, f"{len(sq)} {len(sth)} {len(sc)}")
+    rec("v1.59.0", f"理科 {su}：答えの形・ヒント2つ・解説あり／答えだけが長い問題がない／図のいる問題に図がある", not sb and not slong and not sfig, f"{sb} {slong} {sfig}")
+
 # ---------- サーバー ----------
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
