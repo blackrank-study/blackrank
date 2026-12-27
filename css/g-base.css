@@ -1,10 +1,10 @@
 /* 平城まなび帖　土台の見た目（色・文字・ボタン・書く枠） */
-@font-face{font-family:"ZKG";src:url(../fonts/zkg-medium.woff2) format("woff2");font-weight:400 500;font-display:swap}
-@font-face{font-family:"ZKG";src:url(../fonts/zkg-bold.woff2) format("woff2");font-weight:600 700;font-display:swap}
-@font-face{font-family:"ZKG";src:url(../fonts/zkg-black.woff2) format("woff2");font-weight:800 900;font-display:swap}
-@font-face{font-family:"Chakra";src:url(../fonts/chakra-medium.woff2) format("woff2");font-weight:400 500;font-display:swap}
-@font-face{font-family:"Chakra";src:url(../fonts/chakra-semibold.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:"Chakra";src:url(../fonts/chakra-bold.woff2) format("woff2");font-weight:700 900;font-display:swap}
+@font-face{font-family:"ZKG";src:url(../fonts/zkg-medium.woff2?v=eb621bff54) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"ZKG";src:url(../fonts/zkg-bold.woff2?v=02c5945c6f) format("woff2");font-weight:600 700;font-display:swap}
+@font-face{font-family:"ZKG";src:url(../fonts/zkg-black.woff2?v=cb9c842153) format("woff2");font-weight:800 900;font-display:swap}
+@font-face{font-family:"Chakra";src:url(../fonts/chakra-medium.woff2?v=7c3e657d29) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"Chakra";src:url(../fonts/chakra-semibold.woff2?v=467c55a8c5) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Chakra";src:url(../fonts/chakra-bold.woff2?v=02c0f68cab) format("woff2");font-weight:700 900;font-display:swap}
 :root{
  color-scheme:dark;
  --bg:#0b0e1c;--bg2:#0b0e1c;         

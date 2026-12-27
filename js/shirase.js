@@ -2,7 +2,7 @@
    印は br-app.v1 に置く。学習の記録（shin-tameshi.v2 と heijo-manabi.v1）には書かない。
    送るのは first（使い始めた）、home（ホーム画面から初めて開いた）、month（その月に初めて使った）の名前だけ。 */
 (function () {
-  const KEY = "br-app.v1", URL_ = "/wp-json/blackrank/v1/count", NEWS = {"id": 2, "t": ["元素パズルが新しくなりました。玉をつないで分子を作る、全51問です。", "前の記録と灯は、そのまま残ります。"]};
+  const KEY = "br-app.v1", URL_ = "/wp-json/blackrank/v1/count", NEWS = {"id": 3, "t": ["元素パズルの、チュートリアルとレッスンを分けました。", "前の記録と灯は、そのまま残ります。"]};
   let s = {}, can = true, show = false, sent = false;
   try { const j = JSON.parse(localStorage.getItem(KEY)); if (j && typeof j === "object") s = j; } catch (e) { /* こわれていたら、はじめから */ }
   // 書きこめない端末では、毎回くり返さないよう、お知らせも合図も出さない

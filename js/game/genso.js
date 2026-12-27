@@ -1,4 +1,4 @@
-/* 元素パズル。玉の「手」を全部つなぐと分子ができる。6つの単元（UNITS）を上から順に進む
+/* 元素パズル。玉の「手」を全部つなぐと分子ができる。はじめにチュートリアル、そのあとレッスン4つ（UNITS）
    前半は問題のデータ（ATOMS 玉、SUBS 物質、UNITS 単元と問題）、後半は画面と判定。見た目は css/g-genso.css（.gz の中だけに効く） */
 (function () {
   const ATOMS = {
@@ -176,11 +176,12 @@
     }
   };
 
-  /* 単元。q は上から順にとく問題
+  /* 最初の1つがチュートリアル（tut。parts は見出しを入れる場所）、残りがレッスン。操作や読み方の説明はチュートリアルだけに置く
+     q は上から順にとく問題。id は記録に使うので変えない
      build 組み立て／puz 使い切り（set の玉か、from の分子から始める。make 作る物質／n 分子の数／kinds 種類の数／ban 作ってはいけない物質／ways 見つける組み方の数）
      react 組みかえ／quiz 読み方の問題／eq 反応式（guide は、押す所を順に教える） */
   const UNITS = [
-  { t: "遊び方", d: "玉のつなぎ方と、消し方", q: [
+  { t: "チュートリアル", d: "玉の動かし方と、反応式の読み方", tut: 1, parts: { q1: "玉のつなぎ方", a1: "反応式の読み方" }, q: [
     { id: "q1", t: "水素を作ろう", s: "玉をもう1つの玉に近づけてみよう", play: "build", goal: { H2: 1 }, model: 1, start: ["H", "H"],
       tip: "玉を指で動かして、となりの玉に近づける",
       end: "水素の気体は、玉が2つで1組です。右下の小さな2は、「2個ある」という意味です。" },
@@ -195,27 +196,56 @@
       end: "玉を消すには、2回続けて押すか、「玉を消す」を押します。まちがえて消しても、「1つもどす」でもどせます。" },
     { id: "q4", t: "玉を残さず、水を2つ", s: "水素の玉が4つ、酸素の玉が2つ", play: "build", goal: { H2O: 2 }, stock: { H: 4, O: 2 }, z: .82,
       tip: "玉を1つも残さずに、水を2つ作る",
-      end: "水の分子が2つ。これを「2H₂O」と書きます。大きい2は分子の数、小さい2は玉の数です。" }
+      end: "水の分子が2つ。これを「2H₂O」と書きます。大きい2は分子の数、小さい2は玉の数です。" },
+    { id: "a1", t: "まず、手で組みかえよう", s: "水素2つと酸素1つを、水に変える", play: "puz", from: ["H2", "H2", "O2"], make: { H2O: 2 }, tip: "光の線を押すと、玉がはなれる",
+      end: "玉は同じまま、つなぐ相手だけが変わりました。これが化学反応です。反応式は、この変化を短く書いたものです。" },
+    { id: "a2", t: "2H₂O の「2」って何？", s: "大きい数字と、小さい数字", play: "quiz", steps: [
+        { a: "H₂O は、どの絵のこと？", show: "f:H2O", o: ["p:H2O", "p:H2", "p:H2O*2"], ok: 0, yes: "小さい2は、すぐ左の H が2つという意味。水素が2つと、酸素が1つです", no: "小さい2は、すぐ左の H が2つという意味です" },
+        { a: "2H₂O は、どの絵のこと？", show: "f:2H2O", o: ["p:H2O2", "p:H2O*2", "p:H2O"], ok: 1, yes: "前の大きい2は、分子が2つという意味です", no: "前の大きい2は、水の分子がまるごと2つ、という意味です" },
+        { a: "この絵を、式で書くと？", show: "p:O2*2", o: ["f:O4", "f:O2", "f:2O2"], ok: 2, yes: "O₂ の分子が2つなので、2O₂ です", no: "玉2つで1つの分子です。その分子が、いくつありますか" },
+        { a: "この中に、水素の玉はいくつ？", show: "f:2H2O", o: ["t:2つ", "t:3つ", "t:4つ"], ok: 2, pic: "p:H2O*2", yes: "1つの分子に2つずつ。分子が2つなので、2×2で4つです", no: "水の分子が2つあります。それぞれに、水素は2つずつです" }],
+      end: "小さい数字は、分子の中の玉の数。前の大きい数字は、分子の数です。" },
+    { id: "a3", t: "「→」の左と右", s: "反応式は、前と後の絵", play: "quiz", steps: [
+        { a: "矢印の左にあるのは、何？", show: "t:水素 ＋ 酸素 → 水", o: ["t:はじめにある物", "t:できあがる物"], ok: 0, yes: "左がはじめ、右ができあがり。矢印は「変わる」と読みます", no: "矢印は「変わる」と読みます。水素と酸素が、水に変わります" },
+        { a: "水を分けると、水素と酸素になります。正しいのは？", show: "p:H2O", o: ["t:水 → 水素 ＋ 酸素", "t:水素 ＋ 酸素 → 水"], ok: 0, yes: "はじめにあるのは水なので、水が左です", no: "はじめにある物を、左に書きます。はじめにあるのは、どちらでしょう" },
+        { a: "右の絵には、何が足りない？", show: "p:H2+O2>H2O", o: ["t:水素の玉が1つ", "t:酸素の玉が1つ"], ok: 1, yes: "左の酸素は2つ、右は1つ。反応しても、玉は消えないので、このままでは変です", no: "色ごとに数えてみよう。赤い酸素の玉は、左に2つあります" },
+        { a: "足りないとき、どうする？", show: "p:H2O", o: ["t:H₂O を H₂O₂ に変える", "t:H₂O の分子をふやす"], ok: 1, yes: "分子の形はそのままで、数をふやします。前に書く大きい数字を変えるということです", no: "小さい数字を変えると、水ではない別の物質になってしまいます" }],
+      end: "反応の前と後で、玉の数は同じ。だから、分子の数をふやして、左右をそろえます。" },
+    { id: "a4", t: "玉の数をそろえよう", s: "光っている所を、順に押していく", play: "eq", L: ["H2", "O2"], R: ["H2O"],
+      guide: [
+        { t: "左は、はじめの分子。右は、できあがる水です", go: 1 },
+        { t: "まず、酸素の玉を見ます。左は2つ、右は1つ", el: "O", go: 1 },
+        { t: "右に1つ足りません。水の＋を押して、水を2つにしよう", el: "O", p: 2 },
+        { t: "酸素がそろいました。次は水素。左は2つ、右は4つ", el: "H", go: 1 },
+        { t: "左に2つ足りません。水素の＋を押そう", el: "H", p: 0 },
+        { t: "水素も酸素も、左右が同じになりました。これで完成です", ok: 1 }],
+      end: "水素の分子2つと、酸素の分子1つから、水の分子が2つ。さっき手で組みかえたことが、そのまま式になりました。1つのときは、数字の1を書きません。" },
+    { id: "q5", t: "水を、元の気体にもどす", s: "水素の気体と、酸素の気体に組みかえる", play: "react", goal: { H2: 1, O2: 1 }, start: ["H2O"], shelf: { H2O: 1 }, z: .82,
+      tip: "光の線を押すと、玉がはなれる",
+      end: "水2つから、水素の分子が2つと、酸素の分子が1つできました。玉は、増えも減りもしていません。",
+      note: "これは原子の組みかえを見るためのモデルです。本当に水を分けるには、電流を流し続ける必要があります。" },
+    { id: "a5", t: "今度は、自分でそろえよう", s: "左と右の玉を、同じ数にする", play: "eq", L: ["H2O"], R: ["H2", "O2"],
+      end: "いま手で組みかえたとおりの式です。水が2つ、水素が2つ、酸素が1つ。水の電気分解の式です。" }
   ] },
   { t: "分子を作る", d: "水、二酸化炭素、アンモニアなど", q: [
-    { id: "q3b", t: "見本なしで、水を作ろう", s: "形も思い出して", play: "build", goal: { H2O: 1 }, tray: ["H", "O"],
-      tip: "玉の手を、全部つなぐと完成です",
+    { id: "q3b", t: "水を作る", s: "見本はありません。形も思い出して", play: "build", goal: { H2O: 1 }, tray: ["H", "O"],
+      tip: "棚の玉を使って作る",
       end: "まっすぐではなく、折れ線の形。これが水です。" },
-    { id: "b1", t: "窒素を作ろう", s: "空気のおよそ8割をしめる気体", play: "build", goal: { N2: 1 }, tray: ["N"],
-      tip: "窒素からは、手が3本出ています", h3: "窒素の玉どうしをつなぎます",
+    { id: "b1", t: "窒素を作る", s: "空気のおよそ8割をしめる気体", play: "build", goal: { N2: 1 }, tray: ["N"],
+      tip: "棚の玉を使って作る", h3: "窒素の玉どうしをつなぎます",
       end: "窒素の気体は、手を3本ずつつないだ、とてもはなれにくい分子です。" },
-    { id: "b2", t: "塩化水素を作ろう", s: "水にとかすと、塩酸になる", play: "build", goal: { HCl: 1 }, tray: ["H", "Cl"],
-      tip: "塩素の手は1本。水素の手も1本", h3: "水素と塩素を1つずつつなぎます",
+    { id: "b2", t: "塩化水素を作る", s: "水にとかすと、塩酸になる", play: "build", goal: { HCl: 1 }, tray: ["H", "Cl"],
+      tip: "棚の玉を使って作る", h3: "水素と塩素を1つずつつなぎます",
       end: "塩化水素が水にとけたものを、塩酸といいます。理科の実験でよく使います。" },
-    { id: "m1", t: "二酸化炭素を作ろう", s: "炭素の玉が1つと、酸素の玉が2つ", play: "build", goal: { CO2: 1 }, tray: ["C", "O"],
-      tip: "炭素からは、手が4本出ています", h3: "炭素をまん中に置き、その両側に酸素をつなぎます",
+    { id: "m1", t: "二酸化炭素を作る", s: "炭素と酸素からできる気体", play: "build", goal: { CO2: 1 }, tray: ["C", "O"],
+      tip: "棚の玉を使って作る", h3: "炭素をまん中に置き、その両側に酸素をつなぎます",
       end: "二酸化炭素は、まっすぐな形です。水は折れ線でした。物質によって、形が決まっています。" },
-    { id: "m2", t: "メタンを作ろう", s: "炭素の手を、全部水素でうめる", play: "build", goal: { CH4: 1 }, tray: ["C", "H"], form: "CH4",
-      tip: "炭素の手は4本。水素の手は1本", h3: "炭素をまん中に置き、水素を4つつなぎます",
+    { id: "m2", t: "メタンを作る", s: "都市ガスのおもな成分", play: "build", goal: { CH4: 1 }, tray: ["C", "H"], form: "CH4",
+      tip: "棚の玉を使って作る", h3: "炭素をまん中に置き、水素を4つつなぎます",
       no: "平らだと、水素どうしが近くなります。本当は、もっとはなれる向きに広がります",
       end: "メタンは、家庭で使う都市ガスのおもな成分です。4つの水素が、いちばんはなれる向きに広がっています。" },
-    { id: "m3", t: "アンモニアを作ろう", s: "窒素の手を、全部水素でうめる", play: "build", goal: { NH3: 1 }, tray: ["N", "H"], form: "NH3",
-      tip: "窒素の手は3本。水素の手は1本", h3: "窒素をまん中に置き、水素を3つつなぎます",
+    { id: "m3", t: "アンモニアを作る", s: "鼻をさすにおいの気体", play: "build", goal: { NH3: 1 }, tray: ["N", "H"], form: "NH3",
+      tip: "棚の玉を使って作る", h3: "窒素をまん中に置き、水素を3つつなぎます",
       no: "平らではありません。窒素の玉が、水素より少し上に出た形です",
       end: "アンモニアは、鼻をさすにおいの気体です。三角錐の形をしています。" },
     { id: "b3", t: "二酸化炭素を2つ", s: "炭素の玉が2つ、酸素の玉が4つ", play: "build", goal: { CO2: 2 }, stock: { C: 2, O: 4 }, z: 0.72,
@@ -267,53 +297,22 @@
       end: "「メタン1つと酸素2つ」と、「二酸化炭素1つと水2つ」。使う玉は、まったく同じです。メタンが燃えるとは、この組みかえのことです。",
       note: "本当のメタンは、火をつけないと燃えません。家ではためさないでください。" }
   ] },
-  { t: "反応式の読み方", d: "はじめての人向け。一歩ずつ進む", q: [
-    { id: "a1", t: "まず、手で組みかえよう", s: "水素2つと酸素1つを、水に変える", play: "puz", from: ["H2", "H2", "O2"], make: { H2O: 2 }, tip: "光の線を押すと、玉がはなれる",
-      end: "玉は同じまま、つなぐ相手だけが変わりました。これが化学反応です。反応式は、この変化を短く書いたものです。" },
-    { id: "a2", t: "2H₂O の「2」って何？", s: "大きい数字と、小さい数字", play: "quiz", steps: [
-        { a: "H₂O は、どの絵のこと？", show: "f:H2O", o: ["p:H2O", "p:H2", "p:H2O*2"], ok: 0, yes: "小さい2は、すぐ左の H が2つという意味。水素が2つと、酸素が1つです", no: "小さい2は、すぐ左の H が2つという意味です" },
-        { a: "2H₂O は、どの絵のこと？", show: "f:2H2O", o: ["p:H2O2", "p:H2O*2", "p:H2O"], ok: 1, yes: "前の大きい2は、分子が2つという意味です", no: "前の大きい2は、水の分子がまるごと2つ、という意味です" },
-        { a: "この絵を、式で書くと？", show: "p:O2*2", o: ["f:O4", "f:O2", "f:2O2"], ok: 2, yes: "O₂ の分子が2つなので、2O₂ です", no: "玉2つで1つの分子です。その分子が、いくつありますか" },
-        { a: "この中に、水素の玉はいくつ？", show: "f:2H2O", o: ["t:2つ", "t:3つ", "t:4つ"], ok: 2, pic: "p:H2O*2", yes: "1つの分子に2つずつ。分子が2つなので、2×2で4つです", no: "水の分子が2つあります。それぞれに、水素は2つずつです" }],
-      end: "小さい数字は、分子の中の玉の数。前の大きい数字は、分子の数です。" },
-    { id: "a3", t: "「→」の左と右", s: "反応式は、前と後の絵", play: "quiz", steps: [
-        { a: "矢印の左にあるのは、何？", show: "t:水素 ＋ 酸素 → 水", o: ["t:はじめにある物", "t:できあがる物"], ok: 0, yes: "左がはじめ、右ができあがり。矢印は「変わる」と読みます", no: "矢印は「変わる」と読みます。水素と酸素が、水に変わります" },
-        { a: "水を分けると、水素と酸素になります。正しいのは？", show: "p:H2O", o: ["t:水 → 水素 ＋ 酸素", "t:水素 ＋ 酸素 → 水"], ok: 0, yes: "はじめにあるのは水なので、水が左です", no: "はじめにある物を、左に書きます。はじめにあるのは、どちらでしょう" },
-        { a: "右の絵には、何が足りない？", show: "p:H2+O2>H2O", o: ["t:水素の玉が1つ", "t:酸素の玉が1つ"], ok: 1, yes: "左の酸素は2つ、右は1つ。反応しても、玉は消えないので、このままでは変です", no: "色ごとに数えてみよう。赤い酸素の玉は、左に2つあります" },
-        { a: "足りないとき、どうする？", show: "p:H2O", o: ["t:H₂O を H₂O₂ に変える", "t:H₂O の分子をふやす"], ok: 1, yes: "分子の形はそのままで、数をふやします。前に書く大きい数字を変えるということです", no: "小さい数字を変えると、水ではない別の物質になってしまいます" }],
-      end: "反応の前と後で、玉の数は同じ。だから、分子の数をふやして、左右をそろえます。" },
-    { id: "a4", t: "玉の数をそろえよう", s: "光っている所を、順に押していく", play: "eq", L: ["H2", "O2"], R: ["H2O"],
-      guide: [
-        { t: "左は、はじめの分子。右は、できあがる水です", go: 1 },
-        { t: "まず、酸素の玉を見ます。左は2つ、右は1つ", el: "O", go: 1 },
-        { t: "右に1つ足りません。水の＋を押して、水を2つにしよう", el: "O", p: 2 },
-        { t: "酸素がそろいました。次は水素。左は2つ、右は4つ", el: "H", go: 1 },
-        { t: "左に2つ足りません。水素の＋を押そう", el: "H", p: 0 },
-        { t: "水素も酸素も、左右が同じになりました。これで完成です", ok: 1 }],
-      end: "水素の分子2つと、酸素の分子1つから、水の分子が2つ。さっき手で組みかえたことが、そのまま式になりました。1つのときは、数字の1を書きません。" },
-    { id: "q5", t: "水を、元の気体にもどす", s: "水素の気体と、酸素の気体に組みかえる", play: "react", goal: { H2: 1, O2: 1 }, start: ["H2O"], shelf: { H2O: 1 }, z: .82,
-      tip: "光の線を押すと、玉がはなれる",
-      end: "水2つから、水素の分子が2つと、酸素の分子が1つできました。玉は、増えも減りもしていません。",
-      note: "これは原子の組みかえを見るためのモデルです。本当に水を分けるには、電流を流し続ける必要があります。" },
-    { id: "a5", t: "今度は、自分でそろえよう", s: "左と右の玉を、同じ数にする", play: "eq", L: ["H2O"], R: ["H2", "O2"],
-      end: "いま手で組みかえたとおりの式です。水が2つ、水素が2つ、酸素が1つ。水の電気分解の式です。" }
-  ] },
   { t: "反応式を作る", d: "手で組みかえてから、式にする", q: [
-    { id: "r1", t: "メタンを燃やす：手で組みかえる", s: "メタン1つと酸素2つから始める", play: "puz", from: ["CH4", "O2", "O2"], make: { CO2: 1, H2O: 2 }, tip: "光の線を押すと、玉がはなれる",
+    { id: "r1", t: "メタンを燃やす：組みかえ", s: "メタン1つと酸素2つから始める", play: "puz", from: ["CH4", "O2", "O2"], make: { CO2: 1, H2O: 2 }, tip: "玉をつなぎかえて、別の物質にする",
       end: "二酸化炭素が1つと、水が2つ。都市ガスを燃やすと、この組みかえが起きています。",
       note: "本当のメタンは、火をつけないと燃えません。家ではためさないでください。" },
     { id: "r2", t: "メタンを燃やす：式にする", s: "左と右の玉を、同じ数にする", play: "eq", L: ["CH4", "O2"], R: ["CO2", "H2O"],
       end: "メタンのような有機物が燃えると、二酸化炭素と水ができます。" },
-    { id: "r3", t: "アンモニアを作る：手で組みかえる", s: "窒素1つと水素3つから始める", play: "puz", from: ["N2", "H2", "H2", "H2"], make: { NH3: 2 }, tip: "光の線を押すと、玉がはなれる",
+    { id: "r3", t: "アンモニアを作る：組みかえ", s: "窒素1つと水素3つから始める", play: "puz", from: ["N2", "H2", "H2", "H2"], make: { NH3: 2 }, tip: "玉をつなぎかえて、別の物質にする",
       end: "アンモニアが2つできました。肥料の原料になります。",
       note: "本当の反応には、高い温度と圧力、そして反応を助ける物質が必要です。" },
     { id: "r4", t: "アンモニアを作る：式にする", s: "左と右の玉を、同じ数にする", play: "eq", L: ["N2", "H2"], R: ["NH3"],
       end: "窒素1つに、水素が3つ。アンモニアが2つできます。" },
-    { id: "r5", t: "塩酸を分ける：手で組みかえる", s: "塩化水素2つから始める", play: "puz", from: ["HCl", "HCl"], make: { H2: 1, Cl2: 1 }, tip: "光の線を押すと、玉がはなれる",
+    { id: "r5", t: "塩酸を分ける：組みかえ", s: "塩化水素2つから始める", play: "puz", from: ["HCl", "HCl"], make: { H2: 1, Cl2: 1 }, tip: "玉をつなぎかえて、別の物質にする",
       end: "水素と塩素が1つずつ。塩酸に電流を流すと、この組みかえが起きます。" },
     { id: "r6", t: "塩酸を分ける：式にする", s: "左と右の玉を、同じ数にする", play: "eq", L: ["HCl"], R: ["H2", "Cl2"],
       end: "塩酸の電気分解です。陰極に水素、陽極に塩素が発生します。" },
-    { id: "r7", t: "酸素を作る：手で組みかえる", s: "過酸化水素2つから始める", play: "puz", from: ["H2O2", "H2O2"], make: { H2O: 2, O2: 1 }, tip: "光の線を押すと、玉がはなれる",
+    { id: "r7", t: "酸素を作る：組みかえ", s: "過酸化水素2つから始める", play: "puz", from: ["H2O2", "H2O2"], make: { H2O: 2, O2: 1 }, tip: "玉をつなぎかえて、別の物質にする",
       end: "水が2つと、酸素が1つ。理科の実験で酸素を作る方法です。" },
     { id: "r8", t: "酸素を作る：式にする", s: "左と右の玉を、同じ数にする", play: "eq", L: ["H2O2"], R: ["H2O", "O2"],
       end: "オキシドールに二酸化マンガンを入れると、酸素が出ます。二酸化マンガンは反応を助けるだけで、式には書きません。" },
@@ -353,7 +352,7 @@
     sv = g.v3 = { done: o(v.done), found: o(v.found), seen: o(v.seen), pure: o(v.pure), om: v.om > 0 ? Math.floor(v.om) : 0, last: String(v.last || "") };
   }
   const save = () => Store.save();
-  // 1問とき終わった。hint はヒントを使ったか。灯は、終わった単元の数でともる
+  // 1問とき終わった。hint はヒントを使ったか。灯は、終わったチュートリアルとレッスンの数でともる
   function mark(q, hint) {
     sv.seen[q.id] = 1; if (q.om) sv.om++;
     if (!q.free) { sv.done[q.id] = 1; if (!hint) sv.pure[q.id] = 1; }
@@ -417,7 +416,9 @@
   const CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M15 5l-7 7 7 7"/></svg>';
   const mains = QUESTS, unit = q => UNITS[q.ch - 1], mine = c => mains.filter(q => q.ch === c), nDone = c => mine(c).filter(isDone).length;
   const isDone = q => !!sv.done[q.id], byId = id => QUESTS.find(q => q.id === id);
-  mains.forEach(q => q.lv = `${unit(q).t} ${q.num}/${mine(q.ch).length}`);
+  const tut = q => !!(q.ch && unit(q).tut), nameU = c => UNITS[c - 1].tut ? "チュートリアル" : `レッスン${c - 1}`;
+  const tag = c => `<i class="tag${UNITS[c - 1].tut ? " tu" : ""}">${nameU(c)}</i>`;              // 緑がチュートリアル、朱がレッスン
+  mains.forEach(q => q.lv = `${tag(q.ch)}${q.num}/${mine(q.ch).length}`);
   const seal = q => isDone(q) ? `<i class="seal${sv.pure[q.id] ? " au" : ""}">${sv.pure[q.id] ? "極" : "済"}</i>` : "";
   let view = () => hub();                                              // 「もどる」で帰る画面
   const back = () => view();
@@ -425,20 +426,24 @@
 
   function hub() {
     G = null; view = () => hub(); const nx = mains.find(q => !isDone(q)), u = nx && unit(nx);
+    const row = c => { const v = UNITS[c - 1], n = nDone(c), m = v.q.length; return `<button class="un${v.tut ? " tu" : ""}${u === v ? " nx" : ""}" data-u="${c}"><i>${v.tut ? "初" : c - 1}</i><span><b>${v.tut ? "遊び方と読み方" : v.t}</b><small>${v.d}</small></span><em>${n === m ? "済" : `${n}/${m}`}</em><u style="width:${n / m * 100}%"></u></button>`; };
     app.innerHTML = `<main class="hub"><header><button class="gm-x" id="gx" aria-label="地図へもどる">${CHEV}<span>地図</span></button><h1>元素パズル</h1></header>
-      ${nx ? `<button class="nxt" data-q="${nx.id}"><small>次はこれ　単元${nx.ch}「${u.t}」の ${nx.num}問目</small><b>${nx.t}</b><span class="go r">${mains.some(isDone) ? "続きから始める" : "始める"}</span></button>`
-        : `<div class="nxt"><small>単元は、全部終わりました</small><b>「おまかせ」は、何度でも遊べます</b></div>`}
+      ${nx ? `<button class="nxt" data-q="${nx.id}"><small>${tag(nx.ch)}${tut(nx) ? "" : u.t + "　"}${nx.num}/${u.q.length}</small><b>${nx.t}</b><span class="go r">${mains.some(isDone) ? "続きから始める" : "始める"}</span></button>`
+        : `<div class="nxt"><small>レッスンは、全部終わりました</small><b>「おまかせ」は、何度でも遊べます</b></div>`}
       <div class="two"><button data-om><b>おまかせで1問</b><span>${sv.om ? `これまで ${sv.om}問` : "とりあえず始める"}</span></button><button data-cd><b>カードで覚える</b><span>玉・物質・反応式</span></button></div>
-      <h2 class="hd">単元をえらぶ</h2>
-      <div class="us">${UNITS.map((v, i) => { const n = nDone(i + 1), m = v.q.length; return `<button class="un${u === v ? " nx" : ""}" data-u="${i + 1}"><i>${i + 1}</i><span><b>${v.t}</b><small>${v.d}</small></span><em>${n === m ? "済" : `${n}/${m}`}</em><u style="width:${n / m * 100}%"></u></button>`; }).join("")}</div></main>`;
+      <h2 class="hd">チュートリアル<small>はじめての人は、ここから</small></h2>
+      <div class="us">${row(1)}</div>
+      <h2 class="hd">レッスン<small>どれから始めてもよい</small></h2>
+      <div class="us">${[2, 3, 4, 5].map(row).join("")}</div></main>`;
     scrollTo(0, 0);
     go("[data-q]", b => start(byId(b.dataset.q))); go("[data-om]", () => start(random())); go("[data-cd]", () => cards("m", 0)); go("[data-u]", b => list(+b.dataset.u));
     $("#gx").onclick = () => BR.go("games", null, { back: true });
   }
   function list(c) {                                                   // 単元の中の問題
     G = null; view = () => list(c); const u = UNITS[c - 1], nx = u.q.find(q => !isDone(q));
-    app.innerHTML = `<main class="hub inner"><div class="top"><button class="gm-x" data-b aria-label="研究室へもどる">${CHEV}<span>研究室</span></button><b>単元${c}</b><span></span></div><h1>${u.t}</h1><p class="ld">${u.d}。<br>上から順に進みます。</p>
-      <div class="reqs">${u.q.map(q => `<button class="rq${q === nx ? " nx" : ""}" data-q="${q.id}"><small>${q.num}${q === nx ? "　次はこれ" : ""}</small><b>${q.t}</b><span>${q.s}</span>${seal(q)}</button>`).join("")}</div>
+    app.innerHTML = `<main class="hub inner"><div class="top"><button class="gm-x" data-b aria-label="研究室へもどる">${CHEV}<span>研究室</span></button><b>${tag(c)}</b><span></span></div><h1>${u.t}</h1><p class="ld">${u.d}。${u.tut ? "<br>わかっている所は、とばしてもかまいません。" : ""}</p>
+      ${c === 5 && !isDone(byId("a5")) ? `<button class="pre" data-q="${UNITS[0].q.find(q => q.num > 5 && !isDone(q)).id}">反応式がはじめての人は、先に<b>チュートリアル「反応式の読み方」へ</b></button>` : ""}
+      <div class="reqs${u.tut ? " tu" : ""}">${u.q.map(q => `${u.parts && u.parts[q.id] ? `<h2 class="pt">${u.parts[q.id]}</h2>` : ""}<button class="rq${q === nx ? " nx" : ""}" data-q="${q.id}"><small>${q.num}${q === nx ? "　次はこれ" : ""}</small><b>${q.t}</b><span>${q.s}</span>${seal(q)}</button>`).join("")}</div>
       <p class="ld">ヒントを使わずに解くと、金の「極」の印がつきます。</p></main>`;
     scrollTo(0, 0); go("[data-b]", hub); go("[data-q]", b => start(byId(b.dataset.q)));
     const e = $(".rq.nx"); if (e && e.offsetTop + e.offsetHeight > innerHeight) scrollTo(0, e.offsetTop - innerHeight / 2);
@@ -476,7 +481,7 @@
       <div class="sb"><button class="go g" data-x>閉じる</button>${s.solid ? "" : '<button class="go r" data-m>作ってみる</button>'}</div>`, (o, shut) => {
       $("[data-x]", o).onclick = () => { snd("tap"); shut(); };
       o.onclick = e => { if (e.target === o) shut(); };
-      if (!s.solid) $("[data-m]", o).onclick = () => { snd("tap"); shut(); start({ id: "z-" + id, free: 1, lv: "カードから", t: `${s.name}を作ろう`, s: s.elems, play: "build", goal: { [id]: 1 }, tray: [...new Set(s.pos.map(p => p[0]))], z: id === "H2O2" ? .9 : 1, form: V3[id] ? id : 0, no: "平らではありません。玉は、手前と奥にも広がっています", tip: "玉の手を、全部つなぐと完成です", end: s.nature }); };
+      if (!s.solid) $("[data-m]", o).onclick = () => { snd("tap"); shut(); start({ id: "z-" + id, free: 1, lv: "カードから", t: `${s.name}を作ろう`, s: s.elems, play: "build", goal: { [id]: 1 }, tray: [...new Set(s.pos.map(p => p[0]))], z: id === "H2O2" ? .9 : 1, form: V3[id] ? id : 0, no: "平らではありません。玉は、手前と奥にも広がっています", tip: "棚の玉を使って作る", end: s.nature }); };
     });
   }
 
@@ -832,8 +837,8 @@
     quit(0);
     const N = nx && byId(nx), over = N ? N.ch !== q.ch : q.ch === UNITS.length && !q.om && !q.free;
     if (q.om) nx = null; else if (N && over) view = () => list(N.ch);
-    sheet(`${head}${fresh ? '<span class="nw">カードに「作った」の印</span>' : ""}<p>${q.end}</p>${over ? `<p class="un1">単元${q.ch}「${UNITS[q.ch - 1].t}」が終わりました。${N ? `次は「${unit(N).t}」です。` : "全部の単元が終わりました。"}</p>` : ""}${q.note ? `<p class="nt">${q.note}</p>` : q.free || q.play === "puz" || q.play === "quiz" ? "" : '<p class="nt">絵は、つながり方を見るためのモデルです。</p>'}
-      <div class="sb"><button class="go g" data-h>もどる</button><button class="go r" data-n>${q.om ? "次のおまかせ" : over && !N ? "おまかせへ" : over ? "次の単元へ" : nx ? "次の問題" : "もう一度"}</button></div>`, (o, shut) => {
+    sheet(`${head}${fresh ? '<span class="nw">カードに「作った」の印</span>' : ""}<p>${q.end}</p>${over ? `<p class="un1">${tut(q) ? "チュートリアルが終わりました。ここからレッスンです。" : `レッスン${q.ch - 1}「${unit(q).t}」が終わりました。${N ? `次は「${unit(N).t}」です。` : "これで全部です。"}`}</p>` : q.id === "q4" && !q.om ? '<p class="un1">玉のつなぎ方は、ここまでです。次は、反応式の読み方です。</p>' : ""}${q.note ? `<p class="nt">${q.note}</p>` : q.free || q.play === "puz" || q.play === "quiz" ? "" : '<p class="nt">絵は、つながり方を見るためのモデルです。</p>'}
+      <div class="sb"><button class="go g" data-h>もどる</button><button class="go r" data-n>${q.om ? "次のおまかせ" : over && !N ? "おまかせへ" : over ? tut(q) ? "レッスンへ" : "次のレッスンへ" : nx ? "次の問題" : "もう一度"}</button></div>`, (o, shut) => {
       $("[data-h]", o).onclick = () => { snd("tap"); shut(); back(); };
       $("[data-n]", o).onclick = () => { snd("tap"); shut(); start(q.om || over && !N ? random() : N || q); };
     });
@@ -871,7 +876,7 @@
   const eqTx = (c, o) => (o ? Object.keys(o) : IDS).filter(k => c[k]).map(k => (c[k] > 1 ? c[k] : "") + fm(SUBS[k].f)).join(" ＋ ");
   const nmTx = c => IDS.filter(k => c[k]).map(k => SUBS[k].name + (c[k] > 1 ? `が${c[k]}つ` : "が1つ")).join("、");
   function random() {                                                  // おまかせ：進みぐあいに合わせて、答えのある問題を作る
-    if (nDone(5) >= UNITS[4].q.length && Math.random() < .35) { const l = QUESTS.filter(q => q.play === "eq" && !q.guide && q.id !== sv.last), q = l[Math.floor(Math.random() * l.length)]; sv.last = q.id; save(); return { ...q, om: 1, lv: "おまかせ" }; }
+    if (nDone(1) >= UNITS[0].q.length && Math.random() < .35) { const l = QUESTS.filter(q => q.play === "eq" && !q.guide && q.id !== sv.last), q = l[Math.floor(Math.random() * l.length)]; sv.last = q.id; save(); return { ...q, om: 1, lv: "おまかせ" }; }
     const hard = nDone(3) >= 5 || sv.om >= 5, P = ["H2", "O2", "N2", "H2O", "H2O", "CO2", "CO2", "NH3", "NH3", "CH4", "CH4", "HCl", "Cl2"];
     for (let i = 0; i < 6000; i++) {
       const n = hard ? 3 + (Math.random() < .35 ? 1 : 0) : 2, pk = Array.from({ length: n }, () => P[Math.floor(Math.random() * P.length)]), l = pk.flatMap(k => SUBS[k].pos.map(p => p[0])).sort(), set = l.join("");
@@ -1065,7 +1070,7 @@
     scrollTo(0, 0); G.sg = $("#sg"); G.cv = $("#cv"); size(); eqSync(); size(); eqPlace(); G.A.forEach(a => { a.x = a.tx; a.y = a.ty; });
     $("#bk").onclick = () => { snd("tap"); back(); }; $("#re").onclick = () => { snd("tap"); eqStart(q); };
     app.querySelectorAll("[data-p]").forEach(b => b.onclick = () => bump(+b.dataset.p, 1)); app.querySelectorAll("[data-d]").forEach(b => b.onclick = () => bump(+b.dataset.d, -1));
-    if (q.guide) guide(); else { $("#hi").onclick = eqHint; eqTalk(1); }
+    if (q.guide) guide(); else { $("#hi").onclick = eqHint; tut(q) ? eqTalk(1) : tip("＋と−で、分子の数を変える"); }
     $("#ok").onclick = () => { if (G.lock) return; if (q.guide && !q.guide[G.st].ok) { snd("tap"); G.st++; return guide(); } eqOk(); }; loop(G);
   }
   // 順に教える：押す所だけを光らせ、ほかは押せないようにする

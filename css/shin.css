@@ -1,5 +1,5 @@
-@font-face{font-family:M;src:url(../fonts/mincho-600.woff2);font-weight:600;font-display:swap}
-@font-face{font-family:M;src:url(../fonts/mincho-800.woff2);font-weight:800;font-display:swap}
+@font-face{font-family:M;src:url(../fonts/mincho-600.woff2?v=6c98de82e0);font-weight:600;font-display:swap}
+@font-face{font-family:M;src:url(../fonts/mincho-800.woff2?v=a0ad4b4050);font-weight:800;font-display:swap}
 :root{--gr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");color-scheme:dark;--g:#e3c48d;--s:#aaa9b2;--w:#f4f3f0;--r:#ff7a5c;--l:#ffffff2e}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0;-webkit-tap-highlight-color:transparent}
 html{background:#0a0a0c;-webkit-text-size-adjust:100%}

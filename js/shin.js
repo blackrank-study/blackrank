@@ -46,7 +46,7 @@ const figH=f=>!f?"":`<div class="fig">${f.table?`<table>${f.table.map(r=>`<tr>${
 
 /* 問題のファイルを読む */
 const got={};
-window.addU=n=>got[n]=got[n]||new Promise((ok,ng)=>{const s=document.createElement("script");s.src=`js/u/${n}.js?v=2d0a282675`;s.onload=ok;s.onerror=()=>{delete got[n];s.remove();ng(Error(n))};document.head.append(s)});
+window.addU=n=>got[n]=got[n]||new Promise((ok,ng)=>{const s=document.createElement("script");s.src=`js/u/${n}.js?v=3821053245`;s.onload=ok;s.onerror=()=>{delete got[n];s.remove();ng(Error(n))};document.head.append(s)});
 window.U_=(id,l)=>l.forEach(q=>{q.u=id;Q[q.id]=q});window.DATA=Q;
 const load=async(ids,then)=>{const r=run;try{await Promise.all(ids.map(addU));if(r===run)then()}catch(e){if(r===run)draw("",`<div class="sp"></div><h1>問題を読みこめませんでした</h1><p style="margin:10px 0 24px">電波のよい所で、もう一度ためしてください。</p><button class="bt" data-a="y">もう一度読みこむ</button><button class="bt o" style="margin-top:10px" data-a="n">ホームへ</button><div class="sp"></div>`,{y:()=>load(ids,then),n:home})}};
 
@@ -337,7 +337,7 @@ const kitOf=()=>{const k=Store.s.set.kit;return SFX.kits.some(x=>x[0]===k)?k:"st
 /* ---------- ゲーム：はじめて開いたときに読みこみ、見た目のファイルを入れかえる ---------- */
 let gGot=null;const GCSS=["base","games","home","play","genso"];
 const add=(t,o)=>new Promise((ok,ng)=>{const e=Object.assign(document.createElement(t),o);e.onload=()=>ok(e);e.onerror=()=>{e.remove();ng(Error(o.src||o.href))};document.head.append(e)});
-const gLoad=()=>gGot=gGot||(async()=>{await Promise.all(GCSS.map(f=>document.getElementById("g-"+f)||add("link",{rel:"stylesheet",href:`css/g-${f}.css?v=2d0a282675`,media:"not all",id:"g-"+f})));for(const f of["mondai","data","app","dan","cho","games","oboe","games2","games3","genso","home","gate"])if(!window["_g"+f]){await add("script",{src:`js/game/${f}.js?v=2d0a282675`,async:false});window["_g"+f]=1}await Data.load()})().catch(e=>{gGot=null;throw e});
+const gLoad=()=>gGot=gGot||(async()=>{await Promise.all(GCSS.map(f=>document.getElementById("g-"+f)||add("link",{rel:"stylesheet",href:`css/g-${f}.css?v=3821053245`,media:"not all",id:"g-"+f})));for(const f of["mondai","data","app","dan","cho","games","oboe","games2","games3","genso","home","gate"])if(!window["_g"+f]){await add("script",{src:`js/game/${f}.js?v=3821053245`,async:false});window["_g"+f]=1}await Data.load()})().catch(e=>{gGot=null;throw e});
 const skin=g=>{window.GON=g;GCSS.forEach(f=>document.getElementById("g-"+f).media=g?"all":"not all");$("#css").media=g?"not all":"all";app.hidden=g;$("#G").hidden=!g;const b=document.getElementById("gmBg");if(b)b.hidden=!g;if(!g)document.body.className=""};
 async function game(g){const r=run;if(!window.BR)draw("",`<div class="sp"></div><p class="c">ゲームを読みこんでいます</p><div class="sp"></div>`,{});const r2=run;
   try{await gLoad();if(r2!==run)return;draw("","");skin(true);BR.go(g||"cover")}
