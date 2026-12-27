@@ -1,0 +1,113 @@
+/* 平城まなび帖　土台の見た目（色・文字・ボタン・書く枠） */
+@font-face{font-family:"ZKG";src:url(../fonts/zkg-medium.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"ZKG";src:url(../fonts/zkg-bold.woff2) format("woff2");font-weight:600 700;font-display:swap}
+@font-face{font-family:"ZKG";src:url(../fonts/zkg-black.woff2) format("woff2");font-weight:800 900;font-display:swap}
+@font-face{font-family:"Chakra";src:url(../fonts/chakra-medium.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"Chakra";src:url(../fonts/chakra-semibold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Chakra";src:url(../fonts/chakra-bold.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+ color-scheme:dark;
+ --bg:#0b0e1c;--bg2:#0b0e1c;         
+ --s1:#0f0f12;                        
+ --s2:#1a1a1f;                        
+ --s3:#26262d;                        
+ --yoi:#2a0d16;                       
+ --well:#0a0a0c;                      
+ --edge:#000;                      
+ --line:rgba(255,255,255,.07);        
+ --line2:#060607;                     
+ --grid:#3a3a44;                      
+ --ink:#f3ead6;--sub:#a3a2ab;--mute:#98939f;--silver:#d6d5dc;--steel:#8b8a93;
+ --beni:#c8412b;--benid:#7d2314;--benibg:#2a100c;  
+ --gold:#e9c47e;--goldd:#a9813f;--goldbg:#221a0c;  
+ --ok:#3ee8b5;--okd:#13a079;--okbg:#0b2a2e;        
+ --ng:#ff8a4c;--ngd:#b4511f;--ngbg:#2e1622;        
+ --fs-h:28px;--fs-q:22px;--fs-b:16px;--fs-s:12px;
+ --moonrim:drop-shadow(0 0 1px rgba(255,226,160,.95)) drop-shadow(0 0 10px rgba(150,140,255,.45));
+ --r:18px;--rs:12px;
+ --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
+ --jp:"ZKG","Hiragino Sans","Yu Gothic UI",system-ui,sans-serif;
+ --en:"Chakra","ZKG",system-ui,sans-serif;
+ --min:"BRMincho","Hiragino Mincho ProN","Yu Mincho",serif;  
+ --gl:rgba(233,196,126,.32);                                 
+ --ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1);
+}
+
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);height:100%}
+body{font:500 16px/1.7 var(--jp);overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;overscroll-behavior-y:none;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit}
+.en{font-family:var(--en);letter-spacing:.04em}
+.num{font-family:var(--en);font-variant-numeric:tabular-nums}
+.sub{color:var(--sub)}.mute{color:var(--mute)}
+.hide{display:none!important}
+:focus-visible{outline:3px solid var(--silver);outline-offset:3px;border-radius:8px}
+
+/* ---------- layout ---------- */
+.app{position:relative;z-index:2;max-width:480px;margin:0 auto;min-height:100%;padding:calc(var(--sat) + 14px) 18px calc(var(--sab) + 110px)}
+.app.full{padding-bottom:calc(var(--sab) + 24px)}
+
+/* ---------- buttons ---------- */
+.btn{--c:var(--beni);--t:#fff;--d:var(--benid);
+ position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;padding:10px 18px;
+ border:0;border-radius:10px;background:var(--c);color:var(--t);font:900 17px/1.2 var(--jp);letter-spacing:.06em;cursor:pointer;
+ box-shadow:0 5px 0 var(--d),inset 0 1px 0 rgba(255,255,255,.35);transform:translateY(0);transition:transform .07s,box-shadow .07s,filter .2s;touch-action:manipulation}
+.btn::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.18),transparent 55%);pointer-events:none}
+.btn:active,.btn.press{transform:translateY(5px);box-shadow:0 0 0 var(--d),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn .en{letter-spacing:.12em}
+.btn svg{width:22px;height:22px;flex:none}
+.btn.ok{--c:var(--ok);--d:var(--okd);--t:#03231a}
+.btn.ng{--c:var(--ng);--d:var(--ngd);--t:#3a1200}
+.btn.dark{--c:var(--s2);--t:var(--ink);--d:var(--edge);--_:#09090d;box-shadow:0 5px 0 var(--d)}
+.btn.dark::after{display:none}
+.btn.dark:active{box-shadow:0 0 0 var(--d)}
+.btn.sm{min-height:46px;font-size:15px;border-radius:13px}
+.btn.inline{width:auto;display:inline-flex}
+.btn:disabled{--c:#1e1e22;--t:#47474b;--d:#121216;cursor:default;box-shadow:0 5px 0 var(--d)}
+.btn:disabled::after{display:none}
+.btn:disabled:active{transform:none}
+.btn .sheen{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.btn .sheen::before{content:"";position:absolute;top:-50%;left:-60%;width:40%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:rotate(20deg);animation:sheen 3.6s 1s infinite}
+@keyframes sheen{0%{left:-60%}35%,100%{left:130%}}
+.card{position:relative;background:linear-gradient(180deg,var(--s1),#0f0f13);border:1px solid transparent;border-radius:var(--r);padding:16px;overflow:hidden}
+.toast{position:fixed;left:50%;top:calc(var(--sat) + 14px);z-index:80;transform:translate(-50%,calc(-100% - 40px));background:var(--ink);color:#09090d;font:900 14px var(--jp);padding:10px 18px;border-radius:999px;transition:transform .35s var(--spring),visibility 0s .35s;visibility:hidden;white-space:nowrap;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.toast.show{transform:translate(-50%,0);visibility:visible;transition:transform .35s var(--spring),visibility 0s}
+
+/* ---------- FX ---------- */
+.fx{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+.flash{position:fixed;inset:0;pointer-events:none;z-index:69;animation:flash .5s ease-out forwards}
+@keyframes flash{from{opacity:.35}to{opacity:0}}
+.spark{position:absolute;width:8px;height:8px;border-radius:2px;will-change:transform,opacity}
+.toast{white-space:normal;width:max-content;max-width:calc(100vw - 28px);text-align:center;border-radius:18px;line-height:1.45}
+.kp-mini{width:80%;height:80%}
+.kp-mini g{fill:none;stroke:var(--ink);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.kk-pad{position:relative;width:min(78vw,300px);aspect-ratio:1;border-radius:22px;
+ background:radial-gradient(120% 90% at 50% 0%,rgba(150,140,255,.08),transparent 60%),var(--well);
+ box-shadow:inset 0 2px 10px rgba(0,0,0,.45),inset 0 0 0 1px rgba(150,160,255,.10),0 10px 30px rgba(0,0,0,.35);overflow:hidden;transition:box-shadow .3s}
+.kpad svg.kp-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.kpad canvas.kp-ink{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;z-index:2}
+.kp-guide rect{fill:none;stroke:rgba(150,160,255,.10);stroke-width:.6}
+.kp-guide path{stroke:rgba(150,160,255,.16);stroke-width:.5;stroke-dasharray:2.2 2.2;fill:none}
+.kp-model path{fill:none;stroke:transparent;stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round}
+.kpad[data-mode="rev"] .kp-model path{stroke:rgba(255,214,140,.75);stroke-width:3.2;animation:kkIn .45s ease}
+.kpad[data-mode="rev"] .kp-model path.lack{stroke:rgba(255,140,70,.95);stroke-width:5;filter:drop-shadow(0 0 3px rgba(255,160,90,.6))}
+.kp-done path{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 2.2px rgba(180,170,255,.55))}
+.kp-done path.in{transition:stroke-dashoffset .22s var(--ease)}
+.kp-num{position:absolute;top:10px;right:12px;z-index:3;font:700 11px var(--en);letter-spacing:.06em;color:var(--mute);pointer-events:none}
+@keyframes kkIn{from{opacity:0}to{opacity:1}}
+@keyframes kkHint{0%{opacity:0}15%,70%{opacity:1}100%{opacity:0}}
+@keyframes kkPop{0%{transform:scale(.85)}100%{transform:scale(1)}}
+.grow{flex:1}
+.note{font-size:14px;color:var(--mute);line-height:1.7;text-align:center;margin-top:18px}
+.pg-t .m,.pg-c .m{font-family:var(--en);white-space:nowrap;font-weight:600}
+@keyframes blink{50%{opacity:0}}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes hin{from{opacity:0;transform:translateY(-6px)}}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes up{from{transform:translateY(40%);opacity:0}}
+@keyframes scrIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes scrBack{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+.screen{animation:scrIn .38s var(--ease) both}
+.screen.back{animation-name:scrBack}
+.fx{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+@media (prefers-reduced-motion:reduce){.screen{animation:none}}
