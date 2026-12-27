@@ -1,5 +1,5 @@
 /* 勉強ゲーム その2
-   熟語ブリッジ・ぴったり24・元素パズル・地図ピン打ち */
+   熟語ブリッジ・ぴったり24・地図ピン打ち（元素パズルは genso.js） */
 (function () {
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
@@ -9,12 +9,11 @@
   const alive = el => el && document.body.contains(el);
   const BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M15 5l-7 7 7 7"/></svg>';
   const X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" width="22" height="22"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-  const IMG = { bridge: true, p24: true, genso: true, chizu: true }; // 背景の絵（css/games.css）
+  const IMG = { bridge: true, p24: true, chizu: true }; // 背景の絵（css/games.css）
   const G = () => {
     const s = Store.s; s.games = s.games || {}; const g = s.games;
     g.bridge = g.bridge || { best: 0, plays: 0, miss: {} }; if (g.bridge.top == null) g.bridge.top = null;
     g.p24 = g.p24 || { best: {}, plays: 0 }; g.p24.top = g.p24.top || {};
-    g.genso = g.genso || { best: {}, plays: 0, miss: {} }; if (typeof g.genso.best !== "object") g.genso.best = {}; g.genso.top = g.genso.top || {};
     g.chizu = g.chizu || { best: {}, plays: 0, miss: {} };
     return g;
   };
@@ -50,7 +49,7 @@
      熟語ブリッジ
      ===================================================================== */
   // c:真ん中の字 r:その読み w:[上＋c, 左＋c, c＋右, c＋下]（[熟語, 読み]）
-  const { BZ, GR } = window.MON;
+  const { BZ } = window.MON;
   const BZ_N = 5;
   let B = null;
   const bzPool = g => BZ.filter(z => window.Kaki && Kaki.has(z.c) && (!g || z.g === g));
@@ -265,133 +264,6 @@
     $("#fUndo", F.root).onclick = p4Undo; $("#fHint", F.root).onclick = p4Hint;
     $("#fReset", F.root).onclick = () => { if (F.lock) return; F.st = [F.st[0]]; F.log = []; F.sel = null; F.op = null; SFX.play("key"); p4Paint(); };
     p4Next();
-  }
-
-  /* =====================================================================
-     元素パズル
-     ===================================================================== */
-  // [名前, 玉の絵の番号（img/games/gs_tama.webp の左上から）, 1＝こい色の文字]
-  const AT = { H: ["水素", 0, 1], C: ["炭素", 1, 0], N: ["窒素", 2, 0], O: ["酸素", 3, 0], Na: ["ナトリウム", 4, 0], Mg: ["マグネシウム", 5, 1], S: ["硫黄", 6, 1], Cl: ["塩素", 7, 0], Fe: ["鉄", 8, 0], Cu: ["銅", 9, 0], Ag: ["銀", 10, 1] };
-  const parseF = s => [...s.matchAll(/([A-Z][a-z]?)(\d*)/g)].map(m => [m[1], +(m[2] || 1)]);
-  // 化学式：n 物質名・f 化学式・m 分子をつくるか・e 説明（文章で）
-  // 化学反応式：L 左（反応する物質）・R 右（できる物質）・k 正しい係数・e 説明
-  const GS = window.MON.GS.map(q => ({ ...q, s: q.f, f: parseF(q.f) }));
-  const GS_MODES = [["f", "化学式", "物質の名前を見て、原子を集めて化学式を作る", 10], ["r", "化学反応式", "係数を決めて、両側の原子の数をそろえる", 8]];
-  let M = null;
-  const fml = f => f.map(([a, n]) => `${a}${n > 1 ? `<sub>${n}</sub>` : ""}`).join("");
-  const fmlS = s => fml(parseF(s));
-  const ball = (a, big) => `<i class="gs-b${big ? " big" : ""}${a.length > 1 ? " two" : ""}${AT[a][2] ? " dk" : ""}" style="background-position:${AT[a][1] % 4 * 100 / 3}% ${Math.floor(AT[a][1] / 4) * 50}%">${a}</i>`;
-  const gsN = () => GS_MODES.find(m => m[0] === M.mode)[3];
-  function gensoIntro() {
-    const g = G();
-    const sub = (k, n) => g.genso.top[k] != null ? `最高 ${n}問中 ${g.genso.top[k]}問` : "";
-    return BR.face({ id: "genso", cls: "gs-intro", ttl: "元素パズル",
-      pic: `<div class="fc-gs"><b>水</b><div class="gs-hero">${ball("H", 1)}${ball("O", 1)}${ball("H", 1)}</div><b class="f">H<sub>2</sub>O</b></div>`,
-      lead: "原子を集めて、物質の化学式を作ろう。",
-      go: BR.goBtn('data-gs="f"', "化学式"), best: sub("f", 10),
-      how: ["<b>化学式</b>：「水」のような名前が出ます。原子をタップして、正しい数だけ器に入れます。入れた原子をタップすると取り出せます。", "<b>化学反応式</b>：式の前の数をタップして変えます。左と右で、どの原子も同じ数になれば完成です。いちばん小さい整数にします。", "答えると、正しい答えと説明が出ます。読んだら「次へ」で進みます。"],
-      note: `中2の理科に出る化学式と化学反応式から出ます。時間は気にせず、じっくり考えてください。`,
-      h2: "問題をえらぶ", more: `<div class="pg-modes">${GS_MODES.map(([k, nm, ds, n]) => `<button class="pg-mode wide" data-gs="${k}"><b>${nm}</b><span>${ds}（${n}問）</span><small>${sub(k, n)}</small></button>`).join("")}</div>` });
-  }
-  function gensoPlayHTML(mode) {
-    return `<div class="gm gs ${mode}">
-      <div class="gm-top"><button class="gm-x" id="gx" data-quit aria-label="やめる">${X}<span>やめる</span></button><div class="kt-prog" id="mProg"></div><div class="gm-qn num" id="mN"></div></div>
-      <div class="gs-q" id="mQ"></div>
-      ${mode === "f" ? '<div class="gs-flask" id="mFlask"><div class="gs-in" id="mIn"></div><div class="gs-f" id="mF"></div></div>' : '<div class="gs-flask gs-eqw" id="mFlask"><div class="gs-eq" id="mEq"></div><div class="gs-tal" id="mTal"></div></div>'}
-      <div class="gs-ex" id="mEx"></div>
-      ${mode === "f" ? '<div class="gs-cards" id="mCards"></div>' : ""}
-      <div class="kt-btns"><button class="vb-hb" id="mClr">${mode === "f" ? "全部出す" : "係数を1にもどす"}</button><button class="btn kt-ok" id="mOk">できた</button></div>
-      <div class="kt-pen"></div>
-    </div>`;
-  }
-  const ORDER = ["Na", "Mg", "Fe", "Cu", "Ag", "C", "N", "H", "S", "O", "Cl"];
-  function gsBuilt() {
-    // 入れた原子 → 化学式（問題と同じ元素なら問題の順、ちがう元素はうしろ）
-    const cnt = {}; M.in.forEach(a => cnt[a] = (cnt[a] || 0) + 1);
-    const ord = M.cur.f.map(x => x[0]).concat(ORDER.filter(a => !M.cur.f.some(x => x[0] === a)));
-    return ord.filter(a => cnt[a]).map(a => [a, cnt[a]]);
-  }
-  // 反応式：左右の原子の数
-  function grCount(q, k) {
-    const sides = [{}, {}], all = q.L.concat(q.R);
-    all.forEach((s, i) => parseF(s).forEach(([a, n]) => { const t = sides[i < q.L.length ? 0 : 1]; t[a] = (t[a] || 0) + n * k[i]; }));
-    const els = []; all.forEach(s => parseF(s).forEach(([a]) => { if (!els.includes(a)) els.push(a); }));
-    return els.map(a => [a, sides[0][a] || 0, sides[1][a] || 0]);
-  }
-  function gsPaint() {
-    if (M.mode === "r") {
-      const q = M.cur, term = (s, i) => `<button class="gs-k${M.k[i] > 1 ? " on" : ""}" data-i="${i}">${M.k[i] > 1 ? M.k[i] : ""}</button><b>${fmlS(s)}</b>`;
-      $("#mEq", M.root).innerHTML = q.L.map((s, i) => term(s, i)).join('<i>+</i>') + '<i class="ar">→</i>' + q.R.map((s, i) => term(s, i + q.L.length)).join('<i>+</i>');
-      $$(".gs-k", M.root).forEach(b => b.onclick = () => { if (M.lock) return; const i = +b.dataset.i; M.k[i] = M.k[i] >= 6 ? 1 : M.k[i] + 1; SFX.play("key"); gsPaint(); });
-      $("#mTal", M.root).innerHTML = grCount(q, M.k).map(([a, l, r]) => `<div class="${l === r ? "eq" : ""}">${ball(a)}<span class="num">${l}</span><em>${l === r ? "=" : "≠"}</em><span class="num">${r}</span></div>`).join("");
-      return;
-    }
-    $("#mIn", M.root).innerHTML = M.in.map((a, k) => `<button class="gs-pick" data-k="${k}">${ball(a)}</button>`).join("") || '<span class="gs-empty">原子を入れる</span>';
-    $$(".gs-pick", M.root).forEach(b => b.onclick = () => { if (M.lock) return; M.in.splice(+b.dataset.k, 1); SFX.play("key"); gsPaint(); });
-    const f = gsBuilt(); $("#mF", M.root).innerHTML = f.length ? fml(f) : "";
-  }
-  function gsNext() {
-    if (M.i >= gsN()) return gsGoal();
-    const q = M.list[M.i]; M.cur = q; M.in = []; M.lock = false;
-    $("#mProg", M.root).innerHTML = prog(gsN(), M.i, M.res); $("#mN", M.root).textContent = `${M.i + 1} / ${gsN()}`;
-    $("#mOk", M.root).textContent = "できた"; $("#mClr", M.root).disabled = false;
-    const qe = $("#mQ", M.root);
-    qe.innerHTML = M.mode === "f" ? `<b>${esc(q.n)}</b><span>${q.m ? "分子をつくる物質" : "分子をつくらない物質"}</span>` : `<b class="r">${esc(q.n)}</b><span>係数をタップして、両側の原子の数をそろえる</span>`;
-    qe.classList.remove("in"); void qe.offsetWidth; qe.classList.add("in");
-    if (M.mode === "f") {
-      const need = q.f.map(x => x[0]), extra = shuffle(Object.keys(AT).filter(a => !need.includes(a))).slice(0, Math.max(0, 6 - need.length));
-      $("#mCards", M.root).innerHTML = shuffle(need.concat(extra)).map(a => `<button class="gs-card" data-a="${a}">${ball(a, 1)}<span${AT[a][0].length > 5 ? ' class="lg"' : ""}>${AT[a][0]}</span></button>`).join("");
-      $$(".gs-card", M.root).forEach(b => b.onclick = () => { if (M.lock) return; if (M.in.length >= 10) { SFX.play("ng"); return; } M.in.push(b.dataset.a); SFX.play("pick"); gsPaint(); });
-    } else M.k = q.L.concat(q.R).map(() => 1);
-    $("#mEx", M.root).innerHTML = ""; $("#mFlask", M.root).classList.remove("ok", "ng"); $$(".gs-mk", M.root).forEach(x => x.remove());
-    gsPaint();
-  }
-  function gsOk() {
-    if (!M || M.over) return;
-    if (M.lock) { if (M.done) { M.done = false; M.i++; gsNext(); } return; }
-    const q = M.cur; let good, ans;
-    if (M.mode === "f") {
-      if (!M.in.length) return;
-      const f = gsBuilt(); good = f.length === q.f.length && q.f.every(([a, n]) => f.some(([b, m]) => a === b && n === m)); ans = fml(q.f);
-    } else {
-      // つり合っていて、いちばん小さい整数なら正解
-      const bal = grCount(q, M.k).every(([, l, r]) => l === r), g0 = M.k.reduce((a, b) => gcd(a, b));
-      good = bal && g0 === 1;
-      const t = (s, i) => `${q.k[i] > 1 ? q.k[i] : ""}${fmlS(s)}`;
-      ans = q.L.map(t).join(" + ") + " → " + q.R.map((s, i) => t(s, i + q.L.length)).join(" + ");
-      if (bal && g0 > 1) ans = `<small>つり合っていますが、係数は全部${g0}でわれます</small><br>` + ans;
-    }
-    M.lock = true; M.res[M.i] = good;
-    $("#mFlask", M.root).classList.add(good ? "ok" : "ng");
-    $("#mFlask", M.root).insertAdjacentHTML("beforeend", `<em class="gs-mk">${good ? "正" : "誤"}</em>`);
-    $("#mEx", M.root).innerHTML = `<div class="gs-ans">${good ? "" : '<span class="gs-lb">正しい式</span>'}${ans}</div><p>${esc(q.e)}</p>`;
-    if (good) { M.combo++; SFX.play("ok"); setTimeout(() => SFX.play("combo", M.combo), 120); }
-    else { M.combo = 0; SFX.play("ng"); M.wrong.push(q); }
-    // 説明を読めるように、自動では進まない（「次へ」で進む）
-    setTimeout(() => { if (!alive(M.root) || M.over) return; M.done = true; $("#mOk", M.root).textContent = M.i + 1 >= gsN() ? "結果を見る" : "次へ"; $("#mClr", M.root).disabled = true; }, 350);
-  }
-  function gsGoal() {
-    M.over = true; cancelAnimationFrame(M.raf);
-    const N = gsN(), g = G(), okN = M.res.filter(Boolean).length, b = g.genso.top[M.mode], newBest = b == null || okN > b;
-    g.genso.plays++; if (newBest) g.genso.top[M.mode] = okN;
-    M.wrong.forEach(q => g.genso.miss[M.mode + ":" + q.n] = (g.genso.miss[M.mode + ":" + q.n] || 0) + 1);
-    Store.save(); Store.log("game", { g: "genso", mode: M.mode, ok: okN, n: N });
-    const wl = q => M.mode === "f" ? fml(q.f) : q.L.map((s, i) => `${q.k[i] > 1 ? q.k[i] : ""}${fmlS(s)}`).join("+") + "→" + q.R.map((s, i) => `${q.k[i + q.L.length] > 1 ? q.k[i + q.L.length] : ""}${fmlS(s)}`).join("+");
-    result(M.root, {
-      id: "genso", kick: `元素パズル　${GS_MODES.find(m => m[0] === M.mode)[1]}`, score: scH(okN, N), newBest: newBest && okN > 0, sub: `自己ベスト ${b}問`,
-      list: M.wrong.length ? `<div class="gm-res-list kt-wl"><div class="k">まちがえた問題</div>${M.wrong.map(q => `<div><span>${esc(q.n)}</span><b class="gs-rf">${wl(q)}</b></div>`).join("")}</div>` : "",
-      back: () => BR.go("genso"), again: () => gsStart(M.root.parentElement, M.mode)
-    });
-  }
-  function gsStart(screen, mode) {
-    const src = mode === "f" ? GS : GR, N = GS_MODES.find(m => m[0] === mode)[3];
-    const miss = G().genso.miss, pool = shuffle(src.slice()), weak = pool.filter(q => miss[mode + ":" + q.n]).slice(0, 3);
-    M = { mode, list: shuffle(weak.concat(pool.filter(q => !weak.includes(q)).slice(0, N - weak.length))), i: 0, res: [], wrong: [], combo: 0, over: false, lock: false };
-    screen.innerHTML = gensoPlayHTML(mode); window.scrollTo(0, 0); M.root = screen.firstElementChild;
-    $("#gx", M.root).onclick = () => { M.over = true; BR.go("genso"); };
-    $("#mOk", M.root).onclick = gsOk;
-    $("#mClr", M.root).onclick = () => { if (M.lock) return; if (mode === "f") M.in = []; else M.k = M.k.map(() => 1); SFX.play("key"); gsPaint(); };
-    gsNext();
   }
 
   /* =====================================================================
@@ -639,14 +511,13 @@
       }
     };
     BR.SCREENS.p24 = { html: () => p24Intro(), bind(r) { back(r); $$("[data-p4]", r).forEach(b => b.onclick = () => { SFX.play("pick"); p4Start(r, b.dataset.p4); }); } };
-    BR.SCREENS.genso = { html: () => gensoIntro(), bind(r) { back(r); $$("[data-gs]", r).forEach(b => b.onclick = () => { SFX.play("pick"); gsStart(r, b.dataset.gs); }); } };
     BR.SCREENS.chizu = { html: () => chizuIntro(), bind(r) { back(r); loadMap().catch(() => {}); $$("[data-cz]", r).forEach(b => b.onclick = () => { SFX.play("pick"); czStart(r, b.dataset.cz); }); } };
   }
   register();
   window.Games2 = {
-    BZ, GS, GR, AT, grCount, parseF, solve, IMG, loadMap, bzPool,
-    get B() { return B; }, get F() { return F; }, get M() { return M; }, get Z() { return Z; },
-    bzOk: () => bzOk(), p4Pick: i => p4Pick(i), p4Op: o => { F.op = o; }, p4Hint: () => p4Hint(), gsAdd: a => { M.in.push(a); gsPaint(); }, gsSetK: k => { M.k = k.slice(); gsPaint(); }, gsOk: () => gsOk(),
+    BZ, solve, IMG, loadMap, bzPool,
+    get B() { return B; }, get F() { return F; }, get Z() { return Z; },
+    bzOk: () => bzOk(), p4Pick: i => p4Pick(i), p4Op: o => { F.op = o; }, p4Hint: () => p4Hint(),
     czPool: k => czPool(k), get MAP() { return MAP; }, czJudge: pt => czJudge(pt), czPlace: pt => czPlace(pt), czZoom: (k, x, y) => czZoom(k, x, y), czNear: (pt, q) => czNear(pt, q), czScore: km => czScore(km), czNext: () => { Z.i++; czNext(); }
   };
 })();
